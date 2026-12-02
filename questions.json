@@ -1,0 +1,2070 @@
+{
+  "subtests": [
+    {
+      "blurb": "Logika, pola, dan penarikan kesimpulan dari informasi.",
+      "code": "PU",
+      "color": "#a78bfa",
+      "minutesPerQuestion": 1.2,
+      "name": "Penalaran Umum",
+      "questionCount": 20,
+      "short": "PU"
+    },
+    {
+      "blurb": "Makna kata, padanan, dan pemahaman wacana umum.",
+      "code": "PPU",
+      "color": "#2dd4bf",
+      "minutesPerQuestion": 1,
+      "name": "Pengetahuan & Pemahaman Umum",
+      "questionCount": 20,
+      "short": "PPU"
+    },
+    {
+      "blurb": "Ejaan, kalimat efektif, dan kepaduan paragraf.",
+      "code": "PBM",
+      "color": "#fb7185",
+      "minutesPerQuestion": 1,
+      "name": "Pemahaman Bacaan & Menulis",
+      "questionCount": 20,
+      "short": "PBM"
+    },
+    {
+      "blurb": "Memahami, menganalisis, dan mengevaluasi teks Indonesia.",
+      "code": "LBI",
+      "color": "#a3e635",
+      "minutesPerQuestion": 1.5,
+      "name": "Literasi Bahasa Indonesia",
+      "questionCount": 20,
+      "short": "LBI"
+    },
+    {
+      "blurb": "Reading comprehension and vocabulary in English texts.",
+      "code": "LBE",
+      "color": "#38bdf8",
+      "minutesPerQuestion": 1.5,
+      "name": "Literasi Bahasa Inggris",
+      "questionCount": 20,
+      "short": "LBE"
+    },
+    {
+      "blurb": "Aritmetika, aljabar dasar, dan kecukupan data.",
+      "code": "PK",
+      "color": "#fb923c",
+      "minutesPerQuestion": 1.5,
+      "name": "Pengetahuan Kuantitatif",
+      "questionCount": 20,
+      "short": "PK"
+    },
+    {
+      "blurb": "Soal cerita dan penalaran matematis terapan.",
+      "code": "PM",
+      "color": "#f472b6",
+      "minutesPerQuestion": 2,
+      "name": "Penalaran Matematika",
+      "questionCount": 20,
+      "short": "PM"
+    }
+  ],
+  "questions": [
+    {
+      "answer": 1,
+      "explanation": "Sebagian peserta adalah pelajar, dan semua peserta memakai nomor dada. Jadi sebagian pelajar (yang menjadi peserta) memakai nomor dada.",
+      "id": "pu1",
+      "options": [
+        "Semua pelajar memakai nomor dada",
+        "Sebagian pelajar memakai nomor dada",
+        "Semua yang memakai nomor dada adalah pelajar",
+        "Sebagian peserta lomba lari bukan pelajar",
+        "Tidak ada pelajar yang memakai nomor dada"
+      ],
+      "prompt": "Semua peserta lomba lari memakai nomor dada. Sebagian peserta lomba lari adalah pelajar. Kesimpulan yang paling tepat adalah …",
+      "subtest": "PU"
+    },
+    {
+      "answer": 1,
+      "explanation": "Selisihnya bertambah 2 setiap langkah: +3, +5, +7, +9, lalu +11. Jadi 27 + 11 = 38.",
+      "id": "pu2",
+      "options": [
+        "36",
+        "38",
+        "40",
+        "42",
+        "45"
+      ],
+      "prompt": "Perhatikan pola berikut: 3, 6, 11, 18, 27, … Suku berikutnya adalah …",
+      "subtest": "PU"
+    },
+    {
+      "answer": 1,
+      "explanation": "Modus tollens: jika P → Q dan ternyata bukan Q, maka bukan P. Jalanan tidak basah berarti hujan tidak turun.",
+      "id": "pu3",
+      "options": [
+        "Hujan turun",
+        "Hujan tidak turun",
+        "Jalanan kering karena panas",
+        "Hujan akan turun",
+        "Tidak dapat disimpulkan"
+      ],
+      "prompt": "Jika hujan turun, maka jalanan basah. Jalanan tidak basah. Kesimpulan yang sah adalah …",
+      "subtest": "PU"
+    },
+    {
+      "answer": 0,
+      "explanation": "Dedi > Andi > Budi > Cici, sehingga dari terpendek: Cici, Budi, Andi, Dedi.",
+      "id": "pu4",
+      "options": [
+        "Cici, Budi, Andi, Dedi",
+        "Budi, Cici, Andi, Dedi",
+        "Cici, Andi, Budi, Dedi",
+        "Dedi, Andi, Budi, Cici",
+        "Cici, Budi, Dedi, Andi"
+      ],
+      "prompt": "Andi lebih tinggi dari Budi. Cici lebih pendek dari Budi. Dedi lebih tinggi dari Andi. Urutan dari yang paling pendek adalah …",
+      "subtest": "PU"
+    },
+    {
+      "answer": 1,
+      "explanation": "Silogisme sederhana: semua isi rak A adalah novel dan buku X di rak A, maka buku X adalah novel.",
+      "id": "pu5",
+      "options": [
+        "Buku X bukan novel",
+        "Buku X adalah novel",
+        "Semua novel ada di rak A",
+        "Buku X adalah buku pelajaran",
+        "Tidak ada novel di luar rak A"
+      ],
+      "prompt": "Semua buku di rak A adalah novel. Buku X ada di rak A. Pernyataan yang pasti benar adalah …",
+      "subtest": "PU"
+    },
+    {
+      "answer": 0,
+      "explanation": "Setiap huruf digeser +2: K→M, U→W, C→E, I→K, N→P, G→I. Maka A→C, N→P, J→L, I→K, N→P, G→I = CPLKPI.",
+      "id": "pu6",
+      "options": [
+        "CPLKPI",
+        "CPMKPI",
+        "COLKPI",
+        "CPLJPI",
+        "DPMKPI"
+      ],
+      "prompt": "Dalam sebuah kode, KUCING ditulis MWEKPI. Dengan kode yang sama, kata ANJING ditulis …",
+      "subtest": "PU"
+    },
+    {
+      "answer": 2,
+      "explanation": "Korelasi tidak otomatis berarti sebab-akibat. Faktor lain (tidur cukup, kebiasaan belajar) bisa ikut berperan, jadi kesimpulan paling tepat adalah adanya hubungan tanpa klaim kausal.",
+      "id": "pu7",
+      "options": [
+        "Sarapan pasti menyebabkan konsentrasi meningkat",
+        "Siswa yang tidak sarapan pasti tidak bisa berkonsentrasi",
+        "Ada hubungan antara sarapan dan konsentrasi, tetapi sebab-akibat belum terbukti",
+        "Konsentrasi hanya ditentukan oleh sarapan",
+        "Survei tersebut pasti salah"
+      ],
+      "prompt": "Sebuah survei menunjukkan siswa yang sarapan cenderung berkonsentrasi lebih baik di kelas. Kesimpulan yang paling hati-hati dari temuan ini adalah …",
+      "subtest": "PU"
+    },
+    {
+      "answer": 2,
+      "explanation": "Selisihnya berlipat dua: +1, +2, +4, +8, lalu +16. Jadi 17 + 16 = 33.",
+      "id": "pu8",
+      "options": [
+        "25",
+        "31",
+        "33",
+        "34",
+        "35"
+      ],
+      "prompt": "Pola: 2, 3, 5, 9, 17, … Suku berikutnya adalah …",
+      "subtest": "PU"
+    },
+    {
+      "answer": 1,
+      "explanation": "Semua anggota klub gemar membaca, dan Rina anggota klub, maka Rina pasti gemar membaca.",
+      "id": "pu9",
+      "options": [
+        "Rina mungkin gemar membaca",
+        "Rina gemar membaca",
+        "Rina tidak gemar membaca",
+        "Semua orang yang gemar membaca adalah anggota klub baca",
+        "Tidak ada kesimpulan yang dapat ditarik"
+      ],
+      "prompt": "Tidak ada anggota klub baca yang tidak gemar membaca. Rina adalah anggota klub baca. Kesimpulan yang pasti benar adalah …",
+      "subtest": "PU"
+    },
+    {
+      "answer": 2,
+      "explanation": "Pola tersebut adalah bilangan kuadrat: 1², 2², 3², 4², 5², sehingga suku berikutnya 6² = 36.",
+      "id": "pu10",
+      "options": [
+        "30",
+        "32",
+        "36",
+        "40",
+        "49"
+      ],
+      "prompt": "Perhatikan pola berikut: 1, 4, 9, 16, 25, … Suku berikutnya adalah …",
+      "subtest": "PU"
+    },
+    {
+      "answer": 1,
+      "explanation": "Modus tollens: persetujuan mensyaratkan semua syarat terpenuhi. Karena tidak disetujui, berarti tidak semua syarat terpenuhi — setidaknya satu syarat tidak dipenuhi.",
+      "id": "pu11",
+      "options": [
+        "Dita tidak pernah mengajukan permohonan",
+        "Setidaknya satu syarat tidak dipenuhi oleh Dita",
+        "Semua syarat tidak dipenuhi oleh Dita",
+        "Permohonan Dita ditolak karena terlambat",
+        "Syarat permohonan terlalu sulit"
+      ],
+      "prompt": "Jika semua syarat terpenuhi, permohonan akan disetujui. Permohonan Dita tidak disetujui. Kesimpulan yang sah adalah …",
+      "subtest": "PU"
+    },
+    {
+      "answer": 0,
+      "explanation": "Rantai urutannya: Wati → Sinta → Rudi → Tono.",
+      "id": "pu12",
+      "options": [
+        "Wati, Sinta, Rudi, Tono",
+        "Sinta, Wati, Rudi, Tono",
+        "Wati, Rudi, Sinta, Tono",
+        "Tono, Rudi, Sinta, Wati",
+        "Wati, Sinta, Tono, Rudi"
+      ],
+      "prompt": "Wati menyelesaikan tugas sebelum Sinta. Sinta selesai sebelum Rudi. Rudi selesai sebelum Tono. Urutan penyelesaian tugas dari yang pertama adalah …",
+      "subtest": "PU"
+    },
+    {
+      "answer": 1,
+      "explanation": "Kilometer, meter, centimeter, dan milimeter adalah satuan panjang; kilogram adalah satuan massa.",
+      "id": "pu13",
+      "options": [
+        "Kilometer",
+        "Kilogram",
+        "Meter",
+        "Centimeter",
+        "Milimeter"
+      ],
+      "prompt": "Kata yang tidak termasuk kelompoknya adalah …",
+      "subtest": "PU"
+    },
+    {
+      "answer": 1,
+      "explanation": "Sebagian dokter adalah peneliti, dan semua peneliti menulis jurnal, maka sebagian dokter (yang menjadi peneliti) menulis jurnal.",
+      "id": "pu14",
+      "options": [
+        "Semua dokter menulis jurnal",
+        "Sebagian dokter menulis jurnal",
+        "Semua penulis jurnal adalah dokter",
+        "Semua peneliti adalah dokter",
+        "Tidak ada dokter yang menulis jurnal"
+      ],
+      "prompt": "Sebagian dokter adalah peneliti. Semua peneliti menulis jurnal. Kesimpulan yang pasti benar adalah …",
+      "subtest": "PU"
+    },
+    {
+      "answer": 2,
+      "explanation": "Jarak antarhuruf bertambah satu: A→C (+2), C→F (+3), F→J (+4), J→O (+5), maka berikutnya +6: O→U.",
+      "id": "pu15",
+      "options": [
+        "S",
+        "T",
+        "U",
+        "V",
+        "W"
+      ],
+      "prompt": "Perhatikan pola huruf berikut: A, C, F, J, O, … Huruf berikutnya adalah …",
+      "subtest": "PU"
+    },
+    {
+      "answer": 1,
+      "explanation": "Dua peristiwa yang berurutan tidak otomatis berarti sebab-akibat; bisa ada faktor lain seperti harga, musim, atau promosi. Kesimpulan paling hati-hati adalah adanya kemungkinan hubungan.",
+      "id": "pu16",
+      "options": [
+        "Gerai baru pasti menyebabkan penjualan kedai lama menurun",
+        "Penurunan itu mungkin berkaitan dengan gerai baru, tetapi faktor lain juga bisa berperan",
+        "Gerai baru harus segera ditutup",
+        "Penjualan kedai lama pasti naik bulan depan",
+        "Data penjualan tersebut pasti keliru"
+      ],
+      "prompt": "Setelah sebuah gerai kopi baru dibuka di seberang jalan, penjualan kedai kopi lama menurun selama sebulan. Kesimpulan yang paling hati-hati adalah …",
+      "subtest": "PU"
+    },
+    {
+      "answer": 1,
+      "explanation": "Ingkaran dari 'semua …' adalah 'ada/terdapat yang tidak …'. Jadi ingkarannya: ada siswa yang tidak membawa bekal.",
+      "id": "pu17",
+      "options": [
+        "Semua siswa tidak membawa bekal",
+        "Ada siswa yang tidak membawa bekal",
+        "Tidak ada siswa yang membawa bekal",
+        "Sebagian siswa membawa bekal",
+        "Semua siswa membawa bekal setiap hari"
+      ],
+      "prompt": "Ingkaran yang tepat dari pernyataan 'Semua siswa membawa bekal' adalah …",
+      "subtest": "PU"
+    },
+    {
+      "answer": 0,
+      "explanation": "P+1=Q, E+2=G, N+1=O, A+2=C, sehingga PENA menjadi QGOC.",
+      "id": "pu18",
+      "options": [
+        "QGOC",
+        "QFOC",
+        "QGOB",
+        "RGOC",
+        "QGOA"
+      ],
+      "prompt": "Dalam sebuah kode, BUKU ditulis CWLW: huruf pertama digeser +1, kedua +2, ketiga +1, keempat +2, dan seterusnya bergantian. Dengan kode yang sama, kata PENA ditulis …",
+      "subtest": "PU"
+    },
+    {
+      "answer": 2,
+      "explanation": "Setiap suku diperoleh dari suku sebelumnya dikali 2 lalu dikurangi 1: 4→7→13→25→49, maka berikutnya 49 × 2 − 1 = 97.",
+      "id": "pu19",
+      "options": [
+        "73",
+        "85",
+        "97",
+        "98",
+        "100"
+      ],
+      "prompt": "Perhatikan pola berikut: 4, 7, 13, 25, 49, … Suku berikutnya adalah …",
+      "subtest": "PU"
+    },
+    {
+      "answer": 1,
+      "explanation": "Bermain melawan sepuluh pemain adalah penjelasan lain yang kuat atas kemenangan, sehingga melemahkan klaim bahwa kemenangan disebabkan kembalinya pemain bintang.",
+      "id": "pu20",
+      "options": [
+        "Pemain bintang mencetak satu gol pada pertandingan itu",
+        "Tim lawan bermain dengan sepuluh pemain sejak menit ke-10 karena kartu merah",
+        "Tim berlatih lebih keras pada pekan itu",
+        "Jumlah penonton lebih banyak dari biasanya",
+        "Wasit memimpin pertandingan dengan adil"
+      ],
+      "prompt": "Seorang pelatih menyatakan timnya menang karena pemain bintangnya kembali bermain setelah cedera. Pernyataan yang paling melemahkan kesimpulan pelatih tersebut adalah …",
+      "subtest": "PU"
+    },
+    {
+      "answer": 1,
+      "explanation": "'Ambisius' berarti berkeinginan keras mencapai sesuatu / bercita-cita tinggi.",
+      "id": "ppu1",
+      "options": [
+        "Pemalas",
+        "Bercita-cita tinggi",
+        "Rendah hati",
+        "Sederhana",
+        "Pasrah"
+      ],
+      "prompt": "Sinonim kata 'ambisius' adalah …",
+      "subtest": "PPU"
+    },
+    {
+      "answer": 1,
+      "explanation": "Optimis (berpandangan baik/penuh harapan) berlawanan dengan pesimis (berpandangan buruk/putus asa).",
+      "id": "ppu2",
+      "options": [
+        "Realistis",
+        "Pesimis",
+        "Antusias",
+        "Objektif",
+        "Dinamis"
+      ],
+      "prompt": "Antonim kata 'optimis' adalah …",
+      "subtest": "PPU"
+    },
+    {
+      "answer": 1,
+      "explanation": "'Gulung tikar' adalah ungkapan untuk usaha yang bangkrut atau berhenti beroperasi.",
+      "id": "ppu3",
+      "options": [
+        "Pindah rumah",
+        "Bangkrut",
+        "Berlibur",
+        "Membuka usaha baru",
+        "Menang undian"
+      ],
+      "prompt": "Makna ungkapan 'gulung tikar' adalah …",
+      "subtest": "PPU"
+    },
+    {
+      "answer": 2,
+      "explanation": "'Signifikan' berarti berarti, penting, atau cukup besar pengaruhnya.",
+      "id": "ppu4",
+      "options": [
+        "Sedikit",
+        "Tidak jelas",
+        "Berarti/penting",
+        "Sementara",
+        "Mendadak"
+      ],
+      "prompt": "Kata 'signifikan' dalam kalimat 'Kenaikan harga beras berpengaruh signifikan terhadap inflasi' bermakna …",
+      "subtest": "PPU"
+    },
+    {
+      "answer": 0,
+      "explanation": "Relasinya adalah profesi dengan orang yang dilayaninya: dokter melayani pasien, guru mengajar murid.",
+      "id": "ppu5",
+      "options": [
+        "Guru : Murid",
+        "Buku : Halaman",
+        "Roda : Mobil",
+        "Pena : Tinta",
+        "Kunci : Pintu"
+      ],
+      "prompt": "Pasangan kata yang berelasi sama dengan 'Dokter : Pasien' adalah …",
+      "subtest": "PPU"
+    },
+    {
+      "answer": 4,
+      "explanation": "Melati, mawar, kamboja, dan anggrek dikenal sebagai tanaman bunga hias berbunga mencolok; kaktus adalah tanaman sukulen berduri dari daerah kering.",
+      "id": "ppu6",
+      "options": [
+        "Melati",
+        "Mawar",
+        "Kamboja",
+        "Anggrek",
+        "Kaktus"
+      ],
+      "prompt": "Kata yang tidak termasuk kelompoknya adalah …",
+      "subtest": "PPU"
+    },
+    {
+      "answer": 1,
+      "explanation": "Paragraf membahas lamanya plastik terurai dan upaya pembatasan penggunaannya, jadi gagasan utamanya adalah upaya mengurangi sampah plastik.",
+      "id": "ppu7",
+      "options": [
+        "Plastik adalah bahan yang murah",
+        "Upaya mengurangi sampah plastik yang sulit terurai",
+        "Cara membuat tas belanja sendiri",
+        "Sejarah penggunaan kantong plastik",
+        "Harga kantong plastik di kota-kota"
+      ],
+      "passage": "Sampah plastik membutuhkan waktu puluhan hingga ratusan tahun untuk terurai. Karena itu, sejumlah kota mulai membatasi penggunaan kantong plastik sekali pakai dan mendorong warga membawa tas belanja sendiri.",
+      "prompt": "Gagasan utama paragraf tersebut adalah …",
+      "subtest": "PPU"
+    },
+    {
+      "answer": 1,
+      "explanation": "'Konservasi' berarti pemeliharaan dan perlindungan sesuatu secara teratur untuk mencegah kerusakan/kepunahan.",
+      "id": "ppu8",
+      "options": [
+        "Perusakan lingkungan",
+        "Pelestarian dan perlindungan sumber daya alam",
+        "Pembangunan gedung",
+        "Perdagangan bebas",
+        "Perpindahan penduduk"
+      ],
+      "prompt": "Makna kata 'konservasi' adalah …",
+      "subtest": "PPU"
+    },
+    {
+      "answer": 1,
+      "explanation": "'Akurat' berarti tepat, cermat, dan tidak menyimpang dari yang sebenarnya.",
+      "id": "ppu9",
+      "options": [
+        "Cepat",
+        "Tepat",
+        "Kabur",
+        "Umum",
+        "Kasar"
+      ],
+      "prompt": "Sinonim kata 'akurat' adalah …",
+      "subtest": "PPU"
+    },
+    {
+      "answer": 2,
+      "explanation": "'Permanen' berarti tetap untuk selamanya; lawan katanya adalah 'sementara' (hanya untuk waktu tertentu).",
+      "id": "ppu10",
+      "options": [
+        "Tetap",
+        "Kekal",
+        "Sementara",
+        "Pasti",
+        "Langgeng"
+      ],
+      "prompt": "Antonim kata 'permanen' adalah …",
+      "subtest": "PPU"
+    },
+    {
+      "answer": 1,
+      "explanation": "'Tangan kanan' adalah ungkapan untuk orang kepercayaan yang menjadi pembantu utama seseorang.",
+      "id": "ppu11",
+      "options": [
+        "Anggota tubuh sebelah kanan",
+        "Orang kepercayaan atau pembantu utama",
+        "Tangan yang paling kuat",
+        "Pekerja lapangan",
+        "Pemilik perusahaan"
+      ],
+      "prompt": "Makna ungkapan 'tangan kanan' dalam kalimat 'Budi adalah tangan kanan direktur perusahaan itu' adalah …",
+      "subtest": "PPU"
+    },
+    {
+      "answer": 0,
+      "explanation": "Relasinya adalah alat dengan fungsi/kegiatannya: gunting untuk memotong, sapu untuk menyapu.",
+      "id": "ppu12",
+      "options": [
+        "Sapu : Menyapu",
+        "Buku : Halaman",
+        "Roda : Sepeda",
+        "Air : Gelas",
+        "Meja : Kayu"
+      ],
+      "prompt": "Pasangan kata yang berelasi sama dengan 'Gunting : Memotong' adalah …",
+      "subtest": "PPU"
+    },
+    {
+      "answer": 4,
+      "explanation": "Senin, Selasa, Rabu, dan Kamis adalah nama hari; Januari adalah nama bulan.",
+      "id": "ppu13",
+      "options": [
+        "Senin",
+        "Selasa",
+        "Rabu",
+        "Kamis",
+        "Januari"
+      ],
+      "prompt": "Kata yang tidak termasuk kelompoknya adalah …",
+      "subtest": "PPU"
+    },
+    {
+      "answer": 1,
+      "explanation": "Dalam konteks teknologi, 'virtual' berarti berlangsung secara maya/daring, bukan tatap muka langsung.",
+      "id": "ppu14",
+      "options": [
+        "Nyata dan langsung",
+        "Secara maya melalui jaringan internet",
+        "Secara rahasia",
+        "Secara singkat",
+        "Secara tertutup"
+      ],
+      "prompt": "Kata 'virtual' dalam kalimat 'Rapat itu diadakan secara virtual karena peserta berada di kota yang berbeda' bermakna …",
+      "subtest": "PPU"
+    },
+    {
+      "answer": 1,
+      "explanation": "Seluruh kalimat mendukung gagasan bahwa perpustakaan keliling membawa buku mendekat ke warga desa sehingga akses membaca menjadi mudah.",
+      "id": "ppu15",
+      "options": [
+        "Cara membeli mobil perpustakaan",
+        "Perpustakaan keliling memudahkan warga desa mengakses buku",
+        "Harga buku di perpustakaan kota",
+        "Jadwal kegiatan warga desa",
+        "Jumlah petugas perpustakaan"
+      ],
+      "passage": "Perpustakaan keliling menjangkau desa-desa yang jauh dari perpustakaan kota. Dengan mobil berisi ratusan buku, petugas berhenti di balai desa setiap pekan. Anak-anak dapat meminjam buku tanpa biaya, dan warga dewasa pun mulai ikut membaca di sela kegiatan mereka.",
+      "prompt": "Gagasan utama paragraf tersebut adalah …",
+      "subtest": "PPU"
+    },
+    {
+      "answer": 1,
+      "explanation": "'Inisiatif' berarti prakarsa: usaha atau tindakan yang dimulai atas dorongan diri sendiri.",
+      "id": "ppu16",
+      "options": [
+        "Perintah",
+        "Prakarsa",
+        "Kebiasaan",
+        "Larangan",
+        "Keraguan"
+      ],
+      "prompt": "Sinonim kata 'inisiatif' adalah …",
+      "subtest": "PPU"
+    },
+    {
+      "answer": 1,
+      "explanation": "'Boros' berarti memakai sesuatu melebihi kebutuhan; lawan katanya 'hemat', yaitu memakai secukupnya.",
+      "id": "ppu17",
+      "options": [
+        "Mewah",
+        "Hemat",
+        "Miskin",
+        "Royal",
+        "Sia-sia"
+      ],
+      "prompt": "Antonim kata 'boros' adalah …",
+      "subtest": "PPU"
+    },
+    {
+      "answer": 1,
+      "explanation": "'Naik daun' adalah ungkapan untuk seseorang atau sesuatu yang sedang populer dan banyak dibicarakan.",
+      "id": "ppu18",
+      "options": [
+        "Jatuh sakit",
+        "Sedang populer atau terkenal",
+        "Pensiun",
+        "Pindah tempat",
+        "Sedang marah"
+      ],
+      "prompt": "Makna ungkapan 'naik daun' adalah …",
+      "subtest": "PPU"
+    },
+    {
+      "answer": 1,
+      "explanation": "Relasinya adalah profesi dengan tempat bekerjanya: petani bekerja di sawah, nelayan bekerja di laut.",
+      "id": "ppu19",
+      "options": [
+        "Guru : Papan tulis",
+        "Nelayan : Laut",
+        "Dokter : Obat",
+        "Penulis : Buku",
+        "Tukang : Palu"
+      ],
+      "prompt": "Pasangan kata yang berelasi sama dengan 'Petani : Sawah' adalah …",
+      "subtest": "PPU"
+    },
+    {
+      "answer": 1,
+      "explanation": "'Efektif' berarti berhasil guna: memberikan hasil sesuai tujuan yang diharapkan.",
+      "id": "ppu20",
+      "options": [
+        "Cepat selesai",
+        "Berhasil guna",
+        "Sangat mahal",
+        "Sulit dilakukan",
+        "Baru ditemukan"
+      ],
+      "prompt": "Kata 'efektif' dalam kalimat 'Cara belajar kelompok itu efektif untuk memahami materi sulit' bermakna …",
+      "subtest": "PPU"
+    },
+    {
+      "answer": 3,
+      "explanation": "Bentuk baku menurut KBBI: aktivitas, apotek, analisis, atlet, nasihat. Jadi yang baku adalah 'atlet'.",
+      "id": "pbm1",
+      "options": [
+        "Aktifitas",
+        "Apotik",
+        "Analisa",
+        "Atlet",
+        "Nasehat"
+      ],
+      "prompt": "Penulisan kata yang baku adalah …",
+      "subtest": "PBM"
+    },
+    {
+      "answer": 1,
+      "explanation": "Pilihan lain mengandung pemborosan kata: 'para siswa-siswa' (jamak ganda), 'demi untuk', dan 'dengan secara'. Kalimat B ringkas dan jelas.",
+      "id": "pbm2",
+      "options": [
+        "Para siswa-siswa sedang mengerjakan ujian",
+        "Siswa sedang mengerjakan ujian dengan tekun",
+        "Demi untuk kelulusan, siswa belajar",
+        "Ujian dikerjakan oleh siswa dengan secara tekun",
+        "Para siswa sedang pada mengerjakan ujian"
+      ],
+      "prompt": "Kalimat yang efektif adalah …",
+      "subtest": "PBM"
+    },
+    {
+      "answer": 2,
+      "explanation": "Koma dipakai di antara dua klausa setara yang dihubungkan kata 'lalu'. Pilihan A, D, dan E keliru karena memisahkan subjek dari predikatnya dengan koma, sedangkan B memisahkan keterangan secara tidak tepat.",
+      "id": "pbm3",
+      "options": [
+        "Karena lelah, ia, tertidur di sofa",
+        "Saya pergi ke pasar, bersama adik",
+        "Dia datang, lalu duduk di dekat saya",
+        "Karena hujan kami, berteduh",
+        "Buku itu, sangat menarik sekali"
+      ],
+      "prompt": "Penggunaan tanda koma yang tepat terdapat pada kalimat …",
+      "subtest": "PBM"
+    },
+    {
+      "answer": 3,
+      "explanation": "Kalimat (4) membahas kegiatan memasak yang tidak berkaitan dengan topik menumbuhkan kebiasaan membaca, sehingga merusak kepaduan paragraf.",
+      "id": "pbm4",
+      "options": [
+        "(1)",
+        "(2)",
+        "(3)",
+        "(4)",
+        "(5)"
+      ],
+      "passage": "(1) Kebiasaan membaca dapat dilatih sejak dini. (2) Orang tua dapat membacakan cerita sebelum tidur. (3) Selain itu, menyediakan buku yang sesuai usia anak juga penting. (4) Di dapur, ibu memasak sayur untuk makan malam. (5) Dengan begitu, minat baca anak tumbuh secara alami.",
+      "prompt": "Kalimat yang tidak padu dalam paragraf tersebut adalah kalimat nomor …",
+      "subtest": "PBM"
+    },
+    {
+      "answer": 0,
+      "explanation": "Gelar di depan nama ditulis dengan titik (Dr.), dan gelar di belakang nama dipisahkan koma serta ditulis M.Pd.",
+      "id": "pbm5",
+      "options": [
+        "Dr. Sari Wulandari, M.Pd.",
+        "dr. Sari Wulandari M.Pd",
+        "Dr Sari Wulandari, Mpd.",
+        "DR. Sari Wulandari, M.Pd",
+        "Dr. Sari Wulandari M,Pd."
+      ],
+      "prompt": "Penulisan nama gelar dan sapaan yang benar adalah …",
+      "subtest": "PBM"
+    },
+    {
+      "answer": 1,
+      "explanation": "Subjek 'pemerintah' melakukan tindakan terhadap objek 'harga', sehingga diperlukan kata kerja aktif transitif 'mengubah'.",
+      "id": "pbm6",
+      "options": [
+        "berubah",
+        "mengubah",
+        "perubahan",
+        "diubahkan",
+        "berubahan"
+      ],
+      "prompt": "Kata berimbuhan yang tepat untuk melengkapi kalimat 'Pemerintah akan ___ harga bahan bakar mulai bulan depan' adalah …",
+      "subtest": "PBM"
+    },
+    {
+      "answer": 2,
+      "explanation": "Nama geografi 'Danau Toba' dan nama hari 'Minggu' ditulis dengan huruf kapital; awal kalimat juga kapital.",
+      "id": "pbm7",
+      "options": [
+        "Kami berkunjung ke danau Toba pada hari Minggu",
+        "Kami berkunjung ke Danau Toba pada hari minggu",
+        "Kami berkunjung ke Danau Toba pada hari Minggu",
+        "kami berkunjung ke Danau Toba pada hari Minggu",
+        "Kami berkunjung ke danau toba pada Hari Minggu"
+      ],
+      "prompt": "Kalimat dengan penulisan huruf kapital yang benar adalah …",
+      "subtest": "PBM"
+    },
+    {
+      "answer": 2,
+      "explanation": "Kalimat kedua menambahkan manfaat lain dari olahraga, sehingga konjungsi penambahan 'Selain itu' paling tepat.",
+      "id": "pbm8",
+      "options": [
+        "Namun",
+        "Sebaliknya",
+        "Selain itu",
+        "Oleh karena itu",
+        "Meskipun demikian"
+      ],
+      "passage": "Olahraga teratur terbukti menjaga kesehatan jantung. _____, olahraga juga membantu mengurangi stres dan memperbaiki kualitas tidur.",
+      "prompt": "Kata penghubung yang tepat untuk melengkapi paragraf tersebut adalah …",
+      "subtest": "PBM"
+    },
+    {
+      "answer": 1,
+      "explanation": "Bentuk baku menurut KBBI adalah 'jadwal' (bukan jadual), 'izin', 'zaman', dan 'apotek'.",
+      "id": "pbm9",
+      "options": [
+        "Jadual",
+        "Jadwal",
+        "Ijin",
+        "Jaman",
+        "Apotik"
+      ],
+      "prompt": "Penulisan kata yang baku adalah …",
+      "subtest": "PBM"
+    },
+    {
+      "answer": 1,
+      "explanation": "Pilihan lain boros kata: 'naik ke atas' (naik sudah berarti ke atas), 'para hadirin sekalian', 'demi untuk', dan 'sudah … telah'. Kalimat B ringkas dan jelas.",
+      "id": "pbm10",
+      "options": [
+        "Ia naik ke atas panggung untuk berpidato",
+        "Ia menyampaikan pidato di atas panggung",
+        "Para hadirin sekalian dimohon untuk berdiri",
+        "Demi untuk kepentingan bersama, rapat dimulai",
+        "Buku itu sudah saya telah baca kemarin"
+      ],
+      "prompt": "Kalimat yang efektif adalah …",
+      "subtest": "PBM"
+    },
+    {
+      "answer": 2,
+      "explanation": "Kata ulang ditulis dengan tanda hubung tanpa spasi dan huruf kecil di tengah kalimat: 'anak-anak'.",
+      "id": "pbm11",
+      "options": [
+        "Anak anak",
+        "Anak-Anak",
+        "anak-anak",
+        "anak - anak",
+        "Anak- anak"
+      ],
+      "prompt": "Penulisan kata ulang yang benar adalah …",
+      "subtest": "PBM"
+    },
+    {
+      "answer": 3,
+      "explanation": "Kalimat (4) membahas harga bahan bakar yang tidak berkaitan dengan topik menghemat air, sehingga merusak kepaduan paragraf.",
+      "id": "pbm12",
+      "options": [
+        "(1)",
+        "(2)",
+        "(3)",
+        "(4)",
+        "(5)"
+      ],
+      "passage": "(1) Menghemat air dapat dimulai dari kebiasaan kecil di rumah. (2) Mematikan keran saat menggosok gigi menghemat beberapa liter air setiap hari. (3) Menampung air hujan untuk menyiram tanaman juga mengurangi pemakaian air bersih. (4) Harga bahan bakar naik pada awal bulan ini. (5) Kebiasaan-kebiasaan kecil itu berdampak besar jika dilakukan banyak orang.",
+      "prompt": "Kalimat yang tidak padu dalam paragraf tersebut adalah kalimat nomor …",
+      "subtest": "PBM"
+    },
+    {
+      "answer": 1,
+      "explanation": "Nama bahasa dan nama suku bangsa ditulis dengan huruf kapital (bahasa Indonesia, budaya Sunda), sedangkan kata umum di tengah kalimat tetap huruf kecil.",
+      "id": "pbm13",
+      "options": [
+        "Ia fasih berbahasa indonesia dan mempelajari budaya sunda",
+        "Ia fasih berbahasa Indonesia dan mempelajari budaya Sunda",
+        "Ia fasih Berbahasa Indonesia dan mempelajari Budaya Sunda",
+        "ia fasih berbahasa Indonesia dan mempelajari budaya Sunda",
+        "Ia fasih berbahasa Indonesia dan mempelajari budaya sunda"
+      ],
+      "prompt": "Kalimat dengan penulisan huruf kapital yang benar adalah …",
+      "subtest": "PBM"
+    },
+    {
+      "answer": 1,
+      "explanation": "Kalimat berpola pasif dengan keterangan pelaku 'oleh panitia', sehingga diperlukan kata kerja pasif 'diselenggarakan'.",
+      "id": "pbm14",
+      "options": [
+        "menyelenggarakan",
+        "diselenggarakan",
+        "penyelenggaraan",
+        "berselenggara",
+        "selenggarakan"
+      ],
+      "prompt": "Kata berimbuhan yang tepat untuk melengkapi kalimat 'Kegiatan bakti sosial itu ___ oleh panitia setiap tahun' adalah …",
+      "subtest": "PBM"
+    },
+    {
+      "answer": 2,
+      "explanation": "Hubungan antarklausa bersifat pertentangan (tetap berangkat walaupun hujan), sehingga konjungsi yang tepat adalah 'meskipun'.",
+      "id": "pbm15",
+      "options": [
+        "karena",
+        "sehingga",
+        "meskipun",
+        "agar",
+        "supaya"
+      ],
+      "prompt": "Kata penghubung yang tepat untuk melengkapi kalimat 'Ia tetap berangkat ke sekolah ___ hujan turun deras' adalah …",
+      "subtest": "PBM"
+    },
+    {
+      "answer": 1,
+      "explanation": "Lambang Rp ditulis tanpa titik dan tanpa spasi sebelum angka, dengan dua angka desimal di belakang koma: Rp75.000,00.",
+      "id": "pbm16",
+      "options": [
+        "Rp. 75.000",
+        "Rp75.000,00",
+        "75.000 rupiah",
+        "Rp 75,000.00",
+        "Rp.75.000,-"
+      ],
+      "prompt": "Penulisan nilai uang yang benar adalah …",
+      "subtest": "PBM"
+    },
+    {
+      "answer": 1,
+      "explanation": "Bentuk baku menurut KBBI adalah 'kreativitas' (bukan kreatifitas), 'efektivitas', 'objek', dan 'subjek'.",
+      "id": "pbm17",
+      "options": [
+        "Kreatifitas",
+        "Kreativitas",
+        "Efektifitas",
+        "Obyek",
+        "Subyek"
+      ],
+      "prompt": "Penulisan kata serapan yang baku adalah …",
+      "subtest": "PBM"
+    },
+    {
+      "answer": 2,
+      "explanation": "Kalimat kedua menyatakan akibat dari hujan deras pada kalimat pertama, sehingga konjungsi sebab-akibat 'Akibatnya' paling tepat.",
+      "id": "pbm18",
+      "options": [
+        "Namun",
+        "Sebaliknya",
+        "Akibatnya",
+        "Selain itu",
+        "Misalnya"
+      ],
+      "passage": "Hujan turun sangat deras sejak tengah malam. _____, beberapa ruas jalan di kota itu tergenang air hingga setinggi lutut orang dewasa.",
+      "prompt": "Kata penghubung yang tepat untuk melengkapi paragraf tersebut adalah …",
+      "subtest": "PBM"
+    },
+    {
+      "answer": 1,
+      "explanation": "Kata 'adalah' dan 'merupakan' bermakna sama dan tidak boleh dipakai bersamaan. Cukup gunakan salah satu: 'merupakan'.",
+      "id": "pbm19",
+      "options": [
+        "Buku ini adalah merupakan buku terbaik tahun ini",
+        "Buku ini merupakan buku terbaik tahun ini",
+        "Buku ini adalah adalah buku terbaik tahun ini",
+        "Buku ini merupakan adalah buku terbaik tahun ini",
+        "Buku terbaik ini adalah merupakan tahun ini"
+      ],
+      "prompt": "Perbaikan yang tepat untuk kalimat tidak efektif 'Buku ini adalah merupakan buku terbaik tahun ini' adalah …",
+      "subtest": "PBM"
+    },
+    {
+      "answer": 1,
+      "explanation": "Koma dipakai sebelum konjungsi 'tetapi' yang menghubungkan dua klausa setara. Pilihan lain salah menempatkan koma di tengah klausa.",
+      "id": "pbm20",
+      "options": [
+        "Ia ingin ikut lomba tetapi, kuota sudah penuh",
+        "Ia ingin ikut lomba, tetapi kuota sudah penuh",
+        "Ia, ingin ikut lomba tetapi kuota sudah penuh",
+        "Ia ingin ikut lomba tetapi kuota, sudah penuh",
+        "Ia ingin ikut, lomba tetapi kuota sudah penuh"
+      ],
+      "prompt": "Penggunaan tanda koma yang tepat terdapat pada kalimat …",
+      "subtest": "PBM"
+    },
+    {
+      "answer": 1,
+      "explanation": "Teks menegaskan kopi hasil sangrai 'tidak dijual' dan disebut 'perekat kebersamaan', jadi maknanya adalah sarana mempererat hubungan warga.",
+      "id": "lbi1",
+      "options": [
+        "Sumber penghasilan utama yang harus dijual",
+        "Sarana mempererat kebersamaan warga",
+        "Minuman yang hanya ada di kafe kota",
+        "Komoditas ekspor yang paling menguntungkan",
+        "Alasan untuk membuka balai desa"
+      ],
+      "passage": "Kopi tidak selalu identik dengan kafe di kota besar. Di beberapa desa di lereng gunung, kopi justru menjadi alasan warga berkumpul. Setiap panen raya, petani memilah biji kopi terbaik untuk disangrai bersama. Hasil sangrai itu tidak dijual, melainkan diseduh dan diminum bersama di balai desa sambil membicarakan musim tanam berikutnya. Bagi warga, secangkir kopi adalah perekat kebersamaan, bukan sekadar komoditas.",
+      "prompt": "Makna kopi bagi warga desa dalam teks tersebut adalah …",
+      "subtest": "LBI"
+    },
+    {
+      "answer": 1,
+      "explanation": "Teks menyebut hasil sangrai diseduh dan diminum bersama di balai desa. Pilihan lain bertentangan dengan isi teks.",
+      "id": "lbi2",
+      "options": [
+        "Hasil sangrai kopi dijual ke kafe kota besar",
+        "Warga berkumpul di balai desa saat panen raya",
+        "Petani memilah biji kopi terburuk untuk disangrai",
+        "Kopi dianggap warga sebagai komoditas semata",
+        "Musim tanam dibicarakan di kafe"
+      ],
+      "passage": "Kopi tidak selalu identik dengan kafe di kota besar. Di beberapa desa di lereng gunung, kopi justru menjadi alasan warga berkumpul. Setiap panen raya, petani memilah biji kopi terbaik untuk disangrai bersama. Hasil sangrai itu tidak dijual, melainkan diseduh dan diminum bersama di balai desa sambil membicarakan musim tanam berikutnya. Bagi warga, secangkir kopi adalah perekat kebersamaan, bukan sekadar komoditas.",
+      "prompt": "Pernyataan yang sesuai dengan isi teks adalah …",
+      "subtest": "LBI"
+    },
+    {
+      "answer": 2,
+      "explanation": "Kalimat terakhir teks merangkum: 'Kuncinya bukan durasi semata, melainkan keteraturan dan kualitas perhatian.'",
+      "id": "lbi3",
+      "options": [
+        "Belajar lama selalu lebih baik daripada belajar sebentar",
+        "Istirahat saat belajar hanya membuang waktu",
+        "Belajar efektif ditentukan keteraturan dan kualitas perhatian, bukan durasi semata",
+        "Ingatan jangka panjang tidak memerlukan jeda",
+        "Teknik 25 menit cocok untuk semua orang tanpa kecuali"
+      ],
+      "passage": "Banyak orang mengira belajar yang efektif adalah belajar selama mungkin. Padahal, otak membutuhkan jeda untuk memindahkan informasi ke ingatan jangka panjang. Teknik belajar dengan selang waktu, misalnya belajar 25 menit lalu beristirahat 5 menit, terbukti membantu banyak pelajar mempertahankan fokus. Kuncinya bukan durasi semata, melainkan keteraturan dan kualitas perhatian selama belajar.",
+      "prompt": "Simpulan yang paling tepat dari teks tersebut adalah …",
+      "subtest": "LBI"
+    },
+    {
+      "answer": 1,
+      "explanation": "Dalam konteks 'otak membutuhkan jeda', jeda berarti waktu berhenti/istirahat sementara di antara kegiatan belajar.",
+      "id": "lbi4",
+      "options": [
+        "Tambahan waktu",
+        "Waktu berhenti sementara",
+        "Ujian singkat",
+        "Pengulangan materi",
+        "Gangguan belajar"
+      ],
+      "passage": "Banyak orang mengira belajar yang efektif adalah belajar selama mungkin. Padahal, otak membutuhkan jeda untuk memindahkan informasi ke ingatan jangka panjang. Teknik belajar dengan selang waktu, misalnya belajar 25 menit lalu beristirahat 5 menit, terbukti membantu banyak pelajar mempertahankan fokus. Kuncinya bukan durasi semata, melainkan keteraturan dan kualitas perhatian selama belajar.",
+      "prompt": "Kata 'jeda' dalam teks tersebut bermakna …",
+      "subtest": "LBI"
+    },
+    {
+      "answer": 1,
+      "explanation": "Teks secara eksplisit menyebut keunggulan pasar tradisional adalah interaksi sosial yang melahirkan kepercayaan.",
+      "id": "lbi5",
+      "options": [
+        "Harga yang selalu lebih murah",
+        "Interaksi sosial dan kepercayaan antara penjual dan pembeli",
+        "Fasilitas yang lebih modern",
+        "Pembayaran yang serba digital",
+        "Lokasi yang selalu dekat rumah"
+      ],
+      "passage": "Pasar tradisional sering dianggap kalah bersaing dengan toko modern. Namun, pasar tradisional memiliki keunggulan yang tidak dimiliki toko modern: interaksi sosial. Di pasar, pembeli dapat menawar, bertanya asal-usul bahan makanan, bahkan memesan potongan daging sesuai keinginan. Hubungan penjual dan pembeli yang terjalin bertahun-tahun menciptakan kepercayaan yang sulit digantikan oleh layar gawai.",
+      "prompt": "Keunggulan pasar tradisional menurut teks adalah …",
+      "subtest": "LBI"
+    },
+    {
+      "answer": 2,
+      "explanation": "Penulis menyoroti keunggulan dan nilai kepercayaan di pasar tradisional, menunjukkan sikap apresiatif/positif.",
+      "id": "lbi6",
+      "options": [
+        "Menolak keberadaannya",
+        "Netral tanpa penilaian",
+        "Mengapresiasi nilai sosialnya",
+        "Menganggapnya kuno",
+        "Meragukan masa depannya"
+      ],
+      "passage": "Pasar tradisional sering dianggap kalah bersaing dengan toko modern. Namun, pasar tradisional memiliki keunggulan yang tidak dimiliki toko modern: interaksi sosial. Di pasar, pembeli dapat menawar, bertanya asal-usul bahan makanan, bahkan memesan potongan daging sesuai keinginan. Hubungan penjual dan pembeli yang terjalin bertahun-tahun menciptakan kepercayaan yang sulit digantikan oleh layar gawai.",
+      "prompt": "Sikap penulis terhadap pasar tradisional adalah …",
+      "subtest": "LBI"
+    },
+    {
+      "answer": 2,
+      "explanation": "Teks berurutan: hujan turun sejak sore → sungai meluap → warga mengungsi → petugas menyiagakan perahu.",
+      "id": "lbi7",
+      "options": [
+        "Warga mengungsi, lalu hujan turun",
+        "Sungai meluap karena warga mengungsi",
+        "Hujan turun, sungai meluap, warga mengungsi",
+        "Perahu disiagakan sebelum hujan turun",
+        "Dokumen dibawa setelah evakuasi selesai"
+      ],
+      "passage": "Hujan yang turun sejak sore membuat sungai meluap. Warga di bantaran sungai segera mengungsi ke tempat yang lebih tinggi. Mereka membawa dokumen penting dan pakaian secukupnya. Petugas gabungan menyiagakan perahu karet untuk mengevakuasi warga yang masih bertahan di rumah.",
+      "prompt": "Urutan peristiwa yang benar menurut teks adalah …",
+      "subtest": "LBI"
+    },
+    {
+      "answer": 0,
+      "explanation": "'Mengungsi' berarti pergi menyelamatkan diri ke tempat yang aman untuk sementara waktu karena bencana.",
+      "id": "lbi8",
+      "options": [
+        "Pindah ke tempat aman untuk sementara",
+        "Pulang ke kampung halaman selamanya",
+        "Berlibur ke tempat tinggi",
+        "Membangun rumah baru",
+        "Menjual rumah lama"
+      ],
+      "passage": "Hujan yang turun sejak sore membuat sungai meluap. Warga di bantaran sungai segera mengungsi ke tempat yang lebih tinggi. Mereka membawa dokumen penting dan pakaian secukupnya. Petugas gabungan menyiagakan perahu karet untuk mengevakuasi warga yang masih bertahan di rumah.",
+      "prompt": "Kata 'mengungsi' dalam teks berarti …",
+      "subtest": "LBI"
+    },
+    {
+      "answer": 1,
+      "explanation": "Seluruh teks menjelaskan proses dan manfaat mengolah sampah organik menjadi kompos.",
+      "id": "lbi9",
+      "options": [
+        "Cara menjual pupuk kompos ke kota lain",
+        "Pengolahan sampah organik menjadi kompos yang bermanfaat",
+        "Sejarah tempat pembuangan akhir",
+        "Jenis-jenis tanaman yang mudah tumbuh",
+        "Harga pupuk kimia di pasaran"
+      ],
+      "passage": "Di sejumlah kota, sampah organik rumah tangga mulai diolah menjadi kompos. Warga memilah sisa makanan dan daun kering, lalu memasukkannya ke dalam wadah pengomposan. Setelah beberapa minggu, bahan itu berubah menjadi pupuk yang menyuburkan tanaman. Selain mengurangi sampah yang dibuang ke tempat pembuangan akhir, kebiasaan ini juga menghemat pengeluaran warga untuk membeli pupuk.",
+      "prompt": "Gagasan utama teks tersebut adalah …",
+      "subtest": "LBI"
+    },
+    {
+      "answer": 1,
+      "explanation": "Teks menyebut pengomposan 'menghemat pengeluaran warga untuk membeli pupuk', artinya kebutuhan membeli pupuk berkurang.",
+      "id": "lbi10",
+      "options": [
+        "Kompos langsung jadi dalam satu hari",
+        "Pengomposan membuat warga tidak perlu membeli pupuk sebanyak sebelumnya",
+        "Sampah organik dibuang seluruhnya ke tempat pembuangan akhir",
+        "Daun kering tidak dapat dijadikan kompos",
+        "Warga mengolah sampah anorganik menjadi kompos"
+      ],
+      "passage": "Di sejumlah kota, sampah organik rumah tangga mulai diolah menjadi kompos. Warga memilah sisa makanan dan daun kering, lalu memasukkannya ke dalam wadah pengomposan. Setelah beberapa minggu, bahan itu berubah menjadi pupuk yang menyuburkan tanaman. Selain mengurangi sampah yang dibuang ke tempat pembuangan akhir, kebiasaan ini juga menghemat pengeluaran warga untuk membeli pupuk.",
+      "prompt": "Pernyataan yang sesuai dengan isi teks adalah …",
+      "subtest": "LBI"
+    },
+    {
+      "answer": 1,
+      "explanation": "'Memilah' berarti memisahkan atau mengelompokkan sesuatu menurut jenisnya, dalam teks ini memisahkan sampah organik.",
+      "id": "lbi11",
+      "options": [
+        "Membuang sembarangan",
+        "Memisahkan menurut jenisnya",
+        "Menimbang beratnya",
+        "Menjual kembali",
+        "Membakar sampai habis"
+      ],
+      "passage": "Di sejumlah kota, sampah organik rumah tangga mulai diolah menjadi kompos. Warga memilah sisa makanan dan daun kering, lalu memasukkannya ke dalam wadah pengomposan. Setelah beberapa minggu, bahan itu berubah menjadi pupuk yang menyuburkan tanaman. Selain mengurangi sampah yang dibuang ke tempat pembuangan akhir, kebiasaan ini juga menghemat pengeluaran warga untuk membeli pupuk.",
+      "prompt": "Kata 'memilah' dalam teks tersebut bermakna …",
+      "subtest": "LBI"
+    },
+    {
+      "answer": 0,
+      "explanation": "Teks menyebut dua manfaat: mengurangi sampah yang dibuang (lingkungan) dan menghemat pengeluaran pupuk (ekonomi warga).",
+      "id": "lbi12",
+      "options": [
+        "Mengolah sampah organik bermanfaat bagi lingkungan dan pengeluaran warga",
+        "Kompos lebih mahal daripada pupuk kimia",
+        "Sampah organik sebaiknya dibiarkan menumpuk",
+        "Hanya kota besar yang dapat membuat kompos",
+        "Tanaman tidak membutuhkan pupuk"
+      ],
+      "passage": "Di sejumlah kota, sampah organik rumah tangga mulai diolah menjadi kompos. Warga memilah sisa makanan dan daun kering, lalu memasukkannya ke dalam wadah pengomposan. Setelah beberapa minggu, bahan itu berubah menjadi pupuk yang menyuburkan tanaman. Selain mengurangi sampah yang dibuang ke tempat pembuangan akhir, kebiasaan ini juga menghemat pengeluaran warga untuk membeli pupuk.",
+      "prompt": "Simpulan yang paling tepat dari teks tersebut adalah …",
+      "subtest": "LBI"
+    },
+    {
+      "answer": 1,
+      "explanation": "Kalimat pertama teks menyatakan penambahan armada dan perbaikan halte bertujuan 'agar warga beralih dari kendaraan pribadi'.",
+      "id": "lbi13",
+      "options": [
+        "Menambah pendapatan dari tarif bus",
+        "Mendorong warga beralih dari kendaraan pribadi ke bus",
+        "Mengurangi jumlah halte di kota",
+        "Melarang kendaraan pribadi sepenuhnya",
+        "Menguji aplikasi pemantau jadwal"
+      ],
+      "passage": "Pemerintah kota menambah armada bus dan memperbaiki halte agar warga beralih dari kendaraan pribadi. Tarif bus dibuat terjangkau dan jadwal kedatangan dapat dipantau lewat aplikasi. Meski jumlah penumpang meningkat, sebagian warga masih memilih kendaraan pribadi karena merasa lebih fleksibel. Pemerintah berharap perbaikan layanan yang konsisten akan mengubah kebiasaan itu secara bertahap.",
+      "prompt": "Tujuan pemerintah kota menambah armada bus menurut teks adalah …",
+      "subtest": "LBI"
+    },
+    {
+      "answer": 2,
+      "explanation": "Teks menyatakan sebagian warga memilih kendaraan pribadi 'karena merasa lebih fleksibel'.",
+      "id": "lbi14",
+      "options": [
+        "Tarif bus terlalu mahal",
+        "Halte bus terlalu jauh",
+        "Kendaraan pribadi dirasa lebih fleksibel",
+        "Aplikasi jadwal sulit digunakan",
+        "Jumlah bus belum ditambah"
+      ],
+      "passage": "Pemerintah kota menambah armada bus dan memperbaiki halte agar warga beralih dari kendaraan pribadi. Tarif bus dibuat terjangkau dan jadwal kedatangan dapat dipantau lewat aplikasi. Meski jumlah penumpang meningkat, sebagian warga masih memilih kendaraan pribadi karena merasa lebih fleksibel. Pemerintah berharap perbaikan layanan yang konsisten akan mengubah kebiasaan itu secara bertahap.",
+      "prompt": "Alasan sebagian warga masih memilih kendaraan pribadi adalah …",
+      "subtest": "LBI"
+    },
+    {
+      "answer": 1,
+      "explanation": "Penulis menyampaikan harapan bahwa perbaikan layanan yang konsisten mengubah kebiasaan 'secara bertahap' — sikap mendukung yang realistis.",
+      "id": "lbi15",
+      "options": [
+        "Menolak dan mencemooh upaya itu",
+        "Mendukung dengan harapan perubahan terjadi bertahap",
+        "Menganggap upaya itu sudah gagal total",
+        "Tidak peduli sama sekali",
+        "Mengusulkan pelarangan bus kota"
+      ],
+      "passage": "Pemerintah kota menambah armada bus dan memperbaiki halte agar warga beralih dari kendaraan pribadi. Tarif bus dibuat terjangkau dan jadwal kedatangan dapat dipantau lewat aplikasi. Meski jumlah penumpang meningkat, sebagian warga masih memilih kendaraan pribadi karena merasa lebih fleksibel. Pemerintah berharap perbaikan layanan yang konsisten akan mengubah kebiasaan itu secara bertahap.",
+      "prompt": "Sikap penulis terhadap upaya pemerintah kota adalah …",
+      "subtest": "LBI"
+    },
+    {
+      "answer": 1,
+      "explanation": "'Konsisten' berarti tetap, tidak berubah-ubah, dan dilakukan terus-menerus sesuai rencana.",
+      "id": "lbi16",
+      "options": [
+        "Dilakukan sesekali saja",
+        "Terus-menerus dan tidak berubah-ubah",
+        "Dilakukan terburu-buru",
+        "Membutuhkan biaya besar",
+        "Menggunakan teknologi modern"
+      ],
+      "passage": "Pemerintah kota menambah armada bus dan memperbaiki halte agar warga beralih dari kendaraan pribadi. Tarif bus dibuat terjangkau dan jadwal kedatangan dapat dipantau lewat aplikasi. Meski jumlah penumpang meningkat, sebagian warga masih memilih kendaraan pribadi karena merasa lebih fleksibel. Pemerintah berharap perbaikan layanan yang konsisten akan mengubah kebiasaan itu secara bertahap.",
+      "prompt": "Kata 'konsisten' dalam teks tersebut bermakna …",
+      "subtest": "LBI"
+    },
+    {
+      "answer": 1,
+      "explanation": "Teks diawali rusaknya jembatan bambu karena banjir, dan seluruh isi teks berkisar pada masalah itu serta penyelesaiannya.",
+      "id": "lbi17",
+      "options": [
+        "Anak-anak enggan bersekolah",
+        "Rusaknya jembatan penghubung dua dusun akibat banjir",
+        "Mahalnya harga kayu untuk jembatan",
+        "Perselisihan antara dua dusun",
+        "Banjir yang menggenangi sekolah"
+      ],
+      "passage": "Jembatan bambu yang menghubungkan dua dusun rusak diterjang banjir. Selama ini jembatan itu menjadi jalan pintas anak-anak menuju sekolah. Tanpa jembatan, mereka harus memutar sejauh tiga kilometer. Warga kedua dusun sepakat bergotong royong membangun jembatan baru dari kayu yang lebih kuat. Dalam dua pekan, jembatan selesai dan anak-anak kembali bersekolah dengan aman.",
+      "prompt": "Masalah utama yang diceritakan dalam teks adalah …",
+      "subtest": "LBI"
+    },
+    {
+      "answer": 1,
+      "explanation": "Teks menyebut warga 'sepakat bergotong royong membangun jembatan baru dari kayu yang lebih kuat' dan selesai dalam dua pekan.",
+      "id": "lbi18",
+      "options": [
+        "Menunggu bantuan pemerintah selama berbulan-bulan",
+        "Bergotong royong membangun jembatan baru yang lebih kuat",
+        "Memindahkan sekolah ke dusun seberang",
+        "Menyewa perahu setiap hari",
+        "Meliburkan anak-anak sampai jembatan diperbaiki dinas"
+      ],
+      "passage": "Jembatan bambu yang menghubungkan dua dusun rusak diterjang banjir. Selama ini jembatan itu menjadi jalan pintas anak-anak menuju sekolah. Tanpa jembatan, mereka harus memutar sejauh tiga kilometer. Warga kedua dusun sepakat bergotong royong membangun jembatan baru dari kayu yang lebih kuat. Dalam dua pekan, jembatan selesai dan anak-anak kembali bersekolah dengan aman.",
+      "prompt": "Cara warga mengatasi masalah dalam teks adalah …",
+      "subtest": "LBI"
+    },
+    {
+      "answer": 1,
+      "explanation": "Teks secara eksplisit menyebut jarak memutar tiga kilometer; pilihan lain bertentangan dengan isi teks (dua pekan, kayu, dua dusun).",
+      "id": "lbi19",
+      "options": [
+        "Jembatan baru selesai dibangun dalam dua bulan",
+        "Tanpa jembatan, anak-anak harus memutar sejauh tiga kilometer",
+        "Jembatan baru dibangun dari bambu seperti sebelumnya",
+        "Hanya satu dusun yang membangun jembatan",
+        "Anak-anak berhenti sekolah setelah jembatan rusak"
+      ],
+      "passage": "Jembatan bambu yang menghubungkan dua dusun rusak diterjang banjir. Selama ini jembatan itu menjadi jalan pintas anak-anak menuju sekolah. Tanpa jembatan, mereka harus memutar sejauh tiga kilometer. Warga kedua dusun sepakat bergotong royong membangun jembatan baru dari kayu yang lebih kuat. Dalam dua pekan, jembatan selesai dan anak-anak kembali bersekolah dengan aman.",
+      "prompt": "Pernyataan yang sesuai dengan isi teks adalah …",
+      "subtest": "LBI"
+    },
+    {
+      "answer": 1,
+      "explanation": "Warga dua dusun bekerja bersama menyelesaikan masalah bersama, yang mencerminkan nilai gotong royong dan kepedulian.",
+      "id": "lbi20",
+      "options": [
+        "Persaingan antarwarga",
+        "Gotong royong dan kepedulian bersama",
+        "Kemandirian tanpa bantuan siapa pun",
+        "Kepatuhan pada aturan desa",
+        "Penghematan biaya sekolah"
+      ],
+      "passage": "Jembatan bambu yang menghubungkan dua dusun rusak diterjang banjir. Selama ini jembatan itu menjadi jalan pintas anak-anak menuju sekolah. Tanpa jembatan, mereka harus memutar sejauh tiga kilometer. Warga kedua dusun sepakat bergotong royong membangun jembatan baru dari kayu yang lebih kuat. Dalam dua pekan, jembatan selesai dan anak-anak kembali bersekolah dengan aman.",
+      "prompt": "Nilai yang paling menonjol dari tindakan warga dalam teks adalah …",
+      "subtest": "LBI"
+    },
+    {
+      "answer": 1,
+      "explanation": "The text states the brain processes the words in the song and the words on the page at the same time, which interferes with reading and writing.",
+      "id": "lbe1",
+      "options": [
+        "it is usually too loud",
+        "the brain processes song words and text words simultaneously",
+        "students tend to fall asleep",
+        "instrumental music is more popular",
+        "it improves the mood too much"
+      ],
+      "passage": "Many students believe that listening to music while studying always helps them concentrate. However, research suggests that music with lyrics can interfere with reading and writing tasks because the brain processes the words in the song and the words on the page at the same time. Instrumental music, on the other hand, may improve mood without disturbing verbal tasks. The effect also depends on the person: some learners focus better in complete silence.",
+      "prompt": "According to the text, music with lyrics can be a problem for studying because …",
+      "subtest": "LBE"
+    },
+    {
+      "answer": 1,
+      "explanation": "'Interfere with' means to get in the way of or disturb something.",
+      "id": "lbe2",
+      "options": [
+        "support",
+        "disturb",
+        "improve",
+        "measure",
+        "repeat"
+      ],
+      "passage": "Many students believe that listening to music while studying always helps them concentrate. However, research suggests that music with lyrics can interfere with reading and writing tasks because the brain processes the words in the song and the words on the page at the same time. Instrumental music, on the other hand, may improve mood without disturbing verbal tasks. The effect also depends on the person: some learners focus better in complete silence.",
+      "prompt": "The word 'interfere' in the text is closest in meaning to …",
+      "subtest": "LBE"
+    },
+    {
+      "answer": 1,
+      "explanation": "The text describes urban farming's rise, its benefits (shorter food distance, community), and its limitation (small share of food needs) — a balanced main idea captured by option B.",
+      "id": "lbe3",
+      "options": [
+        "Urban farming can fully replace traditional agriculture",
+        "Urban farming grows in cities and offers benefits despite its limits",
+        "City residents should stop buying food from farms",
+        "Rooftops are the best places to live in a city",
+        "Transportation emissions come only from food delivery"
+      ],
+      "passage": "Urban farming is becoming popular in many big cities. Rooftops, balconies, and even abandoned lots are turned into small gardens where residents grow vegetables. Supporters argue that urban farming shortens the distance food travels, which reduces transportation emissions. Critics, however, point out that city gardens can only supply a small fraction of a city's total food needs. Still, many residents value the gardens for another reason: they bring neighbors together and turn unused space into something green and alive.",
+      "prompt": "What is the main idea of the text?",
+      "subtest": "LBE"
+    },
+    {
+      "answer": 1,
+      "explanation": "Critics point out that city gardens 'can only supply a small fraction of a city's total food needs.'",
+      "id": "lbe4",
+      "options": [
+        "It increases transportation emissions",
+        "It produces only a small part of a city's food needs",
+        "It separates neighbors from each other",
+        "It uses too much rooftop space",
+        "It makes vegetables more expensive"
+      ],
+      "passage": "Urban farming is becoming popular in many big cities. Rooftops, balconies, and even abandoned lots are turned into small gardens where residents grow vegetables. Supporters argue that urban farming shortens the distance food travels, which reduces transportation emissions. Critics, however, point out that city gardens can only supply a small fraction of a city's total food needs. Still, many residents value the gardens for another reason: they bring neighbors together and turn unused space into something green and alive.",
+      "prompt": "According to critics, what is the weakness of urban farming?",
+      "subtest": "LBE"
+    },
+    {
+      "answer": 2,
+      "explanation": "With 'doesn't', the main verb returns to its base form: 'She doesn't like spicy food.'",
+      "id": "lbe5",
+      "options": [
+        "She don't like spicy food.",
+        "She doesn't likes spicy food.",
+        "She doesn't like spicy food.",
+        "She not like spicy food.",
+        "She doesn't liking spicy food."
+      ],
+      "prompt": "Choose the correct sentence:",
+      "subtest": "LBE"
+    },
+    {
+      "answer": 2,
+      "explanation": "The last sentence says cramming all night 'often works against the very goal it tries to achieve' — it is counterproductive.",
+      "id": "lbe6",
+      "options": [
+        "is the best way to remember lessons",
+        "strengthens brain connections",
+        "can be counterproductive for memory",
+        "has no effect on learning at all",
+        "is recommended by researchers"
+      ],
+      "passage": "Sleep plays a crucial role in learning. While we sleep, the brain replays and strengthens the connections formed during the day. Students who sleep well after studying tend to remember more than those who stay up all night. In other words, an all-night cramming session may feel productive, but it often works against the very goal it tries to achieve.",
+      "prompt": "The text suggests that staying up all night to study …",
+      "subtest": "LBE"
+    },
+    {
+      "answer": 1,
+      "explanation": "'Rapid' means fast; 'swift' is its synonym.",
+      "id": "lbe7",
+      "options": [
+        "slow",
+        "swift",
+        "weak",
+        "rare",
+        "steady"
+      ],
+      "prompt": "The synonym of 'rapid' is …",
+      "subtest": "LBE"
+    },
+    {
+      "answer": 1,
+      "explanation": "'Crucial' means extremely important, so 'crucial role' is a very important function.",
+      "id": "lbe8",
+      "options": [
+        "minor part",
+        "very important function",
+        "final stage",
+        "hidden danger",
+        "daily habit"
+      ],
+      "passage": "Sleep plays a crucial role in learning. While we sleep, the brain replays and strengthens the connections formed during the day. Students who sleep well after studying tend to remember more than those who stay up all night. In other words, an all-night cramming session may feel productive, but it often works against the very goal it tries to achieve.",
+      "prompt": "The phrase 'crucial role' is closest in meaning to …",
+      "subtest": "LBE"
+    },
+    {
+      "answer": 1,
+      "explanation": "The text contrasts bottles wasted in landfills with the sharp rise in recycling where cities pay for returned bottles.",
+      "id": "lbe9",
+      "options": [
+        "Plastic bottles break down quickly in landfills",
+        "Paying people for returned bottles can raise recycling rates",
+        "Landfills are the best place for plastic bottles",
+        "Light bulbs are the main source of wasted energy",
+        "Cities should ban all plastic products"
+      ],
+      "passage": "Recycling one plastic bottle can save enough energy to power a light bulb for three hours. Despite this fact, many bottles still end up in landfills, where they take hundreds of years to break down. Some cities now offer small payments for returned bottles, and in those cities the number of recycled bottles has risen sharply.",
+      "prompt": "What is the main idea of the text?",
+      "subtest": "LBE"
+    },
+    {
+      "answer": 1,
+      "explanation": "The first sentence states this directly: enough energy 'to power a light bulb for three hours.'",
+      "id": "lbe10",
+      "options": [
+        "run a factory for a day",
+        "power a light bulb for three hours",
+        "heat a house in winter",
+        "charge a phone for a week",
+        "replace a landfill"
+      ],
+      "passage": "Recycling one plastic bottle can save enough energy to power a light bulb for three hours. Despite this fact, many bottles still end up in landfills, where they take hundreds of years to break down. Some cities now offer small payments for returned bottles, and in those cities the number of recycled bottles has risen sharply.",
+      "prompt": "According to the text, recycling one plastic bottle saves enough energy to …",
+      "subtest": "LBE"
+    },
+    {
+      "answer": 1,
+      "explanation": "'End up in landfills' means the bottles eventually finish in landfills as their final place.",
+      "id": "lbe11",
+      "options": [
+        "rise up",
+        "finally be in a place",
+        "disappear completely",
+        "increase sharply",
+        "melt down"
+      ],
+      "passage": "Recycling one plastic bottle can save enough energy to power a light bulb for three hours. Despite this fact, many bottles still end up in landfills, where they take hundreds of years to break down. Some cities now offer small payments for returned bottles, and in those cities the number of recycled bottles has risen sharply.",
+      "prompt": "The phrase 'end up' in the text is closest in meaning to …",
+      "subtest": "LBE"
+    },
+    {
+      "answer": 0,
+      "explanation": "The text lists internet access, study rooms, job classes, and social space — all services beyond simply borrowing books.",
+      "id": "lbe12",
+      "options": [
+        "Libraries today serve many community functions beyond lending books",
+        "Borrowing books is no longer allowed in libraries",
+        "Only elderly people visit libraries nowadays",
+        "Internet access should be paid for in libraries",
+        "Reading clubs are the oldest library service"
+      ],
+      "passage": "Public libraries today are more than places to borrow books. Many libraries offer free internet access, study rooms, and classes for job seekers. For elderly visitors, the library is also a social space where they can join reading clubs. Librarians say these services make the library a living room for the whole community.",
+      "prompt": "What is the main idea of the text?",
+      "subtest": "LBE"
+    },
+    {
+      "answer": 1,
+      "explanation": "The text says: 'For elderly visitors, the library is also a social space where they can join reading clubs.'",
+      "id": "lbe13",
+      "options": [
+        "a workplace",
+        "a social space",
+        "a bookshop",
+        "a classroom only",
+        "a storage room"
+      ],
+      "passage": "Public libraries today are more than places to borrow books. Many libraries offer free internet access, study rooms, and classes for job seekers. For elderly visitors, the library is also a social space where they can join reading clubs. Librarians say these services make the library a living room for the whole community.",
+      "prompt": "According to the text, for elderly visitors the library functions as …",
+      "subtest": "LBE"
+    },
+    {
+      "answer": 1,
+      "explanation": "A 'job seeker' is a person who is searching for employment.",
+      "id": "lbe14",
+      "options": [
+        "offer jobs to others",
+        "are looking for work",
+        "have just retired",
+        "write job advertisements",
+        "own companies"
+      ],
+      "passage": "Public libraries today are more than places to borrow books. Many libraries offer free internet access, study rooms, and classes for job seekers. For elderly visitors, the library is also a social space where they can join reading clubs. Librarians say these services make the library a living room for the whole community.",
+      "prompt": "The term 'job seekers' refers to people who …",
+      "subtest": "LBE"
+    },
+    {
+      "answer": 1,
+      "explanation": "The first sentence defines it: 'collecting rain from roofs and storing it in tanks for later use.'",
+      "id": "lbe15",
+      "options": [
+        "Selling rainwater to dry regions",
+        "Collecting and storing rain for later use",
+        "Filtering groundwater for drinking",
+        "Building roofs that block the rain",
+        "Measuring rainfall for weather reports"
+      ],
+      "passage": "Rainwater harvesting means collecting rain from roofs and storing it in tanks for later use. In dry regions, harvested rainwater can supply water for gardens and washing. The system is simple and cheap to build, but the water must be filtered before drinking. When used widely, rainwater harvesting reduces pressure on groundwater supplies.",
+      "prompt": "What is rainwater harvesting?",
+      "subtest": "LBE"
+    },
+    {
+      "answer": 1,
+      "explanation": "The text states 'the water must be filtered before drinking.'",
+      "id": "lbe16",
+      "options": [
+        "It should never be used for gardens",
+        "It must be filtered before drinking",
+        "It is expensive to store",
+        "It damages water tanks",
+        "It increases pressure on groundwater"
+      ],
+      "passage": "Rainwater harvesting means collecting rain from roofs and storing it in tanks for later use. In dry regions, harvested rainwater can supply water for gardens and washing. The system is simple and cheap to build, but the water must be filtered before drinking. When used widely, rainwater harvesting reduces pressure on groundwater supplies.",
+      "prompt": "What caution does the text give about harvested rainwater?",
+      "subtest": "LBE"
+    },
+    {
+      "answer": 0,
+      "explanation": "The last sentence says it 'reduces pressure on groundwater supplies.'",
+      "id": "lbe17",
+      "options": [
+        "reduce pressure on groundwater supplies",
+        "stop rain from falling",
+        "make groundwater disappear",
+        "replace all city water systems at once",
+        "increase the price of water tanks"
+      ],
+      "passage": "Rainwater harvesting means collecting rain from roofs and storing it in tanks for later use. In dry regions, harvested rainwater can supply water for gardens and washing. The system is simple and cheap to build, but the water must be filtered before drinking. When used widely, rainwater harvesting reduces pressure on groundwater supplies.",
+      "prompt": "When used widely, rainwater harvesting can …",
+      "subtest": "LBE"
+    },
+    {
+      "answer": 1,
+      "explanation": "For an action continuing from the past until now, use the present perfect: 'They have lived here since 2019.'",
+      "id": "lbe18",
+      "options": [
+        "They lives here since 2019.",
+        "They have lived here since 2019.",
+        "They has lived here since 2019.",
+        "They living here since 2019.",
+        "They is living here since 2019."
+      ],
+      "prompt": "Choose the correct sentence:",
+      "subtest": "LBE"
+    },
+    {
+      "answer": 2,
+      "explanation": "'Essential' means absolutely necessary; 'vital' has the same meaning.",
+      "id": "lbe19",
+      "options": [
+        "optional",
+        "unnecessary",
+        "vital",
+        "minor",
+        "rare"
+      ],
+      "prompt": "The synonym of 'essential' is …",
+      "subtest": "LBE"
+    },
+    {
+      "answer": 2,
+      "explanation": "A first conditional about the future uses 'will' in the main clause: 'we will stay at home.'",
+      "id": "lbe20",
+      "options": [
+        "stays",
+        "stayed yesterday",
+        "will stay",
+        "staying",
+        "would stayed"
+      ],
+      "prompt": "If it rains tomorrow, we ___ at home.",
+      "subtest": "LBE"
+    },
+    {
+      "answer": 2,
+      "explanation": "15% × 240 = 0,15 × 240 = 36.",
+      "id": "pk1",
+      "options": [
+        "24",
+        "30",
+        "36",
+        "40",
+        "48"
+      ],
+      "prompt": "Hasil dari 15% dari 240 adalah …",
+      "subtest": "PK"
+    },
+    {
+      "answer": 2,
+      "explanation": "3x = 22 − 7 = 15, sehingga x = 5.",
+      "id": "pk2",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "prompt": "Jika 3x + 7 = 22, maka nilai x adalah …",
+      "subtest": "PK"
+    },
+    {
+      "answer": 1,
+      "explanation": "Jumlah = 50, dibagi 5 bilangan = 10.",
+      "id": "pk3",
+      "options": [
+        "9",
+        "10",
+        "11",
+        "12",
+        "13"
+      ],
+      "prompt": "Rata-rata dari bilangan 6, 8, 10, 12, dan 14 adalah …",
+      "subtest": "PK"
+    },
+    {
+      "answer": 2,
+      "explanation": "Diskon = 20% × 150.000 = 30.000. Harga akhir = 150.000 − 30.000 = Rp120.000,00.",
+      "id": "pk4",
+      "options": [
+        "Rp110.000,00",
+        "Rp115.000,00",
+        "Rp120.000,00",
+        "Rp125.000,00",
+        "Rp130.000,00"
+      ],
+      "prompt": "Sebuah toko memberi diskon 20% untuk baju seharga Rp150.000,00. Harga setelah diskon adalah …",
+      "subtest": "PK"
+    },
+    {
+      "answer": 2,
+      "explanation": "Usia anak = 2/5 × 40 = 16 tahun.",
+      "id": "pk5",
+      "options": [
+        "10 tahun",
+        "14 tahun",
+        "16 tahun",
+        "18 tahun",
+        "20 tahun"
+      ],
+      "prompt": "Perbandingan usia Ayah dan Anak adalah 5 : 2. Jika usia Ayah 40 tahun, usia Anak adalah …",
+      "subtest": "PK"
+    },
+    {
+      "answer": 2,
+      "explanation": "3/4 = 0,75 yang lebih besar dari 0,7, jadi P > Q.",
+      "id": "pk6",
+      "options": [
+        "P < Q",
+        "P = Q",
+        "P > Q",
+        "P = 2Q",
+        "Tidak dapat ditentukan"
+      ],
+      "prompt": "Diketahui P = 3/4 dan Q = 0,7. Pernyataan yang benar adalah …",
+      "subtest": "PK"
+    },
+    {
+      "answer": 3,
+      "explanation": "18/30 × 100% = 60%.",
+      "id": "pk7",
+      "options": [
+        "40%",
+        "50%",
+        "55%",
+        "60%",
+        "65%"
+      ],
+      "prompt": "Dalam sebuah kelas terdapat 30 siswa. Jika 18 siswa menyukai matematika, persentase siswa yang menyukai matematika adalah …",
+      "subtest": "PK"
+    },
+    {
+      "answer": 3,
+      "explanation": "a² + 2ab = 4 + 2(2)(3) = 4 + 12 = 16.",
+      "id": "pk8",
+      "options": [
+        "10",
+        "12",
+        "14",
+        "16",
+        "20"
+      ],
+      "prompt": "Jika a = 2 dan b = 3, nilai dari a² + 2ab adalah …",
+      "subtest": "PK"
+    },
+    {
+      "answer": 2,
+      "explanation": "25% × 480 = 1/4 × 480 = 120.",
+      "id": "pk9",
+      "options": [
+        "100",
+        "110",
+        "120",
+        "125",
+        "140"
+      ],
+      "prompt": "Hasil dari 25% dari 480 adalah …",
+      "subtest": "PK"
+    },
+    {
+      "answer": 2,
+      "explanation": "2x = 9 + 5 = 14, sehingga x = 7.",
+      "id": "pk10",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "prompt": "Jika 2x − 5 = 9, maka nilai x adalah …",
+      "subtest": "PK"
+    },
+    {
+      "answer": 1,
+      "explanation": "Jumlah = 4 + 6 + 9 + 11 + 15 = 45, dibagi 5 bilangan = 9.",
+      "id": "pk11",
+      "options": [
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "prompt": "Rata-rata dari bilangan 4, 6, 9, 11, dan 15 adalah …",
+      "subtest": "PK"
+    },
+    {
+      "answer": 2,
+      "explanation": "Kenaikan = 10% × 80.000 = 8.000. Harga baru = 80.000 + 8.000 = Rp88.000,00.",
+      "id": "pk12",
+      "options": [
+        "Rp84.000,00",
+        "Rp86.000,00",
+        "Rp88.000,00",
+        "Rp90.000,00",
+        "Rp98.000,00"
+      ],
+      "prompt": "Harga sebuah tas Rp80.000,00 naik sebesar 10%. Harga tas setelah kenaikan adalah …",
+      "subtest": "PK"
+    },
+    {
+      "answer": 1,
+      "explanation": "Samakan penyebut: 3/5 = 12/20 dan 1/4 = 5/20, sehingga jumlahnya 17/20.",
+      "id": "pk13",
+      "options": [
+        "4/9",
+        "17/20",
+        "7/10",
+        "13/20",
+        "1"
+      ],
+      "prompt": "Hasil dari 3/5 + 1/4 adalah …",
+      "subtest": "PK"
+    },
+    {
+      "answer": 2,
+      "explanation": "Total bagian = 3 + 4 = 7, nilai satu bagian = 35 ÷ 7 = 5. Bilangan terbesar = 4 × 5 = 20.",
+      "id": "pk14",
+      "options": [
+        "15",
+        "18",
+        "20",
+        "21",
+        "25"
+      ],
+      "prompt": "Dua bilangan berbanding 3 : 4 dan jumlahnya 35. Bilangan yang lebih besar adalah …",
+      "subtest": "PK"
+    },
+    {
+      "answer": 2,
+      "explanation": "Pernyataan (1) memuat dua variabel sehingga tidak cukup sendiri; (2) hanya memberi nilai y. Bersama-sama: x = 10 − 4 = 6, jadi keduanya bersama cukup.",
+      "id": "pk15",
+      "options": [
+        "Pernyataan (1) saja cukup, tetapi pernyataan (2) saja tidak cukup",
+        "Pernyataan (2) saja cukup, tetapi pernyataan (1) saja tidak cukup",
+        "Kedua pernyataan bersama-sama cukup, tetapi masing-masing saja tidak cukup",
+        "Masing-masing pernyataan saja sudah cukup",
+        "Kedua pernyataan bersama-sama pun tidak cukup"
+      ],
+      "prompt": "Berapakah nilai x? (1) x + y = 10. (2) y = 4.",
+      "subtest": "PK"
+    },
+    {
+      "answer": 2,
+      "explanation": "4/9 ≈ 0,444 yang lebih kecil dari 0,45, jadi P > Q.",
+      "id": "pk16",
+      "options": [
+        "P < Q",
+        "P = Q",
+        "P > Q",
+        "P = 2Q",
+        "Tidak dapat ditentukan"
+      ],
+      "prompt": "Diketahui P = 0,45 dan Q = 4/9. Pernyataan yang benar adalah …",
+      "subtest": "PK"
+    },
+    {
+      "answer": 2,
+      "explanation": "Barisan aritmetika dengan beda 4: suku ke-10 = 7 + (10 − 1) × 4 = 7 + 36 = 43.",
+      "id": "pk17",
+      "options": [
+        "39",
+        "41",
+        "43",
+        "45",
+        "47"
+      ],
+      "prompt": "Suku ke-10 dari barisan 7, 11, 15, 19, … adalah …",
+      "subtest": "PK"
+    },
+    {
+      "answer": 2,
+      "explanation": "Luas persegi = sisi × sisi = 9 × 9 = 81 cm².",
+      "id": "pk18",
+      "options": [
+        "36 cm²",
+        "72 cm²",
+        "81 cm²",
+        "90 cm²",
+        "99 cm²"
+      ],
+      "prompt": "Luas sebuah persegi dengan sisi 9 cm adalah …",
+      "subtest": "PK"
+    },
+    {
+      "answer": 2,
+      "explanation": "Total = 24 ÷ 40% = 24 ÷ 0,4 = 60 orang.",
+      "id": "pk19",
+      "options": [
+        "48 orang",
+        "56 orang",
+        "60 orang",
+        "64 orang",
+        "72 orang"
+      ],
+      "prompt": "Di sebuah sekolah, 40% siswanya adalah 24 orang. Jumlah seluruh siswa sekolah itu adalah …",
+      "subtest": "PK"
+    },
+    {
+      "answer": 2,
+      "explanation": "2³ × 2² = 2^(3+2) = 2⁵ = 32.",
+      "id": "pk20",
+      "options": [
+        "16",
+        "24",
+        "32",
+        "64",
+        "128"
+      ],
+      "prompt": "Nilai dari 2³ × 2² adalah …",
+      "subtest": "PK"
+    },
+    {
+      "answer": 2,
+      "explanation": "Waktu tempuh = 3,5 jam. Kecepatan = 210 ÷ 3,5 = 60 km/jam.",
+      "id": "pm1",
+      "options": [
+        "50 km/jam",
+        "55 km/jam",
+        "60 km/jam",
+        "65 km/jam",
+        "70 km/jam"
+      ],
+      "prompt": "Sebuah bus berangkat pukul 07.30 dan tiba pukul 11.00 setelah menempuh jarak 210 km. Kecepatan rata-rata bus adalah …",
+      "subtest": "PM"
+    },
+    {
+      "answer": 0,
+      "explanation": "Misal pensil = p dan buku = b: 3p + 2b = 21.000 dan p + b = 8.000, sehingga p = 8.000 − b. Substitusi: 3(8.000 − b) + 2b = 21.000 → 24.000 − b = 21.000 → b = 3.000. Jadi harga 1 buku adalah Rp3.000,00 (dan pensil Rp5.000,00).",
+      "id": "pm2",
+      "options": [
+        "Rp3.000,00",
+        "Rp4.000,00",
+        "Rp5.000,00",
+        "Rp6.000,00",
+        "Rp7.000,00"
+      ],
+      "prompt": "Sebuah toko menjual 3 pensil dan 2 buku seharga Rp21.000,00. Di toko yang sama, 1 pensil dan 1 buku berharga Rp8.000,00. Harga 1 buku adalah …",
+      "subtest": "PM"
+    },
+    {
+      "answer": 0,
+      "explanation": "Keliling = 2 × (8 + 5) = 26 m.",
+      "id": "pm3",
+      "options": [
+        "26 m",
+        "30 m",
+        "36 m",
+        "40 m",
+        "45 m"
+      ],
+      "prompt": "Sebuah kolam berbentuk persegi panjang berukuran 8 m × 5 m. Di sekeliling kolam akan dipasang pagar. Panjang pagar yang dibutuhkan adalah …",
+      "subtest": "PM"
+    },
+    {
+      "answer": 1,
+      "explanation": "Peluang = 4 / (4 + 6) = 4/10 = 2/5.",
+      "id": "pm4",
+      "options": [
+        "1/5",
+        "2/5",
+        "1/2",
+        "3/5",
+        "4/5"
+      ],
+      "prompt": "Dalam sebuah kantong terdapat 4 bola merah dan 6 bola biru. Jika diambil satu bola secara acak, peluang terambil bola merah adalah …",
+      "subtest": "PM"
+    },
+    {
+      "answer": 2,
+      "explanation": "Harga jual = 110% × 600.000 = Rp660.000,00.",
+      "id": "pm5",
+      "options": [
+        "Rp630.000,00",
+        "Rp650.000,00",
+        "Rp660.000,00",
+        "Rp675.000,00",
+        "Rp690.000,00"
+      ],
+      "prompt": "Seorang pedagang membeli 50 kg beras seharga Rp600.000,00. Beras dijual kembali dengan keuntungan 10%. Harga jual seluruh beras adalah …",
+      "subtest": "PM"
+    },
+    {
+      "answer": 3,
+      "explanation": "Jarak sebenarnya = 7 × 200.000 cm = 1.400.000 cm = 14 km.",
+      "id": "pm6",
+      "options": [
+        "7 km",
+        "10 km",
+        "12 km",
+        "14 km",
+        "20 km"
+      ],
+      "prompt": "Sebuah peta menggunakan skala 1 : 200.000. Jarak dua kota pada peta adalah 7 cm. Jarak sebenarnya kedua kota adalah …",
+      "subtest": "PM"
+    },
+    {
+      "answer": 3,
+      "explanation": "Total awal = 5 × 78 = 390. Total baru = 6 × 80 = 480. Nilai siswa baru = 480 − 390 = 90.",
+      "id": "pm7",
+      "options": [
+        "84",
+        "86",
+        "88",
+        "90",
+        "92"
+      ],
+      "prompt": "Rata-rata nilai 5 siswa adalah 78. Jika nilai seorang siswa baru dimasukkan, rata-rata menjadi 80 dan jumlah siswa menjadi 6. Nilai siswa baru tersebut adalah …",
+      "subtest": "PM"
+    },
+    {
+      "answer": 1,
+      "explanation": "Laju gabungan = 1/6 + 1/4 = 5/12 tangki per jam. Waktu = 12/5 = 2,4 jam.",
+      "id": "pm8",
+      "options": [
+        "2 jam",
+        "2,4 jam",
+        "2,5 jam",
+        "3 jam",
+        "5 jam"
+      ],
+      "prompt": "Sebuah tangki dapat diisi penuh oleh keran A dalam 6 jam dan oleh keran B dalam 4 jam. Jika kedua keran dibuka bersamaan, waktu yang dibutuhkan untuk mengisi tangki sampai penuh adalah …",
+      "subtest": "PM"
+    },
+    {
+      "answer": 2,
+      "explanation": "Kecepatan = jarak ÷ waktu = 150 ÷ 2,5 = 60 km/jam.",
+      "id": "pm9",
+      "options": [
+        "50 km/jam",
+        "55 km/jam",
+        "60 km/jam",
+        "65 km/jam",
+        "75 km/jam"
+      ],
+      "prompt": "Sebuah kereta menempuh jarak 150 km dalam waktu 2,5 jam. Kecepatan rata-rata kereta tersebut adalah …",
+      "subtest": "PM"
+    },
+    {
+      "answer": 3,
+      "explanation": "Harga per kg = 75.000 ÷ 5 = Rp15.000,00. Untuk 8 kg: 8 × 15.000 = Rp120.000,00.",
+      "id": "pm10",
+      "options": [
+        "Rp100.000,00",
+        "Rp110.000,00",
+        "Rp115.000,00",
+        "Rp120.000,00",
+        "Rp125.000,00"
+      ],
+      "prompt": "Harga 5 kg apel adalah Rp75.000,00. Harga 8 kg apel yang sama adalah …",
+      "subtest": "PM"
+    },
+    {
+      "answer": 2,
+      "explanation": "Bunga = 6% × 2.400.000 = Rp144.000,00.",
+      "id": "pm11",
+      "options": [
+        "Rp120.000,00",
+        "Rp132.000,00",
+        "Rp144.000,00",
+        "Rp150.000,00",
+        "Rp240.000,00"
+      ],
+      "prompt": "Rani menabung Rp2.400.000,00 di bank dengan bunga 6% per tahun. Besar bunga yang diperoleh setelah satu tahun adalah …",
+      "subtest": "PM"
+    },
+    {
+      "answer": 2,
+      "explanation": "Mata dadu genap adalah 2, 4, dan 6 (3 dari 6 kemungkinan), sehingga peluangnya 3/6 = 1/2.",
+      "id": "pm12",
+      "options": [
+        "1/6",
+        "1/3",
+        "1/2",
+        "2/3",
+        "5/6"
+      ],
+      "prompt": "Sebuah dadu bersisi enam dilempar satu kali. Peluang muncul mata dadu genap adalah …",
+      "subtest": "PM"
+    },
+    {
+      "answer": 2,
+      "explanation": "Tepung per kue = 300 ÷ 12 = 25 gram. Untuk 20 kue: 20 × 25 = 500 gram.",
+      "id": "pm13",
+      "options": [
+        "400 gram",
+        "450 gram",
+        "500 gram",
+        "550 gram",
+        "600 gram"
+      ],
+      "prompt": "Untuk membuat 12 kue dibutuhkan 300 gram tepung terigu. Tepung yang dibutuhkan untuk membuat 20 kue dengan resep yang sama adalah …",
+      "subtest": "PM"
+    },
+    {
+      "answer": 2,
+      "explanation": "Diskon = 25% × 200.000 = 50.000. Yang dibayar = 200.000 − 50.000 = Rp150.000,00.",
+      "id": "pm14",
+      "options": [
+        "Rp125.000,00",
+        "Rp140.000,00",
+        "Rp150.000,00",
+        "Rp160.000,00",
+        "Rp175.000,00"
+      ],
+      "prompt": "Sebuah jaket seharga Rp200.000,00 dijual dengan diskon 25%. Uang yang harus dibayar pembeli adalah …",
+      "subtest": "PM"
+    },
+    {
+      "answer": 2,
+      "explanation": "Total nilai = 10 × 70 + 5 × 85 = 700 + 425 = 1.125. Rata-rata gabungan = 1.125 ÷ 15 = 75.",
+      "id": "pm15",
+      "options": [
+        "72",
+        "74",
+        "75",
+        "77",
+        "78"
+      ],
+      "prompt": "Rata-rata nilai 10 siswa adalah 70. Rata-rata nilai 5 siswa lainnya adalah 85. Rata-rata nilai gabungan kelima belas siswa tersebut adalah …",
+      "subtest": "PM"
+    },
+    {
+      "answer": 2,
+      "explanation": "Panjang sebenarnya = 6 × 500 cm = 3.000 cm = 30 m.",
+      "id": "pm16",
+      "options": [
+        "3 m",
+        "12 m",
+        "30 m",
+        "60 m",
+        "300 m"
+      ],
+      "prompt": "Denah sebuah ruangan digambar dengan skala 1 : 500. Panjang ruangan pada denah adalah 6 cm. Panjang ruangan sebenarnya adalah …",
+      "subtest": "PM"
+    },
+    {
+      "answer": 1,
+      "explanation": "Perbandingan berbalik nilai: waktu = 6 × 10 ÷ 15 = 4 hari.",
+      "id": "pm17",
+      "options": [
+        "3 hari",
+        "4 hari",
+        "5 hari",
+        "6 hari",
+        "25 hari"
+      ],
+      "prompt": "Suatu pekerjaan dapat diselesaikan oleh 6 pekerja dalam 10 hari. Jika pekerja ditambah menjadi 15 orang dengan kemampuan yang sama, pekerjaan itu selesai dalam …",
+      "subtest": "PM"
+    },
+    {
+      "answer": 2,
+      "explanation": "Barisan aritmetika: suku ke-12 = 5.000 + (12 − 1) × 2.000 = 5.000 + 22.000 = Rp27.000,00.",
+      "id": "pm18",
+      "options": [
+        "Rp24.000,00",
+        "Rp25.000,00",
+        "Rp27.000,00",
+        "Rp29.000,00",
+        "Rp31.000,00"
+      ],
+      "prompt": "Pada minggu pertama, Dimas menabung Rp5.000,00. Setiap minggu berikutnya ia menabung Rp2.000,00 lebih banyak dari minggu sebelumnya. Tabungannya pada minggu ke-12 adalah …",
+      "subtest": "PM"
+    },
+    {
+      "answer": 3,
+      "explanation": "Volume = 50 × 30 × 40 = 60.000 cm³ = 60 liter.",
+      "id": "pm19",
+      "options": [
+        "12 liter",
+        "24 liter",
+        "40 liter",
+        "60 liter",
+        "120 liter"
+      ],
+      "prompt": "Sebuah akuarium berbentuk balok berukuran 50 cm × 30 cm × 40 cm. Volume air maksimal yang dapat ditampung akuarium itu adalah …",
+      "subtest": "PM"
+    },
+    {
+      "answer": 2,
+      "explanation": "Selisih kedua pembelian adalah 1 kg mangga: 46.000 − 28.000 = Rp18.000,00.",
+      "id": "pm20",
+      "options": [
+        "Rp14.000,00",
+        "Rp16.000,00",
+        "Rp18.000,00",
+        "Rp20.000,00",
+        "Rp22.000,00"
+      ],
+      "prompt": "Harga 2 kg mangga dan 1 kg jeruk adalah Rp46.000,00. Harga 1 kg mangga dan 1 kg jeruk adalah Rp28.000,00. Harga 1 kg mangga adalah …",
+      "subtest": "PM"
+    }
+  ]
+}

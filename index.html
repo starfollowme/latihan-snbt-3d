@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latihan SNBT 3D — Latihan &amp; Tryout SNBT</title>
+<meta name="description" content="Latihan SNBT 3D: 140 soal orisinal 7 subtes (PU, PPU, PBM, LBI, LBE, PK, PM), tryout campuran, timer, skor, dan bank soal di Google Drive.">
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">SELEKSI NASIONAL BERDASARKAN TES</p>
+    <h1>Latihan <span class="grad">SNBT 3D</span></h1>
+    <p class="tagline">Putar peta 3D-nya, ketuk kristal subtesnya, dan mulai latihan. 140 soal orisinal, tryout campuran, timer, skor, dan pembahasan — plus bank soal lengkap di Google Drive.</p>
+    <div class="hero-stats" id="hero-stats">
+      <div class="stat"><strong id="stat-total">140</strong><span>soal latihan</span></div>
+      <div class="stat"><strong>7</strong><span>subtes</span></div>
+      <div class="stat"><strong>35</strong><span>soal tryout maks.</span></div>
+    </div>
+  </div>
+  <div class="scene-wrap">
+    <canvas id="scene"></canvas>
+    <div id="labels"></div>
+    <p class="scene-hint">🖱️ Seret untuk memutar &nbsp;•&nbsp; Klik kristal untuk mulai latihan</p>
+  </div>
+</header>
+
+<main>
+  <section id="home-view">
+    <h2>🪐 Pilih Subtes</h2>
+    <p class="section-sub">Pilih jumlah soal, lalu tekan mulai. Soal diacak setiap sesi. Skor terbaikmu tersimpan di perangkat ini.</p>
+    <div class="cards" id="subtest-cards"></div>
+
+    <section class="tryout-panel" id="tryout-panel">
+      <h2>🏆 Tryout Campuran</h2>
+      <p>Soal dari ketujuh subtes sekaligus, seperti tryout sungguhan. Pilih jumlah soal:</p>
+      <div class="chips" id="tryout-chips"></div>
+      <button class="btn primary big" id="start-tryout">Mulai Tryout Campuran</button>
+      <p class="best" id="tryout-best"></p>
+    </section>
+
+    <section class="drive-section">
+      <h2>📂 Materi &amp; Bank Soal di Drive</h2>
+      <p class="section-sub">Bank soal lengkap (ribuan file PDF soal + pembahasan) ada di folder SNBT di Google Drive. Soal latihan di web ini orisinal dan terpisah dari bank soal Drive.</p>
+      <div class="drive-list" id="drive-list"></div>
+      <a class="btn drive-main" href="https://drive.google.com/drive/folders/1zzAkjKvvCm5YTdSCNC5H_pefV_eiTED8" target="_blank" rel="noopener">📁 Buka Folder SNBT di Drive</a>
+    </section>
+
+    <section class="progress-section">
+      <h2>📈 Progresmu</h2>
+      <div id="progress-list"></div>
+    </section>
+  </section>
+
+  <section id="quiz-view" hidden>
+    <div class="quiz-top">
+      <button class="btn ghost" id="quit-quiz">← Beranda</button>
+      <div class="quiz-meta">
+        <strong id="quiz-title">Latihan</strong>
+        <span id="quiz-timer" class="timer">00:00</span>
+      </div>
+    </div>
+    <div class="quiz-body">
+      <div class="question-box">
+        <p class="q-count" id="q-count">Soal 1 dari 5</p>
+        <p class="q-prompt" id="q-prompt"></p>
+        <div class="options" id="q-options"></div>
+        <div class="q-nav">
+          <button class="btn" id="prev-q">← Sebelumnya</button>
+          <button class="btn primary" id="next-q">Berikutnya →</button>
+          <button class="btn success" id="finish-quiz">Selesai &amp; Lihat Skor</button>
+        </div>
+      </div>
+      <aside class="num-nav">
+        <p>Navigasi Soal</p>
+        <div class="num-grid" id="num-grid"></div>
+        <p class="legend"><span class="dot answered"></span> Terjawab &nbsp; <span class="dot current"></span> Saat ini</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="result-view" hidden>
+    <h2 id="result-title">Hasil Latihan</h2>
+    <p class="result-score"><strong id="result-score"></strong></p>
+    <p id="result-detail"></p>
+    <div class="result-actions">
+      <button class="btn primary" id="retry-quiz">🔄 Ulangi Latihan</button>
+      <button class="btn" id="back-home">🏠 Kembali ke Beranda</button>
+    </div>
+    <h3>📝 Pembahasan</h3>
+    <div id="review-list"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Latihan SNBT 3D — 140 soal latihan orisinal (20 per subtes). Bukan soal resmi SNPMB. Bank soal Drive adalah koleksi materi belajar dari berbagai sumber.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
