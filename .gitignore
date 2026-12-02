@@ -1,0 +1,5 @@
+# Kredensial & hasil unduhan (jangan di-commit)
+.env
+node_modules/
+scripts/.cache/
+scripts/test-fixtures/
