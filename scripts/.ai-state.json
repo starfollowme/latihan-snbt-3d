@@ -1,0 +1,41 @@
+{
+  "processed": {
+    "1324e55XXOYj7gM-jwI7TiCiQCQkOCkDy": {
+      "status": "ok",
+      "subtest": "PU",
+      "title": "[Soal-PU] Kompilasi 007",
+      "extracted": 30,
+      "added": 30,
+      "model": "gemini-3.5-flash-lite",
+      "at": "2026-12-03T01:11:42.844Z"
+    },
+    "1vNPnrrPb0iOU5BJd6uLVcxYmdU1C9Ps8": {
+      "status": "ok",
+      "subtest": "PU",
+      "title": "[Soal-PU] Kompilasi 008",
+      "extracted": 30,
+      "added": 30,
+      "model": "gemini-3.5-flash-lite",
+      "at": "2026-12-03T01:12:06.129Z"
+    },
+    "1m47SvQcxbzCtWL9O5LZYDaxlQIJkDmqK": {
+      "status": "ok",
+      "subtest": "PK",
+      "title": "[Soal-PK] 01. Kompilasi PK 01",
+      "extracted": 20,
+      "added": 18,
+      "model": "gemini-3.5-flash-lite",
+      "at": "2026-12-03T01:12:26.846Z"
+    },
+    "1KGeJTMTMEjjvRCW6sssdsN6FIMQGnzxR": {
+      "status": "ok",
+      "subtest": "PK",
+      "title": "[Soal-PK] Paket 001",
+      "extracted": 10,
+      "added": 10,
+      "model": "gemini-3.5-flash-lite",
+      "at": "2026-12-03T01:12:37.499Z"
+    }
+  },
+  "updatedAt": "2026-12-03T01:12:37.499Z"
+}

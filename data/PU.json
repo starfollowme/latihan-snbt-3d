@@ -1,7 +1,7 @@
 {
   "subtest": "PU",
-  "updatedAt": "2026-12-03T00:15:49.097Z",
-  "count": 20,
+  "updatedAt": "2026-12-03T01:12:12.337Z",
+  "count": 80,
   "questions": [
     {
       "answer": 1,
@@ -302,6 +302,1206 @@
       "prompt": "Seorang pelatih menyatakan timnya menang karena pemain bintangnya kembali bermain setelah cedera. Pernyataan yang paling melemahkan kesimpulan pelatih tersebut adalah …",
       "subtest": "PU",
       "source": "original"
+    },
+    {
+      "id": "ai_pu_ae87c63363",
+      "subtest": "PU",
+      "prompt": "Zat besi merupakan mikronutrien esensial yang berfungsi dalam pembentukan hemoglobin untuk mengangkut oksigen ke seluruh jaringan tubuh. Selain mendukung transportasi oksigen, kecukupan zat besi juga berperan penting dalam menjaga fokus kognitif dan kestabilan suhu tubuh harian. Kekurangan asupan zat besi dalam jangka panjang dapat memicu timbulnya gejala anemia, seperti rasa lemas yang ekstrem dan penurunan daya tahan tubuh. Oleh karena itu, mengonsumsi sumber makanan yang kaya zat besi seperti daging merah dan bayam sangat disarankan untuk menjaga produktivitas fisik.\n\nManakah pernyataan yang PASTI BENAR berdasarkan bacaan tersebut?",
+      "options": [
+        "Seluruh jaringan tubuh manusia hanya dapat menerima oksigen jika seseorang mengonsumsi daging merah.",
+        "Fokus kognitif seseorang dipastikan akan terganggu jika ia tidak memakan bayam setiap hari.",
+        "Pembentukan hemoglobin di dalam tubuh memerlukan dukungan dari asupan mikronutrien zat besi.",
+        "Rasa lemas yang ekstrem adalah satu-satunya indikator bahwa seseorang sedang mengalami anemia.",
+        "Suhu tubuh manusia akan tetap stabil selamanya meskipun mereka kekurangan asupan zat besi."
+      ],
+      "answer": 2,
+      "explanation": "Berdasarkan teks, zat besi berfungsi dalam pembentukan hemoglobin untuk mengangkut oksigen ke seluruh tubuh, sehingga pembentukan hemoglobin memerlukan dukungan dari asupan mikronutrien zat besi (Opsi C).",
+      "source": "drive-ai",
+      "sourceFileId": "1324e55XXOYj7gM-jwI7TiCiQCQkOCkDy",
+      "sourcePairId": "15PdwZpcSlIxPnluYy6Ur-WfSqicrO2G7",
+      "sourceTitle": "[Soal-PU] Kompilasi 007",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_ce0807daa5",
+      "subtest": "PU",
+      "prompt": "Karbohidrat kompleks yang ditemukan pada gandum utuh dan umbi-umbian berfungsi sebagai sumber energi utama yang dilepaskan secara perlahan ke dalam aliran darah. Proses pemecahan energi yang lambat ini membantu menjaga kadar gula darah tetap stabil dan memberikan rasa kenyang yang lebih tahan lama bagi konsumennya. Berbeda dengan karbohidrat sederhana, jenis kompleks ini mengandung serat tinggi yang sangat bermanfaat bagi kesehatan sistem pencernaan manusia. Meskipun sangat penting, konsumsi karbohidrat tetap harus disesuaikan dengan tingkat aktivitas fisik harian agar tidak terjadi penumpukan lemak yang berlebih.\n\nManakah pernyataan yang PASTI SALAH berdasarkan bacaan tersebut?",
+      "options": [
+        "Gandum utuh merupakan salah satu sumber karbohidrat kompleks yang menyediakan energi bagi tubuh.",
+        "Serat yang terkandung dalam karbohidrat kompleks memiliki manfaat bagi kesehatan sistem pencernaan.",
+        "Konsumsi karbohidrat kompleks cenderung membuat seseorang merasa kenyang dalam waktu yang lebih lama.",
+        "Kadar gula darah manusia akan mengalami lonjakan drastis yang tidak terkendali setelah makan umbi-umbian.",
+        "Tingkat aktivitas fisik merupakan faktor yang perlu dipertimbangkan dalam mengatur jumlah konsumsi karbohidrat."
+      ],
+      "answer": 3,
+      "explanation": "Teks menyatakan bahwa karbohidrat kompleks seperti umbi-umbian membantu menjaga kadar gula darah tetap stabil, sehingga pernyataan bahwa umbi-umbian menyebabkan lonjakan drastis yang tidak terkendali adalah pasti salah (Opsi D).",
+      "source": "drive-ai",
+      "sourceFileId": "1324e55XXOYj7gM-jwI7TiCiQCQkOCkDy",
+      "sourcePairId": "15PdwZpcSlIxPnluYy6Ur-WfSqicrO2G7",
+      "sourceTitle": "[Soal-PU] Kompilasi 007",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_0bf2fff24b",
+      "subtest": "PU",
+      "prompt": "Lemak sehat seperti asam lemak omega-3 merupakan makronutrien yang sangat dibutuhkan untuk mendukung fungsi membran sel dan kesehatan jantung. Selain melindungi organ dalam, lemak juga berfungsi sebagai pelarut bagi vitamin tertentu seperti vitamin A, D, E, dan K agar dapat diserap maksimal oleh tubuh. Meskipun sering dianggap negatif, lemak tetap menjadi cadangan energi yang krusial saat tubuh kekurangan asupan karbohidrat dalam waktu singkat. Oleh sebab itu, pemilihan jenis lemak tak jenuh sangat dianjurkan untuk menggantikan lemak trans yang dapat meningkatkan risiko penyumbatan pembuluh darah.\n\nManakah pernyataan yang PASTI BENAR berdasarkan bacaan tersebut?",
+      "options": [
+        "Asam lemak omega-3 berperan dalam mendukung kesehatan jantung dan fungsi membran sel manusia.",
+        "Vitamin A dan D hanya dapat ditemukan di dalam makanan yang mengandung lemak trans dalam jumlah besar.",
+        "Tubuh manusia tidak akan pernah bisa menghasilkan energi jika tidak terdapat cadangan lemak di dalam sel.",
+        "Risiko penyumbatan pembuluh darah dipastikan akan hilang total jika seseorang berhenti mengonsumsi lemak.",
+        "Lemak tak jenuh merupakan satu-satunya zat yang dapat melarutkan seluruh jenis vitamin di dalam tubuh."
+      ],
+      "answer": 0,
+      "explanation": "Teks menyatakan dengan jelas bahwa lemak sehat seperti asam lemak omega-3 dibutuhkan untuk mendukung fungsi membran sel dan kesehatan jantung (Opsi A).",
+      "source": "drive-ai",
+      "sourceFileId": "1324e55XXOYj7gM-jwI7TiCiQCQkOCkDy",
+      "sourcePairId": "15PdwZpcSlIxPnluYy6Ur-WfSqicrO2G7",
+      "sourceTitle": "[Soal-PU] Kompilasi 007",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_74c4085cd5",
+      "subtest": "PU",
+      "prompt": "Vitamin C dikenal sebagai mikronutrien yang sangat efektif dalam mempercepat proses penyembuhan luka dan menjaga elastisitas jaringan kulit. Selain itu, vitamin ini bekerja sebagai antioksidan yang kuat untuk melindungi sel-sel tubuh dari kerusakan akibat paparan radikal bebas dari lingkungan. Karena sifatnya yang larut dalam air, vitamin C tidak dapat disimpan oleh tubuh dalam waktu lama sehingga asupan hariannya harus tetap terjaga. Namun, konsumsi vitamin C dalam dosis yang sangat berlebihan secara terus-menerus tetap berisiko menimbulkan gangguan pada sistem ekskresi, terutama ginjal.\n\nManakah pernyataan yang PASTI SALAH berdasarkan bacaan tersebut?",
+      "options": [
+        "Proses penyembuhan luka pada jaringan tubuh dapat dipengaruhi oleh kecukupan asupan vitamin C.",
+        "Kerusakan sel akibat radikal bebas dapat diminimalisir dengan adanya peran vitamin C sebagai antioksidan.",
+        "Vitamin C memiliki karakteristik yang memungkinkannya untuk tersimpan di dalam jaringan tubuh selama bertahun-tahun.",
+        "Penggunaan vitamin C dalam dosis yang melebihi batas kewajaran memiliki potensi untuk mengganggu kesehatan ginjal.",
+        "Asupan harian vitamin C perlu diperhatikan karena sifat zat ini yang tidak bertahan lama di dalam tubuh."
+      ],
+      "answer": 2,
+      "explanation": "Teks menyatakan bahwa vitamin C tidak dapat disimpan oleh tubuh dalam waktu lama karena larut dalam air. Oleh karena itu, pernyataan bahwa vitamin C dapat tersimpan bertahun-tahun adalah pasti salah (Opsi C).",
+      "source": "drive-ai",
+      "sourceFileId": "1324e55XXOYj7gM-jwI7TiCiQCQkOCkDy",
+      "sourcePairId": "15PdwZpcSlIxPnluYy6Ur-WfSqicrO2G7",
+      "sourceTitle": "[Soal-PU] Kompilasi 007",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_ba78ce36a4",
+      "subtest": "PU",
+      "prompt": "Seseorang yang rutin mengonsumsi biskuit gandum utuh akan mendapatkan asupan serat yang tinggi. Orang yang mendapatkan asupan serat yang tinggi akan memiliki sistem pencernaan yang lancar. Saat ini, Andi rutin mengonsumsi biskuit gandum utuh. Manakah kesimpulan yang BENAR?",
+      "options": [
+        "Andi tidak memiliki sistem pencernaan yang lancar.",
+        "Andi memiliki sistem pencernaan yang lancar.",
+        "Andi sedang mengalami gangguan pada lambungnya.",
+        "Andi adalah seorang atlet yang membutuhkan banyak serat.",
+        "Tidak dapat disimpulkan tentang kelancaran pencernaan Andi."
+      ],
+      "answer": 1,
+      "explanation": "Berdasarkan silogisme hipotesis: Rutin konsumsi gandum -> Serat tinggi -> Pencernaan lancar. Andi rutin mengonsumsi biskuit gandum utuh, maka kesimpulan yang benar adalah Andi memiliki sistem pencernaan yang lancar (Opsi B).",
+      "source": "drive-ai",
+      "sourceFileId": "1324e55XXOYj7gM-jwI7TiCiQCQkOCkDy",
+      "sourcePairId": "15PdwZpcSlIxPnluYy6Ur-WfSqicrO2G7",
+      "sourceTitle": "[Soal-PU] Kompilasi 007",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_74e83e87c9",
+      "subtest": "PU",
+      "prompt": "Negara yang berhasil menekan angka inflasi akan mengalami peningkatan daya beli masyarakat secara luas. Negara yang mengalami peningkatan daya beli masyarakat secara luas akan memiliki pertumbuhan ekonomi yang positif. Saat ini, Negara B tidak memiliki pertumbuhan ekonomi yang positif. Manakah kesimpulan yang BENAR?",
+      "options": [
+        "Negara B berhasil menekan angka inflasi.",
+        "Negara B tidak berhasil menekan angka inflasi.",
+        "Negara B sedang mengalami krisis politik yang hebat.",
+        "Masyarakat Negara B sangat gemar menabung di bank.",
+        "Tidak dapat disimpulkan tentang keberhasilan inflasi Negara B."
+      ],
+      "answer": 1,
+      "explanation": "Menggunakan modus tollens ($P \\rightarrow Q \\rightarrow R$, dan $\\sim R$), jika tidak ada pertumbuhan ekonomi positif, maka Negara B tidak berhasil menekan angka inflasi (Opsi B).",
+      "source": "drive-ai",
+      "sourceFileId": "1324e55XXOYj7gM-jwI7TiCiQCQkOCkDy",
+      "sourcePairId": "15PdwZpcSlIxPnluYy6Ur-WfSqicrO2G7",
+      "sourceTitle": "[Soal-PU] Kompilasi 007",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_4cc8a2efed",
+      "subtest": "PU",
+      "prompt": "Siswa yang aktif dalam organisasi sekolah akan memiliki kemampuan komunikasi interpersonal yang baik. Siswa yang memiliki kemampuan komunikasi interpersonal yang baik cenderung mudah beradaptasi di lingkungan baru. Saat ini, Doni memiliki kemampuan komunikasi interpersonal yang baik. Manakah kesimpulan yang BENAR?",
+      "options": [
+        "Doni cenderung mudah beradaptasi di lingkungan baru.",
+        "Doni tidak memiliki kemampuan komunikasi interpersonal.",
+        "Doni terpilih menjadi ketua OSIS di sekolahnya.",
+        "Doni jarang masuk kelas karena sibuk berorganisasi.",
+        "Tidak dapat disimpulkan tentang kemampuan adaptasi Doni."
+      ],
+      "answer": 0,
+      "explanation": "Berdasarkan premis kemampuan komunikasi interpersonal yang baik mengarah pada mudah beradaptasi di lingkungan baru. Karena Doni memiliki kemampuan komunikasi tersebut, maka Doni cenderung mudah beradaptasi (Opsi A).",
+      "source": "drive-ai",
+      "sourceFileId": "1324e55XXOYj7gM-jwI7TiCiQCQkOCkDy",
+      "sourcePairId": "15PdwZpcSlIxPnluYy6Ur-WfSqicrO2G7",
+      "sourceTitle": "[Soal-PU] Kompilasi 007",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_fad4db5541",
+      "subtest": "PU",
+      "prompt": "Buah mangga yang matang secara sempurna di pohon akan memiliki kandungan gula alami yang tinggi. Buah yang memiliki kandungan gula alami yang tinggi akan terasa sangat manis saat dikonsumsi. Saat ini, buah mangga di meja makan tidak matang secara sempurna di pohon. Manakah kesimpulan yang BENAR?",
+      "options": [
+        "Buah mangga di meja makan tidak terasa manis.",
+        "Buah mangga di meja makan tetap terasa sangat manis.",
+        "Buah mangga di meja makan diperam menggunakan karbit.",
+        "Buah mangga tersebut dibeli dari pasar swalayan.",
+        "Tidak dapat disimpulkan tentang rasa buah mangga tersebut."
+      ],
+      "answer": 4,
+      "explanation": "Pernyataan bahwa mangga tidak matang sempurna di pohon merupakan bentuk penyangkalan anteseden ($\\sim P$), yang tidak dapat menghasilkan kesimpulan pasti mengenai akibatnya (fallacy of denying the antecedent). Jadi, tidak dapat disimpulkan (Opsi E).",
+      "source": "drive-ai",
+      "sourceFileId": "1324e55XXOYj7gM-jwI7TiCiQCQkOCkDy",
+      "sourcePairId": "15PdwZpcSlIxPnluYy6Ur-WfSqicrO2G7",
+      "sourceTitle": "[Soal-PU] Kompilasi 007",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_abf69ca7cd",
+      "subtest": "PU",
+      "prompt": "Hutan yang memiliki keanekaragaman hayati yang tinggi akan menjaga keseimbangan ekosistem di wilayah sekitarnya. Wilayah yang menjaga keseimbangan ekosistem akan terhindar dari bencana alam yang ekstrem. Saat ini, Hutan Lindung Z memiliki keanekaragaman hayati yang tinggi. Manakah kesimpulan yang BENAR?",
+      "options": [
+        "Hutan Lindung Z terhindar dari bencana alam yang ekstrem.",
+        "Hutan Lindung Z tidak mampu menjaga keseimbangan ekosistem.",
+        "Banyak fauna langka yang tinggal di Hutan Lindung Z.",
+        "Pemerintah daerah akan memperluas area Hutan Lindung Z.",
+        "Tidak dapat disimpulkan tentang bencana alam di Hutan Lindung Z."
+      ],
+      "answer": 0,
+      "explanation": "Dengan menggunakan silogisme hipotesis: Hutan dengan keanekaragaman hayati tinggi $\\rightarrow$ menjaga keseimbangan ekosistem $\\rightarrow$ terhindar dari bencana alam ekstrem. Karena Hutan Lindung Z memiliki keanekaragaman hayati tinggi, maka hutan tersebut terhindar dari bencana alam ekstrem (Opsi A).",
+      "source": "drive-ai",
+      "sourceFileId": "1324e55XXOYj7gM-jwI7TiCiQCQkOCkDy",
+      "sourcePairId": "15PdwZpcSlIxPnluYy6Ur-WfSqicrO2G7",
+      "sourceTitle": "[Soal-PU] Kompilasi 007",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_48149d6646",
+      "subtest": "PU",
+      "prompt": "Pemain golf yang menggunakan stik berbahan karbon akan menghasilkan pukulan dengan jarak yang sangat jauh. Pemain yang menghasilkan pukulan dengan jarak yang sangat jauh cenderung memenangkan turnamen tingkat regional. Saat ini, Kevin memenangkan turnamen tingkat regional. Manakah kesimpulan yang BENAR?",
+      "options": [
+        "Kevin menggunakan stik golf berbahan karbon.",
+        "Kevin tidak menggunakan stik golf berbahan karbon.",
+        "Kevin memiliki kekuatan otot lengan yang sangat besar.",
+        "Kevin berlatih golf setiap hari tanpa henti.",
+        "Tidak dapat disimpulkan tentang jenis stik yang digunakan Kevin."
+      ],
+      "answer": 4,
+      "explanation": "Kondisi bahwa Kevin memenangkan turnamen tingkat regional adalah bentuk penegasan konsekuen, sehingga tidak dapat dipastikan apakah ia menggunakan stik berbahan karbon atau tidak. Tidak dapat disimpulkan (Opsi E).",
+      "source": "drive-ai",
+      "sourceFileId": "1324e55XXOYj7gM-jwI7TiCiQCQkOCkDy",
+      "sourcePairId": "15PdwZpcSlIxPnluYy6Ur-WfSqicrO2G7",
+      "sourceTitle": "[Soal-PU] Kompilasi 007",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_b939411069",
+      "subtest": "PU",
+      "prompt": "Sayuran brokoli akan dikategorikan sebagai kualitas super apabila memiliki warna hijau pekat, kuntum yang rapat, dan batang yang renyah. Saat ini, seluruh brokoli di ladang Pak Tani memiliki warna hijau pekat dan kuntum yang rapat, namun batangnya terasa sangat keras dan kayu. Simpulan: Seluruh brokoli di ladang Pak Tani pasti dikategorikan sebagai kualitas super. Manakah pernyataan berikut yang menggambarkan kualitas simpulan tersebut?",
+      "options": [
+        "Simpulan tersebut pasti benar.",
+        "Simpulan tersebut mungkin benar.",
+        "Simpulan tersebut pasti salah.",
+        "Simpulan tidak relevan dengan informasi yang diberikan.",
+        "Simpulan tidak dapat dinilai karena informasi tidak cukup."
+      ],
+      "answer": 2,
+      "explanation": "Syarat mutlak kualitas super mencakup batang yang renyah. Karena batangnya keras dan kayu, syarat tersebut tidak terpenuhi sehingga simpulan bahwa brokoli tersebut berkualitas super adalah pasti salah (Opsi C).",
+      "source": "drive-ai",
+      "sourceFileId": "1324e55XXOYj7gM-jwI7TiCiQCQkOCkDy",
+      "sourcePairId": "15PdwZpcSlIxPnluYy6Ur-WfSqicrO2G7",
+      "sourceTitle": "[Soal-PU] Kompilasi 007",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_fbc7a14712",
+      "subtest": "PU",
+      "prompt": "Seseorang akan memiliki kebugaran jantung yang prima jika ia melakukan olahraga aerobik minimal tiga kali seminggu, mengonsumsi air putih yang cukup, dan tidur selama tujuh jam. Saat ini, atlet lari tersebut sudah melakukan olahraga aerobik lima kali seminggu dan tidur selama delapan jam, namun informasi mengenai konsumsi air putihnya tidak diketahui. Simpulan: Atlet lari tersebut memiliki kebugaran jantung yang prima. Manakah pernyataan berikut yang menggambarkan kualitas simpulan tersebut?",
+      "options": [
+        "Simpulan tersebut pasti benar.",
+        "Simpulan tersebut mungkin benar.",
+        "Simpulan tersebut pasti salah.",
+        "Simpulan tidak relevan dengan informasi yang diberikan.",
+        "Simpulan tidak dapat dinilai karena informasi tidak cukup."
+      ],
+      "answer": 1,
+      "explanation": "Karena syarat konsumsi air putih tidak diketahui, kebugaran jantung tidak dapat dipastikan secara mutlak, namun kondisinya tetap memungkinkan untuk benar. Jadi, simpulan tersebut mungkin benar (Opsi B).",
+      "source": "drive-ai",
+      "sourceFileId": "1324e55XXOYj7gM-jwI7TiCiQCQkOCkDy",
+      "sourcePairId": "15PdwZpcSlIxPnluYy6Ur-WfSqicrO2G7",
+      "sourceTitle": "[Soal-PU] Kompilasi 007",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_1501d796fc",
+      "subtest": "PU",
+      "prompt": "Siswa akan diizinkan mengikuti ujian akhir semester apabila sudah melunasi biaya administrasi, memiliki persentase kehadiran di atas 80%, dan telah mengumpulkan seluruh tugas mandiri. Doni telah melunasi seluruh biaya administrasi, selalu hadir di setiap kelas tanpa absen, dan sudah menyerahkan semua tugas mandirinya kemarin. Simpulan: Doni diizinkan mengikuti ujian akhir semester. Manakah pernyataan berikut yang menggambarkan kualitas simpulan tersebut?",
+      "options": [
+        "Simpulan tersebut pasti benar.",
+        "Simpulan tersebut mungkin benar.",
+        "Simpulan tersebut pasti salah.",
+        "Simpulan tidak relevan dengan informasi yang diberikan.",
+        "Simpulan tidak dapat dinilai karena informasi tidak cukup."
+      ],
+      "answer": 0,
+      "explanation": "Semua syarat yang diperlukan (pelunasan, kehadiran di atas 80%, dan pengumpulan tugas) telah sepenuhnya dipenuhi oleh Doni, sehingga simpulan tersebut pasti benar (Opsi A).",
+      "source": "drive-ai",
+      "sourceFileId": "1324e55XXOYj7gM-jwI7TiCiQCQkOCkDy",
+      "sourcePairId": "15PdwZpcSlIxPnluYy6Ur-WfSqicrO2G7",
+      "sourceTitle": "[Soal-PU] Kompilasi 007",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_22be8205dc",
+      "subtest": "PU",
+      "prompt": "Menurut para ahli gizi, mengonsumsi buah pepaya yang sudah matang secara rutin dapat mempercepat proses penyembuhan luka pada jaringan kulit. Hal ini disebabkan oleh adanya kandungan enzim papain dan kimopapain yang mampu memecah protein rusak pada area luka serta mengurangi peradangan. Peneliti menyimpulkan bahwa asupan pepaya merupakan terapi nutrisi pendukung yang efektif untuk pasien yang sedang dalam masa pemulihan pascaoperasi. Manakah pernyataan di bawah ini, yang jika benar akan MEMPERKUAT argumen peneliti di atas?",
+      "options": [
+        "Buah pepaya memiliki harga yang jauh lebih terjangkau dan lebih mudah ditemukan di pasar tradisional dibandingkan buah impor.",
+        "Enzim papain dari buah pepaya sering digunakan sebagai bahan alami untuk mengempukkan daging sebelum dimasak.",
+        "Data rekam medis menunjukkan bahwa pasien yang rutin makan pepaya memiliki waktu penutupan luka dua kali lebih cepat dibanding pasien yang tidak.",
+        "Banyak orang menyukai buah pepaya karena kandungan airnya yang tinggi dapat mencegah dehidrasi saat cuaca panas.",
+        "Selain enzim pemecah protein, buah pepaya juga mengandung vitamin C yang dapat mencerahkan warna kulit secara alami."
+      ],
+      "answer": 2,
+      "explanation": "Argumen menyatakan bahwa pepaya mempercepat penyembuhan luka. Bukti medis bahwa pasien yang rutin makan pepaya memiliki waktu penutupan luka dua kali lebih cepat secara langsung memperkuat argumen tersebut (Opsi C).",
+      "source": "drive-ai",
+      "sourceFileId": "1324e55XXOYj7gM-jwI7TiCiQCQkOCkDy",
+      "sourcePairId": "15PdwZpcSlIxPnluYy6Ur-WfSqicrO2G7",
+      "sourceTitle": "[Soal-PU] Kompilasi 007",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_24d238bca5",
+      "subtest": "PU",
+      "prompt": "Kepala sekolah berargumen bahwa pelarangan total penggunaan gawai (smartphone) oleh siswa selama jam istirahat akan meningkatkan kualitas interaksi sosial antar-siswa secara signifikan. Dengan tidak adanya gangguan layar, siswa diharapkan akan lebih banyak mengobrol secara tatap muka dan bermain bersama teman sebaya. Kebijakan ini didasarkan pada asumsi bahwa penurunan kemampuan bersosialisasi siswa disebabkan oleh ketergantungan pada media sosial di ponsel masing-masing. Manakah pernyataan di bawah ini, yang jika benar akan MEMPERLEMAH argumen kepala sekolah di atas?",
+      "options": [
+        "Banyak orang tua yang merasa kesulitan menghubungi anak-anak mereka setelah jam sekolah berakhir karena adanya larangan membawa ponsel.",
+        "Fasilitas olahraga dan ruang terbuka di sekolah sangat terbatas sehingga siswa tetap duduk diam di dalam kelas meski tidak memegang ponsel.",
+        "Beberapa guru mulai menggunakan aplikasi pembelajaran berbasis ponsel untuk memberikan tugas-tugas interaktif kepada siswa.",
+        "Observasi menunjukkan bahwa siswa tetap tidak saling mengobrol dan justru asyik membaca buku sendirian saat penggunaan ponsel dilarang.",
+        "Harga paket data internet untuk siswa mengalami kenaikan sehingga durasi bermain media sosial sebenarnya sudah berkurang tanpa perlu dilarang."
+      ],
+      "answer": 3,
+      "explanation": "Argumen berfokus pada asumsi bahwa pelarangan ponsel akan meningkatkan interaksi sosial. Jika observasi menunjukkan siswa tetap tidak saling mengobrol meskipun ponsel dilarang, maka asumsi tersebut terpatahkan sehingga argumen menjadi lemah (Opsi D).",
+      "source": "drive-ai",
+      "sourceFileId": "1324e55XXOYj7gM-jwI7TiCiQCQkOCkDy",
+      "sourcePairId": "15PdwZpcSlIxPnluYy6Ur-WfSqicrO2G7",
+      "sourceTitle": "[Soal-PU] Kompilasi 007",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_da23cdfafb",
+      "subtest": "PU",
+      "prompt": "Ketika rutin sarapan buah naga merah, kondisi pencernaan Budi sangat lancar dan ia merasa segar sepanjang pagi. Namun, ketika Budi lebih rutin sarapan bubur ayam kental, ia sering merasa mual dan perutnya terasa begah. Manakah pernyataan berikut yang PALING MUNGKIN menjelaskan perbedaan kedua kondisi tersebut?",
+      "options": [
+        "Buah naga merah memiliki serat larut yang lebih sedikit dibandingkan bubur ayam kental.",
+        "Bubur kental memiliki densitas kalori dan lemak tinggi yang memperlambat pengosongan lambung.",
+        "Bubur ayam kental mengandung zat anti-mual alami yang sangat kuat.",
+        "Rasa manis pada buah naga merah adalah penyebab utama timbulnya rasa begah dan mual di perut.",
+        "Kondisi psikologis Budi saat makan bubur ayam selalu dalam keadaan stres sehingga perutnya menjadi mual."
+      ],
+      "answer": 1,
+      "explanation": "Makanan dengan densitas kalori dan lemak yang tinggi cenderung memperlambat proses pengosongan lambung, sehingga menimbulkan rasa begah dan mual, menjelaskan kondisi Budi saat makan bubur kental (Opsi B).",
+      "source": "drive-ai",
+      "sourceFileId": "1324e55XXOYj7gM-jwI7TiCiQCQkOCkDy",
+      "sourcePairId": "15PdwZpcSlIxPnluYy6Ur-WfSqicrO2G7",
+      "sourceTitle": "[Soal-PU] Kompilasi 007",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_36479bb659",
+      "subtest": "PU",
+      "prompt": "Ketika Ilham beralih dari kebiasaan lari pagi di taman kota ke rutinitas angkat beban di dalam pusat kebugaran (gym), ia menyadari bahwa massa otot lengan dan dadanya meningkat pesat. Namun, pada periode yang sama, Ilham merasa napasnya lebih cepat terengah-engah saat harus menaiki tangga kantor dibandingkan sebelumnya. Manakah pernyataan berikut yang PALING MUNGKIN menjelaskan perbedaan kedua kondisi tersebut?",
+      "options": [
+        "Otot lengan manusia memiliki struktur yang lebih kuat daripada otot kaki saat melakukan latihan angkat beban.",
+        "Lari pagi di taman kota memiliki risiko cedera kaki yang lebih rendah daripada latihan angkat beban.",
+        "Lari pagi berfokus pada ketahanan kardiovaskular yang memengaruhi efisiensi napas.",
+        "Udara di dalam pusat kebugaran tidak mengandung oksigen yang cukup untuk mendukung proses pernapasan Ilham.",
+        "Ilham lebih sering memikirkan beban latihan saat di gym daripada fokus pada pengaturan napasnya saat lari."
+      ],
+      "answer": 2,
+      "explanation": "Lari pagi merupakan latihan kardiovaskular yang melatih efisiensi pernapasan, sedangkan angkat beban lebih berfokus pada kekuatan otot, yang menjelaskan mengapa napasnya terasa lebih cepat terengah-engah (Opsi C).",
+      "source": "drive-ai",
+      "sourceFileId": "1324e55XXOYj7gM-jwI7TiCiQCQkOCkDy",
+      "sourcePairId": "15PdwZpcSlIxPnluYy6Ur-WfSqicrO2G7",
+      "sourceTitle": "[Soal-PU] Kompilasi 007",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_254534eb5c",
+      "subtest": "PU",
+      "prompt": "Lapisan atmosfer yang menyelimuti bumi sering diibaratkan sebagai \"selimut\" raksasa yang menjaga suhu planet agar tetap hangat dan stabil bagi kehidupan. Atmosfer bekerja dengan cara memerangkap sebagian panas matahari di dekat permukaan bumi dan menghalangi radiasi berbahaya dari luar angkasa masuk secara berlebihan. Jika \"selimut\" ini menipis atau rusak akibat polusi gas rumah kaca, suhu bumi dapat menjadi tidak terkendali yang berujung pada perubahan iklim ekstrem. Oleh karena itu, menjaga komposisi alami atmosfer sangat penting untuk mempertahankan kenyamanan ekosistem global. Jika atmosfer disamakan dengan selimut, manakah simpulan yang PALING MUNGKIN BENAR?",
+      "options": [
+        "Atmosfer bumi terbuat dari bahan kain wol tebal yang dijahit oleh gas-gas di luar angkasa.",
+        "Selimut tidur manusia memiliki kemampuan untuk memantulkan radiasi ultraviolet matahari secara otomatis.",
+        "Atmosfer berfungsi sebagai pelindung suhu dan penghalang unsur berbahaya agar kondisi bumi tetap layak huni.",
+        "Penduduk bumi dipastikan akan kedinginan jika mereka tidak memakai selimut saat keluar rumah di siang hari.",
+        "Ketebalan atmosfer hanya ditentukan oleh seberapa banyak jumlah selimut yang diproduksi oleh pabrik tekstil."
+      ],
+      "answer": 2,
+      "explanation": "Berdasarkan analogi selimut, fungsi utamanya adalah menjaga suhu dan melindungi dari luar, sehingga atmosfer berfungsi sebagai pelindung suhu dan penghalang unsur berbahaya agar bumi layak huni (Opsi C).",
+      "source": "drive-ai",
+      "sourceFileId": "1324e55XXOYj7gM-jwI7TiCiQCQkOCkDy",
+      "sourcePairId": "15PdwZpcSlIxPnluYy6Ur-WfSqicrO2G7",
+      "sourceTitle": "[Soal-PU] Kompilasi 007",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_5340667ad8",
+      "subtest": "PU",
+      "prompt": "Serat makanan yang terkandung dalam sayuran dan buah-buahan sering diibaratkan sebagai \"sapu\" yang bertugas membersihkan saluran usus dari sisa-sisa metabolisme. Serat tidak dapat diserap oleh tubuh, sehingga ia bergerak menyusuri sistem pencernaan sambil mendorong kotoran dan racun agar tidak mengendap terlalu lama di dinding usus. Jika asupan \"sapu\" ini sangat rendah dalam diet harian, risiko penumpukan limbah makanan akan meningkat dan dapat memicu gangguan pencernaan kronis. Dengan demikian, kecukupan serat sangat krusial dalam menjaga kebersihan interior tubuh manusia. Jika serat disamakan dengan sapu, manakah simpulan yang PALING MUNGKIN BENAR?",
+      "options": [
+        "Saluran usus manusia harus dibersihkan menggunakan gagang sapu kayu agar sisa makanan cepat hilang.",
+        "Serat berfungsi sebagai alat pembersih mekanis alami yang mempermudah proses pembuangan limbah di dalam pencernaan.",
+        "Seseorang yang rajin menyapu halaman rumahnya dipastikan memiliki saluran pencernaan yang sangat bersih.",
+        "Semua jenis sayuran memiliki bulu-bulu tajam seperti sapu ijuk yang dapat melukai dinding usus manusia.",
+        "Gangguan usus hanya dapat disembuhkan jika pasien menelan serat plastik yang berasal dari sikat pembersih lantai."
+      ],
+      "answer": 1,
+      "explanation": "Analogi sapu pada serat menunjukkan fungsinya sebagai alat pembersih mekanis alami yang membantu membuang limbah pencernaan (Opsi B).",
+      "source": "drive-ai",
+      "sourceFileId": "1324e55XXOYj7gM-jwI7TiCiQCQkOCkDy",
+      "sourcePairId": "15PdwZpcSlIxPnluYy6Ur-WfSqicrO2G7",
+      "sourceTitle": "[Soal-PU] Kompilasi 007",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_f9d21872f6",
+      "subtest": "PU",
+      "prompt": "Divisi Keuangan di sebuah perusahaan Education Technology (EdTech) telah menjadwalkan rapat koordinasi luring (tatap muka) di ruang pertemuan utama untuk membahas anggaran tahunan dan skema pendanaan baru bagi tutor. Manajer Keuangan juga telah menyiapkan dokumen cetak rahasia yang harus ditandatangani oleh jajaran direksi, serta sesi presentasi mendalam mengenai arus kas perusahaan melalui proyektor. Namun, tepat dua jam sebelum rapat dimulai, terjadi gangguan listrik total di gedung perkantoran akibat kerusakan trafo utama yang menyebabkan seluruh perangkat elektronik, lampu, dan sistem pendingin ruangan tidak dapat berfungsi hingga sore hari. Apa yang PALING MUNGKIN dilakukan oleh Divisi Keuangan tersebut agar agenda tetap berjalan efektif?",
+      "options": [
+        "Tetap mengadakan rapat di dalam ruang pertemuan yang gelap gulita dan panas tanpa menggunakan alat bantu apa pun.",
+        "Memaksa staf teknis gedung untuk memperbaiki listrik dalam waktu sepuluh menit meskipun kerusakan bersifat sistemik.",
+        "Mengundurkan diri dari perusahaan karena merasa gangguan listrik adalah pertanda buruk bagi kondisi finansial kantor.",
+        "Menunda seluruh pembahasan anggaran hingga bulan depan dan membiarkan dokumen rahasia tergeletak di meja lobi.",
+        "Memindahkan lokasi rapat ke area kafe atau ruang kerja bersama terdekat yang memiliki akses listrik dan internet agar presentasi tetap bisa dilakukan lewat laptop."
+      ],
+      "answer": 4,
+      "explanation": "Memindahkan lokasi rapat ke tempat terdekat yang memiliki fasilitas listrik dan internet adalah tindakan paling logis agar agenda presentasi dan penandatanganan dokumen tetap berjalan (Opsi E).",
+      "source": "drive-ai",
+      "sourceFileId": "1324e55XXOYj7gM-jwI7TiCiQCQkOCkDy",
+      "sourcePairId": "15PdwZpcSlIxPnluYy6Ur-WfSqicrO2G7",
+      "sourceTitle": "[Soal-PU] Kompilasi 007",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_a60b008d22",
+      "subtest": "PU",
+      "prompt": "Jumlah pengunjung perpustakaan sekolah selama tujuh hari berturut-turut dicatat. Data dari hari pertama sampai hari kelima adalah 50, 45, 55, 50, dan 60 orang. Jika pola jumlah pengunjung bersifat konstan, maka jumlah pengunjung pada hari ketujuh adalah ....",
+      "options": [
+        "50",
+        "55",
+        "60",
+        "65",
+        "70"
+      ],
+      "answer": 3,
+      "explanation": "Pola selisih antarhari adalah $-5, +10, -5, +10, \\dots$. \nHari ke-1 = 50\nHari ke-2 = 45\nHari ke-3 = 55\nHari ke-4 = 50\nHari ke-5 = 60\nHari ke-6 = $60 - 5 = 55$\nHari ke-7 = $55 + 10 = 65$ (Opsi D).",
+      "source": "drive-ai",
+      "sourceFileId": "1324e55XXOYj7gM-jwI7TiCiQCQkOCkDy",
+      "sourcePairId": "15PdwZpcSlIxPnluYy6Ur-WfSqicrO2G7",
+      "sourceTitle": "[Soal-PU] Kompilasi 007",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_3ceb486fbf",
+      "subtest": "PU",
+      "prompt": "Jumlah pelanggan di sebuah kedai kopi selama sepuluh hari berturut-turut dicatat. Data dari hari pertama sampai hari kelima adalah 30, 36, 33, 39, dan 36 orang. Jika pola kunjungan tersebut konsisten, maka jumlah pelanggan pada hari kesembilan adalah ....",
+      "options": [
+        "36",
+        "39",
+        "42",
+        "45",
+        "48"
+      ],
+      "answer": 2,
+      "explanation": "Pola selisih antarhari adalah $+6, -3, +6, -3, \\dots$.\nHari ke-6 = $36 + 6 = 42$\nHari ke-7 = $42 - 3 = 39$\nHari ke-8 = $39 + 6 = 45$\nHari ke-9 = $45 - 3 = 42$ (Opsi C).",
+      "source": "drive-ai",
+      "sourceFileId": "1324e55XXOYj7gM-jwI7TiCiQCQkOCkDy",
+      "sourcePairId": "15PdwZpcSlIxPnluYy6Ur-WfSqicrO2G7",
+      "sourceTitle": "[Soal-PU] Kompilasi 007",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_3230ac1cdf",
+      "subtest": "PU",
+      "prompt": "Seorang peternak ayam mencatat jumlah telur yang dihasilkan. Data pada hari kedua hingga keenam adalah 8, 13, 19, 26, dan 34 butir. Jika pola perubahan tersebut tetap, berapakah jumlah telur pada hari pertama?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "answer": 1,
+      "explanation": "Selisih antarhari bertambah $+5, +6, +7, +8$. Maka sebelum hari kedua (yaitu dari hari pertama ke hari kedua), penambahannya adalah $+4$.\n$\\text{Hari ke-2} = \\text{Hari ke-1} + 4$\n$8 = \\text{Hari ke-1} + 4 \\implies \\text{Hari ke-1} = 4$ (Opsi B).",
+      "source": "drive-ai",
+      "sourceFileId": "1324e55XXOYj7gM-jwI7TiCiQCQkOCkDy",
+      "sourcePairId": "15PdwZpcSlIxPnluYy6Ur-WfSqicrO2G7",
+      "sourceTitle": "[Soal-PU] Kompilasi 007",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_bbb6f125a5",
+      "subtest": "PU",
+      "prompt": "Perbandingan jumlah buku fiksi, nonfiksi, dan komik di sebuah perpustakaan adalah $6 : 4 : 5$. Jika jumlah buku fiksi dan nonfiksi adalah 40 buku, maka jumlah buku komik adalah ....",
+      "options": [
+        "20",
+        "30",
+        "50",
+        "70",
+        "80"
+      ],
+      "answer": 0,
+      "explanation": "Fiksi + Nonfiksi = $6 + 4 = 10 \\text{ bagian} = 40 \\text{ buku}$.\n$1 \\text{ bagian} = 40 / 10 = 4 \\text{ buku}$.\nJumlah buku komik = $5 \\text{ bagian} = 5 \\times 4 = 20 \\text{ buku}$ (Opsi A).",
+      "source": "drive-ai",
+      "sourceFileId": "1324e55XXOYj7gM-jwI7TiCiQCQkOCkDy",
+      "sourcePairId": "15PdwZpcSlIxPnluYy6Ur-WfSqicrO2G7",
+      "sourceTitle": "[Soal-PU] Kompilasi 007",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_7303a7383b",
+      "subtest": "PU",
+      "prompt": "Perbandingan produksi tiga jenis tanaman yaitu padi, jagung, dan kedelai adalah $8 : 6 : 2$. Jika selisih produksi padi dan jagung adalah 60 ton, maka produksi kedelai adalah ....",
+      "options": [
+        "20 ton",
+        "30 ton",
+        "40 ton",
+        "50 ton",
+        "60 ton"
+      ],
+      "answer": 4,
+      "explanation": "Selisih bagian padi dan jagung = $8 - 6 = 2 \\text{ bagian} = 60 \\text{ ton}$.\n$1 \\text{ bagian} = 60 / 2 = 30 \\text{ ton}$.\nProduksi kedelai = $2 \\text{ bagian} = 2 \\times 30 = 60 \\text{ ton}$ (Opsi E).",
+      "source": "drive-ai",
+      "sourceFileId": "1324e55XXOYj7gM-jwI7TiCiQCQkOCkDy",
+      "sourcePairId": "15PdwZpcSlIxPnluYy6Ur-WfSqicrO2G7",
+      "sourceTitle": "[Soal-PU] Kompilasi 007",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_aaddb67c33",
+      "subtest": "PU",
+      "prompt": "Biaya operasional sebuah restoran mengalami kenaikan sebesar 20% akibat kenaikan harga bahan baku. Jika biaya awal sebesar Rp10.000.000,00, berapakah total biaya operasional setelah kenaikan?",
+      "options": [
+        "Rp11.000.000,00",
+        "Rp11.500.000,00",
+        "Rp12.000.000,00",
+        "Rp12.500.000,00",
+        "Rp13.000.000,00"
+      ],
+      "answer": 2,
+      "explanation": "Kenaikan = $20\\% \\times 10.000.000 = 0,2 \\times 10.000.000 = \\text{Rp}2.000.000,00$.\nTotal biaya = $10.000.000 + 2.000.000 = \\text{Rp}12.000.000,00$ (Opsi C).",
+      "source": "drive-ai",
+      "sourceFileId": "1324e55XXOYj7gM-jwI7TiCiQCQkOCkDy",
+      "sourcePairId": "15PdwZpcSlIxPnluYy6Ur-WfSqicrO2G7",
+      "sourceTitle": "[Soal-PU] Kompilasi 007",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_79eb3f8489",
+      "subtest": "PU",
+      "prompt": "Sebuah perusahaan logistik mencatat bahwa terjadi penyusutan berat paket sebesar 25% selama proses distribusi. Jika berat paket saat sampai tujuan adalah 150 kg, berapakah berat awal paket tersebut?",
+      "options": [
+        "180 kg",
+        "190 kg",
+        "200 kg",
+        "210 kg",
+        "220 kg"
+      ],
+      "answer": 2,
+      "explanation": "Penyusutan $25\\% \\implies$ sisa berat $= 100\\% - 25\\% = 75\\%$.\n$0,75 \\times \\text{berat awal} = 150$\n$\\text{Berat awal} = 150 / 0,75 = 200 \\text{ kg}$ (Opsi C).",
+      "source": "drive-ai",
+      "sourceFileId": "1324e55XXOYj7gM-jwI7TiCiQCQkOCkDy",
+      "sourcePairId": "15PdwZpcSlIxPnluYy6Ur-WfSqicrO2G7",
+      "sourceTitle": "[Soal-PU] Kompilasi 007",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_f0300c5e47",
+      "subtest": "PU",
+      "prompt": "Manakah nilai yang PALING MENDEKATI $1,65 - \\frac{5}{8}$ adalah ...",
+      "options": [
+        "1,01",
+        "1,03",
+        "1,05",
+        "1,08",
+        "1,10"
+      ],
+      "answer": 1,
+      "explanation": "$\\frac{5}{8} = 0,625$.\n$1,65 - 0,625 = 1,025$.\nNilai yang paling mendekati adalah $1,03$ (Opsi B).",
+      "source": "drive-ai",
+      "sourceFileId": "1324e55XXOYj7gM-jwI7TiCiQCQkOCkDy",
+      "sourcePairId": "15PdwZpcSlIxPnluYy6Ur-WfSqicrO2G7",
+      "sourceTitle": "[Soal-PU] Kompilasi 007",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_5b7707bb1f",
+      "subtest": "PU",
+      "prompt": "Manakah nilai yang PALING MENDEKATI $2 \\frac{1}{4} - 85\\%$ adalah ...",
+      "options": [
+        "1,35",
+        "1,40",
+        "1,45",
+        "1,50",
+        "1,55"
+      ],
+      "answer": 1,
+      "explanation": "$2 \\frac{1}{4} = 2,25$.\n$85\\% = 0,85$.\n$2,25 - 0,85 = 1,40$ (Opsi B).",
+      "source": "drive-ai",
+      "sourceFileId": "1324e55XXOYj7gM-jwI7TiCiQCQkOCkDy",
+      "sourcePairId": "15PdwZpcSlIxPnluYy6Ur-WfSqicrO2G7",
+      "sourceTitle": "[Soal-PU] Kompilasi 007",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_5b38960f09",
+      "subtest": "PU",
+      "prompt": "Manakah nilai yang PALING MENDEKATI $\\frac{45}{7} - 215\\%$ adalah ...",
+      "options": [
+        "4,12",
+        "4,16",
+        "4,19",
+        "4,22",
+        "4,28"
+      ],
+      "answer": 4,
+      "explanation": "$\\frac{45}{7} \\approx 6,428$.\n$215\\% = 2,15$.\n$6,428 - 2,15 = 4,278$, yang paling mendekati adalah $4,28$ (Opsi E).",
+      "source": "drive-ai",
+      "sourceFileId": "1324e55XXOYj7gM-jwI7TiCiQCQkOCkDy",
+      "sourcePairId": "15PdwZpcSlIxPnluYy6Ur-WfSqicrO2G7",
+      "sourceTitle": "[Soal-PU] Kompilasi 007",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_dc9b750f12",
+      "subtest": "PU",
+      "prompt": "Parfum berkualitas tinggi umumnya menggunakan konsentrat minyak esensial alami yang diekstraksi dari kelopak bunga, kayu-kayuan, atau rempah-rempah pilihan. Penggunaan bahan alami ini membuat aroma yang dihasilkan lebih kompleks dan memiliki ketahanan yang lebih lama saat berinteraksi dengan suhu tubuh manusia. Selain bahan baku, teknik pencampuran dengan alkohol murni dalam rasio yang tepat sangat menentukan tingkat penguapan aroma setelah disemprotkan ke kulit. Oleh karena itu, perbedaan harga yang signifikan antarproduk parfum sering kali mencerminkan kemurnian bahan dan kerumitan proses distilasi yang dilakukan.\n\nManakah pernyataan yang PASTI BENAR berdasarkan bacaan tersebut?",
+      "options": [
+        "Seluruh jenis bunga di dunia dapat digunakan sebagai bahan baku utama pembuatan konsentrat parfum.",
+        "Ketahanan aroma parfum pada kulit manusia dipengaruhi oleh penggunaan konsentrat minyak esensial alami.",
+        "Parfum yang harganya murah dipastikan tidak mengandung alkohol murni dalam komposisi bahannya.",
+        "Suhu tubuh manusia merupakan satu-satunya faktor yang menentukan kompleksitas aroma sebuah parfum.",
+        "Teknik distilasi adalah proses yang sangat mudah sehingga tidak memengaruhi harga jual parfum di pasaran."
+      ],
+      "answer": 1,
+      "explanation": "Bacaan menjelaskan bahwa penggunaan konsentrat minyak esensial alami membuat aroma lebih tahan lama saat berinteraksi dengan suhu tubuh. Jadi pernyataan yang pasti benar adalah bahwa ketahanan aroma parfum dipengaruhi oleh konsentrat minyak esensial alami (Opsi B).",
+      "source": "drive-ai",
+      "sourceFileId": "1vNPnrrPb0iOU5BJd6uLVcxYmdU1C9Ps8",
+      "sourcePairId": "1J_J4BR-vAwcewNZDczux_2ZdN7JYZ050",
+      "sourceTitle": "[Soal-PU] Kompilasi 008",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_6f863a11c3",
+      "subtest": "PU",
+      "prompt": "Penerapan standar kendali mutu (Quality Control) di pabrik otomotif bertujuan untuk memastikan setiap unit kendaraan memenuhi kriteria keamanan sebelum didistribusikan ke konsumen. Setiap komponen mesin harus melewati uji ketahanan ekstrem guna mendeteksi adanya cacat produksi yang dapat membahayakan keselamatan pengemudi. Jika ditemukan satu saja bagian yang tidak presisi, unit tersebut akan dikembalikan ke lini perakitan untuk diperbaiki atau dihancurkan sesuai protokol perusahaan. Dengan demikian, pengawasan yang ketat di setiap tahapan produksi menjadi kunci utama dalam membangun reputasi merek yang tepercaya.\n\nManakah pernyataan yang PASTI SALAH berdasarkan bacaan tersebut?",
+      "options": [
+        "Kriteria keamanan kendaraan merupakan fokus utama dari penerapan standar kendali mutu di pabrik.",
+        "Uji ketahanan ekstrem dilakukan pada komponen mesin untuk meminimalisir risiko bahaya bagi pengemudi.",
+        "Unit kendaraan yang memiliki komponen tidak presisi tetap diperbolehkan untuk langsung dijual ke konsumen.",
+        "Tahapan produksi di pabrik otomotif memerlukan pengawasan ketat demi menjaga kualitas merek.",
+        "Cacat produksi pada kendaraan dapat dideteksi melalui serangkaian pengujian komponen mesin secara mendalam."
+      ],
+      "answer": 2,
+      "explanation": "Teks menyatakan bahwa jika ditemukan bagian yang tidak presisi, unit akan diperbaiki atau dihancurkan. Oleh karena itu, pernyataan bahwa unit kendaraan dengan komponen tidak presisi tetap diperbolehkan untuk langsung dijual ke konsumen adalah bertentangan dan pasti salah (Opsi C).",
+      "source": "drive-ai",
+      "sourceFileId": "1vNPnrrPb0iOU5BJd6uLVcxYmdU1C9Ps8",
+      "sourcePairId": "1J_J4BR-vAwcewNZDczux_2ZdN7JYZ050",
+      "sourceTitle": "[Soal-PU] Kompilasi 008",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_d1c6d16227",
+      "subtest": "PU",
+      "prompt": "Lingkungan sekolah yang mendukung budaya diskusi aktif terbukti mampu meningkatkan kemampuan berpikir kritis siswa dalam memecahkan masalah yang kompleks. Melalui interaksi dua arah antara guru dan siswa, pemahaman terhadap materi pelajaran menjadi lebih mendalam karena adanya pertukaran sudut pandang yang beragam. Fasilitas perpustakaan yang lengkap juga berperan sebagai pendukung utama bagi siswa dalam mencari referensi tambahan guna memperkuat argumen mereka saat berdiskusi. Oleh sebab itu, sekolah yang memprioritaskan dialog terbuka biasanya menghasilkan lulusan dengan keterampilan komunikasi interpersonal yang unggul.\n\nManakah pernyataan yang PASTI BENAR berdasarkan bacaan tersebut?",
+      "options": [
+        "Berpikir kritis adalah satu-satunya kemampuan yang dibutuhkan siswa untuk lulus dari sekolah dengan nilai terbaik.",
+        "Kemampuan berpikir kritis siswa dalam memecahkan masalah berkaitan dengan keberadaan budaya diskusi aktif.",
+        "Siswa yang sering berkunjung ke perpustakaan dipastikan akan menjadi pemenang dalam setiap perlombaan debat.",
+        "Guru adalah pihak yang paling banyak berbicara dalam interaksi dua arah di sekolah yang mendukung budaya diskusi.",
+        "Keterampilan komunikasi interpersonal siswa hanya dapat dibentuk melalui penggunaan fasilitas perpustakaan."
+      ],
+      "answer": 1,
+      "explanation": "Teks menyatakan bahwa lingkungan sekolah yang mendukung budaya diskusi aktif terbukti mampu meningkatkan kemampuan berpikir kritis siswa. Maka pernyataan yang pasti benar adalah kemampuan berpikir kritis berkaitan dengan budaya diskusi aktif (Opsi B).",
+      "source": "drive-ai",
+      "sourceFileId": "1vNPnrrPb0iOU5BJd6uLVcxYmdU1C9Ps8",
+      "sourcePairId": "1J_J4BR-vAwcewNZDczux_2ZdN7JYZ050",
+      "sourceTitle": "[Soal-PU] Kompilasi 008",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_a737645185",
+      "subtest": "PU",
+      "prompt": "Pengembangan modul pembelajaran digital di perusahaan EdTech memerlukan kolaborasi antara ahli materi, desainer instruksional, dan pengembang perangkat lunak. Konten yang disajikan harus dikemas dalam bentuk visual yang menarik agar pengguna tidak merasa jenuh saat mempelajari materi yang bersifat teoritis. Kecepatan akses server juga menjadi faktor krusial karena keterlambatan pemuatan video dapat menurunkan minat belajar pengguna secara signifikan. Meskipun berbasis teknologi, kualitas pedagogi tetap menjadi fondasi utama agar tujuan pembelajaran dapat tercapai dengan efektif bagi semua jenjang usia.\n\nManakah pernyataan yang PASTI SALAH berdasarkan bacaan tersebut?",
+      "options": [
+        "Kolaborasi antar-divisi diperlukan dalam proses pembuatan modul pembelajaran digital di perusahaan EdTech.",
+        "Aspek visual dalam modul digital bertujuan untuk menjaga kenyamanan pengguna dalam mempelajari teori.",
+        "Kualitas pedagogi merupakan hal yang tidak penting untuk diperhatikan dalam pengembangan modul teknologi.",
+        "Kecepatan server memiliki pengaruh terhadap pengalaman belajar pengguna saat mengakses konten video.",
+        "Modul pembelajaran digital dapat dirancang untuk memenuhi kebutuhan edukasi di berbagai jenjang usia."
+      ],
+      "answer": 2,
+      "explanation": "Teks menegaskan bahwa kualitas pedagogi tetap menjadi fondasi utama agar tujuan pembelajaran tercapai. Oleh karena itu, pernyataan bahwa kualitas pedagogi merupakan hal yang tidak penting bertentangan langsung dengan teks dan pasti salah (Opsi C).",
+      "source": "drive-ai",
+      "sourceFileId": "1vNPnrrPb0iOU5BJd6uLVcxYmdU1C9Ps8",
+      "sourcePairId": "1J_J4BR-vAwcewNZDczux_2ZdN7JYZ050",
+      "sourceTitle": "[Soal-PU] Kompilasi 008",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_e5871f2ae5",
+      "subtest": "PU",
+      "prompt": "Biskuit yang mengandung pemanis buatan dalam kadar tinggi dapat memicu lonjakan insulin yang menyebabkan seseorang merasa cepat lapar kembali setelah makan. Rasa cepat lapar yang tidak terkendali ini akan mengakibatkan seseorang mengonsumsi kalori secara berlebihan sehingga terjadi kenaikan berat badan yang tidak sehat. Manakah simpulan yang tepat jika seseorang tidak mengalami kenaikan berat badan yang tidak sehat?",
+      "options": [
+        "Orang tersebut mengonsumsi biskuit dengan kadar pemanis buatan yang tinggi.",
+        "Terjadi lonjakan insulin yang sangat besar di dalam tubuh orang tersebut.",
+        "Orang tersebut tidak mengonsumsi kalori secara berlebihan.",
+        "Biskuit yang dikonsumsi mengandung banyak serat gandum.",
+        "Tidak dapat disimpulkan mengenai pola makan orang tersebut."
+      ],
+      "answer": 2,
+      "explanation": "Misalkan P = mengonsumsi kalori berlebihan, Q = kenaikan berat badan tidak sehat. Diketahui $P \\rightarrow Q$. Jika tidak terjadi kenaikan berat badan ($\\sim Q$), maka dengan modus tollens diperoleh $\\sim P$ (orang tersebut tidak mengonsumsi kalori secara berlebihan). Jawabannya adalah opsi C.",
+      "source": "drive-ai",
+      "sourceFileId": "1vNPnrrPb0iOU5BJd6uLVcxYmdU1C9Ps8",
+      "sourcePairId": "1J_J4BR-vAwcewNZDczux_2ZdN7JYZ050",
+      "sourceTitle": "[Soal-PU] Kompilasi 008",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_fc4a019c1c",
+      "subtest": "PU",
+      "prompt": "Audit internal yang dilakukan secara ketat oleh divisi keuangan akan meminimalisir risiko terjadinya fraud (kecurangan) dalam laporan anggaran perusahaan. Jika risiko fraud dalam laporan anggaran berhasil diminimalisir, maka kepercayaan jajaran direksi terhadap kinerja staf keuangan akan meningkat secara signifikan. Manakah simpulan yang tepat jika kepercayaan jajaran direksi terhadap kinerja staf keuangan tidak meningkat secara signifikan?",
+      "options": [
+        "Audit internal dilakukan dengan sangat ketat.",
+        "Risiko fraud dalam laporan anggaran tidak berhasil diminimalisir.",
+        "Divisi keuangan telah bekerja dengan sangat maksimal.",
+        "Terjadi peningkatan efisiensi penggunaan anggaran perusahaan.",
+        "Tidak dapat disimpulkan tentang kondisi audit internal."
+      ],
+      "answer": 1,
+      "explanation": "Premis berupa implikasi berantai atau sebab-akibat. Jika akibat (kepercayaan direksi meningkat) tidak terjadi ($\\sim Q$), maka penyebab sebelumnya (risiko fraud berhasil diminimalisir) juga tidak terjadi ($\\sim P$), menggunakan aturan modus tollens. Jadi jawabannya adalah opsi B.",
+      "source": "drive-ai",
+      "sourceFileId": "1vNPnrrPb0iOU5BJd6uLVcxYmdU1C9Ps8",
+      "sourcePairId": "1J_J4BR-vAwcewNZDczux_2ZdN7JYZ050",
+      "sourceTitle": "[Soal-PU] Kompilasi 008",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_3050be633d",
+      "subtest": "PU",
+      "prompt": "Seseorang yang rajin berolahraga pingpong akan memiliki koordinasi mata dan tangan yang sangat stabil. Seseorang yang memiliki koordinasi mata dan tangan yang stabil akan memiliki tingkat konsentrasi yang tinggi saat bekerja. Saat ini, Dika tidak memiliki tingkat konsentrasi yang tinggi saat bekerja. Manakah kesimpulan yang BENAR?",
+      "options": [
+        "Dika rajin berolahraga pingpong setiap akhir pekan.",
+        "Dika tidak rajin berolahraga pingpong.",
+        "Dika sedang mengalami gangguan kesehatan mental.",
+        "Olahraga pingpong adalah olahraga yang sangat sulit bagi Dika.",
+        "Tidak dapat disimpulkan tentang rutinitas olahraga Dika."
+      ],
+      "answer": 1,
+      "explanation": "Premis: Rajin pingpong $\\rightarrow$ koordinasi stabil $\\rightarrow$ konsentrasi tinggi. Diketahui konsentrasi tinggi tidak ada (negasi dari akibat akhir). Berdasarkan modus tollens, penyebab paling awal juga tidak terjadi, yaitu Dika tidak rajin berolahraga pingpong (Opsi B).",
+      "source": "drive-ai",
+      "sourceFileId": "1vNPnrrPb0iOU5BJd6uLVcxYmdU1C9Ps8",
+      "sourcePairId": "1J_J4BR-vAwcewNZDczux_2ZdN7JYZ050",
+      "sourceTitle": "[Soal-PU] Kompilasi 008",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_8d20926fe1",
+      "subtest": "PU",
+      "prompt": "Kendaraan yang menggunakan mesin listrik akan menghasilkan emisi gas buang karbon yang sangat minim. Kendaraan yang menghasilkan emisi gas buang karbon sangat minim akan mendukung program udara bersih di wilayah perkotaan. Saat ini, Bus Trans-Kota belum menggunakan mesin listrik. Manakah kesimpulan yang BENAR?",
+      "options": [
+        "Bus Trans-Kota mendukung program udara bersih di wilayah perkotaan.",
+        "Bus Trans-Kota menghasilkan polusi udara yang sangat tebal.",
+        "Harga tiket Bus Trans-Kota menjadi lebih mahal karena mesin listrik.",
+        "Semua kendaraan di wilayah perkotaan sudah menggunakan mesin listrik.",
+        "Tidak dapat disimpulkan tentang kontribusi Bus Trans-Kota terhadap udara."
+      ],
+      "answer": 4,
+      "explanation": "Premis menyatakan: Mesin listrik $\\rightarrow$ emisi minim $\\rightarrow$ dukung udara bersih. Diketahui Bus Trans-Kota belum menggunakan mesin listrik (negasi anteseden). Dalam logika formal, negasi anteseden tidak dapat menyimpulkan akibatnya (fallacy of denying the antecedent). Oleh karena itu, tidak dapat disimpulkan tentang kontribusi Bus Trans-Kota terhadap udara (Opsi E).",
+      "source": "drive-ai",
+      "sourceFileId": "1vNPnrrPb0iOU5BJd6uLVcxYmdU1C9Ps8",
+      "sourcePairId": "1J_J4BR-vAwcewNZDczux_2ZdN7JYZ050",
+      "sourceTitle": "[Soal-PU] Kompilasi 008",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_e5613b176d",
+      "subtest": "PU",
+      "prompt": "Seseorang yang rutin melakukan latihan beban akan memiliki kepadatan massa tulang yang tinggi. Seseorang yang memiliki kepadatan massa tulang yang tinggi akan memiliki risiko yang rendah terhadap pengeroposan tulang di usia tua. Saat ini, Hendra rutin melakukan latihan beban. Manakah kesimpulan yang BENAR?",
+      "options": [
+        "Hendra tidak memiliki kepadatan massa tulang yang tinggi.",
+        "Hendra adalah seorang atlet profesional di bidang angkat besi.",
+        "Hendra akan terhindar dari segala jenis penyakit tulang selamanya.",
+        "Hendra memiliki risiko yang rendah terhadap pengeroposan tulang di usia tua.",
+        "Tidak dapat disimpulkan tentang risiko pengeroposan tulang Hendra."
+      ],
+      "answer": 3,
+      "explanation": "Premis: Rutin latihan beban $\\rightarrow$ kepadatan tulang tinggi $\\rightarrow$ risiko pengeroposan rendah di usia tua. Diketahui Hendra rutin latihan beban (terjadi anteseden). Dengan modus ponens, akibat akhir pasti terjadi, yaitu Hendra memiliki risiko yang rendah terhadap pengeroposan tulang di usia tua (Opsi D).",
+      "source": "drive-ai",
+      "sourceFileId": "1vNPnrrPb0iOU5BJd6uLVcxYmdU1C9Ps8",
+      "sourcePairId": "1J_J4BR-vAwcewNZDczux_2ZdN7JYZ050",
+      "sourceTitle": "[Soal-PU] Kompilasi 008",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_2acd47cb74",
+      "subtest": "PU",
+      "prompt": "Parfum yang menggunakan bahan dasar essential oil murni akan memiliki ketahanan aroma hingga 12 jam. Aroma parfum yang bertahan hingga 12 jam akan meningkatkan kepercayaan diri pengguna dalam berinteraksi sosial. Saat ini, parfum merek \"Z\" mampu mempertahankan aromanya hingga 12 jam. Manakah kesimpulan yang BENAR?",
+      "options": [
+        "Parfum merek \"Z\" meningkatkan kepercayaan diri pengguna dalam berinteraksi sosial.",
+        "Parfum merek \"Z\" memiliki harga yang sangat tinggi di pasaran.",
+        "Pengguna parfum merek \"Z\" dipastikan menjadi orang yang sangat populer.",
+        "Aroma parfum merek \"Z\" akan hilang setelah digunakan selama satu jam.",
+        "Tidak dapat disimpulkan tentang efek parfum merek \"Z\" terhadap pengguna."
+      ],
+      "answer": 0,
+      "explanation": "Premis: Essential oil murni $\\rightarrow$ tahan 12 jam $\\rightarrow$ meningkatkan kepercayaan diri. Diketahui parfum merek \"Z\" bertahan hingga 12 jam (Q terjadi). Menggunakan modus ponens, akibat berikutnya pasti terjadi, yaitu parfum merek \"Z\" meningkatkan kepercayaan diri pengguna dalam berinteraksi sosial (Opsi A).",
+      "source": "drive-ai",
+      "sourceFileId": "1vNPnrrPb0iOU5BJd6uLVcxYmdU1C9Ps8",
+      "sourcePairId": "1J_J4BR-vAwcewNZDczux_2ZdN7JYZ050",
+      "sourceTitle": "[Soal-PU] Kompilasi 008",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_15551cb0de",
+      "subtest": "PU",
+      "prompt": "Seorang siswa diizinkan untuk mendaftar beasiswa internasional apabila memiliki sertifikat bahasa Inggris dengan skor minimal 550, memiliki indeks prestasi di atas 3.50, dan aktif dalam kegiatan organisasi. Doni saat ini memiliki skor sertifikat bahasa Inggris sebesar 580, indeks prestasi kumulatif 3.85, dan menjabat sebagai ketua himpunan mahasiswa. Simpulan: Doni diizinkan untuk mendaftar beasiswa internasional. Manakah pernyataan berikut yang menggambarkan kualitas simpulan tersebut?",
+      "options": [
+        "Simpulan tersebut pasti benar.",
+        "Simpulan tersebut mungkin benar.",
+        "Simpulan tersebut pasti salah.",
+        "Simpulan tidak relevan dengan informasi yang diberikan.",
+        "Simpulan tidak dapat dinilai karena informasi tidak cukup."
+      ],
+      "answer": 0,
+      "explanation": "Syarat mendaftar beasiswa adalah skor bahasa Inggris $\\ge 550$ (Doni 580), IPK $> 3.50$ (Doni 3.85), dan aktif organisasi (ketua himpunan). Karena seluruh syarat terpenuhi secara mutlak, maka simpulan bahwa Doni diizinkan mendaftar adalah pasti benar (Opsi A).",
+      "source": "drive-ai",
+      "sourceFileId": "1vNPnrrPb0iOU5BJd6uLVcxYmdU1C9Ps8",
+      "sourcePairId": "1J_J4BR-vAwcewNZDczux_2ZdN7JYZ050",
+      "sourceTitle": "[Soal-PU] Kompilasi 008",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_996bb8b726",
+      "subtest": "PU",
+      "prompt": "Sayuran bayam akan memiliki kualitas ekspor yang tinggi apabila ditanam di tanah yang kaya unsur hara, disiram dua kali sehari, dan bebas dari hama ulat. Saat ini, seluruh tanaman bayam di kebun Pak Jaka telah ditanam di tanah yang sangat subur dan bebas dari hama ulat, namun Pak Jaka hanya sempat menyiramnya satu kali dalam sehari karena kendala cuaca. Simpulan: Seluruh sayuran bayam di kebun Pak Jaka pasti memiliki kualitas ekspor yang tinggi. Manakah pernyataan berikut yang menggambarkan kualitas simpulan tersebut?",
+      "options": [
+        "Simpulan tersebut pasti benar.",
+        "Simpulan tersebut mungkin benar.",
+        "Simpulan tersebut pasti salah.",
+        "Simpulan tidak relevan dengan informasi yang diberikan.",
+        "Simpulan tidak dapat dinilai karena informasi tidak cukup."
+      ],
+      "answer": 2,
+      "explanation": "Syarat kualitas ekspor tinggi mencakup tiga hal sekaligus: tanah kaya unsur hara, disiram dua kali sehari, dan bebas hama ulat. Pak Jaka hanya menyiram satu kali sehari sehingga salah satu syarat mutlak tidak terpenuhi. Oleh karena itu, simpulan bahwa bayam pasti berkualitas ekspor tinggi adalah pasti salah (Opsi C).",
+      "source": "drive-ai",
+      "sourceFileId": "1vNPnrrPb0iOU5BJd6uLVcxYmdU1C9Ps8",
+      "sourcePairId": "1J_J4BR-vAwcewNZDczux_2ZdN7JYZ050",
+      "sourceTitle": "[Soal-PU] Kompilasi 008",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_71587cac63",
+      "subtest": "PU",
+      "prompt": "Seseorang akan memiliki detak jantung istirahat yang sangat sehat jika ia rutin melakukan olahraga kardio minimal 150 menit per minggu, tidak merokok, dan mengonsumsi makanan rendah lemak jenuh. Saat ini, Budi sudah melakukan lari pagi selama 180 menit setiap minggunya dan ia sangat menjauhi kebiasaan merokok. Simpulan: Budi memiliki detak jantung istirahat yang sangat sehat. Manakah pernyataan berikut yang menggambarkan kualitas simpulan tersebut?",
+      "options": [
+        "Simpulan tersebut pasti benar.",
+        "Simpulan tersebut mungkin benar.",
+        "Simpulan tersebut pasti salah.",
+        "Simpulan tidak relevan dengan informasi yang diberikan.",
+        "Simpulan tidak dapat dinilai karena informasi tidak cukup."
+      ],
+      "answer": 1,
+      "explanation": "Budi telah memenuhi syarat olahraga kardio dan tidak merokok, tetapi tidak ada informasi mengenai syarat konsumsi makanan rendah lemak jenuh. Karena syarat belum lengkap sepenuhnya, simpulan tersebut belum pasti benar namun mungkin benar (Opsi B).",
+      "source": "drive-ai",
+      "sourceFileId": "1vNPnrrPb0iOU5BJd6uLVcxYmdU1C9Ps8",
+      "sourcePairId": "1J_J4BR-vAwcewNZDczux_2ZdN7JYZ050",
+      "sourceTitle": "[Soal-PU] Kompilasi 008",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_5f1725a837",
+      "subtest": "PU",
+      "prompt": "A menyatakan: \"Pemberian pupuk organik pada tanaman sayur sawi dapat memperbaiki struktur tanah dan meningkatkan populasi mikroba baik dalam jangka panjang.\" B menyatakan: \"Sayur sawi yang ditanam dengan pupuk organik memiliki ukuran daun yang lebih lebar dan warna hijau yang lebih pekat dibandingkan sawi biasa.\" Data menunjukkan bahwa permintaan pasar terhadap sayur sawi organik di tingkat pedagang eceran mengalami lonjakan yang sangat pesat dalam tiga bulan terakhir. Manakah pernyataan berikut yang paling tepat mengenai data tersebut?",
+      "options": [
+        "Memperkuat pernyataan A.",
+        "Memperlemah pernyataan A.",
+        "Memperkuat pernyataan B.",
+        "Memperlemah pernyataan B.",
+        "Tidak relevan dengan pernyataan A dan B."
+      ],
+      "answer": 4,
+      "explanation": "Data kenaikan permintaan pasar tidak berkaitan secara langsung dengan struktur tanah (A) maupun ukuran fisik daun sawi (B). Kenaikan permintaan bisa dipicu oleh tren kesehatan atau harga. Oleh karena itu, data tersebut tidak relevan dengan pernyataan A maupun B (Opsi E).",
+      "source": "drive-ai",
+      "sourceFileId": "1vNPnrrPb0iOU5BJd6uLVcxYmdU1C9Ps8",
+      "sourcePairId": "1J_J4BR-vAwcewNZDczux_2ZdN7JYZ050",
+      "sourceTitle": "[Soal-PU] Kompilasi 008",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_a234debc5d",
+      "subtest": "PU",
+      "prompt": "A menyatakan: \"Menambahkan potongan buah naga ke dalam biskuit gandum dapat meningkatkan kandungan antioksidan dan serat dalam camilan tersebut.\" B menyatakan: \"Konsumen lebih menyukai biskuit yang ditambahkan potongan buah asli karena memberikan tekstur yang lebih lembut dan rasa yang lebih manis.\" Data menunjukkan bahwa hasil uji pasar mengungkapkan bahwa sebagian besar konsumen mengeluhkan tekstur biskuit buah yang menjadi sangat keras dan rasa yang cenderung hambar setelah melalui proses pemanggangan. Manakah pernyataan berikut yang paling tepat mengenai data tersebut?",
+      "options": [
+        "Memperkuat pernyataan A.",
+        "Memperlemah pernyataan A.",
+        "Memperkuat pernyataan B.",
+        "Memperlemah pernyataan B.",
+        "Tidak relevan dengan pernyataan A dan B."
+      ],
+      "answer": 3,
+      "explanation": "Pernyataan B menyatakan biskuit buah disukai karena teksturnya lembut dan rasanya manis. Namun data hasil uji pasar menunjukkan biskuit justru keras dan hambar. Hal ini berlawanan dengan klaim B, sehingga data tersebut memperlemah pernyataan B (Opsi D).",
+      "source": "drive-ai",
+      "sourceFileId": "1vNPnrrPb0iOU5BJd6uLVcxYmdU1C9Ps8",
+      "sourcePairId": "1J_J4BR-vAwcewNZDczux_2ZdN7JYZ050",
+      "sourceTitle": "[Soal-PU] Kompilasi 008",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_5b59b52d7d",
+      "subtest": "PU",
+      "prompt": "Seorang guru di sebuah sekolah internasional telah menyiapkan materi presentasi interaktif menggunakan proyektor untuk menjelaskan materi tata surya kepada siswanya. Namun, saat kelas baru dimulai, koneksi internet di seluruh sekolah terputus total sehingga proyektor dan aplikasi pembelajaran tidak dapat digunakan. Padahal, guru tersebut harus menyelesaikan materi hari itu karena esok akan diadakan kuis. Apa yang PALING MUNGKIN dilakukan oleh guru tersebut agar pembelajaran tetap efektif?",
+      "options": [
+        "Memulangkan seluruh siswa lebih awal dan membatalkan kuis keesokan harinya.",
+        "Menunggu di dalam kelas tanpa melakukan apa pun sampai internet kembali menyala.",
+        "Menggunakan papan tulis manual untuk menggambar diagram tata surya dan menjelaskan materi secara lisan.",
+        "Memarahi petugas administrasi sekolah karena tidak menyediakan cadangan internet.",
+        "Menyuruh siswa bermain di lapangan sekolah agar mereka tidak merasa bosan."
+      ],
+      "answer": 2,
+      "explanation": "Karena koneksi internet terputus dan guru harus menyampaikan materi untuk persiapan kuis keesokan harinya, tindakan paling logis dan solutif adalah menggunakan media alternatif berupa papan tulis manual untuk menjelaskan materi (Opsi C).",
+      "source": "drive-ai",
+      "sourceFileId": "1vNPnrrPb0iOU5BJd6uLVcxYmdU1C9Ps8",
+      "sourcePairId": "1J_J4BR-vAwcewNZDczux_2ZdN7JYZ050",
+      "sourceTitle": "[Soal-PU] Kompilasi 008",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_f7f1ff5d56",
+      "subtest": "PU",
+      "prompt": "Seorang ahli gizi dijadwalkan memberikan penyuluhan tentang manfaat biskuit gandum bagi kesehatan jantung di aula desa pada sore hari. Namun, karena hujan badai yang sangat deras, aula tersebut mengalami kebocoran atap yang parah tepat di atas tempat duduk peserta, sehingga ruangan menjadi basah dan licin. Apa yang PALING MUNGKIN dilakukan oleh ahli gizi tersebut agar penyuluhan tetap berjalan?",
+      "options": [
+        "Tetap menyuruh warga duduk di area yang basah meskipun berisiko terpeleset.",
+        "Memindahkan posisi tempat duduk ke area aula yang tidak bocor atau teras gedung yang lebih aman.",
+        "Membatalkan acara dan membuang seluruh sampel biskuit gandum ke tempat sampah.",
+        "Berteriak di tengah hujan agar suaranya terdengar oleh warga yang sedang berteduh di rumah masing-masing.",
+        "Menunda penyuluhan hingga tahun depan saat musim kemarau tiba."
+      ],
+      "answer": 1,
+      "explanation": "Untuk menjaga keselamatan dan memastikan penyuluhan tetap berlangsung di tengah kondisi aula yang bocor, langkah paling tepat adalah memindahkan posisi tempat duduk ke area yang tidak bocor atau ke teras yang aman (Opsi B).",
+      "source": "drive-ai",
+      "sourceFileId": "1vNPnrrPb0iOU5BJd6uLVcxYmdU1C9Ps8",
+      "sourcePairId": "1J_J4BR-vAwcewNZDczux_2ZdN7JYZ050",
+      "sourceTitle": "[Soal-PU] Kompilasi 008",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_75339fb229",
+      "subtest": "PU",
+      "prompt": "Klub bulutangkis lokal telah menyewa lapangan indoor untuk mengadakan turnamen persahabatan antaranggota. Namun, saat peserta sudah berkumpul, terjadi kebocoran pada pipa air di atap yang menyebabkan salah satu bidang lapangan tergenang air dan sangat licin untuk digunakan bertanding. Apa yang PALING MUNGKIN dilakukan oleh panitia turnamen agar kegiatan tetap berlangsung?",
+      "options": [
+        "Memaksa pemain bertanding di atas genangan air untuk menguji ketangkasan mereka.",
+        "Menggunakan bidang lapangan lain yang masih kering secara bergantian dengan mengatur ulang jadwal pertandingan.",
+        "Menutup klub bulutangkis tersebut selamanya karena merasa fasilitasnya tidak layak.",
+        "Menyuruh para pemain untuk mengeringkan air menggunakan baju olahraga mereka masing-masing.",
+        "Memutuskan pemenang turnamen melalui undian koin tanpa melakukan pertandingan sama sekali."
+      ],
+      "answer": 1,
+      "explanation": "Karena hanya satu bidang lapangan yang tergenang air, solusi paling rasional agar turnamen tetap berjalan adalah menggunakan lapangan lain yang masih kering dan mengatur ulang jadwal pertandingan (Opsi B).",
+      "source": "drive-ai",
+      "sourceFileId": "1vNPnrrPb0iOU5BJd6uLVcxYmdU1C9Ps8",
+      "sourcePairId": "1J_J4BR-vAwcewNZDczux_2ZdN7JYZ050",
+      "sourceTitle": "[Soal-PU] Kompilasi 008",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_e908f6ad64",
+      "subtest": "PU",
+      "prompt": "Memori penyimpanan (cloud storage) pada perangkat ponsel pintar sering diibaratkan sebagai sebuah \"tas\" cadangan yang digunakan untuk menampung barang-barang berharga agar tidak membebani saku pakaian. Tas ini memungkinkan pengguna untuk memindahkan foto, dokumen, dan aplikasi besar dari memori internal ponsel ke ruang penyimpanan digital yang lebih luas. Jika \"tas\" ini sudah penuh atau tidak digunakan, ponsel akan mengalami perlambatan kinerja karena memori internal terbebani oleh kapasitas yang berlebih. Oleh karena itu, pengelolaan ruang di dalam \"tas\" digital sangat penting untuk menjaga kelancaran operasional perangkat. Jika memori penyimpanan disamakan dengan tas, manakah simpulan yang PALING MUNGKIN BENAR?",
+      "options": [
+        "Ponsel pintar harus dibungkus dengan tas kain agar sinyal internet dapat terserap lebih kuat.",
+        "Memori penyimpanan berfungsi sebagai wadah penampung data agar beban kerja sistem utama perangkat tidak berlebihan.",
+        "Seseorang yang memiliki banyak koleksi tas di rumahnya dipastikan memiliki ponsel dengan performa tercepat.",
+        "Foto dan dokumen akan otomatis berubah menjadi barang fisik jika dipindahkan ke dalam memori penyimpanan.",
+        "Semua jenis tas ransel dapat digunakan untuk menambah kapasitas baterai ponsel secara otomatis."
+      ],
+      "answer": 1,
+      "explanation": "Berdasarkan analogi teks, tas cadangan berfungsi menampung barang agar saku tidak terbebani. Padanan fungsinya pada memori penyimpanan adalah menampung data agar sistem utama ponsel tidak kelebihan beban (Opsi B).",
+      "source": "drive-ai",
+      "sourceFileId": "1vNPnrrPb0iOU5BJd6uLVcxYmdU1C9Ps8",
+      "sourcePairId": "1J_J4BR-vAwcewNZDczux_2ZdN7JYZ050",
+      "sourceTitle": "[Soal-PU] Kompilasi 008",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_c2c835ca4e",
+      "subtest": "PU",
+      "prompt": "Hormon insulin di dalam tubuh manusia sering diibaratkan sebagai \"kendaraan\" pengangkut yang bertugas menjemput gula (glukosa) dari aliran darah untuk diantarkan masuk ke dalam sel-sel tubuh. Tanpa adanya \"kendaraan\" ini, gula akan terus menumpuk di jalan raya aliran darah dan tidak bisa diolah menjadi energi oleh sel yang membutuhkannya. Jika jumlah \"kendaraan\" ini terlalu sedikit atau mogok (resistensi insulin), maka kadar gula darah akan melonjak tinggi dan membahayakan kesehatan organ tubuh lainnya. Dengan demikian, ketersediaan dan kesehatan \"kendaraan\" pengangkut ini sangat menentukan keseimbangan energi dalam tubuh. Jika hormon insulin disamakan dengan kendaraan, manakah simpulan yang PALING MUNGKIN BENAR?",
+      "options": [
+        "Tubuh manusia memerlukan mesin bermotor di dalam pembuluh darah agar glukosa dapat mengalir dengan cepat.",
+        "Insulin berfungsi sebagai media transportasi yang memindahkan glukosa dari darah ke dalam sel untuk diproses lebih lanjut.",
+        "Seseorang yang hobi membeli kendaraan mewah dipastikan terhindar dari risiko penyakit gula atau diabetes.",
+        "Glukosa akan berubah menjadi ban karet jika tidak segera dijemput oleh hormon insulin di dalam darah.",
+        "Pasien medis hanya dapat disembuhkan jika mereka meminum bahan bakar minyak yang digunakan oleh kendaraan umum."
+      ],
+      "answer": 1,
+      "explanation": "Berdasarkan teks analogi, insulin bertugas menjemput glukosa dari darah untuk masuk ke sel. Dalam konteks kendaraan, insulin bertindak sebagai media transportasi pemindah glukosa (Opsi B).",
+      "source": "drive-ai",
+      "sourceFileId": "1vNPnrrPb0iOU5BJd6uLVcxYmdU1C9Ps8",
+      "sourcePairId": "1J_J4BR-vAwcewNZDczux_2ZdN7JYZ050",
+      "sourceTitle": "[Soal-PU] Kompilasi 008",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_60713b07b2",
+      "subtest": "PU",
+      "prompt": "Jumlah pengunjung sebuah pameran seni selama tujuh hari berturut-turut dicatat. Data dari hari pertama sampai hari kelima adalah 42, 38, 46, 42, dan 50 orang. Jika pola jumlah pengunjung bersifat konstan, maka jumlah pengunjung pada hari ketujuh adalah ....",
+      "options": [
+        "46",
+        "50",
+        "54",
+        "58",
+        "62"
+      ],
+      "answer": 2,
+      "explanation": "Pola selisih antarhari: $38 - 42 = -4$, $46 - 38 = +8$, $42 - 46 = -4$, $50 - 42 = +8$. Polanya berulang $-4, +8, -4, +8$. Maka hari ke-6 adalah $50 - 4 = 46$, dan hari ke-7 adalah $46 + 8 = 54$ (Opsi C).",
+      "source": "drive-ai",
+      "sourceFileId": "1vNPnrrPb0iOU5BJd6uLVcxYmdU1C9Ps8",
+      "sourcePairId": "1J_J4BR-vAwcewNZDczux_2ZdN7JYZ050",
+      "sourceTitle": "[Soal-PU] Kompilasi 008",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_5fec3845eb",
+      "subtest": "PU",
+      "prompt": "Seorang pengrajin sepatu mencatat jumlah produk yang dihasilkan. Data pada hari kedua hingga keenam adalah 10, 16, 23, 31, dan 40 pasang. Jika pola perubahan tersebut tetap, berapakah jumlah sepatu pada hari pertama?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "answer": 1,
+      "explanation": "Pola selisih hari ke-2 ke hari-6: $16-10 = +6$, $23-16 = +7$, $31-23 = +8$, $40-31 = +9$. Kenaikan bertahap $+6, +7, +8, +9$. Maka untuk mendapatkan hari ke-2 dari hari ke-1 penambahannya adalah $+5$. Jadi, $\\text{Hari ke-1} = 10 - 5 = 5$ (Opsi B).",
+      "source": "drive-ai",
+      "sourceFileId": "1vNPnrrPb0iOU5BJd6uLVcxYmdU1C9Ps8",
+      "sourcePairId": "1J_J4BR-vAwcewNZDczux_2ZdN7JYZ050",
+      "sourceTitle": "[Soal-PU] Kompilasi 008",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_795cb62a14",
+      "subtest": "PU",
+      "prompt": "Jumlah pelanggan di sebuah kedai teh selama sepuluh hari berturut-turut dicatat. Data dari hari pertama sampai hari kelima adalah 120, 122, 125, 130, dan 137 orang. Jika pola kunjungan tersebut konsisten, maka jumlah pelanggan pada hari keenam adalah ....",
+      "options": [
+        "140",
+        "144",
+        "146",
+        "148",
+        "150"
+      ],
+      "answer": 3,
+      "explanation": "Selisih antarhari: $122-120 = +2$, $125-122 = +3$, $130-125 = +5$, $137-130 = +7$. Pola penambahannya adalah bilangan prima berurutan ($+2, +3, +5, +7$). Penambahan berikutnya adalah $+11$. Maka hari ke-6 adalah $137 + 11 = 148$ (Opsi D).",
+      "source": "drive-ai",
+      "sourceFileId": "1vNPnrrPb0iOU5BJd6uLVcxYmdU1C9Ps8",
+      "sourcePairId": "1J_J4BR-vAwcewNZDczux_2ZdN7JYZ050",
+      "sourceTitle": "[Soal-PU] Kompilasi 008",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_959a61080c",
+      "subtest": "PU",
+      "prompt": "Perbandingan jumlah karyawan divisi pemasaran, keuangan, dan operasional di sebuah perusahaan EdTech adalah 5 : 3 : 4. Jika jumlah karyawan pemasaran dan keuangan adalah 32 orang, maka jumlah karyawan divisi operasional adalah ....",
+      "options": [
+        "12 orang",
+        "16 orang",
+        "20 orang",
+        "24 orang",
+        "28 orang"
+      ],
+      "answer": 1,
+      "explanation": "Perbandingan: $\\text{Pemasaran} : \\text{Keuangan} : \\text{Operasional} = 5 : 3 : 4$. Jumlah bagian pemasaran dan keuangan = $5 + 3 = 8$ bagian = 32 orang. Nilai 1 bagian = $32 / 8 = 4$ orang. Jumlah karyawan operasional = $4 \\times 4 = 16$ orang (Opsi B).",
+      "source": "drive-ai",
+      "sourceFileId": "1vNPnrrPb0iOU5BJd6uLVcxYmdU1C9Ps8",
+      "sourcePairId": "1J_J4BR-vAwcewNZDczux_2ZdN7JYZ050",
+      "sourceTitle": "[Soal-PU] Kompilasi 008",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_8a1d421f1f",
+      "subtest": "PU",
+      "prompt": "Perbandingan berat panen tiga jenis buah yaitu mangga, nanas, dan manggis adalah 9 : 5 : 3. Jika selisih berat panen mangga dan nanas adalah 80 kg, maka berat panen manggis adalah ....",
+      "options": [
+        "40 kg",
+        "50 kg",
+        "60 kg",
+        "70 kg",
+        "80 kg"
+      ],
+      "answer": 2,
+      "explanation": "Perbandingan $\\text{mangga} : \\text{nanas} : \\text{manggis} = 9 : 5 : 3$. Selisih bagian mangga dan nanas = $9 - 5 = 4$ bagian = 80 kg. Nilai 1 bagian = $80 / 4 = 20$ kg. Berat manggis = $3 \\times 20 = 60$ kg (Opsi C).",
+      "source": "drive-ai",
+      "sourceFileId": "1vNPnrrPb0iOU5BJd6uLVcxYmdU1C9Ps8",
+      "sourcePairId": "1J_J4BR-vAwcewNZDczux_2ZdN7JYZ050",
+      "sourceTitle": "[Soal-PU] Kompilasi 008",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_8f4a99e23a",
+      "subtest": "PU",
+      "prompt": "Biaya langganan server sebuah aplikasi pendidikan mengalami kenaikan sebesar 15% karena peningkatan kapasitas data. Jika biaya awal sebesar Rp8.000.000,00, berapakah total biaya langganan setelah kenaikan?",
+      "options": [
+        "Rp8.800.000,00",
+        "Rp9.000.000,00",
+        "Rp9.200.000,00",
+        "Rp9.400.000,00",
+        "Rp9.600.000,00"
+      ],
+      "answer": 2,
+      "explanation": "Besar kenaikan = $15\\% \\times 8.000.000 = 0{,}15 \\times 8.000.000 = \\text{Rp}1.200.000{,}00$. Total biaya setelah kenaikan = $\\text{Rp}8.000.000{,}00 + \\text{Rp}1.200.000{,}00 = \\text{Rp}9.200.000{,}00$ (Opsi C).",
+      "source": "drive-ai",
+      "sourceFileId": "1vNPnrrPb0iOU5BJd6uLVcxYmdU1C9Ps8",
+      "sourcePairId": "1J_J4BR-vAwcewNZDczux_2ZdN7JYZ050",
+      "sourceTitle": "[Soal-PU] Kompilasi 008",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_20220b2b2a",
+      "subtest": "PU",
+      "prompt": "Sebuah pabrik pengolahan biskuit gandum mencatat terjadi penyusutan berat adonan sebesar 20% setelah proses pemanggangan. Jika berat biskuit yang sudah matang adalah 120 kg, berapakah berat awal adonan tersebut sebelum dipanggang?",
+      "options": [
+        "140 kg",
+        "150 kg",
+        "160 kg",
+        "170 kg",
+        "180 kg"
+      ],
+      "answer": 1,
+      "explanation": "Penyusutan $20\\%$, artinya berat sisa setelah dipanggang adalah $80\\%$ dari berat awal. $\\text{Berat awal} = 120 / 0{,}8 = 150$ kg (Opsi B).",
+      "source": "drive-ai",
+      "sourceFileId": "1vNPnrrPb0iOU5BJd6uLVcxYmdU1C9Ps8",
+      "sourcePairId": "1J_J4BR-vAwcewNZDczux_2ZdN7JYZ050",
+      "sourceTitle": "[Soal-PU] Kompilasi 008",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_ccab6b3240",
+      "subtest": "PU",
+      "prompt": "Perhatikan diagram di bawah untuk menjawab soal nomor 28 – 30. Data Hasil Panen Buah (Dalam Ton) Periode Januari – April.\n\nBerdasarkan tren selama empat bulan, manakah kondisi yang PALING MUNGKIN terjadi pada bulan Mei?",
+      "options": [
+        "Hasil panen mangga akan menjadi yang tertinggi dibandingkan dua buah lainnya.",
+        "Hasil panen nanas berpotensi terus meningkat melebihi perolehan bulan April.",
+        "Hasil panen jeruk akan turun drastis hingga di bawah 5 ton.",
+        "Ketiga jenis buah akan mengalami kegagalan panen secara bersamaan.",
+        "Semua jenis buah akan memiliki jumlah panen yang identik (sama)."
+      ],
+      "answer": 1,
+      "explanation": "Hasil panen nanas selalu naik konsisten setiap bulan (5, 10, 15, 20 ton). Berdasarkan tren yang stabil ini, kemungkinan paling logis pada bulan Mei adalah hasil panen nanas terus meningkat melebihi perolehan bulan April (Opsi B).",
+      "source": "drive-ai",
+      "sourceFileId": "1vNPnrrPb0iOU5BJd6uLVcxYmdU1C9Ps8",
+      "sourcePairId": "1J_J4BR-vAwcewNZDczux_2ZdN7JYZ050",
+      "sourceTitle": "[Soal-PU] Kompilasi 008",
+      "hasDiagram": true,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_545599a515",
+      "subtest": "PU",
+      "prompt": "Perhatikan diagram di bawah untuk menjawab soal nomor 28 – 30. Data Hasil Panen Buah (Dalam Ton) Periode Januari – April.\n\nManakah pernyataan yang PALING TEPAT berdasarkan data tersebut?",
+      "options": [
+        "Hasil panen nanas menunjukkan tren kenaikan yang konsisten setiap bulan.",
+        "Hasil panen jeruk mengalami penurunan terus-menerus sejak bulan Januari.",
+        "Hasil panen mangga mengalami kenaikan stabil dari Januari ke April.",
+        "Semua jenis buah mencapai angka panen tertinggi pada bulan Februari.",
+        "Tidak ada fluktuasi (perubahan) yang terjadi pada hasil panen jeruk."
+      ],
+      "answer": 0,
+      "explanation": "Berdasarkan data tabel/diagram, hanya hasil panen nanas yang menunjukkan kenaikan konsisten setiap bulan tanpa pernah turun (5, 10, 15, 20). Jadi pernyataan yang paling tepat adalah Opsi A.",
+      "source": "drive-ai",
+      "sourceFileId": "1vNPnrrPb0iOU5BJd6uLVcxYmdU1C9Ps8",
+      "sourcePairId": "1J_J4BR-vAwcewNZDczux_2ZdN7JYZ050",
+      "sourceTitle": "[Soal-PU] Kompilasi 008",
+      "hasDiagram": true,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pu_a8f056d94d",
+      "subtest": "PU",
+      "prompt": "Perhatikan diagram di bawah untuk menjawab soal nomor 28 – 30. Data Hasil Panen Buah (Dalam Ton) Periode Januari – April.\n\nBerapa persentase peningkatan hasil panen Nanas pada bulan Februari dibanding dengan hasil panen bulan sebelumnya?",
+      "options": [
+        "50%",
+        "75%",
+        "100%",
+        "125%",
+        "150%"
+      ],
+      "answer": 2,
+      "explanation": "Panen nanas Januari = 5 ton, Februari = 10 ton. Persentase peningkatan = $\\frac{10 - 5}{5} \\times 100\\% = \\frac{5}{5} \\times 100\\% = 100\\%$ (Opsi C).",
+      "source": "drive-ai",
+      "sourceFileId": "1vNPnrrPb0iOU5BJd6uLVcxYmdU1C9Ps8",
+      "sourcePairId": "1J_J4BR-vAwcewNZDczux_2ZdN7JYZ050",
+      "sourceTitle": "[Soal-PU] Kompilasi 008",
+      "hasDiagram": true,
+      "keyVerified": true
     }
   ]
 }

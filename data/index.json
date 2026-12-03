@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-03T00:15:49.119Z",
-  "totalQuestions": 140,
-  "driveQuestionCount": 0,
+  "updatedAt": "2026-12-03T01:12:37.515Z",
+  "totalQuestions": 228,
+  "driveQuestionCount": 88,
   "subtests": [
     {
       "code": "PU",
@@ -11,8 +11,8 @@
       "blurb": "Logika, pola, dan penarikan kesimpulan dari informasi.",
       "color": "#a78bfa",
       "minutesPerQuestion": 1.2,
-      "questionCount": 20,
-      "driveQuestionCount": 0,
+      "questionCount": 80,
+      "driveQuestionCount": 60,
       "file": "data/PU.json"
     },
     {
@@ -66,8 +66,8 @@
       "blurb": "Aritmetika, aljabar dasar, dan kecukupan data.",
       "color": "#fb923c",
       "minutesPerQuestion": 1.5,
-      "questionCount": 20,
-      "driveQuestionCount": 0,
+      "questionCount": 48,
+      "driveQuestionCount": 28,
       "file": "data/PK.json"
     },
     {

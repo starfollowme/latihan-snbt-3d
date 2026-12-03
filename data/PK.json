@@ -1,7 +1,7 @@
 {
   "subtest": "PK",
-  "updatedAt": "2026-12-03T00:15:49.105Z",
-  "count": 20,
+  "updatedAt": "2026-12-03T01:12:37.497Z",
+  "count": 48,
   "questions": [
     {
       "answer": 2,
@@ -302,6 +302,566 @@
       "prompt": "Nilai dari 2³ × 2² adalah …",
       "subtest": "PK",
       "source": "original"
+    },
+    {
+      "id": "ai_pk_dc439b49c2",
+      "subtest": "PK",
+      "prompt": "Nilai dari $\\left(\\frac{12^4}{3^{-1} \\times 2^4 \\times 18}\\right)^{\\frac{1}{3}}$ adalah....",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "6",
+        "12"
+      ],
+      "answer": 3,
+      "explanation": "Uraikan basis menjadi faktor prima: $12 = 2^2 \\times 3$, sehingga $12^4 = (2^2 \\times 3)^4 = 2^8 \\times 3^4$, dan $18 = 2 \\times 3^2$. Penyebut menjadi $3^{-1} \\times 2^4 \\times 2 \\times 3^2 = 2^5 \\times 3$. Di dalam kurung menjadi $\\frac{2^8 \\times 3^4}{2^5 \\times 3} = 2^3 \\times 3^3$. Dipangkatkan dengan $\\frac{1}{3}$ menghasilkan $(2^3 \\times 3^3)^{\\frac{1}{3}} = 2 \\times 3 = 6$.",
+      "source": "drive-ai",
+      "sourceFileId": "1m47SvQcxbzCtWL9O5LZYDaxlQIJkDmqK",
+      "sourcePairId": "1ORsB5_YzR8SkLMyJFzM0HGrxH9uKp2D0",
+      "sourceTitle": "[Soal-PK] 01. Kompilasi PK 01",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pk_18159b28cc",
+      "subtest": "PK",
+      "prompt": "Jika $(1 + 3 + 5 + \\dots + 19) = x + (2 + 4 + 6 + \\dots + 18)$, maka nilai $x$ adalah....",
+      "options": [
+        "10",
+        "11",
+        "19",
+        "20",
+        "100"
+      ],
+      "answer": 0,
+      "explanation": "Hitung jumlah deret aritmetika kiri ($1, 3, 5, \\dots, 19$, $n=10$): $S_{10} = \\frac{10}{2}(1 + 19) = 100$. Hitung jumlah deret kanan ($2, 4, 6, \\dots, 18$, $n=9$): $S_9 = \\frac{9}{2}(2 + 18) = 90$. Maka persamaan menjadi $100 = x + 90$, sehingga $x = 10$.",
+      "source": "drive-ai",
+      "sourceFileId": "1m47SvQcxbzCtWL9O5LZYDaxlQIJkDmqK",
+      "sourcePairId": "1ORsB5_YzR8SkLMyJFzM0HGrxH9uKp2D0",
+      "sourceTitle": "[Soal-PK] 01. Kompilasi PK 01",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pk_598356b178",
+      "subtest": "PK",
+      "prompt": "Grafik fungsi $f(x) = ax + b$ memotong sumbu-$y$ di titik $(0, -3)$. Jika grafik tersebut juga memotong grafik $g(x) = x^2 - 4x + 3$ tepat di titik puncaknya, maka nilai $a + b$ adalah....",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2",
+        "-2"
+      ],
+      "answer": 4,
+      "explanation": "Karena $f(0) = -3$, maka $b = -3$. Titik puncak $g(x) = x^2 - 4x + 3$ memiliki absis $x_p = -\\frac{-4}{2(1)} = 2$ dan ordinat $y_p = g(2) = 2^2 - 4(2) + 3 = -1$. Titik puncak $(2, -1)$ dilalui oleh $f(x)$, sehingga $f(2) = a(2) - 3 = -1 \\Rightarrow 2a = 2 \\Rightarrow a = 1$. Maka $a + b = 1 + (-3) = -2$.",
+      "source": "drive-ai",
+      "sourceFileId": "1m47SvQcxbzCtWL9O5LZYDaxlQIJkDmqK",
+      "sourcePairId": "1ORsB5_YzR8SkLMyJFzM0HGrxH9uKp2D0",
+      "sourceTitle": "[Soal-PK] 01. Kompilasi PK 01",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pk_4f7a5227a1",
+      "subtest": "PK",
+      "prompt": "Diketahui $f(x) = 2x - 3$ dan $g(x) = \\frac{x+1}{x-2}$. Jika $(g \\circ f)^{-1}(a) = 2$. Maka nilai $a$ adalah....",
+      "options": [
+        "-1",
+        "1",
+        "2",
+        "4",
+        "-2"
+      ],
+      "answer": 4,
+      "explanation": "Berdasarkan sifat invers, $(g \\circ f)^{-1}(a) = 2$ ekuivalen dengan $(g \\circ f)(2) = a$. Hitung $f(2) = 2(2) - 3 = 1$. Selanjutnya hitung $g(1) = \\frac{1+1}{1-2} = \\frac{2}{-1} = -2$. Jadi $a = -2$.",
+      "source": "drive-ai",
+      "sourceFileId": "1m47SvQcxbzCtWL9O5LZYDaxlQIJkDmqK",
+      "sourcePairId": "1ORsB5_YzR8SkLMyJFzM0HGrxH9uKp2D0",
+      "sourceTitle": "[Soal-PK] 01. Kompilasi PK 01",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pk_71c150739e",
+      "subtest": "PK",
+      "prompt": "Sebuah balok memiliki panjang, lebar, dan tinggi dengan perbandingan $3 : 2 : 1$. Jika luas permukaan balok tersebut adalah $88$, maka volume balok adalah....",
+      "options": [
+        "24",
+        "48",
+        "72",
+        "96",
+        "104"
+      ],
+      "answer": 1,
+      "explanation": "Misalkan ukuran balok $p = 3k$, $l = 2k$, $t = k$. Luas permukaan $L = 2(pl + pt + lt) = 88 \\Rightarrow 2(6k^2 + 3k^2 + 2k^2) = 88 \\Rightarrow 22k^2 = 88 \\Rightarrow k^2 = 4 \\Rightarrow k = 2$. Ukuran sebenarnya adalah $p = 6, l = 4, t = 2$. Volume $V = p \\cdot l \\cdot t = 6 \\times 4 \\times 2 = 48$.",
+      "source": "drive-ai",
+      "sourceFileId": "1m47SvQcxbzCtWL9O5LZYDaxlQIJkDmqK",
+      "sourcePairId": "1ORsB5_YzR8SkLMyJFzM0HGrxH9uKp2D0",
+      "sourceTitle": "[Soal-PK] 01. Kompilasi PK 01",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pk_99132484c1",
+      "subtest": "PK",
+      "prompt": "Diketahui akar-akar persamaan kuadrat $x^2 - (k + 2)x + 45 = 0$ adalah $x_1$ dan $x_2$. Jika diketahui $x_1$ dan $x_2$ adalah bilangan bulat positif dan berlaku perbandingan $x_1 : x_2 = 1 : 5$, maka nilai $k$ yang memenuhi adalah....",
+      "options": [
+        "13",
+        "16",
+        "18",
+        "20",
+        "22"
+      ],
+      "answer": 1,
+      "explanation": "Misalkan $x_1 = n$ dan $x_2 = 5n$. Hasil kali akar $x_1 \\cdot x_2 = 45 \\Rightarrow n(5n) = 45 \\Rightarrow 5n^2 = 45 \\Rightarrow n^2 = 9 \\Rightarrow n = 3$. Akar-akarnya adalah $3$ dan $15$. Dari jumlah akar $x_1 + x_2 = k + 2 \\Rightarrow 3 + 15 = k + 2 \\Rightarrow 18 = k + 2 \\Rightarrow k = 16$.",
+      "source": "drive-ai",
+      "sourceFileId": "1m47SvQcxbzCtWL9O5LZYDaxlQIJkDmqK",
+      "sourcePairId": "1ORsB5_YzR8SkLMyJFzM0HGrxH9uKp2D0",
+      "sourceTitle": "[Soal-PK] 01. Kompilasi PK 01",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pk_9c6c676245",
+      "subtest": "PK",
+      "prompt": "Diberikan SPLTV sebagai berikut: $$\\begin{cases} x + y + z = 6 \\dots (1) \\\\ x + 2y - z = 2 \\dots (2) \\\\ 2x - y + z = 3 \\dots (3) \\end{cases}$$ Manakah pernyataan di bawah ini yang BENAR? (1) $z \\in \\text{prima}$ (2) $x + y = z$ (3) $x \\cdot y \\cdot z \\in \\text{kelipatan } 6$ (4) $x < y < z$",
+      "options": [
+        "(1), (2), (3) SAJA BENAR",
+        "(1) dan (3) SAJA BENAR",
+        "(2) dan (4) SAJA BENAR",
+        "(4) SAJA BENAR",
+        "SEMUA BENAR"
+      ],
+      "answer": 4,
+      "explanation": "Eliminasi $z$ dari persamaan (1) dan (2): $2x + 3y = 8$ (4). Eliminasi $z$ dari (2) dan (3): $3x + y = 5$ (5). Dari (4) dan (5) diperoleh $x = 1, y = 2$. Substitusi ke (1) diperoleh $z = 3$. Analisis pernyataan: (1) $3$ adalah prima (Benar), (2) $1 + 2 = 3$ (Benar), (3) $1 \\cdot 2 \\cdot 3 = 6$ kelipatan 6 (Benar), (4) $1 < 2 < 3$ (Benar). Maka semua benar.",
+      "source": "drive-ai",
+      "sourceFileId": "1m47SvQcxbzCtWL9O5LZYDaxlQIJkDmqK",
+      "sourcePairId": "1ORsB5_YzR8SkLMyJFzM0HGrxH9uKp2D0",
+      "sourceTitle": "[Soal-PK] 01. Kompilasi PK 01",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pk_e86eba4d6f",
+      "subtest": "PK",
+      "prompt": "Diketahui fungsi operasi $\\|a\\}$ untuk setiap bilangan bulat $a$: $$\\|a\\} = \\begin{cases} \\frac{a + 6}{a + 2}, & \\text{jika } a < -2 \\\\ 4 - a, & \\text{jika } -2 \\le a < 3 \\\\ a^2 - 10, & \\text{jika } a \\ge 3 \\end{cases}$$ Nilai dari $\\|\\|\\|-4\\} + \\|2\\}\\}$ adalah....",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 2,
+      "explanation": "Hitung $\\|-4\\}$ dengan aturan $a < -2$: $\\frac{-4+6}{-4+2} = \\frac{2}{-2} = -1$. Hitung $\\|2\\}$ dengan aturan $-2 \\le a < 3$: $4 - 2 = 2$. Gabungkan ke operasi utama: $\\|-1 + 2\\} = \\|1\\}$. Karena $1$ berada pada interval $-2 \\le a < 3$, maka hasilnya adalah $4 - 1 = 3$.",
+      "source": "drive-ai",
+      "sourceFileId": "1m47SvQcxbzCtWL9O5LZYDaxlQIJkDmqK",
+      "sourcePairId": "1ORsB5_YzR8SkLMyJFzM0HGrxH9uKp2D0",
+      "sourceTitle": "[Soal-PK] 01. Kompilasi PK 01",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pk_6c6592c71c",
+      "subtest": "PK",
+      "prompt": "Rata – rata berat badan dari sebuah kelompok yang terdiri dari $n$ siswa adalah $50$ kg. Jika ke dalam kelompok tersebut ditambahkan 2 orang siswa dengan berat badan $x$ kg dan $y$ kg, maka rata-ratanya meningkat menjadi $52$ kg. Diketahui bahwa selisih berat badan kedua siswa yang baru masuk adalah $6$ kg dan $x > y$. Manakah hubungan yang benar antara kuantitas $P$ dan $Q$ berikut berdasarkan informasi di atas? \\begin{array}{c|c} \\hline P & Q \\\\ \\hline \\text{Berat badan siswa } x & n + 58 \\\\ \\hline \\end{array}",
+      "options": [
+        "P > Q",
+        "P < Q",
+        "P = Q",
+        "Tidak dapat ditentukan hubungan kuantitas keduanya",
+        "P dan Q bernilai sama"
+      ],
+      "answer": 1,
+      "explanation": "Total berat awal $50n$, total berat baru $52(n+2) = 52n + 104$. Jumlah berat kedua siswa baru adalah $x + y = 52n + 104 - 50n = 2n + 104$. Diketahui $x - y = 6$, maka dengan eliminasi diperoleh $2x = 2n + 110 \\Rightarrow x = n + 55$. Kuantitas $P = n + 55$ dan $Q = n + 58$. Karena $n + 55 < n + 58$, maka $P < Q$.",
+      "source": "drive-ai",
+      "sourceFileId": "1m47SvQcxbzCtWL9O5LZYDaxlQIJkDmqK",
+      "sourcePairId": "1ORsB5_YzR8SkLMyJFzM0HGrxH9uKp2D0",
+      "sourceTitle": "[Soal-PK] 01. Kompilasi PK 01",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pk_19d6a4a011",
+      "subtest": "PK",
+      "prompt": "Diketahui sebuah bilangan $m = \\sqrt{14 + \\sqrt{180}}$. Jika $m$ dapat dinyatakan dalam bentuk $\\sqrt{a} + \\sqrt{b}$ dengan $a$ dan $b$ adalah bilangan bulat positif dengan $a > b$. \\begin{array}{c|c} \\hline P & Q \\\\ \\hline \\frac{1}{\\sqrt{a} - \\sqrt{b}} & \\frac{\\sqrt{5} + 3}{4} \\\\ \\hline \\end{array}",
+      "options": [
+        "P > Q",
+        "P < Q",
+        "P = Q",
+        "Tidak dapat ditentukan hubungan kuantitas keduanya",
+        "P dan Q bernilai sama"
+      ],
+      "answer": 2,
+      "explanation": "Sederhanakan $m = \\sqrt{14 + 2\\sqrt{45}}$. Cari dua bilangan yang jika dijumlahkan $14$ dan dikalikan $45$, yaitu $9$ dan $5$. Maka $m = \\sqrt{9} + \\sqrt{5} = 3 + \\sqrt{5}$ ($a=9, b=5$). Kuantitas $P = \\frac{1}{\\sqrt{9} - \\sqrt{5}} = \\frac{1}{3 - \\sqrt{5}} = \\frac{3 + \\sqrt{5}}{4}$. Nilai $P$ sama persis dengan $Q$, jadi $P = Q$.",
+      "source": "drive-ai",
+      "sourceFileId": "1m47SvQcxbzCtWL9O5LZYDaxlQIJkDmqK",
+      "sourcePairId": "1ORsB5_YzR8SkLMyJFzM0HGrxH9uKp2D0",
+      "sourceTitle": "[Soal-PK] 01. Kompilasi PK 01",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pk_3f60339127",
+      "subtest": "PK",
+      "prompt": "Diketahui akar – akar persamaan kuadrat $x^2 - 4x + 2 = 0$ adalah $\\alpha$ dan $\\beta$. \\begin{array}{c|c} \\hline P & Q \\\\ \\hline \\frac{1}{\\alpha^2} + \\frac{1}{\\beta^2} & 3 \\\\ \\hline \\end{array}",
+      "options": [
+        "P > Q",
+        "P < Q",
+        "P = Q",
+        "Tidak dapat ditentukan hubungan kuantitas keduanya",
+        "P dan Q bernilai sama"
+      ],
+      "answer": 2,
+      "explanation": "Dari persamaan $x^2 - 4x + 2 = 0$, diperoleh $\\alpha + \\beta = 4$ dan $\\alpha \\cdot \\beta = 2$. Bentuk $P = \\frac{1}{\\alpha^2} + \\frac{1}{\\beta^2} = \\frac{\\alpha^2 + \\beta^2}{(\\alpha \\beta)^2} = \\frac{(\\alpha + \\beta)^2 - 2\\alpha \\beta}{(\\alpha \\beta)^2}$. Substitusi nilai: $P = \\frac{4^2 - 2(2)}{2^2} = \\frac{16 - 4}{4} = \\frac{12}{4} = 3$. Karena $Q = 3$, maka $P = Q$.",
+      "source": "drive-ai",
+      "sourceFileId": "1m47SvQcxbzCtWL9O5LZYDaxlQIJkDmqK",
+      "sourcePairId": "1ORsB5_YzR8SkLMyJFzM0HGrxH9uKp2D0",
+      "sourceTitle": "[Soal-PK] 01. Kompilasi PK 01",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pk_4f7f45d0ec",
+      "subtest": "PK",
+      "prompt": "Diberikan dua buah bangun datar: 1) Persegi A dengan panjang sisi $s$. 2) Persegi panjang B dengan panjang $(s + 2)$ dan lebar $(s - 2)$. Diketahui $s$ adalah bilangan asli yang lebih besar dari 2. Manakah pernyataan berikut yang bernilai BENAR? 1. Keliling Persegi A sama dengan Keliling Persegi Panjang B. 2. Luas Persegi A selalu lebih besar daripada Luas Persegi Panjang B. 3. Selisih luas kedua bangun tersebut adalah 4 satuan luas. 4. Diagonal Persegi Panjang B selalu lebih panjang daripada diagonal Persegi A.",
+      "options": [
+        "(1), (2), dan (3) SAJA BENAR",
+        "(1) dan (3) SAJA BENAR",
+        "(2) dan (4) SAJA BENAR",
+        "(4) SAJA BENAR",
+        "SEMUA BENAR"
+      ],
+      "answer": 4,
+      "explanation": "Keliling A = $4s$, Keliling B = $2((s+2)+(s-2)) = 4s$ (1 benar). Luas A = $s^2$, Luas B = $s^2 - 4$, sehingga Luas A > Luas B dan selisihnya 4 (2 dan 3 benar). Diagonal A$^2 = 2s^2$, Diagonal B$^2 = 2s^2 + 8$, berarti diagonal B lebih panjang (4 benar). Maka semua pernyataan benar.",
+      "source": "drive-ai",
+      "sourceFileId": "1m47SvQcxbzCtWL9O5LZYDaxlQIJkDmqK",
+      "sourcePairId": "1ORsB5_YzR8SkLMyJFzM0HGrxH9uKp2D0",
+      "sourceTitle": "[Soal-PK] 01. Kompilasi PK 01",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pk_5f320b1864",
+      "subtest": "PK",
+      "prompt": "Diketahui $x = 64$ dan $y = 27$. Maka hasil dari $\\sqrt[3]{x^2} + \\sqrt[3]{y}$ adalah....",
+      "options": [
+        "19",
+        "22",
+        "24",
+        "27",
+        "39"
+      ],
+      "answer": 0,
+      "explanation": "Substitusi nilai: $\\sqrt[3]{64^2} + \\sqrt[3]{27} = \\sqrt[3]{(4^3)^2} + \\sqrt[3]{3^3} = 4^{\\frac{6}{3}} + 3 = 4^2 + 3 = 16 + 3 = 19$.",
+      "source": "drive-ai",
+      "sourceFileId": "1m47SvQcxbzCtWL9O5LZYDaxlQIJkDmqK",
+      "sourcePairId": "1ORsB5_YzR8SkLMyJFzM0HGrxH9uKp2D0",
+      "sourceTitle": "[Soal-PK] 01. Kompilasi PK 01",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pk_442b2c02ff",
+      "subtest": "PK",
+      "prompt": "Suku ke – $n$ barisan aritmetika memenuhi persamaan $f(n) = an + b$. Diketahui bahwa jumlah tiga suku pertama barisan tersebut adalah 15, dan suku ke – 10 adalah 37. Maka hasil dari $f(1) + f(2)$ adalah....",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "answer": 3,
+      "explanation": "Diketahui $f(10) = 10a + b = 37$. Jumlah 3 suku pertama $f(1) + f(2) + f(3) = 3a + 3b + 3a = 6a + 3b = 15 \\Rightarrow 2a + b = 5$. Eliminasi $b$ dari kedua persamaan: $8a = 32 \\Rightarrow a = 4$. Substitusi $a=4$ diperoleh $b = -3$. Maka $f(1) = 4(1) - 3 = 1$ dan $f(2) = 4(2) - 3 = 5$. Hasilnya $f(1) + f(2) = 1 + 5 = 6$.",
+      "source": "drive-ai",
+      "sourceFileId": "1m47SvQcxbzCtWL9O5LZYDaxlQIJkDmqK",
+      "sourcePairId": "1ORsB5_YzR8SkLMyJFzM0HGrxH9uKp2D0",
+      "sourceTitle": "[Soal-PK] 01. Kompilasi PK 01",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pk_7da4a024bd",
+      "subtest": "PK",
+      "prompt": "Terdapat 5 data bilangan asli yang telah diurutkan $2, p, 6, q, 10$. Diketahui bahwa rata – rata dari data adalah 6. Maka nilai maksimum dari $q$ adalah....",
+      "options": [
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "answer": 3,
+      "explanation": "Jumlah total data = $6 \\times 5 = 30$. Persamaan: $2 + p + 6 + q + 10 = 30 \\Rightarrow p + q = 12$. Agar $q$ maksimum, maka $p$ harus bernilai sekecil mungkin. Karena data terurut $2 \\le p \\le 6$, nilai terkecil untuk $p$ adalah $2$. Maka $2 + q = 12 \\Rightarrow q = 10$.",
+      "source": "drive-ai",
+      "sourceFileId": "1m47SvQcxbzCtWL9O5LZYDaxlQIJkDmqK",
+      "sourcePairId": "1ORsB5_YzR8SkLMyJFzM0HGrxH9uKp2D0",
+      "sourceTitle": "[Soal-PK] 01. Kompilasi PK 01",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pk_4a1cc59e8e",
+      "subtest": "PK",
+      "prompt": "Diketahui fungsi $f(x) = x^2 - 4x - 3$ dengan $x \\in \\text{bil. bulat}$. Jika $f^{-1}(a) = 2$, maka nilai dari $f(a)$ adalah....",
+      "options": [
+        "-10",
+        "-7",
+        "0",
+        "7",
+        "74"
+      ],
+      "answer": 4,
+      "explanation": "Jika $f^{-1}(a) = 2$, maka $f(2) = a$. Hitung $f(2) = 2^2 - 4(2) - 3 = 4 - 8 - 3 = -7$, sehingga $a = -7$. Pertanyaan meminta nilai $f(a) = f(-7)$. Hitung $f(-7) = (-7)^2 - 4(-7) - 3 = 49 + 28 - 3 = 74$.",
+      "source": "drive-ai",
+      "sourceFileId": "1m47SvQcxbzCtWL9O5LZYDaxlQIJkDmqK",
+      "sourcePairId": "1ORsB5_YzR8SkLMyJFzM0HGrxH9uKp2D0",
+      "sourceTitle": "[Soal-PK] 01. Kompilasi PK 01",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pk_0271bf293a",
+      "subtest": "PK",
+      "prompt": "Diketahui $a + b = 5$ dan $a^2 + b^2 = 17$, maka nilai dari $a \\cdot b$ adalah....",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 3,
+      "explanation": "Gunakan identitas $(a + b)^2 = a^2 + b^2 + 2ab$. Substitusi nilai yang diketahui: $5^2 = 17 + 2ab \\Rightarrow 25 = 17 + 2ab \\Rightarrow 8 = 2ab \\Rightarrow ab = 4$.",
+      "source": "drive-ai",
+      "sourceFileId": "1m47SvQcxbzCtWL9O5LZYDaxlQIJkDmqK",
+      "sourcePairId": "1ORsB5_YzR8SkLMyJFzM0HGrxH9uKp2D0",
+      "sourceTitle": "[Soal-PK] 01. Kompilasi PK 01",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pk_684bcc099b",
+      "subtest": "PK",
+      "prompt": "Diberikan dua buah kurva pada bidang kartesius yaitu: $$\\begin{cases} g: y = 2x + k \\\\ p: y = x^2 - 4x + 12 \\end{cases}$$ Kedua kurva tersebut dapat berpotongan di dua titik, menyinggung (berpotongan di satu titik), atau tidak berpotongan sama sekali, tergantung pada nilai konstanta $k$ yang diberikan.\n\nBerapakah nilai $k$ jika garis $g$ tepat menyinggung parabola $p$?",
+      "options": [
+        "1",
+        "3",
+        "5",
+        "7",
+        "9"
+      ],
+      "answer": 1,
+      "explanation": "Substitusi $y$: $x^2 - 4x + 12 = 2x + k \\Rightarrow x^2 - 6x + 12 - k = 0$. Syarat bersinggungan adalah diskriminan $D = 0$. $D = (-6)^2 - 4(1)(12 - k) = 0 \\Rightarrow 36 - 48 + 4k = 0 \\Rightarrow 4k = 12 \\Rightarrow k = 3$.",
+      "source": "drive-ai",
+      "sourceFileId": "1m47SvQcxbzCtWL9O5LZYDaxlQIJkDmqK",
+      "sourcePairId": "1ORsB5_YzR8SkLMyJFzM0HGrxH9uKp2D0",
+      "sourceTitle": "[Soal-PK] 01. Kompilasi PK 01",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pk_6b102f8cc7",
+      "subtest": "PK",
+      "prompt": "Barisan bilangan $2, 3p, 18, \\dots$ merupakan barisan geometri. Berapakah banyaknya dari empat pernyataan berikut yang bernilai benar berdasarkan informasi di atas?\n(1) Rasio barisan lebih dari 2\n(2) Nilai $p$ merupakan bilangan prima\n(3) Suku ke-5 lebih kecil dari perkalian suku ke-2 dan ke-3\n(4) Setiap suku selalu bernilai genap",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 3,
+      "explanation": "Barisan geometri memiliki rasio yang sama. Maka $\\frac{3p}{2} = \\frac{18}{3p} \\Rightarrow 9p^2 = 36 \\Rightarrow p^2 = 4 \\Rightarrow p = 2$ (karena nilai positif atau rasio positif). Rasio $r = \\frac{3(2)}{2} = 3$. Pernyataan (1) benar karena $3 > 2$. Pernyataan (2) benar karena $p = 2$ adalah bilangan prima. Suku ke-2 $U_2 = 6$ dan $U_3 = 18$, perkaliannya $108$. Suku ke-5 $U_5 = 2 \\cdot 3^4 = 162$, karena $162 > 108$ maka pernyataan (3) salah. Suku ke-$n$ adalah $U_n = 2 \\cdot 3^{n-1}$ yang selalu genap, sehingga pernyataan (4) benar. Total pernyataan benar ada 3.",
+      "source": "drive-ai",
+      "sourceFileId": "1KGeJTMTMEjjvRCW6sssdsN6FIMQGnzxR",
+      "sourcePairId": "1VPH_gKh1WWx0itI-eNfI5ZR3fYdInnxD",
+      "sourceTitle": "[Soal-PK] Paket 001",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pk_228e836563",
+      "subtest": "PK",
+      "prompt": "Nilai rata-rata Matematika 15 siswa adalah 96. Jika ada satu siswa bernama Keken ditambahkan nilainya, maka rata-rata menjadi 95. Maka, nilai matematika Keken adalah ...",
+      "options": [
+        "90",
+        "85",
+        "80",
+        "78",
+        "75"
+      ],
+      "answer": 2,
+      "explanation": "Total nilai 15 siswa = $15 \\times 96 = 1440$. Setelah Keken masuk, jumlah siswa menjadi 16 dengan rata-rata 95. Total nilai 16 orang = $16 \\times 95 = 1520$. Nilai Keken = $1520 - 1440 = 80$.",
+      "source": "drive-ai",
+      "sourceFileId": "1KGeJTMTMEjjvRCW6sssdsN6FIMQGnzxR",
+      "sourcePairId": "1VPH_gKh1WWx0itI-eNfI5ZR3fYdInnxD",
+      "sourceTitle": "[Soal-PK] Paket 001",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pk_390167d29e",
+      "subtest": "PK",
+      "prompt": "Diketahui matriks $\\begin{pmatrix} 3 & 10 \\\\ 4 & 0 \\end{pmatrix} = \\begin{pmatrix} 3 & 4x-2 \\\\ 2x-y & 0 \\end{pmatrix}$. Maka nilai $x - y$ adalah ....",
+      "options": [
+        "$-2$",
+        "$-1$",
+        "0",
+        "1",
+        "2"
+      ],
+      "answer": 3,
+      "explanation": "Dari kesamaan matriks, diperoleh:\n1) $10 = 4x - 2 \\Rightarrow 4x = 12 \\Rightarrow x = 3$.\n2) $4 = 2x - y \\Rightarrow 4 = 2(3) - y \\Rightarrow 4 = 6 - y \\Rightarrow y = 2$.\nSehingga $x - y = 3 - 2 = 1$.",
+      "source": "drive-ai",
+      "sourceFileId": "1KGeJTMTMEjjvRCW6sssdsN6FIMQGnzxR",
+      "sourcePairId": "1VPH_gKh1WWx0itI-eNfI5ZR3fYdInnxD",
+      "sourceTitle": "[Soal-PK] Paket 001",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pk_55d6bfb601",
+      "subtest": "PK",
+      "prompt": "Ada tiga sahabat karib dengan inisial P, Q, dan R sedang mengumpulkan uang untuk gurunya yang sedang sakit. Jumlah uangnya yaitu sebagai berikut:\n$P + Q = \\text{Rp}125.000$\n$P + R = \\text{Rp}115.000$\n$Q + R = \\text{Rp}160.000$\nBerapakah total uang ketiganya ...",
+      "options": [
+        "Rp400.000",
+        "Rp350.000",
+        "Rp300.000",
+        "Rp250.000",
+        "Rp200.000"
+      ],
+      "answer": 4,
+      "explanation": "Jumlahkan ketiga persamaan:\n$(P + Q) + (P + R) + (Q + R) = 125.000 + 115.000 + 160.000$\n$2P + 2Q + 2R = 400.000$\nBagi 2 kedua ruas:\n$P + Q + R = 200.000$.",
+      "source": "drive-ai",
+      "sourceFileId": "1KGeJTMTMEjjvRCW6sssdsN6FIMQGnzxR",
+      "sourcePairId": "1VPH_gKh1WWx0itI-eNfI5ZR3fYdInnxD",
+      "sourceTitle": "[Soal-PK] Paket 001",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pk_6b77a9a825",
+      "subtest": "PK",
+      "prompt": "Jika $a$ dan $b$ merupakan akar-akar dari persamaan $2x^2 - 8x + 14 = 0$, maka nilai dari $a^2 + b^2 = \\dots$",
+      "options": [
+        "2",
+        "4",
+        "6",
+        "8",
+        "10"
+      ],
+      "answer": 0,
+      "explanation": "Dari persamaan $2x^2 - 8x + 14 = 0$, didapat jumlah dan hasil kali akar:\n$a + b = -\\frac{-8}{2} = 4$\n$ab = \\frac{14}{2} = 7$\nNilai $a^2 + b^2 = (a + b)^2 - 2ab = (4)^2 - 2(7) = 16 - 14 = 2$.",
+      "source": "drive-ai",
+      "sourceFileId": "1KGeJTMTMEjjvRCW6sssdsN6FIMQGnzxR",
+      "sourcePairId": "1VPH_gKh1WWx0itI-eNfI5ZR3fYdInnxD",
+      "sourceTitle": "[Soal-PK] Paket 001",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pk_6bb734e510",
+      "subtest": "PK",
+      "prompt": "Perhatikan gambar berikut!\nJika garis $l$ dan $g$ sejajar, manakah pernyataan yang benar?\n1) $x - y = 90^\\circ$\n2) $x + z = 180^\\circ$\n3) $y + z = 90^\\circ$\n4) $x + y + z = 180^\\circ$",
+      "options": [
+        "(1), (2), (3) SAJA yang benar",
+        "(1) dan (3) SAJA yang benar",
+        "(2) dan (4) SAJA yang benar",
+        "Hanya (4) yang benar",
+        "Tidak ada yang benar"
+      ],
+      "answer": 0,
+      "explanation": "Analisis sudut-sudut pada garis sejajar:\n(1) Pada segitiga siku-siku kecil, sudut-sudutnya adalah $(180^\\circ - x)$, $y$, dan $90^\\circ$. Total sudut segitiga adalah $180^\\circ$, maka $(180^\\circ - x) + y + 90^\\circ = 180^\\circ \\Rightarrow x - y = 90^\\circ$ (BENAR).\n(2) Sudut $x$ dan $z$ berpelurus pada garis $g$, sehingga $x + z = 180^\\circ$ (BENAR).\n(3) $y = z$ (sehadap/sudut sebanding) dan sudut $z = 180^\\circ - x$ bertolak belakang dengan sudut di segitiga, maka $y + z = 90^\\circ$ (BENAR).\n(4) Jika $x + z = 180^\\circ$, maka tidak mungkin $x + y + z = 180^\\circ$ karena $y > 0$ (SALAH).\nPernyataan yang benar adalah (1), (2), dan (3).",
+      "source": "drive-ai",
+      "sourceFileId": "1KGeJTMTMEjjvRCW6sssdsN6FIMQGnzxR",
+      "sourcePairId": "1VPH_gKh1WWx0itI-eNfI5ZR3fYdInnxD",
+      "sourceTitle": "[Soal-PK] Paket 001",
+      "hasDiagram": true,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pk_11d3a4d090",
+      "subtest": "PK",
+      "prompt": "Tiga bilangan asli kurang dari 9 dipilih sekaligus secara acak. Berdasarkan informasi yang diberikan, manakah hubungan kuantitas P dan Q yang benar?\nP: Peluang terambil 3 bilangan prima\nQ: $\\frac{1}{14}$",
+      "options": [
+        "Kuantitas P lebih besar dari Q",
+        "Kuantitas P lebih kecil dari Q",
+        "Kuantitas P sama dengan Q",
+        "Tidak dapat ditentukan",
+        "Tidak ada pilihan yang sesuai"
+      ],
+      "answer": 2,
+      "explanation": "Bilangan asli kurang dari 9 adalah $\\{1, 2, 3, 4, 5, 6, 7, 8\\}$ (jumlah $n = 8$).\nBanyak cara memilih 3 bilangan dari 8: $n(S) = C(8,3) = \\frac{8!}{5!3!} = 56$.\nBilangan prima dalam kelompok tersebut adalah $\\{2, 3, 5, 7\\}$ (jumlah ada 4).\nBanyak cara memilih 3 bilangan prima: $n(A) = C(4,3) = 4$.\nPeluang $P = \\frac{4}{56} = \\frac{1}{14}$.\nKarena $P = Q = \\frac{1}{14}$, maka kuantitas P sama dengan Q.",
+      "source": "drive-ai",
+      "sourceFileId": "1KGeJTMTMEjjvRCW6sssdsN6FIMQGnzxR",
+      "sourcePairId": "1VPH_gKh1WWx0itI-eNfI5ZR3fYdInnxD",
+      "sourceTitle": "[Soal-PK] Paket 001",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pk_0b6c6867f3",
+      "subtest": "PK",
+      "prompt": "Jika diketahui $3^{4x-2} = \\frac{1}{3^{2x-4}}$, maka nilai dari $x + 2 = \\dots$",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 2,
+      "explanation": "Ubah bentuk persamaan: $3^{4x-2} = 3^{-(2x-4)} \\Rightarrow 3^{4x-2} = 3^{-2x+4}$.\nSifat eksponen: $4x - 2 = -2x + 4 \\Rightarrow 6x = 6 \\Rightarrow x = 1$.\nMaka nilai $x + 2 = 1 + 2 = 3$.",
+      "source": "drive-ai",
+      "sourceFileId": "1KGeJTMTMEjjvRCW6sssdsN6FIMQGnzxR",
+      "sourcePairId": "1VPH_gKh1WWx0itI-eNfI5ZR3fYdInnxD",
+      "sourceTitle": "[Soal-PK] Paket 001",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pk_024b6053ea",
+      "subtest": "PK",
+      "prompt": "Fungsi $f$ dan $g$ didefinisikan sebagai berikut: $f(x) = 3 - 2x$ dan $g(x) = 1 + x - x^2$. Absis terbesar semua titik potong grafik fungsi $f$ dan $g$ adalah...",
+      "options": [
+        "$-2$",
+        "$-1$",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 3,
+      "explanation": "Titik potong terjadi saat $f(x) = g(x)$:\n$3 - 2x = 1 + x - x^2$\n$x^2 - 3x + 2 = 0$\n$(x - 2)(x - 1) = 0$\n$x = 2$ atau $x = 1$.\nAbsis terbesar adalah $x = 2$.",
+      "source": "drive-ai",
+      "sourceFileId": "1KGeJTMTMEjjvRCW6sssdsN6FIMQGnzxR",
+      "sourcePairId": "1VPH_gKh1WWx0itI-eNfI5ZR3fYdInnxD",
+      "sourceTitle": "[Soal-PK] Paket 001",
+      "hasDiagram": false,
+      "keyVerified": true
+    },
+    {
+      "id": "ai_pk_36fd1b0b2a",
+      "subtest": "PK",
+      "prompt": "Jika $xy = 32$ dan $\\log_2 x - \\log_2 y = 1$, maka nilai $x - y = \\dots$",
+      "options": [
+        "8",
+        "7",
+        "6",
+        "5",
+        "4"
+      ],
+      "answer": 4,
+      "explanation": "Gunakan sifat logaritma: $\\log_2 \\left(\\frac{x}{y}\\right) = 1 \\Rightarrow \\frac{x}{y} = 2^1 = 2 \\Rightarrow x = 2y$.\nSubstitusikan ke $xy = 32$:\n$(2y)y = 32 \\Rightarrow 2y^2 = 32 \\Rightarrow y^2 = 16 \\Rightarrow y = 4$ (karena syarat $y > 0$).\nJika $y = 4$, maka $x = 2(4) = 8$.\nNilai $x - y = 8 - 4 = 4$.",
+      "source": "drive-ai",
+      "sourceFileId": "1KGeJTMTMEjjvRCW6sssdsN6FIMQGnzxR",
+      "sourcePairId": "1VPH_gKh1WWx0itI-eNfI5ZR3fYdInnxD",
+      "sourceTitle": "[Soal-PK] Paket 001",
+      "hasDiagram": false,
+      "keyVerified": true
     }
   ]
 }

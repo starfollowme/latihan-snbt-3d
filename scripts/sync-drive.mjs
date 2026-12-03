@@ -276,7 +276,7 @@ async function downloadDriveFile(drive, fileEntry, stats) {
 function buildGeminiClient() {
   const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
   if (!apiKey) return null;
-  return new GoogleGenAI({ apiKey });
+  return new GoogleGenAI({ apiKey, apiVersion: 'v1beta' });
 }
 
 function buildExtractionPrompt({ subtest, title, hasPairedPembahasan }) {
@@ -381,7 +381,7 @@ function sanitizeAiQuestions(rawList, { file, defaultSubtest }) {
 async function parseWithGemini(ai, { soalPath, soalMime, pembPath, pembMime, file, model }) {
   const uploadedToClean = [];
   try {
-    const input = [
+    const contentBlocks = [
       {
         type: 'text',
         text: buildExtractionPrompt({
@@ -393,14 +393,18 @@ async function parseWithGemini(ai, { soalPath, soalMime, pembPath, pembMime, fil
       await prepareDocumentBlock(ai, soalPath, soalMime, uploadedToClean),
     ];
     if (pembPath) {
-      input.push(await prepareDocumentBlock(ai, pembPath, pembMime, uploadedToClean));
+      contentBlocks.push(await prepareDocumentBlock(ai, pembPath, pembMime, uploadedToClean));
     }
+    const input = [{ type: 'user_input', content: contentBlocks }];
 
+    const fallbackModels = [model, 'gemini-3.5-flash-lite', 'gemini-4-hydrogen', 'gemini-3.1-flash-lite']
+      .filter((m, idx, arr) => m && arr.indexOf(m) === idx);
     let lastErr = null;
-    for (let attempt = 1; attempt <= 3; attempt++) {
+    for (let attempt = 1; attempt <= 4; attempt++) {
+      const activeModel = fallbackModels[Math.min(attempt - 1, fallbackModels.length - 1)];
       try {
         const interaction = await ai.interactions.create({
-          model,
+          model: activeModel,
           store: false,
           input,
           response_format: {
@@ -417,10 +421,10 @@ async function parseWithGemini(ai, { soalPath, soalMime, pembPath, pembMime, fil
       } catch (err) {
         lastErr = err;
         const msg = String(err?.message || err);
-        const isRetryable = /429|rate|quota|503|500|timeout|network|ECONNRESET/i.test(msg);
-        if (!isRetryable || attempt === 3) break;
-        const waitMs = attempt * 4000;
-        console.warn(`[sync:ai]   retry ${attempt}/3 setelah ${waitMs / 1000}s (${msg.slice(0, 90)})`);
+        const isRetryable = /429|rate|quota|503|500|404|timeout|network|ECONNRESET|high demand/i.test(msg);
+        if (!isRetryable || attempt === 4) break;
+        const waitMs = attempt * 3000;
+        console.warn(`[sync:ai]   retry ${attempt}/4 (${activeModel} -> fallback) setelah ${waitMs / 1000}s: ${msg.slice(0, 100)}`);
         await sleep(waitMs);
       }
     }
