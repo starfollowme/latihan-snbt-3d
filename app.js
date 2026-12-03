@@ -411,6 +411,31 @@ function renderDashboard() {
   strip.querySelectorAll(".sub-rg-card").forEach(card => {
     card.addEventListener("click", () => openSubtestHub(card.dataset.code));
   });
+  initCard3DTilt(strip);
+  if (typeof window.__refreshSceneLabels === "function") window.__refreshSceneLabels();
+}
+
+function initCard3DTilt(container) {
+  if (!container || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  container.querySelectorAll(".sub-rg-card").forEach(card => {
+    card.addEventListener("pointermove", (e) => {
+      const rect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const px = (e.clientX - rect.left) / rect.width;
+      const py = (e.clientY - rect.top) / rect.height;
+      const ry = ((px - 0.5) * 10).toFixed(2);
+      const rx = ((0.5 - py) * 8).toFixed(2);
+      card.style.setProperty("--rx", `${rx}deg`);
+      card.style.setProperty("--ry", `${ry}deg`);
+      card.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
+      card.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
+    });
+    card.addEventListener("pointerleave", () => {
+      card.style.setProperty("--rx", "0deg");
+      card.style.setProperty("--ry", "0deg");
+    });
+  });
 }
 
 function jumpToCatalogSubtest(code) {
@@ -655,132 +680,445 @@ function renderProgressTab() {
   ].map(d => `<a href="${d.url}" target="_blank" rel="noopener">${escHtml(d.label)}<small>Buka di Google Drive &nearr;</small></a>`).join("");
 }
 
-/* ---------- 3D Interactive Orbit Scene ---------- */
+/* ---------- 3D Interactive Orbit Cosmos (Three.js PBR + GLSL Shaders) ---------- */
 function initScene() {
   const canvas = $("#scene");
+  const stage = $("#scene-stage");
   if (typeof THREE === "undefined") {
-    canvas.outerHTML = "<p class='section-sub' style='padding:24px;text-align:center'>Peta 3D butuh koneksi internet untuk Three.js.</p>";
+    stage.innerHTML = "<p class='section-sub' style='padding:36px;text-align:center;color:#cbdce6'>Peta 3D membutuhkan koneksi internet untuk memuat Three.js.</p>";
     return;
   }
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+  } catch (e) {
+    stage.innerHTML = "<p class='section-sub' style='padding:36px;text-align:center;color:#cbdce6'>WebGL tidak tersedia di perangkat/browser ini. Gunakan kartu subtes di bawah untuk belajar.</p>";
+    return;
+  }
+
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.18;
+  if ("outputColorSpace" in renderer) renderer.outputColorSpace = THREE.SRGBColorSpace;
+
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
-  camera.position.set(0, 5.2, 10.6);
-  camera.lookAt(0, 0.5, 0);
 
-  scene.add(new THREE.AmbientLight(0xffffff, 0.9));
-  const keyLight = new THREE.PointLight(0x00a8b5, 1.6, 35);
-  keyLight.position.set(6, 9, 7);
-  scene.add(keyLight);
-  const rimLight = new THREE.PointLight(0xf97316, 1.2, 35);
-  rimLight.position.set(-7, 4, -5);
-  scene.add(rimLight);
+  // Procedural studio environment map for crisp crystal specular reflections
+  let envRT = null;
+  try {
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envScene = new THREE.Scene();
+    envScene.background = new THREE.Color(0x0b1f2e);
+    const envMats = [
+      new THREE.MeshBasicMaterial({ color: 0x22d3ee }),
+      new THREE.MeshBasicMaterial({ color: 0xf97316 }),
+      new THREE.MeshBasicMaterial({ color: 0xe0f2fe }),
+    ];
+    const panelGeo = new THREE.PlaneGeometry(10, 6);
+    const p1 = new THREE.Mesh(panelGeo, envMats[0]); p1.position.set(8, 5, 4); p1.lookAt(0, 0, 0);
+    const p2 = new THREE.Mesh(panelGeo, envMats[1]); p2.position.set(-8, 3, -5); p2.lookAt(0, 0, 0);
+    const p3 = new THREE.Mesh(panelGeo, envMats[2]); p3.position.set(0, 10, 0); p3.lookAt(0, 0, 0);
+    envScene.add(p1, p2, p3);
+    envRT = pmrem.fromScene(envScene, 0.04);
+    scene.environment = envRT.texture;
+    panelGeo.dispose();
+    envMats.forEach(m => m.dispose());
+    pmrem.dispose();
+  } catch { /* fallback lighting only */ }
 
+  const camera = new THREE.PerspectiveCamera(44, Math.max(1, canvas.clientWidth) / Math.max(1, canvas.clientHeight), 0.1, 120);
+  let targetDist = 10.6;
+  let camDist = 10.6;
+  camera.position.set(0, 4.9, camDist);
+  camera.lookAt(0, 0.75, 0);
+
+  // Studio + Cosmic Light Rig
+  scene.add(new THREE.HemisphereLight(0x99f6e4, 0x091622, 0.9));
+  const dirLight = new THREE.DirectionalLight(0xffffff, 1.35);
+  dirLight.position.set(6, 10, 8);
+  scene.add(dirLight);
+  const tealLight = new THREE.PointLight(0x14c5d4, 2.6, 30);
+  tealLight.position.set(0, 2.8, 0);
+  scene.add(tealLight);
+  const orangeLight = new THREE.PointLight(0xf97316, 1.8, 28);
+  orangeLight.position.set(-6, 4.5, -5);
+  scene.add(orangeLight);
+
+  // Custom GLSL Starfield Shader (soft glowing circular stars)
+  const starCount = 260;
+  const starPos = new Float32Array(starCount * 3);
+  const starCol = new Float32Array(starCount * 3);
+  const starPhase = new Float32Array(starCount);
+  const starPalette = [new THREE.Color(0x5eead4), new THREE.Color(0x38bdf8), new THREE.Color(0xfdba74), new THREE.Color(0xe2e8f0)];
+  for (let i = 0; i < starCount; i++) {
+    const r = 10 + Math.random() * 14;
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(2 * Math.random() - 1);
+    starPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+    starPos[i * 3 + 1] = r * Math.cos(phi) * 0.65 + 1.5;
+    starPos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+    const c = starPalette[i % starPalette.length];
+    starCol[i * 3] = c.r; starCol[i * 3 + 1] = c.g; starCol[i * 3 + 2] = c.b;
+    starPhase[i] = Math.random() * Math.PI * 2;
+  }
+  const starGeo = new THREE.BufferGeometry();
+  starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
+  starGeo.setAttribute("color", new THREE.BufferAttribute(starCol, 3));
+  starGeo.setAttribute("aPhase", new THREE.BufferAttribute(starPhase, 1));
+  const starMat = new THREE.ShaderMaterial({
+    uniforms: { uTime: { value: 0 }, uPR: { value: Math.min(window.devicePixelRatio || 1, 2) } },
+    vertexShader: `
+      attribute float aPhase;
+      varying vec3 vColor;
+      varying float vAlpha;
+      uniform float uTime;
+      uniform float uPR;
+      void main() {
+        vColor = color;
+        vAlpha = 0.45 + 0.55 * sin(uTime * 1.6 + aPhase);
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        gl_PointSize = (18.0 * uPR) / max(1.0, -mv.z);
+        gl_Position = projectionMatrix * mv;
+      }
+    `,
+    fragmentShader: `
+      varying vec3 vColor;
+      varying float vAlpha;
+      void main() {
+        float d = length(gl_PointCoord - vec2(0.5));
+        float glow = smoothstep(0.5, 0.04, d);
+        if (glow < 0.02) discard;
+        gl_FragColor = vec4(vColor, glow * vAlpha * 0.85);
+      }
+    `,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    vertexColors: true,
+  });
+  const stars = new THREE.Points(starGeo, starMat);
+  scene.add(stars);
+
+  // Main Orbital Assembly
   const group = new THREE.Group();
   scene.add(group);
 
+  // Holographic Polar Grid Pedestal
+  const grid = new THREE.PolarGridHelper(5.2, 12, 5, 64, 0x14c5d4, 0x0f3b4d);
+  grid.position.y = -0.65;
+  if (Array.isArray(grid.material)) {
+    grid.material.forEach(m => { m.transparent = true; m.opacity = 0.25; });
+  } else if (grid.material) {
+    grid.material.transparent = true;
+    grid.material.opacity = 0.25;
+  }
+  group.add(grid);
+
   const outerRing = new THREE.Mesh(
-    new THREE.TorusGeometry(4.3, 0.045, 16, 120),
-    new THREE.MeshStandardMaterial({ color: 0x00a8b5, emissive: 0x008f9a, emissiveIntensity: 0.55 })
+    new THREE.TorusGeometry(4.55, 0.03, 16, 128),
+    new THREE.MeshStandardMaterial({ color: 0x14c5d4, emissive: 0x0891b2, emissiveIntensity: 0.75, metalness: 0.6, roughness: 0.2 })
   );
   outerRing.rotation.x = Math.PI / 2;
-  outerRing.position.y = -0.25;
+  outerRing.position.y = -0.6;
   group.add(outerRing);
 
-  const innerRing = new THREE.Mesh(
-    new THREE.TorusGeometry(2.5, 0.025, 12, 90),
-    new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.45, transparent: true, opacity: 0.65 })
+  const trackRing = new THREE.Mesh(
+    new THREE.TorusGeometry(3.55, 0.016, 12, 128),
+    new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.32 })
   );
-  innerRing.rotation.x = Math.PI / 2;
-  innerRing.position.y = -0.22;
-  group.add(innerRing);
+  trackRing.rotation.x = Math.PI / 2;
+  trackRing.position.y = -0.58;
+  group.add(trackRing);
+
+  // Central SNBT Core with Fresnel GLSL Shader Aura
+  const coreGroup = new THREE.Group();
+  coreGroup.position.y = 1.25;
+  group.add(coreGroup);
 
   const core = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(0.92, 0),
-    new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0xea580c, emissiveIntensity: 0.55, metalness: 0.35, roughness: 0.25 })
+    new THREE.IcosahedronGeometry(0.86, 0),
+    new THREE.MeshPhysicalMaterial({
+      color: 0xf97316, emissive: 0xea580c, emissiveIntensity: 0.5,
+      metalness: 0.15, roughness: 0.08, clearcoat: 1.0, clearcoatRoughness: 0.06, iridescence: 0.55, flatShading: true,
+    })
   );
-  core.position.y = 1.25;
-  group.add(core);
+  coreGroup.add(core);
 
-  const crystals = [];
+  const coreCage = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(1.14, 1),
+    new THREE.MeshBasicMaterial({ color: 0x5eead4, wireframe: true, transparent: true, opacity: 0.22 })
+  );
+  coreGroup.add(coreCage);
+
+  const gyroRing1 = new THREE.Mesh(
+    new THREE.TorusGeometry(1.42, 0.022, 12, 90),
+    new THREE.MeshStandardMaterial({ color: 0x2dd4bf, emissive: 0x14b8a6, emissiveIntensity: 0.65, metalness: 0.5, roughness: 0.2 })
+  );
+  gyroRing1.rotation.set(Math.PI / 3, 0.3, 0);
+  coreGroup.add(gyroRing1);
+
+  const gyroRing2 = new THREE.Mesh(
+    new THREE.TorusGeometry(1.62, 0.015, 12, 90),
+    new THREE.MeshStandardMaterial({ color: 0xfb923c, emissive: 0xf97316, emissiveIntensity: 0.55, transparent: true, opacity: 0.7 })
+  );
+  gyroRing2.rotation.set(-Math.PI / 3.2, -0.4, 0.2);
+  coreGroup.add(gyroRing2);
+
+  const auraMat = new THREE.ShaderMaterial({
+    uniforms: {
+      uTime: { value: 0 },
+      uColorA: { value: new THREE.Color(0xf97316) },
+      uColorB: { value: new THREE.Color(0x14c5d4) },
+    },
+    vertexShader: `
+      varying vec3 vNormal;
+      varying vec3 vViewDir;
+      void main() {
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        vNormal = normalize(normalMatrix * normal);
+        vViewDir = normalize(-mv.xyz);
+        gl_Position = projectionMatrix * mv;
+      }
+    `,
+    fragmentShader: `
+      varying vec3 vNormal;
+      varying vec3 vViewDir;
+      uniform float uTime;
+      uniform vec3 uColorA;
+      uniform vec3 uColorB;
+      void main() {
+        float fresnel = pow(1.0 - max(dot(normalize(vNormal), normalize(vViewDir)), 0.0), 2.4);
+        float pulse = 0.72 + 0.28 * sin(uTime * 2.2);
+        vec3 col = mix(uColorA, uColorB, 0.5 + 0.5 * sin(uTime * 1.1 + vNormal.y * 2.0));
+        gl_FragColor = vec4(col, fresnel * pulse * 0.75);
+      }
+    `,
+    transparent: true,
+    depthWrite: false,
+    side: THREE.FrontSide,
+    blending: THREE.AdditiveBlending,
+  });
+  const coreAura = new THREE.Mesh(new THREE.SphereGeometry(1.48, 32, 32), auraMat);
+  coreGroup.add(coreAura);
+
+  // 7 Multi-Layered Subtest Crystal Nodes
+  const shapeFactories = [
+    () => new THREE.OctahedronGeometry(0.76, 0),
+    () => new THREE.DodecahedronGeometry(0.68, 0),
+    () => new THREE.IcosahedronGeometry(0.72, 0),
+  ];
+
+  const crystals = []; // array of composite node records
+  const hitMeshes = [];
+
   BANK.subtests.forEach((st, i) => {
     const angle = (i / BANK.subtests.length) * Math.PI * 2;
-    const r = 3.45;
-    const mesh = new THREE.Mesh(
-      new THREE.OctahedronGeometry(0.72, 0),
-      new THREE.MeshStandardMaterial({ color: st.color, emissive: st.color, emissiveIntensity: 0.35, metalness: 0.2, roughness: 0.28 })
+    const radius = 3.55;
+    const baseY = 1.0 + Math.sin(i * 1.85) * 0.42;
+    const basePos = new THREE.Vector3(Math.cos(angle) * radius, baseY, Math.sin(angle) * radius);
+
+    const nodeGroup = new THREE.Group();
+    nodeGroup.position.copy(basePos);
+    group.add(nodeGroup);
+
+    const innerGem = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.36, 0),
+      new THREE.MeshBasicMaterial({ color: st.color })
     );
-    mesh.position.set(Math.cos(angle) * r, 1.15 + Math.sin(i * 1.7) * 0.3, Math.sin(angle) * r);
-    mesh.userData = { code: st.code, subtest: st, baseY: mesh.position.y };
-    group.add(mesh);
-    crystals.push(mesh);
+    nodeGroup.add(innerGem);
+
+    const outerMat = new THREE.MeshPhysicalMaterial({
+      color: st.color,
+      emissive: st.color,
+      emissiveIntensity: 0.32,
+      metalness: 0.1,
+      roughness: 0.08,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.05,
+      iridescence: 0.75,
+      transparent: true,
+      opacity: 0.88,
+      flatShading: true,
+    });
+    const outerMesh = new THREE.Mesh(shapeFactories[i % shapeFactories.length](), outerMat);
+    outerMesh.userData = { code: st.code, subtest: st };
+    nodeGroup.add(outerMesh);
+    hitMeshes.push(outerMesh);
+
+    const haloMat = new THREE.MeshBasicMaterial({ color: st.color, transparent: true, opacity: 0.45 });
+    const halo = new THREE.Mesh(new THREE.TorusGeometry(0.98, 0.016, 10, 64), haloMat);
+    halo.rotation.set(Math.PI / 2.4 + i * 0.35, i * 0.5, 0);
+    nodeGroup.add(halo);
+
+    const sat = new THREE.Mesh(
+      new THREE.SphereGeometry(0.085, 12, 12),
+      new THREE.MeshBasicMaterial({ color: 0xffffff })
+    );
+    nodeGroup.add(sat);
+
+    // Dynamic tether line from center core to crystal
+    const tetherGeo = new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(0, 1.25, 0),
+      basePos.clone(),
+    ]);
+    const tetherMat = new THREE.LineBasicMaterial({ color: st.color, transparent: true, opacity: 0.22 });
+    const tether = new THREE.Line(tetherGeo, tetherMat);
+    group.add(tether);
+
+    crystals.push({
+      code: st.code,
+      subtest: st,
+      nodeGroup,
+      outerMesh,
+      outerMat,
+      innerGem,
+      halo,
+      haloMat,
+      sat,
+      tether,
+      tetherGeo,
+      tetherMat,
+      baseY,
+      angle,
+      scaleVal: 1,
+    });
   });
 
+  // Floating Labels + Tooltip + Dock Pills
   const tooltip = $("#scene-tooltip");
   const labelBox = $("#labels");
+  const dockEl = $("#scene-dock");
   let hoveredCode = null;
+  let autoSpin = true;
 
-  function showTooltip(st) {
-    const best = bestScores()[st.code];
-    const pkgCnt = CATALOG?.counts?.[st.code] || 0;
-    tooltip.innerHTML = `<strong>${st.code} — ${escHtml(st.name)}</strong><span>${best != null ? `Skor ${best}%` : "Belum diuji"} &bull; ${pkgCnt} modul</span>`;
-    tooltip.hidden = false;
-    hoveredCode = st.code;
+  function setHovered(code) {
+    hoveredCode = code;
+    if (!code) {
+      tooltip.hidden = true;
+    } else {
+      const node = crystals.find(c => c.code === code);
+      if (node) {
+        const st = node.subtest;
+        const best = bestScores()[st.code];
+        const pkgCnt = CATALOG?.counts?.[st.code] || 0;
+        tooltip.innerHTML = `
+          <div class="scene-tooltip-head">
+            <span class="crystal-dot" style="--c:${st.color}"></span>
+            <strong>${st.code} — ${escHtml(st.name)}</strong>
+          </div>
+          <span>${best != null ? `Skor terbaik ${best}%` : "Belum diuji"} &bull; ${st.questionCount} soal &bull; ${pkgCnt} modul</span>
+          <em>Klik untuk masuk Ruang Subtes &rarr;</em>`;
+        tooltip.hidden = false;
+      }
+    }
+    labelEls.forEach(item => item.el.classList.toggle("is-hovered", item.code === code));
+    dockEl.querySelectorAll(".dock-pill").forEach(p => p.classList.toggle("active", p.dataset.code === code));
   }
-  function hideTooltip() { tooltip.hidden = true; hoveredCode = null; }
 
-  const labelEls = crystals.map(m => {
-    const st = m.userData.subtest;
+  const labelEls = crystals.map(c => {
+    const st = c.subtest;
     const el = document.createElement("button");
     el.type = "button";
     el.className = "crystal-label";
-    el.textContent = st.code;
-    el.style.borderColor = st.color;
-    el.addEventListener("mouseenter", () => showTooltip(st));
-    el.addEventListener("mouseleave", hideTooltip);
+    el.style.setProperty("--c", st.color);
+    el.innerHTML = `<span class="crystal-dot"></span><span>${st.code}</span><span class="crystal-score"></span>`;
+    el.addEventListener("mouseenter", () => setHovered(st.code));
+    el.addEventListener("mouseleave", () => setHovered(null));
+    el.addEventListener("focus", () => setHovered(st.code));
+    el.addEventListener("blur", () => setHovered(null));
     el.addEventListener("click", () => openSubtestHub(st.code));
     labelBox.appendChild(el);
-    return el;
+    return { code: st.code, el };
   });
 
-  let dragging = false, px = 0, py = 0, rotY = 0, rotX = 0.14, moved = 0;
+  dockEl.innerHTML = crystals.map(c =>
+    `<button class="dock-pill" data-code="${c.code}" style="--c:${c.subtest.color}" type="button"><i></i>${c.code}</button>`
+  ).join("");
+  dockEl.querySelectorAll(".dock-pill").forEach(btn => {
+    btn.addEventListener("mouseenter", () => setHovered(btn.dataset.code));
+    btn.addEventListener("mouseleave", () => setHovered(null));
+    btn.addEventListener("click", () => openSubtestHub(btn.dataset.code));
+  });
+
+  window.__refreshSceneLabels = () => {
+    const best = bestScores();
+    labelEls.forEach(({ code, el }) => {
+      const s = best[code];
+      el.querySelector(".crystal-score").textContent = s != null ? `• ${s}%` : "";
+    });
+  };
+  window.__refreshSceneLabels();
+
+  // HUD Controls
+  const autoSpinBtn = $("#scene-auto-spin");
+  $("#scene-zoom-in").addEventListener("click", () => { targetDist = Math.max(7.2, targetDist - 1.3); });
+  $("#scene-zoom-out").addEventListener("click", () => { targetDist = Math.min(14.5, targetDist + 1.3); });
+  autoSpinBtn.addEventListener("click", () => {
+    autoSpin = !autoSpin;
+    autoSpinBtn.classList.toggle("active", autoSpin);
+  });
+
+  let dragging = false, px = 0, py = 0, moved = 0;
+  let rotY = 0.25, rotX = 0.12, velY = 0, velX = 0;
+  let ptrX = 0, ptrY = 0;
+
+  $("#scene-reset").addEventListener("click", () => {
+    rotY = 0.25; rotX = 0.12; velY = 0; velX = 0; targetDist = 10.6;
+    autoSpin = true; autoSpinBtn.classList.add("active");
+    setHovered(null);
+  });
+
   const ray = new THREE.Raycaster();
   const mouse = new THREE.Vector2();
 
   canvas.addEventListener("pointerdown", (e) => {
     dragging = true; px = e.clientX; py = e.clientY; moved = 0;
+    velY = 0; velX = 0;
     canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener("pointermove", (e) => {
     const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
     mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    ptrX = mouse.x; ptrY = mouse.y;
+
     if (dragging) {
       const dx = e.clientX - px, dy = e.clientY - py;
       px = e.clientX; py = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
-      rotY += dx * 0.008;
-      rotX = Math.max(-0.22, Math.min(0.55, rotX + dy * 0.004));
+      velY = dx * 0.0075;
+      velX = dy * 0.0038;
+      rotY += velY;
+      rotX = Math.max(-0.26, Math.min(0.55, rotX + velX));
     } else {
       ray.setFromCamera(mouse, camera);
-      const hit = ray.intersectObjects(crystals);
-      if (hit.length) { canvas.style.cursor = "pointer"; showTooltip(hit[0].object.userData.subtest); }
-      else { canvas.style.cursor = "grab"; hideTooltip(); }
+      const hit = ray.intersectObjects(hitMeshes);
+      if (hit.length) {
+        canvas.style.cursor = "pointer";
+        setHovered(hit[0].object.userData.code);
+      } else {
+        canvas.style.cursor = "grab";
+        if (hoveredCode) setHovered(null);
+      }
     }
   });
   canvas.addEventListener("pointerup", (e) => {
     dragging = false;
     if (moved < 6) {
       const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
       mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
       ray.setFromCamera(mouse, camera);
-      const hit = ray.intersectObjects(crystals);
+      const hit = ray.intersectObjects(hitMeshes);
       if (hit.length) openSubtestHub(hit[0].object.userData.code);
     }
   });
-  canvas.addEventListener("pointerleave", () => { if (!dragging) hideTooltip(); });
+  canvas.addEventListener("pointerleave", () => {
+    ptrX = 0; ptrY = 0;
+    if (!dragging) setHovered(null);
+  });
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const clock = new THREE.Clock();
@@ -789,16 +1127,62 @@ function initScene() {
     requestAnimationFrame(animate);
     if ($("#tab-home").hidden) return;
     const t = clock.getElapsedTime();
-    if (!dragging && !reducedMotion) rotY += 0.0016;
+
+    starMat.uniforms.uTime.value = reducedMotion ? 0 : t;
+    auraMat.uniforms.uTime.value = reducedMotion ? 0 : t;
+
+    // Smooth rotational inertia + gentle auto-orbit
+    if (!dragging) {
+      rotY += velY;
+      rotX = Math.max(-0.26, Math.min(0.55, rotX + velX));
+      velY *= 0.92;
+      velX *= 0.9;
+      if (autoSpin && !reducedMotion && Math.abs(velY) < 0.001) {
+        rotY += hoveredCode ? 0.0005 : 0.002;
+      }
+    }
     group.rotation.y = rotY;
     group.rotation.x = rotX;
-    if (!reducedMotion) core.rotation.y = t * 0.5;
-    crystals.forEach((m, i) => {
-      const targetScale = hoveredCode === m.userData.code ? 1.24 : 1.0;
-      m.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.14);
+
+    // Smooth camera zoom + subtle spatial parallax
+    camDist += (targetDist - camDist) * 0.1;
+    const targetCamX = reducedMotion ? 0 : ptrX * 0.55;
+    const targetCamY = (camDist * 0.46) + (reducedMotion ? 0 : ptrY * 0.35);
+    camera.position.x += (targetCamX - camera.position.x) * 0.08;
+    camera.position.y += (targetCamY - camera.position.y) * 0.08;
+    camera.position.z += (camDist - camera.position.z) * 0.1;
+    camera.lookAt(0, 0.72, 0);
+
+    if (!reducedMotion) {
+      core.rotation.y = t * 0.55;
+      core.rotation.x = t * 0.25;
+      coreCage.rotation.y = -t * 0.35;
+      gyroRing1.rotation.z = t * 0.6;
+      gyroRing2.rotation.z = -t * 0.45;
+      stars.rotation.y = t * 0.018;
+    }
+
+    crystals.forEach((c, i) => {
+      const isHov = hoveredCode === c.code;
+      const targetScale = isHov ? 1.28 : (hoveredCode ? 0.93 : 1.0);
+      c.scaleVal += (targetScale - c.scaleVal) * 0.14;
+      c.nodeGroup.scale.setScalar(c.scaleVal);
+      c.outerMat.emissiveIntensity = isHov ? 0.85 : 0.32;
+      c.haloMat.opacity = isHov ? 0.95 : 0.42;
+      c.tetherMat.opacity = isHov ? 0.88 : (hoveredCode ? 0.09 : 0.22);
+
       if (!reducedMotion) {
-        m.rotation.y = t * 0.7 + i;
-        m.position.y = m.userData.baseY + Math.sin(t * 1.4 + i * 1.3) * 0.16;
+        const floatY = c.baseY + Math.sin(t * 1.45 + i * 1.35) * 0.18;
+        c.nodeGroup.position.y = floatY;
+        c.outerMesh.rotation.y = t * 0.65 + i;
+        c.outerMesh.rotation.x = Math.sin(t * 0.5 + i) * 0.25;
+        c.innerGem.rotation.y = -t * 1.1;
+        c.halo.rotation.z = t * (isHov ? 1.6 : 0.55);
+        c.sat.position.set(Math.cos(t * 1.8 + i) * 0.98, Math.sin(t * 1.8 + i) * 0.28, Math.sin(t * 1.8 + i) * 0.98);
+
+        const posAttr = c.tetherGeo.attributes.position;
+        posAttr.setXYZ(1, c.nodeGroup.position.x, floatY, c.nodeGroup.position.z);
+        posAttr.needsUpdate = true;
       }
     });
 
@@ -807,15 +1191,26 @@ function initScene() {
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h, false);
-      crystals.forEach((m, i) => {
+
+      crystals.forEach((c, i) => {
         const v = new THREE.Vector3();
-        m.getWorldPosition(v);
-        v.y += 1.02;
+        c.nodeGroup.getWorldPosition(v);
+        v.y += 1.05 * c.scaleVal;
         v.project(camera);
-        labelEls[i].style.left = `${(v.x * 0.5 + 0.5) * w}px`;
-        labelEls[i].style.top = `${(-v.y * 0.5 + 0.5) * h}px`;
-        labelEls[i].style.display = v.z < 1 ? "block" : "none";
+        const el = labelEls[i].el;
+        if (v.z >= 1) {
+          el.style.display = "none";
+          return;
+        }
+        el.style.display = "inline-flex";
+        el.style.left = `${(v.x * 0.5 + 0.5) * w}px`;
+        el.style.top = `${(-v.y * 0.5 + 0.5) * h}px`;
+        const depthScale = Math.max(0.78, Math.min(1.12, 1.15 - (v.z - 0.72) * 1.3));
+        el.style.setProperty("--lscale", depthScale.toFixed(2));
+        el.style.zIndex = String(Math.round((1 - v.z) * 100));
+        el.style.opacity = hoveredCode && hoveredCode !== c.code ? "0.45" : String(Math.max(0.58, Math.min(1, 1.15 - (v.z - 0.7) * 1.6)));
       });
+
       renderer.render(scene, camera);
     }
   }
