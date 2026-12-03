@@ -173,13 +173,22 @@ function updateStreakUI() {
 }
 
 /* ---------- Theme Toggle ---------- */
+const TAB_TITLES = {
+  home: "Beranda",
+  "quiz-hub": "Latihan Kuis",
+  catalog: "Bank Paket",
+  progress: "Progres",
+};
+
 function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", theme === "dark" ? "#0c1020" : "#f6f7fb");
   writeJson("snbt3d-theme", theme);
 }
 function initTheme() {
-  const saved = readJson("snbt3d-theme", "dark");
-  applyTheme(saved === "light" ? "light" : "dark");
+  const saved = readJson("snbt3d-theme", "light");
+  applyTheme(saved === "dark" ? "dark" : "light");
   $("#theme-toggle").addEventListener("click", () => {
     const cur = document.documentElement.getAttribute("data-theme");
     applyTheme(cur === "dark" ? "light" : "dark");
@@ -212,6 +221,8 @@ function switchTab(tabName) {
     btn.classList.toggle("active", on);
     btn.setAttribute("aria-selected", String(on));
   });
+  const titleEl = $("#page-title");
+  if (titleEl) titleEl.textContent = TAB_TITLES[tabName] || "Beranda";
   if (tabName === "home") renderDashboard();
   if (tabName === "quiz-hub") renderQuizHub();
   if (tabName === "catalog") renderCatalog();
@@ -285,26 +296,22 @@ function renderDashboard() {
   };
   $("#rec-open-pkg").onclick = () => jumpToCatalogSubtest(rec.subtest.code);
 
-  // 7 Subtest Compact Strip
+  // 7 Subtest Compact List
   const best = bestScores();
   const strip = $("#home-subtest-strip");
   strip.innerHTML = BANK.subtests.map(st => {
     const score = best[st.code] ?? 0;
     const pkgCnt = CATALOG?.counts?.[st.code] || 0;
-    return `<div class="sub-mini" style="--c:${st.color}">
-      <div class="sub-mini-top">
-        <span class="sub-code-pill">${st.code}</span>
-        <span class="badge ${score >= 70 ? "ok" : "soft"}">${best[st.code] != null ? `Terbaik ${score}%` : "Belum diuji"}</span>
+    return `<div class="subject-row" style="--c:${st.color}">
+      <div class="sub-badge">${st.code}</div>
+      <div class="subject-info">
+        <h4>${escHtml(st.name)}</h4>
+        <p class="subject-meta">${st.questionCount} soal kuis${st.driveQuestionCount ? ` (${st.driveQuestionCount} AI)` : ""} &bull; ${pkgCnt} paket${best[st.code] != null ? ` &bull; Terbaik ${score}%` : ""}</p>
+        <div class="bar thin"><div class="bar-fill" style="width:${score}%"></div></div>
       </div>
-      <h4>${escHtml(st.name)}</h4>
-      <div class="progress-track sm"><div class="progress-fill" style="width:${score}%"></div></div>
-      <div class="sub-mini-meta">
-        <span>${st.questionCount} soal kuis${st.driveQuestionCount ? ` (${st.driveQuestionCount} AI)` : ""}</span>
-        <span>${pkgCnt} paket Drive</span>
-      </div>
-      <div class="sub-mini-actions">
+      <div class="subject-btns">
         <button class="btn primary sm home-drill-btn" data-code="${st.code}" type="button">Kuis</button>
-        <button class="btn secondary sm home-pkg-btn" data-code="${st.code}" type="button">Paket PDF</button>
+        <button class="btn outline sm home-pkg-btn" data-code="${st.code}" type="button">Paket</button>
       </div>
     </div>`;
   }).join("");
@@ -345,22 +352,27 @@ function renderQuizHub() {
     const score = best[st.code] ?? 0;
     const pkgCnt = CATALOG?.counts?.[st.code] || 0;
     const card = document.createElement("div");
-    card.className = "card";
+    card.className = "subject-card";
     card.style.setProperty("--c", st.color);
     card.innerHTML = `
-      <div class="sub-mini-top">
-        <h3><span class="code">${st.code}</span> &mdash; ${escHtml(st.name)}</h3>
-        <span class="badge ${score >= 70 ? "ok" : "soft"}">${best[st.code] != null ? `${score}%` : "Baru"}</span>
+      <div class="subject-card-head">
+        <div class="sub-badge">${st.code}</div>
+        <div style="flex:1;min-width:0;">
+          <div class="panel-row">
+            <h3>${escHtml(st.name)}</h3>
+            <span class="pill ${score >= 70 ? "ok" : "muted"}">${best[st.code] != null ? `${score}%` : "Baru"}</span>
+          </div>
+          <p>${escHtml(st.blurb)}</p>
+        </div>
       </div>
-      <p>${escHtml(st.blurb)}</p>
-      <div class="progress-track sm"><div class="progress-fill" style="width:${score}%"></div></div>
+      <div class="bar thin"><div class="bar-fill" style="width:${score}%"></div></div>
       <div class="chips" data-code="${st.code}">
         ${getDrillCountsFor(st.questionCount).map(n => `<button class="chip ${count === n ? "selected" : ""}" data-n="${n}" type="button">${n}</button>`).join("")}
         <button class="chip ${count === "all" ? "selected" : ""}" data-n="all" type="button">Semua (${st.questionCount})</button>
       </div>
-      <div class="card-actions">
-        <button class="btn primary start-drill" data-code="${st.code}" type="button">Mulai ${count === "all" ? st.questionCount : Math.min(count, st.questionCount)} Soal</button>
-        ${pkgCnt ? `<button class="btn secondary jump-catalog" data-code="${st.code}" type="button">${pkgCnt} Paket PDF</button>` : ""}
+      <div class="subject-card-actions">
+        <button class="btn primary sm start-drill" data-code="${st.code}" type="button">Mulai ${count === "all" ? st.questionCount : Math.min(count, st.questionCount)} soal</button>
+        ${pkgCnt ? `<button class="btn outline sm jump-catalog" data-code="${st.code}" type="button">${pkgCnt} paket</button>` : ""}
       </div>`;
     wrap.appendChild(card);
   }
@@ -455,26 +467,26 @@ function renderCatalog() {
   grid.innerHTML = shown.map(f => {
     const done = doneMap[f.id];
     const isFav = favSet.has(f.id);
-    const typeClass = f.type === "PDF" ? "type-pdf" : (f.type === "PPTX" || f.type === "PPT" || f.type === "SLIDES") ? "type-pptx" : "type-other";
+    const typeClass = f.type === "PDF" ? "pdf" : (f.type === "PPTX" || f.type === "PPT" || f.type === "SLIDES") ? "pptx" : "info";
     const driveUrl = `https://drive.google.com/file/d/${f.id}/view`;
     return `<article class="pkg-card ${done ? "done" : ""}">
-      <div class="pkg-top-row">
+      <div class="pkg-top">
         <div class="pkg-badges">
-          <span class="badge sub">${escHtml(f.subtest)}</span>
-          <span class="badge ${typeClass}">${escHtml(f.type)}</span>
-          ${!f.isPembahasan && f.pairId ? `<span class="badge paired">+ Pembahasan</span>` : ""}
-          ${f.isPembahasan ? `<span class="badge pembahasan">Pembahasan</span>` : ""}
-          ${done ? `<span class="badge ok">Selesai${done.pct != null ? ` ${done.pct}%` : ""}</span>` : ""}
+          <span class="pill accent">${escHtml(f.subtest)}</span>
+          <span class="pill ${typeClass}">${escHtml(f.type)}</span>
+          ${!f.isPembahasan && f.pairId ? `<span class="pill ok">+ Pembahasan</span>` : ""}
+          ${f.isPembahasan ? `<span class="pill info">Pembahasan</span>` : ""}
+          ${done ? `<span class="pill ok">Selesai${done.pct != null ? ` ${done.pct}%` : ""}</span>` : ""}
         </div>
         <button class="icon-btn sm fav-toggle ${isFav ? "active" : ""}" data-id="${escHtml(f.id)}" type="button" title="Simpan ke favorit" aria-label="Favoritkan paket">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>
         </button>
       </div>
       <p class="pkg-title">${escHtml(f.title)}</p>
       ${f.folder ? `<p class="pkg-folder">Koleksi: ${escHtml(f.folder)}</p>` : ""}
       <div class="pkg-actions">
-        <button class="btn primary sm open-pkg" data-id="${escHtml(f.id)}" type="button">${f.isPembahasan ? "Buka Pembahasan" : "Kerjakan + LJK"}</button>
-        <a class="btn ghost sm" href="${driveUrl}" target="_blank" rel="noopener" title="Buka di Google Drive">Drive &nearr;</a>
+        <button class="btn primary sm open-pkg" data-id="${escHtml(f.id)}" type="button">${f.isPembahasan ? "Buka pembahasan" : "Kerjakan + LJK"}</button>
+        <a class="btn ghost sm" href="${driveUrl}" target="_blank" rel="noopener" title="Buka di Google Drive">Drive</a>
       </div>
     </article>`;
   }).join("");
@@ -505,10 +517,10 @@ function renderProgressTab() {
   const avg = attempts.length ? Math.round(attempts.reduce((s, a) => s + (a.pct || 0), 0) / attempts.length) : 0;
 
   $("#progress-kpis").innerHTML = `
-    <div class="kpi-card"><span>Streak Harian</span><strong>${streak} hari</strong></div>
-    <div class="kpi-card"><span>Poin Hari Ini</span><strong>${todayUnits} / ${DAILY_GOAL}</strong></div>
-    <div class="kpi-card"><span>Paket PDF Selesai</span><strong>${doneCount}</strong></div>
-    <div class="kpi-card"><span>Rata-rata Skor</span><strong>${attempts.length ? `${avg}%` : "—"}</strong></div>
+    <div class="kpi"><span>Streak harian</span><strong>${streak} hari</strong></div>
+    <div class="kpi"><span>Poin hari ini</span><strong>${todayUnits} / ${DAILY_GOAL}</strong></div>
+    <div class="kpi"><span>Paket PDF selesai</span><strong>${doneCount}</strong></div>
+    <div class="kpi"><span>Rata-rata skor</span><strong>${attempts.length ? `${avg}%` : "—"}</strong></div>
   `;
 
   const best = bestScores();
@@ -519,7 +531,7 @@ function renderProgressTab() {
         <strong>${st.code} &mdash; ${escHtml(st.name)}</strong>
         <span>${best[st.code] != null ? `${val}%` : "Belum diuji"}</span>
       </div>
-      <div class="progress-track sm"><div class="progress-fill" style="width:${val}%"></div></div>
+      <div class="bar thin"><div class="bar-fill" style="width:${val}%"></div></div>
     </div>`;
   }).join("");
 
@@ -883,14 +895,14 @@ function renderQuestion() {
     srcBar.hidden = false;
     const driveLink = q.sourceFileId ? `https://drive.google.com/file/d/${q.sourceFileId}/view` : null;
     const keyBadge = q.keyVerified === false
-      ? `<span class="badge soft" title="Kunci diselesaikan otomatis oleh Gemini AI">Analisis AI</span>`
-      : `<span class="badge ok">Kunci Pembahasan</span>`;
+      ? `<span class="pill muted" title="Kunci diselesaikan otomatis oleh Gemini AI">Analisis AI</span>`
+      : `<span class="pill ok">Kunci pembahasan</span>`;
     srcBar.innerHTML = `
       <div class="q-source-meta">
         <span>Sumber: <strong>${escHtml(q.sourceTitle || "Google Drive")}</strong></span>
         ${keyBadge}
       </div>
-      ${driveLink ? `<a class="btn ghost sm" href="${driveLink}" target="_blank" rel="noopener">Lihat PDF Asli &nearr;</a>` : ""}
+      ${driveLink ? `<a class="btn ghost sm" href="${driveLink}" target="_blank" rel="noopener">Lihat PDF asli</a>` : ""}
     `;
   } else {
     srcBar.hidden = true;
@@ -935,7 +947,7 @@ function renderQuestion() {
   if (quiz.studyMode && mine != null) {
     const ok = mine === q.answer;
     fb.hidden = false;
-    fb.className = `instant-feedback ${ok ? "ok" : "no"}`;
+    fb.className = `feedback ${ok ? "ok" : "no"}`;
     fb.innerHTML = `<strong>${ok ? "Benar!" : `Kurang tepat — Kunci: ${LETTERS[q.answer]}`}</strong><div>${escHtml(q.explanation)}</div>`;
     renderMath(fb);
   } else {
@@ -988,7 +1000,7 @@ function finishQuiz(timeUp = false) {
       ? ` &nbsp;<a href="https://drive.google.com/file/d/${q.sourceFileId}/view" target="_blank" rel="noopener" style="color:var(--sky);font-size:.82rem;">PDF Asli &nearr;</a>`
       : "";
     return `<article class="review-item ${ok ? "correct" : "wrong"}">
-      <p><strong>${i + 1}. ${q.subtest}</strong> &nbsp;<span class="badge ${ok ? "ok" : "no"}">${ok ? "Benar" : "Salah"}</span>${pdfLink}</p>
+      <p><strong>${i + 1}. ${q.subtest}</strong> &nbsp;<span class="pill ${ok ? "ok" : "no"}">${ok ? "Benar" : "Salah"}</span>${pdfLink}</p>
       <p style="white-space:pre-line">${escHtml(q.prompt)}</p>
       <p>Jawabanmu: <strong>${mine == null ? "— (tidak dijawab)" : `${LETTERS[mine]}. ${escHtml(q.options[mine])}`}</strong></p>
       <p>Kunci: <strong>${LETTERS[q.answer]}. ${escHtml(q.options[q.answer])}</strong></p>
