@@ -1,101 +1,414 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Latihan SNBT 3D — Latihan &amp; Tryout SNBT</title>
-<meta name="description" content="Latihan SNBT 3D: 140 soal orisinal 7 subtes (PU, PPU, PBM, LBI, LBE, PK, PM), tryout campuran, timer, skor, dan bank soal di Google Drive.">
+<title>Latihan SNBT 3D — Ruang Belajar &amp; Tryout UTBK</title>
+<meta name="description" content="Ruang belajar SNBT/UTBK interaktif dengan peta 3D, Mode Belajar & Mode Ujian, 1.498 paket PDF/PPTX Google Drive + LJK & Pembahasan 1-klik.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
 </head>
 <body>
-<header class="hero">
-  <div class="hero-text">
-    <p class="eyebrow">SELEKSI NASIONAL BERDASARKAN TES</p>
-    <h1>Latihan <span class="grad">SNBT 3D</span></h1>
-    <p class="tagline">Putar peta 3D-nya, ketuk kristal subtesnya, dan mulai latihan. 140 soal orisinal, tryout campuran, timer, skor, dan pembahasan — plus bank soal lengkap di Google Drive.</p>
-    <div class="hero-stats" id="hero-stats">
-      <div class="stat"><strong id="stat-total">140</strong><span>soal latihan</span></div>
-      <div class="stat"><strong>7</strong><span>subtes</span></div>
-      <div class="stat"><strong>35</strong><span>soal tryout maks.</span></div>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<!-- Top Navigation Bar -->
+<nav class="topbar" id="topbar" aria-label="Navigasi utama">
+  <div class="topbar-inner">
+    <button class="brand" id="brand-home" type="button">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
+          <line x1="12" y1="22" x2="12" y2="15.5"></line>
+          <polyline points="22 8.5 12 15.5 2 8.5"></polyline>
+        </svg>
+      </span>
+      <span class="brand-name">SNBT <strong>3D</strong></span>
+    </button>
+
+    <div class="nav-tabs" role="tablist" aria-label="Menu ruang belajar">
+      <button class="nav-tab active" data-tab="home" role="tab" aria-selected="true" type="button">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+        <span>Beranda</span>
+      </button>
+      <button class="nav-tab" data-tab="quiz-hub" role="tab" aria-selected="false" type="button">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>Latihan Kuis</span>
+      </button>
+      <button class="nav-tab" data-tab="catalog" role="tab" aria-selected="false" type="button">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Bank Paket</span>
+        <span class="nav-pill" id="nav-catalog-count">0</span>
+      </button>
+      <button class="nav-tab" data-tab="progress" role="tab" aria-selected="false" type="button">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>Progres</span>
+      </button>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="streak-pill" id="streak-pill" title="Streak belajar harian">
+        <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.8 2.3a.75.75 0 0 0-1.15.22c-1.08 1.98-1.9 3.65-2.06 5.45-.58-.55-.94-1.3-.99-2.2a.75.75 0 0 0-1.3-.47C5.4 7.42 4.5 9.8 4.5 12.25 4.5 16.53 7.86 20 12 20s7.5-3.47 7.5-7.75c0-3.77-2.22-7.14-6.7-9.95Z"/></svg>
+        <span id="streak-count">0</span>
+        <small>hari</small>
+      </div>
+      <button class="icon-btn" id="theme-toggle" type="button" title="Ganti tema Gelap / Terang" aria-label="Ganti tema Gelap atau Terang">
+        <svg class="ic ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="ic ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
     </div>
   </div>
-  <div class="scene-wrap">
-    <canvas id="scene"></canvas>
-    <div id="labels"></div>
-    <p class="scene-hint">🖱️ Seret untuk memutar &nbsp;•&nbsp; Klik kristal untuk mulai latihan</p>
-  </div>
-</header>
+</nav>
 
-<main>
-  <section id="home-view">
-    <h2>🪐 Pilih Subtes</h2>
-    <p class="section-sub">Pilih jumlah soal, lalu tekan mulai. Soal diacak setiap sesi. Skor terbaikmu tersimpan di perangkat ini.</p>
-    <div class="cards" id="subtest-cards"></div>
+<main class="shell">
+  <!-- ================= TAB 1: BERANDA ================= -->
+  <section id="tab-home" class="tab-panel">
+    <div class="hero-card">
+      <div class="hero-copy">
+        <div class="eyebrow-pill">
+          <span class="pulse-dot"></span>
+          RUANG BELAJAR UTBK-SNBT INTERAKTIF
+        </div>
+        <h1>Belajar SNBT lebih <span class="grad">fokus &amp; terarah</span></h1>
+        <p class="tagline">Pilih subtes dari peta 3D, latihan dengan pembahasan instan, atau kerjakan ribuan paket PDF/PPTX langsung dengan LJK dan tombol Pembahasan 1-klik.</p>
+        <div class="hero-cta">
+          <button class="btn primary lg" id="hero-start-smart" type="button">
+            <svg class="ic" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <span>Mulai Rekomendasi Hari Ini</span>
+          </button>
+          <button class="btn secondary lg" id="hero-open-catalog" type="button">
+            <span>Jelajahi Bank Paket</span>
+          </button>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric"><strong id="stat-catalog">0</strong><span>Paket PDF/PPTX</span></div>
+          <div class="metric"><strong id="stat-paired">0</strong><span>+ Pembahasan 1-Klik</span></div>
+          <div class="metric"><strong id="stat-total">140</strong><span>Soal Kuis Interaktif</span></div>
+        </div>
+      </div>
 
-    <section class="tryout-panel" id="tryout-panel">
-      <h2>🏆 Tryout Campuran</h2>
-      <p>Soal dari ketujuh subtes sekaligus, seperti tryout sungguhan. Pilih jumlah soal:</p>
-      <div class="chips" id="tryout-chips"></div>
-      <button class="btn primary big" id="start-tryout">Mulai Tryout Campuran</button>
-      <p class="best" id="tryout-best"></p>
-    </section>
+      <div class="scene-card">
+        <canvas id="scene"></canvas>
+        <div id="labels"></div>
+        <div class="scene-tooltip" id="scene-tooltip" hidden></div>
+        <p class="scene-hint">Seret untuk memutar orbit &bull; Klik kristal subtes untuk langsung belajar</p>
+      </div>
+    </div>
 
-    <section class="drive-section">
-      <h2>📂 Materi &amp; Bank Soal di Drive</h2>
-      <p class="section-sub">Bank soal lengkap (ribuan file PDF soal + pembahasan) ada di folder SNBT di Google Drive. Soal latihan di web ini orisinal dan terpisah dari bank soal Drive.</p>
-      <div class="drive-list" id="drive-list"></div>
-      <a class="btn drive-main" href="https://drive.google.com/drive/folders/1zzAkjKvvCm5YTdSCNC5H_pefV_eiTED8" target="_blank" rel="noopener">📁 Buka Folder SNBT di Drive</a>
-    </section>
+    <!-- Bento Study Hub -->
+    <div class="bento-grid">
+      <article class="bento-card mission-card">
+        <div class="bento-head">
+          <span class="bento-label">MISI HARIAN</span>
+          <span class="badge accent" id="mission-status">0 / 10 soal</span>
+        </div>
+        <h3 id="mission-title">Bangun ritme belajar hari ini</h3>
+        <div class="progress-track"><div class="progress-fill" id="mission-bar" style="width:0%"></div></div>
+        <p class="bento-desc" id="mission-desc">Selesaikan 10 soal kuis atau 1 paket PDF hari ini untuk menyalakan streak harianmu.</p>
+      </article>
 
-    <section class="progress-section">
-      <h2>📈 Progresmu</h2>
-      <div id="progress-list"></div>
-    </section>
+      <article class="bento-card" id="continue-card">
+        <div class="bento-head">
+          <span class="bento-label">LANJUTKAN TERAKHIR</span>
+          <span class="badge soft" id="continue-badge">Baru</span>
+        </div>
+        <h3 id="continue-title">Belum ada sesi sebelumnya</h3>
+        <p class="bento-desc" id="continue-desc">Paket soal atau kuis terakhir yang kamu buka akan muncul di sini supaya bisa langsung lanjut.</p>
+        <button class="btn secondary sm" id="continue-btn" type="button">Buka Bank Paket</button>
+      </article>
+
+      <article class="bento-card recommend-card">
+        <div class="bento-head">
+          <span class="bento-label">SARAN PINTAR</span>
+          <span class="badge ok" id="rec-badge">Prioritas</span>
+        </div>
+        <h3 id="rec-title">Mulai dari Penalaran Umum (PU)</h3>
+        <p class="bento-desc" id="rec-desc">Coba 5 soal Mode Belajar dulu untuk pemanasan — jawaban dan pembahasan langsung keluar tiap nomor.</p>
+        <div class="bento-actions">
+          <button class="btn primary sm" id="rec-start-quiz" type="button">Kuis 5 Soal</button>
+          <button class="btn ghost sm" id="rec-open-pkg" type="button">Paket PDF</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- 7 Subtests Quick Strip -->
+    <div class="section-head">
+      <div>
+        <h2>7 Subtes SNBT</h2>
+        <p class="section-sub">Pantau penguasaan tiap subtes dan langsung pilih mode kuis atau paket PDF/PPTX.</p>
+      </div>
+      <button class="btn ghost sm" id="go-quiz-hub" type="button">Lihat Semua Mode Kuis &rarr;</button>
+    </div>
+    <div class="subtest-strip" id="home-subtest-strip"></div>
   </section>
 
+  <!-- ================= TAB 2: LATIHAN KUIS ================= -->
+  <section id="tab-quiz-hub" class="tab-panel" hidden>
+    <div class="section-head wrap">
+      <div>
+        <h2>Latihan Kuis Interaktif</h2>
+        <p class="section-sub">Pilih Mode Belajar untuk pembahasan langsung tiap nomor, atau Mode Ujian untuk simulasi berwaktu.</p>
+      </div>
+      <div class="segmented" id="quiz-mode-toggle" role="group" aria-label="Pilih mode kuis">
+        <button class="seg-btn active" data-mode="study" type="button">Mode Belajar (Instan)</button>
+        <button class="seg-btn" data-mode="exam" type="button">Mode Ujian (Timer)</button>
+      </div>
+    </div>
+
+    <div class="mode-banner" id="mode-banner">
+      <strong>Mode Belajar aktif:</strong> Setiap kamu memilih jawaban, status benar/salah dan pembahasan langsung muncul agar pemahaman lebih cepat nempel.
+    </div>
+
+    <div class="tryout-banner">
+      <div class="tryout-copy">
+        <span class="badge accent">SIMULASI LENGKAP</span>
+        <h3>Tryout Campuran 7 Subtes</h3>
+        <p>Campuran soal acak dari PU, PPU, PBM, LBI, LBE, PK, dan PM sekaligus seperti hari-H UTBK.</p>
+        <div class="chips" id="tryout-chips"></div>
+      </div>
+      <div class="tryout-cta">
+        <button class="btn primary lg" id="start-tryout" type="button">Mulai Tryout Campuran</button>
+        <p class="best" id="tryout-best"></p>
+      </div>
+    </div>
+
+    <div class="cards" id="subtest-cards"></div>
+  </section>
+
+  <!-- ================= TAB 3: BANK PAKET (1.498 PDF/PPTX) ================= -->
+  <section id="tab-catalog" class="tab-panel" hidden>
+    <div class="section-head">
+      <div>
+        <h2>Bank Paket Soal &amp; Pembahasan</h2>
+        <p class="section-sub">Kerjakan PDF &amp; PPTX dari Google Drive langsung di web, lengkap dengan LJK A–E, Timer, dan tombol switch Pembahasan 1-klik.</p>
+      </div>
+    </div>
+
+    <div class="catalog-toolbar">
+      <div class="chips subtest-pills" id="catalog-tabs"></div>
+
+      <div class="catalog-filter-row">
+        <div class="search-box">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="catalog-search" placeholder="Cari judul paket, mis. Paket 001, Prosus Inten, Ruang Guru, Kompilasi...">
+        </div>
+        <select id="catalog-folder-select" class="select-input" aria-label="Filter folder koleksi">
+          <option value="ALL">Semua Folder / Koleksi</option>
+        </select>
+      </div>
+
+      <div class="chips" id="catalog-type-chips">
+        <button class="chip selected" data-filter="soal" type="button">Paket Soal</button>
+        <button class="chip" data-filter="paired" type="button">Ada Pembahasan 1-Klik</button>
+        <button class="chip" data-filter="fav" type="button">Favorit</button>
+        <button class="chip" data-filter="todo" type="button">Belum Selesai</button>
+        <button class="chip" data-filter="pembahasan" type="button">File Pembahasan</button>
+        <button class="chip" data-filter="PDF" type="button">PDF</button>
+        <button class="chip" data-filter="PPTX" type="button">PPTX</button>
+        <button class="chip" data-filter="all" type="button">Semua File</button>
+      </div>
+    </div>
+
+    <p class="catalog-meta" id="catalog-meta"></p>
+    <div class="catalog-grid" id="catalog-grid"></div>
+    <div class="catalog-more-wrap">
+      <button class="btn secondary" id="catalog-more" hidden type="button">Tampilkan Lebih Banyak</button>
+    </div>
+  </section>
+
+  <!-- ================= TAB 4: PROGRES & DRIVE ================= -->
+  <section id="tab-progress" class="tab-panel" hidden>
+    <div class="section-head">
+      <div>
+        <h2>Progres &amp; Statistik Belajar</h2>
+        <p class="section-sub">Semua progres, paket favorit, dan jawaban LJK tersimpan otomatis di perangkat ini.</p>
+      </div>
+    </div>
+
+    <div class="kpi-grid" id="progress-kpis"></div>
+
+    <div class="progress-layout">
+      <div class="panel-card">
+        <h3>Penguasaan per Subtes</h3>
+        <div class="mastery-list" id="mastery-list"></div>
+      </div>
+
+      <div class="panel-card">
+        <h3>Paket Favorit / Ditandai</h3>
+        <div id="favorites-list"></div>
+      </div>
+    </div>
+
+    <div class="panel-card" style="margin-top: 20px;">
+      <h3>Riwayat Latihan Terbaru</h3>
+      <div id="progress-list"></div>
+    </div>
+
+    <div class="panel-card" style="margin-top: 20px;">
+      <div class="section-head" style="margin-bottom: 12px;">
+        <div>
+          <h3 style="margin:0;">Folder Sumber Google Drive</h3>
+          <p class="section-sub" style="margin:4px 0 0;">Buka langsung di Google Drive jika ingin mengunduh file asli.</p>
+        </div>
+        <a class="btn secondary sm" href="https://drive.google.com/drive/folders/1zzAkjKvvCm5YTdSCNC5H_pefV_eiTED8" target="_blank" rel="noopener">Buka Folder Utama &nearr;</a>
+      </div>
+      <div class="drive-list" id="drive-list"></div>
+    </div>
+  </section>
+
+  <!-- ================= WORKSPACE: KUIS INTERAKTIF ================= -->
   <section id="quiz-view" hidden>
-    <div class="quiz-top">
-      <button class="btn ghost" id="quit-quiz">← Beranda</button>
-      <div class="quiz-meta">
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quiz-progress-fill"></div></div>
+    <div class="workspace-top">
+      <div class="workspace-left">
+        <button class="btn ghost sm" id="quit-quiz" type="button">&larr; Keluar</button>
+        <span class="badge accent" id="quiz-mode-badge">Mode Belajar</span>
         <strong id="quiz-title">Latihan</strong>
+      </div>
+      <div class="workspace-right">
+        <span class="kbd-hint" title="Pintasan keyboard">Shortcut: <kbd>A</kbd>-<kbd>E</kbd> &bull; <kbd>&larr;</kbd><kbd>&rarr;</kbd> &bull; <kbd>R</kbd> Ragu</span>
         <span id="quiz-timer" class="timer">00:00</span>
       </div>
     </div>
+
     <div class="quiz-body">
       <div class="question-box">
-        <p class="q-count" id="q-count">Soal 1 dari 5</p>
+        <div class="q-header">
+          <p class="q-count" id="q-count">Soal 1 dari 5</p>
+          <button class="btn ghost sm" id="flag-q" type="button">Tandai Ragu (R)</button>
+        </div>
         <p class="q-prompt" id="q-prompt"></p>
         <div class="options" id="q-options"></div>
+        <div class="instant-feedback" id="instant-feedback" hidden></div>
         <div class="q-nav">
-          <button class="btn" id="prev-q">← Sebelumnya</button>
-          <button class="btn primary" id="next-q">Berikutnya →</button>
-          <button class="btn success" id="finish-quiz">Selesai &amp; Lihat Skor</button>
+          <button class="btn secondary" id="prev-q" type="button">&larr; Sebelumnya</button>
+          <button class="btn primary" id="next-q" type="button">Berikutnya &rarr;</button>
+          <button class="btn success" id="finish-quiz" type="button">Selesai &amp; Lihat Skor</button>
         </div>
       </div>
+
       <aside class="num-nav">
-        <p>Navigasi Soal</p>
+        <p class="num-nav-title">Navigasi Soal</p>
         <div class="num-grid" id="num-grid"></div>
-        <p class="legend"><span class="dot answered"></span> Terjawab &nbsp; <span class="dot current"></span> Saat ini</p>
+        <div class="legend">
+          <span><i class="dot answered"></i> Terjawab</span>
+          <span><i class="dot flagged"></i> Ragu</span>
+          <span><i class="dot current"></i> Aktif</span>
+        </div>
       </aside>
     </div>
   </section>
 
+  <!-- ================= WORKSPACE: HASIL KUIS ================= -->
   <section id="result-view" hidden>
-    <h2 id="result-title">Hasil Latihan</h2>
-    <p class="result-score"><strong id="result-score"></strong></p>
-    <p id="result-detail"></p>
-    <div class="result-actions">
-      <button class="btn primary" id="retry-quiz">🔄 Ulangi Latihan</button>
-      <button class="btn" id="back-home">🏠 Kembali ke Beranda</button>
+    <div class="result-hero">
+      <span class="badge accent">SESI SELESAI</span>
+      <h2 id="result-title">Hasil Latihan</h2>
+      <div class="result-score"><strong id="result-score"></strong></div>
+      <p id="result-detail" class="section-sub"></p>
+      <div class="result-actions">
+        <button class="btn primary" id="retry-quiz" type="button">Latihan Lagi</button>
+        <button class="btn secondary" id="back-home" type="button">Kembali ke Beranda</button>
+      </div>
     </div>
-    <h3>📝 Pembahasan</h3>
+    <h3 class="review-heading">Pembahasan Lengkap</h3>
     <div id="review-list"></div>
+  </section>
+
+  <!-- ================= WORKSPACE: VIEWER PDF/PPTX + LJK ================= -->
+  <section id="viewer-view" hidden>
+    <div class="workspace-top viewer-top">
+      <div class="workspace-left">
+        <button class="btn ghost sm" id="quit-viewer" type="button">&larr; Kembali</button>
+        <span class="badge sub" id="viewer-subtest-badge">PU</span>
+        <strong id="viewer-title" class="viewer-title">Paket Soal</strong>
+      </div>
+
+      <div class="workspace-right viewer-tools">
+        <!-- 1-Klik Switcher Soal <-> Pembahasan -->
+        <div class="segmented sm" id="viewer-pair-switch" hidden>
+          <button class="seg-btn active" data-side="soal" type="button">Soal</button>
+          <button class="seg-btn" data-side="pembahasan" type="button">Pembahasan</button>
+        </div>
+
+        <button class="icon-btn sm" id="viewer-fav-btn" type="button" title="Simpan ke Favorit" aria-label="Simpan paket ke favorit">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </button>
+
+        <div class="timer-group">
+          <select id="ljk-timer-preset" class="select-sm" title="Durasi timer">
+            <option value="900">15 mnt</option>
+            <option value="1200" selected>20 mnt</option>
+            <option value="1500">25 mnt</option>
+            <option value="1800">30 mnt</option>
+            <option value="2700">45 mnt</option>
+            <option value="3600">60 mnt</option>
+            <option value="0">Stopwatch</option>
+          </select>
+          <span id="viewer-timer" class="timer">20:00</span>
+          <button class="btn secondary sm" id="viewer-timer-toggle" type="button">Mulai</button>
+          <button class="btn ghost sm" id="viewer-timer-reset" type="button" title="Reset timer">&#8634;</button>
+        </div>
+
+        <button class="btn ghost sm" id="viewer-toggle-ljk" type="button" title="Tampilkan atau sembunyikan LJK">Sembunyikan LJK</button>
+        <button class="btn ghost sm" id="viewer-focus-btn" type="button" title="Mode Fokus layar penuh">Fokus</button>
+        <a class="btn ghost sm" id="viewer-open-drive" href="#" target="_blank" rel="noopener" title="Buka file di tab Google Drive">Drive &nearr;</a>
+      </div>
+    </div>
+
+    <div class="viewer-body" id="viewer-body">
+      <div class="viewer-frame-wrap">
+        <div class="iframe-loading" id="iframe-loading">Memuat dokumen dari Google Drive...</div>
+        <iframe id="viewer-iframe" title="Pratinjau Dokumen Soal" allow="autoplay"></iframe>
+      </div>
+
+      <aside class="ljk-panel" id="ljk-panel">
+        <div class="ljk-header">
+          <div>
+            <strong>Lembar Jawab (LJK)</strong>
+            <div class="ljk-stats" id="ljk-stats">Terjawab 0 / 20</div>
+          </div>
+          <label class="ljk-count-label">
+            Soal
+            <select id="ljk-count-select" class="select-sm">
+              <option value="10">10</option>
+              <option value="15">15</option>
+              <option value="20" selected>20</option>
+              <option value="25">25</option>
+              <option value="30">30</option>
+              <option value="40">40</option>
+              <option value="50">50</option>
+            </select>
+          </label>
+        </div>
+        <div class="progress-track sm"><div class="progress-fill" id="ljk-progress-bar" style="width:0%"></div></div>
+        <p class="ljk-hint">Klik nomor untuk tandai ragu-ragu. Jawaban tersimpan otomatis di perangkat.</p>
+        <div class="ljk-rows" id="ljk-rows"></div>
+
+        <details class="ljk-grade-box">
+          <summary>Koreksi Mandiri (Input Kunci)</summary>
+          <p class="ljk-hint" style="margin-top:6px;">Tempel kunci (mis. <code>ABCDE ABCDE</code> atau <code>1.A 2.B 3.C</code>):</p>
+          <textarea id="ljk-key-input" rows="3" placeholder="Contoh: A B C D E A B C D E ..."></textarea>
+          <div class="ljk-grade-actions">
+            <button class="btn primary sm" id="ljk-grade-btn" type="button">Hitung Skor</button>
+            <button class="btn ghost sm" id="ljk-clear-grade" type="button">Hapus</button>
+          </div>
+          <div id="ljk-grade-result" class="ljk-grade-result"></div>
+        </details>
+
+        <div class="ljk-footer">
+          <button class="btn ghost sm" id="ljk-reset-btn" type="button">Reset</button>
+          <button class="btn success sm" id="ljk-done-btn" type="button">Tandai Selesai</button>
+        </div>
+      </aside>
+    </div>
   </section>
 </main>
 
-<footer>
-  <p>Latihan SNBT 3D — 140 soal latihan orisinal (20 per subtes). Bukan soal resmi SNPMB. Bank soal Drive adalah koleksi materi belajar dari berbagai sumber.</p>
+<footer id="site-footer">
+  <p>Latihan SNBT 3D &mdash; Ruang belajar UTBK interaktif dengan kuis, 1.498 paket PDF/PPTX, LJK, dan Pembahasan 1-klik.</p>
 </footer>
 
 <script src="app.js"></script>

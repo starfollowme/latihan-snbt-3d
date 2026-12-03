@@ -1,16 +1,16 @@
 # Laporan Sinkronisasi Soal dari Drive
 
-- Waktu: 2026-12-02T17:02:03.537Z (dijalankan dalam mode --dry-run (questions.json TIDAK diubah))
-- PDF ditemukan: 2
-- PDF diunduh: 0 (dari cache: 0)
-- PDF berhasil diparse menjadi soal: 2
-- Soal baru ditambahkan: 4
+- Waktu: 2026-12-02T17:36:40.890Z (dijalankan normal)
+- PDF ditemukan: 25
+- PDF diunduh: 25 (dari cache: 0)
+- PDF berhasil diparse menjadi soal: 0
+- Soal baru ditambahkan: 0
 - Duplikat dilewati: 0
 - Shortcut dilewati: 0
-- File non-PDF dilewati: 0
+- File non-PDF dilewati: 638
 
 ## Soal per subtes (total setelah merge)
-- PU: 24
+- PU: 20
 - PPU: 20
 - PBM: 20
 - LBI: 20
@@ -19,10 +19,782 @@
 - PM: 20
 
 ## File gagal diparse
-Tidak ada.
+- **Paket 3. Penalaran Umum.pdf** — tidak ada soal terdeteksi di teks
+- **Paket 6. Penalaran Umum.pdf** — tidak ada soal terdeteksi di teks
+- **Paket 13. Penalaran Umum.pdf** — tidak ada soal terdeteksi di teks
+- **Paket 25. Penalaran Umum.pdf** — tidak ada soal terdeteksi di teks
+- **[SNBT-PU] Paket Soal 001.pdf** — tidak ada soal lolos parse (kunci jawaban tidak ditemukan)
+- **[SNBT-PU] Paket Soal 002.pdf** — tidak ada soal lolos parse (pilihan jawaban hanya 1 (butuh 5))
+- **[SNBT-PU] Paket Soal 003.pdf** — tidak ada soal lolos parse (pilihan jawaban hanya 0 (butuh 5))
+- **[SNBT-PU] Paket Soal 004.pdf** — tidak ada soal lolos parse (kunci jawaban tidak ditemukan)
+- **[SNBT-PU] Paket Soal 005.pdf** — tidak ada soal lolos parse (kunci jawaban tidak ditemukan)
+- **[SNBT-PU] Paket Soal 006.pdf** — tidak ada soal lolos parse (kunci jawaban tidak ditemukan)
+- **[SNBT-PU] Paket Soal 007.pdf** — tidak ada soal lolos parse (pilihan jawaban hanya 0 (butuh 5))
+- **[SNBT-PU] Paket Soal 008.pdf** — tidak ada soal lolos parse (kunci jawaban tidak ditemukan)
+- **[SNBT-PU] Paket Soal 009.pdf** — tidak ada soal lolos parse (kunci jawaban tidak ditemukan)
+- **[SNBT-PU] Paket Soal 010.pdf** — tidak ada soal lolos parse (kunci jawaban tidak ditemukan)
+- **[SNBT-PU] Paket Soal 011.pdf** — tidak ada soal lolos parse (kunci jawaban tidak ditemukan)
+- **[SNBT-PU] Paket Soal 012.pdf** — tidak ada soal lolos parse (kunci jawaban tidak ditemukan)
+- **[SNBT-PU] Paket Soal 013.pdf** — tidak ada soal lolos parse (pilihan jawaban hanya 0 (butuh 5))
+- **[SNBT-PU] Paket Soal 014.pdf** — tidak ada soal lolos parse (pilihan jawaban hanya 3 (butuh 5))
+- **[SNBT-PU] Paket Soal 015.pdf** — tidak ada soal lolos parse (kunci jawaban tidak ditemukan)
+- **[SNBT-PU] Paket Soal 016.pdf** — tidak ada soal lolos parse (pilihan jawaban hanya 0 (butuh 5))
+- **[SNBT-PU] Paket Soal 017.pdf** — tidak ada soal lolos parse (kunci jawaban tidak ditemukan)
+- **[SNBT-PU] Paket Soal 018.pdf** — tidak ada soal lolos parse (kunci jawaban tidak ditemukan)
+- **[SNBT-PU] Paket Soal 019.pdf** — tidak ada soal lolos parse (pilihan jawaban hanya 0 (butuh 5))
+- **[SNBT-PU] Paket Soal 020.pdf** — tidak ada soal lolos parse (kunci jawaban tidak ditemukan)
+- **Bank Soal  Penalaran Umum.pdf** — tidak ada soal lolos parse (kunci jawaban tidak ditemukan)
 
 ## Soal dilewati (tanpa kunci / format tidak lengkap)
-Tidak ada.
+- [SNBT-PU] Paket Soal 001.pdf soal no. 1 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 001.pdf soal no. 2 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 001.pdf soal no. 3 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 001.pdf soal no. 4 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 001.pdf soal no. 5 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 001.pdf soal no. 6 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 001.pdf soal no. 7 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 001.pdf soal no. 8 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 001.pdf soal no. 9 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 001.pdf soal no. 10 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 001.pdf soal no. 11 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 001.pdf soal no. 12 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 001.pdf soal no. 13 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 001.pdf soal no. 14 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 001.pdf soal no. 15 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 001.pdf soal no. 16 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 001.pdf soal no. 17 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 001.pdf soal no. 18 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 001.pdf soal no. 19 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 001.pdf soal no. 20 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 001.pdf soal no. 21 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 001.pdf soal no. 22 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 001.pdf soal no. 23 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 001.pdf soal no. 24 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 001.pdf soal no. 25 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 001.pdf soal no. 26 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 001.pdf soal no. 27 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 001.pdf soal no. 28 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 001.pdf soal no. 29 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 001.pdf soal no. 30 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 002.pdf soal no. 1 — pilihan jawaban hanya 1 (butuh 5)
+- [SNBT-PU] Paket Soal 002.pdf soal no. 3 — teks soal terlalu pendek / tidak terbaca
+- [SNBT-PU] Paket Soal 002.pdf soal no. 2 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 002.pdf soal no. 3 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 002.pdf soal no. 4 — pilihan jawaban hanya 1 (butuh 5)
+- [SNBT-PU] Paket Soal 002.pdf soal no. 1 — teks soal terlalu pendek / tidak terbaca
+- [SNBT-PU] Paket Soal 002.pdf soal no. 5 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 002.pdf soal no. 6 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 002.pdf soal no. 7 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 002.pdf soal no. 8 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 002.pdf soal no. 9 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 002.pdf soal no. 10 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 002.pdf soal no. 11 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 002.pdf soal no. 12 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 002.pdf soal no. 13 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 002.pdf soal no. 14 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 002.pdf soal no. 15 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 002.pdf soal no. 16 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 002.pdf soal no. 17 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 002.pdf soal no. 18 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 002.pdf soal no. 19 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 002.pdf soal no. 20 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 002.pdf soal no. 21 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 002.pdf soal no. 22 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 002.pdf soal no. 23 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 002.pdf soal no. 24 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 002.pdf soal no. 25 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 002.pdf soal no. 26 — pilihan jawaban hanya 1 (butuh 5)
+- [SNBT-PU] Paket Soal 002.pdf soal no. 27 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 002.pdf soal no. 28 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 002.pdf soal no. 29 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 002.pdf soal no. 30 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 003.pdf soal no. 130 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 003.pdf soal no. 1 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 003.pdf soal no. 2 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 003.pdf soal no. 3 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 003.pdf soal no. 4 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 003.pdf soal no. 5 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 003.pdf soal no. 6 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 003.pdf soal no. 7 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 003.pdf soal no. 1 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 003.pdf soal no. 8 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 003.pdf soal no. 9 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 003.pdf soal no. 10 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 003.pdf soal no. 11 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 003.pdf soal no. 12 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 003.pdf soal no. 13 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 003.pdf soal no. 14 — pilihan jawaban hanya 4 (butuh 5)
+- [SNBT-PU] Paket Soal 003.pdf soal no. 3 — teks soal terlalu pendek / tidak terbaca
+- [SNBT-PU] Paket Soal 003.pdf soal no. 15 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 003.pdf soal no. 16 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 003.pdf soal no. 17 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 003.pdf soal no. 18 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 003.pdf soal no. 19 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 003.pdf soal no. 20 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 003.pdf soal no. 21 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 003.pdf soal no. 22 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 003.pdf soal no. 23 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 003.pdf soal no. 24 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 003.pdf soal no. 25 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 003.pdf soal no. 26 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 003.pdf soal no. 27 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 003.pdf soal no. 28 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 003.pdf soal no. 29 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 003.pdf soal no. 30 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 004.pdf soal no. 1 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 004.pdf soal no. 2 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 004.pdf soal no. 3 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 004.pdf soal no. 4 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 004.pdf soal no. 5 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 004.pdf soal no. 6 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 004.pdf soal no. 7 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 004.pdf soal no. 8 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 004.pdf soal no. 9 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 004.pdf soal no. 10 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 004.pdf soal no. 11 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 004.pdf soal no. 12 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 004.pdf soal no. 13 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 004.pdf soal no. 14 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 004.pdf soal no. 15 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 004.pdf soal no. 16 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 004.pdf soal no. 1 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 004.pdf soal no. 2 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 004.pdf soal no. 3 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 004.pdf soal no. 4 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 004.pdf soal no. 5 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 004.pdf soal no. 17 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 004.pdf soal no. 18 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 004.pdf soal no. 19 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 004.pdf soal no. 20 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 004.pdf soal no. 21 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 004.pdf soal no. 22 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 004.pdf soal no. 23 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 004.pdf soal no. 24 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 004.pdf soal no. 25 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 004.pdf soal no. 26 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 004.pdf soal no. 27 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 004.pdf soal no. 28 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 004.pdf soal no. 29 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 004.pdf soal no. 30 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 005.pdf soal no. 1 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 005.pdf soal no. 2 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 005.pdf soal no. 3 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 005.pdf soal no. 4 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 005.pdf soal no. 5 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 005.pdf soal no. 6 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 005.pdf soal no. 7 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 005.pdf soal no. 8 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 005.pdf soal no. 9 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 005.pdf soal no. 10 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 005.pdf soal no. 11 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 005.pdf soal no. 12 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 005.pdf soal no. 13 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 005.pdf soal no. 14 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 005.pdf soal no. 15 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 005.pdf soal no. 16 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 005.pdf soal no. 17 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 005.pdf soal no. 18 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 005.pdf soal no. 19 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 005.pdf soal no. 20 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 005.pdf soal no. 21 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 005.pdf soal no. 22 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 005.pdf soal no. 23 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 005.pdf soal no. 24 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 005.pdf soal no. 25 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 005.pdf soal no. 26 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 005.pdf soal no. 27 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 005.pdf soal no. 28 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 005.pdf soal no. 29 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 005.pdf soal no. 30 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 006.pdf soal no. 1 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 006.pdf soal no. 2 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 006.pdf soal no. 3 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 006.pdf soal no. 4 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 006.pdf soal no. 5 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 006.pdf soal no. 6 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 006.pdf soal no. 7 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 006.pdf soal no. 8 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 006.pdf soal no. 9 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 006.pdf soal no. 10 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 006.pdf soal no. 11 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 006.pdf soal no. 12 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 006.pdf soal no. 13 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 006.pdf soal no. 14 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 006.pdf soal no. 15 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 006.pdf soal no. 16 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 006.pdf soal no. 94 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 006.pdf soal no. 22 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 006.pdf soal no. 51 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 006.pdf soal no. 1 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 006.pdf soal no. 1 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 006.pdf soal no. 17 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 006.pdf soal no. 18 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 006.pdf soal no. 19 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 006.pdf soal no. 20 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 006.pdf soal no. 1 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 006.pdf soal no. 2 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 006.pdf soal no. 3 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 006.pdf soal no. 5 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 006.pdf soal no. 6 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 006.pdf soal no. 21 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 006.pdf soal no. 22 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 006.pdf soal no. 23 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 006.pdf soal no. 24 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 006.pdf soal no. 25 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 006.pdf soal no. 8 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 006.pdf soal no. 5 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 006.pdf soal no. 1 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 006.pdf soal no. 2 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 006.pdf soal no. 3 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 006.pdf soal no. 4 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 006.pdf soal no. 26 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 006.pdf soal no. 27 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 006.pdf soal no. 28 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 006.pdf soal no. 29 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 006.pdf soal no. 30 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 007.pdf soal no. 10 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 007.pdf soal no. 1 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 007.pdf soal no. 2 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 007.pdf soal no. 3 — pilihan jawaban hanya 3 (butuh 5)
+- [SNBT-PU] Paket Soal 007.pdf soal no. 10 — pilihan jawaban hanya 2 (butuh 5)
+- [SNBT-PU] Paket Soal 007.pdf soal no. 4 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 007.pdf soal no. 5 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 007.pdf soal no. 6 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 007.pdf soal no. 7 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 007.pdf soal no. 19 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 007.pdf soal no. 19 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 007.pdf soal no. 8 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 007.pdf soal no. 9 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 007.pdf soal no. 10 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 007.pdf soal no. 11 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 007.pdf soal no. 12 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 007.pdf soal no. 13 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 007.pdf soal no. 14 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 007.pdf soal no. 15 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 007.pdf soal no. 16 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 007.pdf soal no. 17 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 007.pdf soal no. 18 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 007.pdf soal no. 19 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 007.pdf soal no. 20 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 007.pdf soal no. 21 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 007.pdf soal no. 22 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 007.pdf soal no. 23 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 007.pdf soal no. 24 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 007.pdf soal no. 25 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 007.pdf soal no. 26 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 007.pdf soal no. 27 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 007.pdf soal no. 28 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 007.pdf soal no. 29 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 007.pdf soal no. 30 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 008.pdf soal no. 1 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 008.pdf soal no. 2 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 008.pdf soal no. 3 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 008.pdf soal no. 4 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 008.pdf soal no. 5 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 008.pdf soal no. 6 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 008.pdf soal no. 7 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 008.pdf soal no. 8 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 008.pdf soal no. 9 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 008.pdf soal no. 10 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 008.pdf soal no. 11 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 008.pdf soal no. 12 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 008.pdf soal no. 13 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 008.pdf soal no. 14 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 008.pdf soal no. 1 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 008.pdf soal no. 2 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 008.pdf soal no. 3 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 008.pdf soal no. 4 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 008.pdf soal no. 5 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 008.pdf soal no. 15 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 008.pdf soal no. 1 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 008.pdf soal no. 2 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 008.pdf soal no. 3 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 008.pdf soal no. 4 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 008.pdf soal no. 5 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 008.pdf soal no. 16 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 008.pdf soal no. 17 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 008.pdf soal no. 18 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 008.pdf soal no. 19 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 008.pdf soal no. 5 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 008.pdf soal no. 20 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 008.pdf soal no. 21 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 008.pdf soal no. 22 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 008.pdf soal no. 23 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 008.pdf soal no. 24 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 008.pdf soal no. 25 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 008.pdf soal no. 26 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 008.pdf soal no. 27 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 008.pdf soal no. 28 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 008.pdf soal no. 29 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 008.pdf soal no. 30 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 009.pdf soal no. 1 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 009.pdf soal no. 2 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 009.pdf soal no. 3 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 009.pdf soal no. 4 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 009.pdf soal no. 5 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 009.pdf soal no. 6 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 009.pdf soal no. 7 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 009.pdf soal no. 8 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 009.pdf soal no. 9 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 009.pdf soal no. 10 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 009.pdf soal no. 11 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 009.pdf soal no. 12 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 009.pdf soal no. 13 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 009.pdf soal no. 1 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 009.pdf soal no. 2 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 009.pdf soal no. 3 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 009.pdf soal no. 4 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 009.pdf soal no. 5 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 009.pdf soal no. 14 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 009.pdf soal no. 15 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 009.pdf soal no. 16 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 009.pdf soal no. 17 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 009.pdf soal no. 18 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 009.pdf soal no. 19 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 009.pdf soal no. 20 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 009.pdf soal no. 21 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 009.pdf soal no. 22 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 009.pdf soal no. 23 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 009.pdf soal no. 24 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 009.pdf soal no. 25 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 009.pdf soal no. 26 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 009.pdf soal no. 27 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 009.pdf soal no. 28 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 009.pdf soal no. 29 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 009.pdf soal no. 30 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 010.pdf soal no. 1 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 010.pdf soal no. 2 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 010.pdf soal no. 3 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 010.pdf soal no. 4 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 010.pdf soal no. 5 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 010.pdf soal no. 6 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 010.pdf soal no. 7 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 010.pdf soal no. 8 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 010.pdf soal no. 9 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 010.pdf soal no. 10 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 010.pdf soal no. 11 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 010.pdf soal no. 12 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 010.pdf soal no. 13 — teks soal terlalu pendek / tidak terbaca
+- [SNBT-PU] Paket Soal 010.pdf soal no. 14 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 010.pdf soal no. 15 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 010.pdf soal no. 16 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 010.pdf soal no. 17 — teks soal terlalu pendek / tidak terbaca
+- [SNBT-PU] Paket Soal 010.pdf soal no. 18 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 010.pdf soal no. 19 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 010.pdf soal no. 20 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 010.pdf soal no. 21 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 010.pdf soal no. 22 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 010.pdf soal no. 23 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 010.pdf soal no. 24 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 010.pdf soal no. 1 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 010.pdf soal no. 2 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 010.pdf soal no. 3 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 010.pdf soal no. 4 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 010.pdf soal no. 5 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 010.pdf soal no. 25 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 010.pdf soal no. 26 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 010.pdf soal no. 27 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 010.pdf soal no. 28 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 010.pdf soal no. 29 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 010.pdf soal no. 30 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 011.pdf soal no. 1 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 011.pdf soal no. 2 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 011.pdf soal no. 3 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 011.pdf soal no. 4 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 011.pdf soal no. 5 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 011.pdf soal no. 6 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 011.pdf soal no. 7 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 011.pdf soal no. 8 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 011.pdf soal no. 9 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 011.pdf soal no. 10 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 011.pdf soal no. 11 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 011.pdf soal no. 12 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 011.pdf soal no. 13 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 011.pdf soal no. 14 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 011.pdf soal no. 15 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 011.pdf soal no. 16 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 011.pdf soal no. 17 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 011.pdf soal no. 18 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 011.pdf soal no. 19 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 011.pdf soal no. 20 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 011.pdf soal no. 21 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 011.pdf soal no. 22 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 011.pdf soal no. 23 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 011.pdf soal no. 24 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 011.pdf soal no. 25 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 011.pdf soal no. 26 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 011.pdf soal no. 27 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 011.pdf soal no. 28 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 011.pdf soal no. 29 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 011.pdf soal no. 30 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 012.pdf soal no. 1 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 012.pdf soal no. 2 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 012.pdf soal no. 3 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 012.pdf soal no. 4 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 012.pdf soal no. 5 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 012.pdf soal no. 6 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 012.pdf soal no. 7 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 012.pdf soal no. 8 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 012.pdf soal no. 9 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 012.pdf soal no. 10 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 012.pdf soal no. 11 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 012.pdf soal no. 12 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 012.pdf soal no. 13 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 012.pdf soal no. 14 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 012.pdf soal no. 15 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 012.pdf soal no. 16 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 012.pdf soal no. 17 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 012.pdf soal no. 18 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 012.pdf soal no. 19 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 012.pdf soal no. 20 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 012.pdf soal no. 21 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 012.pdf soal no. 22 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 012.pdf soal no. 23 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 012.pdf soal no. 24 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 012.pdf soal no. 25 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 012.pdf soal no. 26 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 012.pdf soal no. 27 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 012.pdf soal no. 28 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 012.pdf soal no. 29 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 012.pdf soal no. 30 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 013.pdf soal no. 9 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 013.pdf soal no. 13 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 013.pdf soal no. 1 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 013.pdf soal no. 2 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 013.pdf soal no. 3 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 013.pdf soal no. 4 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 013.pdf soal no. 5 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 013.pdf soal no. 6 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 013.pdf soal no. 7 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 013.pdf soal no. 8 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 013.pdf soal no. 9 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 013.pdf soal no. 10 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 013.pdf soal no. 11 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 013.pdf soal no. 12 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 013.pdf soal no. 13 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 013.pdf soal no. 14 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 013.pdf soal no. 70 — teks soal terlalu pendek / tidak terbaca
+- [SNBT-PU] Paket Soal 013.pdf soal no. 71 — teks soal terlalu pendek / tidak terbaca
+- [SNBT-PU] Paket Soal 013.pdf soal no. 72 — teks soal terlalu pendek / tidak terbaca
+- [SNBT-PU] Paket Soal 013.pdf soal no. 73 — teks soal terlalu pendek / tidak terbaca
+- [SNBT-PU] Paket Soal 013.pdf soal no. 74 — teks soal terlalu pendek / tidak terbaca
+- [SNBT-PU] Paket Soal 013.pdf soal no. 15 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 013.pdf soal no. 16 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 013.pdf soal no. 17 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 013.pdf soal no. 18 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 013.pdf soal no. 19 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 013.pdf soal no. 20 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 013.pdf soal no. 21 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 013.pdf soal no. 22 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 013.pdf soal no. 23 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 013.pdf soal no. 24 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 013.pdf soal no. 25 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 013.pdf soal no. 26 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 013.pdf soal no. 27 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 013.pdf soal no. 28 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 013.pdf soal no. 29 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 013.pdf soal no. 30 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 014.pdf soal no. 1 — pilihan jawaban hanya 3 (butuh 5)
+- [SNBT-PU] Paket Soal 014.pdf soal no. 17 — pilihan jawaban hanya 2 (butuh 5)
+- [SNBT-PU] Paket Soal 014.pdf soal no. 2 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 014.pdf soal no. 3 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 014.pdf soal no. 4 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 014.pdf soal no. 5 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 014.pdf soal no. 10 — teks soal terlalu pendek / tidak terbaca
+- [SNBT-PU] Paket Soal 014.pdf soal no. 6 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 014.pdf soal no. 7 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 014.pdf soal no. 8 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 014.pdf soal no. 9 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 014.pdf soal no. 10 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 014.pdf soal no. 11 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 014.pdf soal no. 12 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 014.pdf soal no. 13 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 014.pdf soal no. 14 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 014.pdf soal no. 15 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 014.pdf soal no. 16 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 014.pdf soal no. 17 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 014.pdf soal no. 18 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 014.pdf soal no. 19 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 014.pdf soal no. 20 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 014.pdf soal no. 21 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 014.pdf soal no. 22 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 014.pdf soal no. 23 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 014.pdf soal no. 24 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 014.pdf soal no. 25 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 014.pdf soal no. 26 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 014.pdf soal no. 27 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 014.pdf soal no. 28 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 014.pdf soal no. 29 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 014.pdf soal no. 30 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 015.pdf soal no. 1 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 015.pdf soal no. 2 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 015.pdf soal no. 3 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 015.pdf soal no. 4 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 015.pdf soal no. 5 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 015.pdf soal no. 6 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 015.pdf soal no. 7 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 015.pdf soal no. 8 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 015.pdf soal no. 9 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 015.pdf soal no. 10 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 015.pdf soal no. 11 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 015.pdf soal no. 12 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 015.pdf soal no. 13 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 015.pdf soal no. 14 — teks soal terlalu pendek / tidak terbaca
+- [SNBT-PU] Paket Soal 015.pdf soal no. 15 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 015.pdf soal no. 16 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 015.pdf soal no. 17 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 015.pdf soal no. 18 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 015.pdf soal no. 19 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 015.pdf soal no. 20 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 015.pdf soal no. 21 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 015.pdf soal no. 22 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 015.pdf soal no. 23 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 015.pdf soal no. 24 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 015.pdf soal no. 25 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 015.pdf soal no. 26 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 015.pdf soal no. 27 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 015.pdf soal no. 28 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 015.pdf soal no. 29 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 015.pdf soal no. 30 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 016.pdf soal no. 776 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 016.pdf soal no. 682 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 016.pdf soal no. 1 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 016.pdf soal no. 2 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 016.pdf soal no. 3 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 016.pdf soal no. 4 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 016.pdf soal no. 776 — teks soal terlalu pendek / tidak terbaca
+- [SNBT-PU] Paket Soal 016.pdf soal no. 5 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 016.pdf soal no. 6 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 016.pdf soal no. 1 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 016.pdf soal no. 7 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 016.pdf soal no. 8 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 016.pdf soal no. 57 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 016.pdf soal no. 9 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 016.pdf soal no. 10 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 016.pdf soal no. 11 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 016.pdf soal no. 12 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 016.pdf soal no. 13 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 016.pdf soal no. 14 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 016.pdf soal no. 15 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 016.pdf soal no. 16 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 016.pdf soal no. 17 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 016.pdf soal no. 18 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 016.pdf soal no. 135 — teks soal terlalu pendek / tidak terbaca
+- [SNBT-PU] Paket Soal 016.pdf soal no. 49 — teks soal terlalu pendek / tidak terbaca
+- [SNBT-PU] Paket Soal 016.pdf soal no. 50 — teks soal terlalu pendek / tidak terbaca
+- [SNBT-PU] Paket Soal 016.pdf soal no. 52 — teks soal terlalu pendek / tidak terbaca
+- [SNBT-PU] Paket Soal 016.pdf soal no. 53 — teks soal terlalu pendek / tidak terbaca
+- [SNBT-PU] Paket Soal 016.pdf soal no. 55 — teks soal terlalu pendek / tidak terbaca
+- [SNBT-PU] Paket Soal 016.pdf soal no. 19 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 016.pdf soal no. 20 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 016.pdf soal no. 36 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 016.pdf soal no. 21 — teks soal terlalu pendek / tidak terbaca
+- [SNBT-PU] Paket Soal 016.pdf soal no. 2 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 016.pdf soal no. 22 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 016.pdf soal no. 23 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 016.pdf soal no. 24 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 016.pdf soal no. 25 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 016.pdf soal no. 26 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 016.pdf soal no. 27 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 016.pdf soal no. 28 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 016.pdf soal no. 29 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 016.pdf soal no. 30 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 017.pdf soal no. 1 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 017.pdf soal no. 2 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 017.pdf soal no. 3 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 017.pdf soal no. 4 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 017.pdf soal no. 5 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 017.pdf soal no. 6 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 017.pdf soal no. 7 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 017.pdf soal no. 8 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 017.pdf soal no. 9 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 017.pdf soal no. 10 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 017.pdf soal no. 11 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 017.pdf soal no. 12 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 017.pdf soal no. 13 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 017.pdf soal no. 14 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 017.pdf soal no. 15 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 017.pdf soal no. 1 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 017.pdf soal no. 2 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 017.pdf soal no. 3 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 017.pdf soal no. 5 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 017.pdf soal no. 6 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 017.pdf soal no. 16 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 017.pdf soal no. 17 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 017.pdf soal no. 18 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 017.pdf soal no. 1 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 017.pdf soal no. 19 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 017.pdf soal no. 20 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 017.pdf soal no. 21 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 017.pdf soal no. 22 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 017.pdf soal no. 23 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 017.pdf soal no. 24 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 017.pdf soal no. 25 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 017.pdf soal no. 26 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 017.pdf soal no. 27 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 017.pdf soal no. 28 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 017.pdf soal no. 29 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 017.pdf soal no. 30 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 018.pdf soal no. 1 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 018.pdf soal no. 2 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 018.pdf soal no. 3 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 018.pdf soal no. 4 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 018.pdf soal no. 5 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 018.pdf soal no. 6 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 018.pdf soal no. 7 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 018.pdf soal no. 8 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 018.pdf soal no. 9 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 018.pdf soal no. 10 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 018.pdf soal no. 11 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 018.pdf soal no. 12 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 018.pdf soal no. 13 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 018.pdf soal no. 14 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 018.pdf soal no. 1 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 018.pdf soal no. 2 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 018.pdf soal no. 3 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 018.pdf soal no. 4 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 018.pdf soal no. 5 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 018.pdf soal no. 15 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 018.pdf soal no. 16 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 018.pdf soal no. 17 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 018.pdf soal no. 18 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 018.pdf soal no. 19 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 018.pdf soal no. 1 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 018.pdf soal no. 2 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 018.pdf soal no. 3 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 018.pdf soal no. 4 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 018.pdf soal no. 5 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 018.pdf soal no. 20 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 018.pdf soal no. 21 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 018.pdf soal no. 1 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 018.pdf soal no. 2 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 018.pdf soal no. 3 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 018.pdf soal no. 4 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 018.pdf soal no. 22 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 018.pdf soal no. 23 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 018.pdf soal no. 24 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 018.pdf soal no. 25 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 018.pdf soal no. 26 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 018.pdf soal no. 27 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 018.pdf soal no. 28 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 018.pdf soal no. 29 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 018.pdf soal no. 30 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 019.pdf soal no. 7 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 019.pdf soal no. 3 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 019.pdf soal no. 1 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 019.pdf soal no. 2 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 019.pdf soal no. 3 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 019.pdf soal no. 4 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 019.pdf soal no. 5 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 019.pdf soal no. 1 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 019.pdf soal no. 6 — pilihan jawaban hanya 3 (butuh 5)
+- [SNBT-PU] Paket Soal 019.pdf soal no. 1 — pilihan jawaban hanya 2 (butuh 5)
+- [SNBT-PU] Paket Soal 019.pdf soal no. 1 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 019.pdf soal no. 7 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 019.pdf soal no. 8 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 019.pdf soal no. 9 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 019.pdf soal no. 10 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 019.pdf soal no. 11 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 019.pdf soal no. 12 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 019.pdf soal no. 13 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 019.pdf soal no. 14 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 019.pdf soal no. 15 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 019.pdf soal no. 16 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 019.pdf soal no. 17 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 019.pdf soal no. 18 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 019.pdf soal no. 19 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 019.pdf soal no. 20 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 019.pdf soal no. 1 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 019.pdf soal no. 2 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 019.pdf soal no. 3 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 019.pdf soal no. 4 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 019.pdf soal no. 21 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 019.pdf soal no. 22 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 019.pdf soal no. 23 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 019.pdf soal no. 24 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 019.pdf soal no. 25 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 019.pdf soal no. 26 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 019.pdf soal no. 27 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 019.pdf soal no. 28 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 019.pdf soal no. 29 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 019.pdf soal no. 30 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 020.pdf soal no. 1 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 020.pdf soal no. 2 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 020.pdf soal no. 3 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 020.pdf soal no. 4 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 020.pdf soal no. 5 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 020.pdf soal no. 6 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 020.pdf soal no. 8 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 020.pdf soal no. 7 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 020.pdf soal no. 8 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 020.pdf soal no. 9 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 020.pdf soal no. 10 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 020.pdf soal no. 11 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 020.pdf soal no. 12 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 020.pdf soal no. 13 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 020.pdf soal no. 170 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 020.pdf soal no. 14 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 020.pdf soal no. 15 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 020.pdf soal no. 16 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 020.pdf soal no. 17 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 020.pdf soal no. 18 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 020.pdf soal no. 1 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 020.pdf soal no. 2 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 020.pdf soal no. 3 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 020.pdf soal no. 4 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 020.pdf soal no. 5 — pilihan jawaban hanya 0 (butuh 5)
+- [SNBT-PU] Paket Soal 020.pdf soal no. 19 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 020.pdf soal no. 20 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 020.pdf soal no. 21 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 020.pdf soal no. 22 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 020.pdf soal no. 23 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 020.pdf soal no. 24 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 020.pdf soal no. 25 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 020.pdf soal no. 26 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 020.pdf soal no. 27 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 020.pdf soal no. 28 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 020.pdf soal no. 29 — kunci jawaban tidak ditemukan
+- [SNBT-PU] Paket Soal 020.pdf soal no. 30 — kunci jawaban tidak ditemukan
+- Bank Soal  Penalaran Umum.pdf soal no. 1 — kunci jawaban tidak ditemukan
+- Bank Soal  Penalaran Umum.pdf soal no. 2 — kunci jawaban tidak ditemukan
+- Bank Soal  Penalaran Umum.pdf soal no. 3 — kunci jawaban tidak ditemukan
+- Bank Soal  Penalaran Umum.pdf soal no. 4 — kunci jawaban tidak ditemukan
+- Bank Soal  Penalaran Umum.pdf soal no. 5 — kunci jawaban tidak ditemukan
+- Bank Soal  Penalaran Umum.pdf soal no. 6 — pilihan jawaban hanya 0 (butuh 5)
+- Bank Soal  Penalaran Umum.pdf soal no. 1 — pilihan jawaban hanya 0 (butuh 5)
+- Bank Soal  Penalaran Umum.pdf soal no. 2 — pilihan jawaban hanya 0 (butuh 5)
+- Bank Soal  Penalaran Umum.pdf soal no. 3 — pilihan jawaban hanya 0 (butuh 5)
+- Bank Soal  Penalaran Umum.pdf soal no. 4 — kunci jawaban tidak ditemukan
+- Bank Soal  Penalaran Umum.pdf soal no. 7 — kunci jawaban tidak ditemukan
+- Bank Soal  Penalaran Umum.pdf soal no. 8 — pilihan jawaban hanya 0 (butuh 5)
+- Bank Soal  Penalaran Umum.pdf soal no. 9 — kunci jawaban tidak ditemukan
+- Bank Soal  Penalaran Umum.pdf soal no. 10 — kunci jawaban tidak ditemukan
+- Bank Soal  Penalaran Umum.pdf soal no. 11 — kunci jawaban tidak ditemukan
+- Bank Soal  Penalaran Umum.pdf soal no. 12 — kunci jawaban tidak ditemukan
+- Bank Soal  Penalaran Umum.pdf soal no. 13 — kunci jawaban tidak ditemukan
+- Bank Soal  Penalaran Umum.pdf soal no. 14 — kunci jawaban tidak ditemukan
+- Bank Soal  Penalaran Umum.pdf soal no. 15 — kunci jawaban tidak ditemukan
+- Bank Soal  Penalaran Umum.pdf soal no. 16 — kunci jawaban tidak ditemukan
+- Bank Soal  Penalaran Umum.pdf soal no. 17 — kunci jawaban tidak ditemukan
+- Bank Soal  Penalaran Umum.pdf soal no. 18 — kunci jawaban tidak ditemukan
+- Bank Soal  Penalaran Umum.pdf soal no. 19 — kunci jawaban tidak ditemukan
+- Bank Soal  Penalaran Umum.pdf soal no. 20 — pilihan jawaban hanya 3 (butuh 5)
+- Bank Soal  Penalaran Umum.pdf soal no. 2 — teks soal terlalu pendek / tidak terbaca
+- Bank Soal  Penalaran Umum.pdf soal no. 2 — pilihan jawaban hanya 0 (butuh 5)
+- Bank Soal  Penalaran Umum.pdf soal no. 21 — kunci jawaban tidak ditemukan
+- Bank Soal  Penalaran Umum.pdf soal no. 22 — kunci jawaban tidak ditemukan
+- Bank Soal  Penalaran Umum.pdf soal no. 23 — kunci jawaban tidak ditemukan
+- Bank Soal  Penalaran Umum.pdf soal no. 24 — kunci jawaban tidak ditemukan
+- Bank Soal  Penalaran Umum.pdf soal no. 25 — kunci jawaban tidak ditemukan
+- Bank Soal  Penalaran Umum.pdf soal no. 26 — kunci jawaban tidak ditemukan
+- Bank Soal  Penalaran Umum.pdf soal no. 27 — kunci jawaban tidak ditemukan
+- Bank Soal  Penalaran Umum.pdf soal no. 28 — kunci jawaban tidak ditemukan
+- Bank Soal  Penalaran Umum.pdf soal no. 29 — kunci jawaban tidak ditemukan
+- Bank Soal  Penalaran Umum.pdf soal no. 30 — pilihan jawaban hanya 0 (butuh 5)
+- Bank Soal  Penalaran Umum.pdf soal no. 1 — pilihan jawaban hanya 0 (butuh 5)
+- Bank Soal  Penalaran Umum.pdf soal no. 2 — pilihan jawaban hanya 0 (butuh 5)
+- Bank Soal  Penalaran Umum.pdf soal no. 3 — pilihan jawaban hanya 0 (butuh 5)
+- Bank Soal  Penalaran Umum.pdf soal no. 4 — pilihan jawaban hanya 0 (butuh 5)
 
 ## Catatan
 - Halaman hasil scan di-OCR dengan tesseract.js (ind+eng); hasil OCR bisa salah baca — periksa soal yang ditandai dari OCR di questions.json.
