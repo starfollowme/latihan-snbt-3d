@@ -1,0 +1,322 @@
+{
+  "subtest": "LBE",
+  "updatedAt": "2026-12-03T00:15:49.104Z",
+  "count": 20,
+  "questions": [
+    {
+      "answer": 1,
+      "explanation": "The text states the brain processes the words in the song and the words on the page at the same time, which interferes with reading and writing.",
+      "id": "lbe1",
+      "options": [
+        "it is usually too loud",
+        "the brain processes song words and text words simultaneously",
+        "students tend to fall asleep",
+        "instrumental music is more popular",
+        "it improves the mood too much"
+      ],
+      "passage": "Many students believe that listening to music while studying always helps them concentrate. However, research suggests that music with lyrics can interfere with reading and writing tasks because the brain processes the words in the song and the words on the page at the same time. Instrumental music, on the other hand, may improve mood without disturbing verbal tasks. The effect also depends on the person: some learners focus better in complete silence.",
+      "prompt": "According to the text, music with lyrics can be a problem for studying because …",
+      "subtest": "LBE",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "'Interfere with' means to get in the way of or disturb something.",
+      "id": "lbe2",
+      "options": [
+        "support",
+        "disturb",
+        "improve",
+        "measure",
+        "repeat"
+      ],
+      "passage": "Many students believe that listening to music while studying always helps them concentrate. However, research suggests that music with lyrics can interfere with reading and writing tasks because the brain processes the words in the song and the words on the page at the same time. Instrumental music, on the other hand, may improve mood without disturbing verbal tasks. The effect also depends on the person: some learners focus better in complete silence.",
+      "prompt": "The word 'interfere' in the text is closest in meaning to …",
+      "subtest": "LBE",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "The text describes urban farming's rise, its benefits (shorter food distance, community), and its limitation (small share of food needs) — a balanced main idea captured by option B.",
+      "id": "lbe3",
+      "options": [
+        "Urban farming can fully replace traditional agriculture",
+        "Urban farming grows in cities and offers benefits despite its limits",
+        "City residents should stop buying food from farms",
+        "Rooftops are the best places to live in a city",
+        "Transportation emissions come only from food delivery"
+      ],
+      "passage": "Urban farming is becoming popular in many big cities. Rooftops, balconies, and even abandoned lots are turned into small gardens where residents grow vegetables. Supporters argue that urban farming shortens the distance food travels, which reduces transportation emissions. Critics, however, point out that city gardens can only supply a small fraction of a city's total food needs. Still, many residents value the gardens for another reason: they bring neighbors together and turn unused space into something green and alive.",
+      "prompt": "What is the main idea of the text?",
+      "subtest": "LBE",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Critics point out that city gardens 'can only supply a small fraction of a city's total food needs.'",
+      "id": "lbe4",
+      "options": [
+        "It increases transportation emissions",
+        "It produces only a small part of a city's food needs",
+        "It separates neighbors from each other",
+        "It uses too much rooftop space",
+        "It makes vegetables more expensive"
+      ],
+      "passage": "Urban farming is becoming popular in many big cities. Rooftops, balconies, and even abandoned lots are turned into small gardens where residents grow vegetables. Supporters argue that urban farming shortens the distance food travels, which reduces transportation emissions. Critics, however, point out that city gardens can only supply a small fraction of a city's total food needs. Still, many residents value the gardens for another reason: they bring neighbors together and turn unused space into something green and alive.",
+      "prompt": "According to critics, what is the weakness of urban farming?",
+      "subtest": "LBE",
+      "source": "original"
+    },
+    {
+      "answer": 2,
+      "explanation": "With 'doesn't', the main verb returns to its base form: 'She doesn't like spicy food.'",
+      "id": "lbe5",
+      "options": [
+        "She don't like spicy food.",
+        "She doesn't likes spicy food.",
+        "She doesn't like spicy food.",
+        "She not like spicy food.",
+        "She doesn't liking spicy food."
+      ],
+      "prompt": "Choose the correct sentence:",
+      "subtest": "LBE",
+      "source": "original"
+    },
+    {
+      "answer": 2,
+      "explanation": "The last sentence says cramming all night 'often works against the very goal it tries to achieve' — it is counterproductive.",
+      "id": "lbe6",
+      "options": [
+        "is the best way to remember lessons",
+        "strengthens brain connections",
+        "can be counterproductive for memory",
+        "has no effect on learning at all",
+        "is recommended by researchers"
+      ],
+      "passage": "Sleep plays a crucial role in learning. While we sleep, the brain replays and strengthens the connections formed during the day. Students who sleep well after studying tend to remember more than those who stay up all night. In other words, an all-night cramming session may feel productive, but it often works against the very goal it tries to achieve.",
+      "prompt": "The text suggests that staying up all night to study …",
+      "subtest": "LBE",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "'Rapid' means fast; 'swift' is its synonym.",
+      "id": "lbe7",
+      "options": [
+        "slow",
+        "swift",
+        "weak",
+        "rare",
+        "steady"
+      ],
+      "prompt": "The synonym of 'rapid' is …",
+      "subtest": "LBE",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "'Crucial' means extremely important, so 'crucial role' is a very important function.",
+      "id": "lbe8",
+      "options": [
+        "minor part",
+        "very important function",
+        "final stage",
+        "hidden danger",
+        "daily habit"
+      ],
+      "passage": "Sleep plays a crucial role in learning. While we sleep, the brain replays and strengthens the connections formed during the day. Students who sleep well after studying tend to remember more than those who stay up all night. In other words, an all-night cramming session may feel productive, but it often works against the very goal it tries to achieve.",
+      "prompt": "The phrase 'crucial role' is closest in meaning to …",
+      "subtest": "LBE",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "The text contrasts bottles wasted in landfills with the sharp rise in recycling where cities pay for returned bottles.",
+      "id": "lbe9",
+      "options": [
+        "Plastic bottles break down quickly in landfills",
+        "Paying people for returned bottles can raise recycling rates",
+        "Landfills are the best place for plastic bottles",
+        "Light bulbs are the main source of wasted energy",
+        "Cities should ban all plastic products"
+      ],
+      "passage": "Recycling one plastic bottle can save enough energy to power a light bulb for three hours. Despite this fact, many bottles still end up in landfills, where they take hundreds of years to break down. Some cities now offer small payments for returned bottles, and in those cities the number of recycled bottles has risen sharply.",
+      "prompt": "What is the main idea of the text?",
+      "subtest": "LBE",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "The first sentence states this directly: enough energy 'to power a light bulb for three hours.'",
+      "id": "lbe10",
+      "options": [
+        "run a factory for a day",
+        "power a light bulb for three hours",
+        "heat a house in winter",
+        "charge a phone for a week",
+        "replace a landfill"
+      ],
+      "passage": "Recycling one plastic bottle can save enough energy to power a light bulb for three hours. Despite this fact, many bottles still end up in landfills, where they take hundreds of years to break down. Some cities now offer small payments for returned bottles, and in those cities the number of recycled bottles has risen sharply.",
+      "prompt": "According to the text, recycling one plastic bottle saves enough energy to …",
+      "subtest": "LBE",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "'End up in landfills' means the bottles eventually finish in landfills as their final place.",
+      "id": "lbe11",
+      "options": [
+        "rise up",
+        "finally be in a place",
+        "disappear completely",
+        "increase sharply",
+        "melt down"
+      ],
+      "passage": "Recycling one plastic bottle can save enough energy to power a light bulb for three hours. Despite this fact, many bottles still end up in landfills, where they take hundreds of years to break down. Some cities now offer small payments for returned bottles, and in those cities the number of recycled bottles has risen sharply.",
+      "prompt": "The phrase 'end up' in the text is closest in meaning to …",
+      "subtest": "LBE",
+      "source": "original"
+    },
+    {
+      "answer": 0,
+      "explanation": "The text lists internet access, study rooms, job classes, and social space — all services beyond simply borrowing books.",
+      "id": "lbe12",
+      "options": [
+        "Libraries today serve many community functions beyond lending books",
+        "Borrowing books is no longer allowed in libraries",
+        "Only elderly people visit libraries nowadays",
+        "Internet access should be paid for in libraries",
+        "Reading clubs are the oldest library service"
+      ],
+      "passage": "Public libraries today are more than places to borrow books. Many libraries offer free internet access, study rooms, and classes for job seekers. For elderly visitors, the library is also a social space where they can join reading clubs. Librarians say these services make the library a living room for the whole community.",
+      "prompt": "What is the main idea of the text?",
+      "subtest": "LBE",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "The text says: 'For elderly visitors, the library is also a social space where they can join reading clubs.'",
+      "id": "lbe13",
+      "options": [
+        "a workplace",
+        "a social space",
+        "a bookshop",
+        "a classroom only",
+        "a storage room"
+      ],
+      "passage": "Public libraries today are more than places to borrow books. Many libraries offer free internet access, study rooms, and classes for job seekers. For elderly visitors, the library is also a social space where they can join reading clubs. Librarians say these services make the library a living room for the whole community.",
+      "prompt": "According to the text, for elderly visitors the library functions as …",
+      "subtest": "LBE",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "A 'job seeker' is a person who is searching for employment.",
+      "id": "lbe14",
+      "options": [
+        "offer jobs to others",
+        "are looking for work",
+        "have just retired",
+        "write job advertisements",
+        "own companies"
+      ],
+      "passage": "Public libraries today are more than places to borrow books. Many libraries offer free internet access, study rooms, and classes for job seekers. For elderly visitors, the library is also a social space where they can join reading clubs. Librarians say these services make the library a living room for the whole community.",
+      "prompt": "The term 'job seekers' refers to people who …",
+      "subtest": "LBE",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "The first sentence defines it: 'collecting rain from roofs and storing it in tanks for later use.'",
+      "id": "lbe15",
+      "options": [
+        "Selling rainwater to dry regions",
+        "Collecting and storing rain for later use",
+        "Filtering groundwater for drinking",
+        "Building roofs that block the rain",
+        "Measuring rainfall for weather reports"
+      ],
+      "passage": "Rainwater harvesting means collecting rain from roofs and storing it in tanks for later use. In dry regions, harvested rainwater can supply water for gardens and washing. The system is simple and cheap to build, but the water must be filtered before drinking. When used widely, rainwater harvesting reduces pressure on groundwater supplies.",
+      "prompt": "What is rainwater harvesting?",
+      "subtest": "LBE",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "The text states 'the water must be filtered before drinking.'",
+      "id": "lbe16",
+      "options": [
+        "It should never be used for gardens",
+        "It must be filtered before drinking",
+        "It is expensive to store",
+        "It damages water tanks",
+        "It increases pressure on groundwater"
+      ],
+      "passage": "Rainwater harvesting means collecting rain from roofs and storing it in tanks for later use. In dry regions, harvested rainwater can supply water for gardens and washing. The system is simple and cheap to build, but the water must be filtered before drinking. When used widely, rainwater harvesting reduces pressure on groundwater supplies.",
+      "prompt": "What caution does the text give about harvested rainwater?",
+      "subtest": "LBE",
+      "source": "original"
+    },
+    {
+      "answer": 0,
+      "explanation": "The last sentence says it 'reduces pressure on groundwater supplies.'",
+      "id": "lbe17",
+      "options": [
+        "reduce pressure on groundwater supplies",
+        "stop rain from falling",
+        "make groundwater disappear",
+        "replace all city water systems at once",
+        "increase the price of water tanks"
+      ],
+      "passage": "Rainwater harvesting means collecting rain from roofs and storing it in tanks for later use. In dry regions, harvested rainwater can supply water for gardens and washing. The system is simple and cheap to build, but the water must be filtered before drinking. When used widely, rainwater harvesting reduces pressure on groundwater supplies.",
+      "prompt": "When used widely, rainwater harvesting can …",
+      "subtest": "LBE",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "For an action continuing from the past until now, use the present perfect: 'They have lived here since 2019.'",
+      "id": "lbe18",
+      "options": [
+        "They lives here since 2019.",
+        "They have lived here since 2019.",
+        "They has lived here since 2019.",
+        "They living here since 2019.",
+        "They is living here since 2019."
+      ],
+      "prompt": "Choose the correct sentence:",
+      "subtest": "LBE",
+      "source": "original"
+    },
+    {
+      "answer": 2,
+      "explanation": "'Essential' means absolutely necessary; 'vital' has the same meaning.",
+      "id": "lbe19",
+      "options": [
+        "optional",
+        "unnecessary",
+        "vital",
+        "minor",
+        "rare"
+      ],
+      "prompt": "The synonym of 'essential' is …",
+      "subtest": "LBE",
+      "source": "original"
+    },
+    {
+      "answer": 2,
+      "explanation": "A first conditional about the future uses 'will' in the main clause: 'we will stay at home.'",
+      "id": "lbe20",
+      "options": [
+        "stays",
+        "stayed yesterday",
+        "will stay",
+        "staying",
+        "would stayed"
+      ],
+      "prompt": "If it rains tomorrow, we ___ at home.",
+      "subtest": "LBE",
+      "source": "original"
+    }
+  ]
+}

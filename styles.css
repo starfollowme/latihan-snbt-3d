@@ -812,7 +812,32 @@ kbd {
 }
 .q-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
 .q-count { color: var(--muted); font-weight: 600; font-size: 0.88rem; margin: 0; }
-.q-prompt { font-size: 1.08rem; line-height: 1.7; white-space: pre-line; margin: 0 0 18px; }
+.q-source-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.q-source-bar .q-source-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.q-diagram-note {
+  background: var(--warn-soft);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  color: var(--warn-text);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 0.84rem;
+  margin-bottom: 12px;
+}
+.q-prompt { font-size: 1.08rem; line-height: 1.75; white-space: pre-line; margin: 0 0 18px; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
 .options { display: grid; gap: 10px; margin-bottom: 18px; }
 .option {
   display: flex;

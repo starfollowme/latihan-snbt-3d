@@ -1,0 +1,311 @@
+{
+  "subtest": "PBM",
+  "updatedAt": "2026-12-03T00:15:49.101Z",
+  "count": 20,
+  "questions": [
+    {
+      "answer": 3,
+      "explanation": "Bentuk baku menurut KBBI: aktivitas, apotek, analisis, atlet, nasihat. Jadi yang baku adalah 'atlet'.",
+      "id": "pbm1",
+      "options": [
+        "Aktifitas",
+        "Apotik",
+        "Analisa",
+        "Atlet",
+        "Nasehat"
+      ],
+      "prompt": "Penulisan kata yang baku adalah …",
+      "subtest": "PBM",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Pilihan lain mengandung pemborosan kata: 'para siswa-siswa' (jamak ganda), 'demi untuk', dan 'dengan secara'. Kalimat B ringkas dan jelas.",
+      "id": "pbm2",
+      "options": [
+        "Para siswa-siswa sedang mengerjakan ujian",
+        "Siswa sedang mengerjakan ujian dengan tekun",
+        "Demi untuk kelulusan, siswa belajar",
+        "Ujian dikerjakan oleh siswa dengan secara tekun",
+        "Para siswa sedang pada mengerjakan ujian"
+      ],
+      "prompt": "Kalimat yang efektif adalah …",
+      "subtest": "PBM",
+      "source": "original"
+    },
+    {
+      "answer": 2,
+      "explanation": "Koma dipakai di antara dua klausa setara yang dihubungkan kata 'lalu'. Pilihan A, D, dan E keliru karena memisahkan subjek dari predikatnya dengan koma, sedangkan B memisahkan keterangan secara tidak tepat.",
+      "id": "pbm3",
+      "options": [
+        "Karena lelah, ia, tertidur di sofa",
+        "Saya pergi ke pasar, bersama adik",
+        "Dia datang, lalu duduk di dekat saya",
+        "Karena hujan kami, berteduh",
+        "Buku itu, sangat menarik sekali"
+      ],
+      "prompt": "Penggunaan tanda koma yang tepat terdapat pada kalimat …",
+      "subtest": "PBM",
+      "source": "original"
+    },
+    {
+      "answer": 3,
+      "explanation": "Kalimat (4) membahas kegiatan memasak yang tidak berkaitan dengan topik menumbuhkan kebiasaan membaca, sehingga merusak kepaduan paragraf.",
+      "id": "pbm4",
+      "options": [
+        "(1)",
+        "(2)",
+        "(3)",
+        "(4)",
+        "(5)"
+      ],
+      "passage": "(1) Kebiasaan membaca dapat dilatih sejak dini. (2) Orang tua dapat membacakan cerita sebelum tidur. (3) Selain itu, menyediakan buku yang sesuai usia anak juga penting. (4) Di dapur, ibu memasak sayur untuk makan malam. (5) Dengan begitu, minat baca anak tumbuh secara alami.",
+      "prompt": "Kalimat yang tidak padu dalam paragraf tersebut adalah kalimat nomor …",
+      "subtest": "PBM",
+      "source": "original"
+    },
+    {
+      "answer": 0,
+      "explanation": "Gelar di depan nama ditulis dengan titik (Dr.), dan gelar di belakang nama dipisahkan koma serta ditulis M.Pd.",
+      "id": "pbm5",
+      "options": [
+        "Dr. Sari Wulandari, M.Pd.",
+        "dr. Sari Wulandari M.Pd",
+        "Dr Sari Wulandari, Mpd.",
+        "DR. Sari Wulandari, M.Pd",
+        "Dr. Sari Wulandari M,Pd."
+      ],
+      "prompt": "Penulisan nama gelar dan sapaan yang benar adalah …",
+      "subtest": "PBM",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Subjek 'pemerintah' melakukan tindakan terhadap objek 'harga', sehingga diperlukan kata kerja aktif transitif 'mengubah'.",
+      "id": "pbm6",
+      "options": [
+        "berubah",
+        "mengubah",
+        "perubahan",
+        "diubahkan",
+        "berubahan"
+      ],
+      "prompt": "Kata berimbuhan yang tepat untuk melengkapi kalimat 'Pemerintah akan ___ harga bahan bakar mulai bulan depan' adalah …",
+      "subtest": "PBM",
+      "source": "original"
+    },
+    {
+      "answer": 2,
+      "explanation": "Nama geografi 'Danau Toba' dan nama hari 'Minggu' ditulis dengan huruf kapital; awal kalimat juga kapital.",
+      "id": "pbm7",
+      "options": [
+        "Kami berkunjung ke danau Toba pada hari Minggu",
+        "Kami berkunjung ke Danau Toba pada hari minggu",
+        "Kami berkunjung ke Danau Toba pada hari Minggu",
+        "kami berkunjung ke Danau Toba pada hari Minggu",
+        "Kami berkunjung ke danau toba pada Hari Minggu"
+      ],
+      "prompt": "Kalimat dengan penulisan huruf kapital yang benar adalah …",
+      "subtest": "PBM",
+      "source": "original"
+    },
+    {
+      "answer": 2,
+      "explanation": "Kalimat kedua menambahkan manfaat lain dari olahraga, sehingga konjungsi penambahan 'Selain itu' paling tepat.",
+      "id": "pbm8",
+      "options": [
+        "Namun",
+        "Sebaliknya",
+        "Selain itu",
+        "Oleh karena itu",
+        "Meskipun demikian"
+      ],
+      "passage": "Olahraga teratur terbukti menjaga kesehatan jantung. _____, olahraga juga membantu mengurangi stres dan memperbaiki kualitas tidur.",
+      "prompt": "Kata penghubung yang tepat untuk melengkapi paragraf tersebut adalah …",
+      "subtest": "PBM",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Bentuk baku menurut KBBI adalah 'jadwal' (bukan jadual), 'izin', 'zaman', dan 'apotek'.",
+      "id": "pbm9",
+      "options": [
+        "Jadual",
+        "Jadwal",
+        "Ijin",
+        "Jaman",
+        "Apotik"
+      ],
+      "prompt": "Penulisan kata yang baku adalah …",
+      "subtest": "PBM",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Pilihan lain boros kata: 'naik ke atas' (naik sudah berarti ke atas), 'para hadirin sekalian', 'demi untuk', dan 'sudah … telah'. Kalimat B ringkas dan jelas.",
+      "id": "pbm10",
+      "options": [
+        "Ia naik ke atas panggung untuk berpidato",
+        "Ia menyampaikan pidato di atas panggung",
+        "Para hadirin sekalian dimohon untuk berdiri",
+        "Demi untuk kepentingan bersama, rapat dimulai",
+        "Buku itu sudah saya telah baca kemarin"
+      ],
+      "prompt": "Kalimat yang efektif adalah …",
+      "subtest": "PBM",
+      "source": "original"
+    },
+    {
+      "answer": 2,
+      "explanation": "Kata ulang ditulis dengan tanda hubung tanpa spasi dan huruf kecil di tengah kalimat: 'anak-anak'.",
+      "id": "pbm11",
+      "options": [
+        "Anak anak",
+        "Anak-Anak",
+        "anak-anak",
+        "anak - anak",
+        "Anak- anak"
+      ],
+      "prompt": "Penulisan kata ulang yang benar adalah …",
+      "subtest": "PBM",
+      "source": "original"
+    },
+    {
+      "answer": 3,
+      "explanation": "Kalimat (4) membahas harga bahan bakar yang tidak berkaitan dengan topik menghemat air, sehingga merusak kepaduan paragraf.",
+      "id": "pbm12",
+      "options": [
+        "(1)",
+        "(2)",
+        "(3)",
+        "(4)",
+        "(5)"
+      ],
+      "passage": "(1) Menghemat air dapat dimulai dari kebiasaan kecil di rumah. (2) Mematikan keran saat menggosok gigi menghemat beberapa liter air setiap hari. (3) Menampung air hujan untuk menyiram tanaman juga mengurangi pemakaian air bersih. (4) Harga bahan bakar naik pada awal bulan ini. (5) Kebiasaan-kebiasaan kecil itu berdampak besar jika dilakukan banyak orang.",
+      "prompt": "Kalimat yang tidak padu dalam paragraf tersebut adalah kalimat nomor …",
+      "subtest": "PBM",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Nama bahasa dan nama suku bangsa ditulis dengan huruf kapital (bahasa Indonesia, budaya Sunda), sedangkan kata umum di tengah kalimat tetap huruf kecil.",
+      "id": "pbm13",
+      "options": [
+        "Ia fasih berbahasa indonesia dan mempelajari budaya sunda",
+        "Ia fasih berbahasa Indonesia dan mempelajari budaya Sunda",
+        "Ia fasih Berbahasa Indonesia dan mempelajari Budaya Sunda",
+        "ia fasih berbahasa Indonesia dan mempelajari budaya Sunda",
+        "Ia fasih berbahasa Indonesia dan mempelajari budaya sunda"
+      ],
+      "prompt": "Kalimat dengan penulisan huruf kapital yang benar adalah …",
+      "subtest": "PBM",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Kalimat berpola pasif dengan keterangan pelaku 'oleh panitia', sehingga diperlukan kata kerja pasif 'diselenggarakan'.",
+      "id": "pbm14",
+      "options": [
+        "menyelenggarakan",
+        "diselenggarakan",
+        "penyelenggaraan",
+        "berselenggara",
+        "selenggarakan"
+      ],
+      "prompt": "Kata berimbuhan yang tepat untuk melengkapi kalimat 'Kegiatan bakti sosial itu ___ oleh panitia setiap tahun' adalah …",
+      "subtest": "PBM",
+      "source": "original"
+    },
+    {
+      "answer": 2,
+      "explanation": "Hubungan antarklausa bersifat pertentangan (tetap berangkat walaupun hujan), sehingga konjungsi yang tepat adalah 'meskipun'.",
+      "id": "pbm15",
+      "options": [
+        "karena",
+        "sehingga",
+        "meskipun",
+        "agar",
+        "supaya"
+      ],
+      "prompt": "Kata penghubung yang tepat untuk melengkapi kalimat 'Ia tetap berangkat ke sekolah ___ hujan turun deras' adalah …",
+      "subtest": "PBM",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Lambang Rp ditulis tanpa titik dan tanpa spasi sebelum angka, dengan dua angka desimal di belakang koma: Rp75.000,00.",
+      "id": "pbm16",
+      "options": [
+        "Rp. 75.000",
+        "Rp75.000,00",
+        "75.000 rupiah",
+        "Rp 75,000.00",
+        "Rp.75.000,-"
+      ],
+      "prompt": "Penulisan nilai uang yang benar adalah …",
+      "subtest": "PBM",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Bentuk baku menurut KBBI adalah 'kreativitas' (bukan kreatifitas), 'efektivitas', 'objek', dan 'subjek'.",
+      "id": "pbm17",
+      "options": [
+        "Kreatifitas",
+        "Kreativitas",
+        "Efektifitas",
+        "Obyek",
+        "Subyek"
+      ],
+      "prompt": "Penulisan kata serapan yang baku adalah …",
+      "subtest": "PBM",
+      "source": "original"
+    },
+    {
+      "answer": 2,
+      "explanation": "Kalimat kedua menyatakan akibat dari hujan deras pada kalimat pertama, sehingga konjungsi sebab-akibat 'Akibatnya' paling tepat.",
+      "id": "pbm18",
+      "options": [
+        "Namun",
+        "Sebaliknya",
+        "Akibatnya",
+        "Selain itu",
+        "Misalnya"
+      ],
+      "passage": "Hujan turun sangat deras sejak tengah malam. _____, beberapa ruas jalan di kota itu tergenang air hingga setinggi lutut orang dewasa.",
+      "prompt": "Kata penghubung yang tepat untuk melengkapi paragraf tersebut adalah …",
+      "subtest": "PBM",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Kata 'adalah' dan 'merupakan' bermakna sama dan tidak boleh dipakai bersamaan. Cukup gunakan salah satu: 'merupakan'.",
+      "id": "pbm19",
+      "options": [
+        "Buku ini adalah merupakan buku terbaik tahun ini",
+        "Buku ini merupakan buku terbaik tahun ini",
+        "Buku ini adalah adalah buku terbaik tahun ini",
+        "Buku ini merupakan adalah buku terbaik tahun ini",
+        "Buku terbaik ini adalah merupakan tahun ini"
+      ],
+      "prompt": "Perbaikan yang tepat untuk kalimat tidak efektif 'Buku ini adalah merupakan buku terbaik tahun ini' adalah …",
+      "subtest": "PBM",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Koma dipakai sebelum konjungsi 'tetapi' yang menghubungkan dua klausa setara. Pilihan lain salah menempatkan koma di tengah klausa.",
+      "id": "pbm20",
+      "options": [
+        "Ia ingin ikut lomba tetapi, kuota sudah penuh",
+        "Ia ingin ikut lomba, tetapi kuota sudah penuh",
+        "Ia, ingin ikut lomba tetapi kuota sudah penuh",
+        "Ia ingin ikut lomba tetapi kuota, sudah penuh",
+        "Ia ingin ikut, lomba tetapi kuota sudah penuh"
+      ],
+      "prompt": "Penggunaan tanda koma yang tepat terdapat pada kalimat …",
+      "subtest": "PBM",
+      "source": "original"
+    }
+  ]
+}

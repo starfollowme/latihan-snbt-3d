@@ -8,8 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <link rel="stylesheet" href="styles.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 </head>
 <body>
 <div class="bg-glow" aria-hidden="true"></div>
@@ -279,6 +282,8 @@
           <p class="q-count" id="q-count">Soal 1 dari 5</p>
           <button class="btn ghost sm" id="flag-q" type="button">Tandai Ragu (R)</button>
         </div>
+        <div class="q-source-bar" id="q-source-bar" hidden></div>
+        <div class="q-diagram-note" id="q-diagram-note" hidden></div>
         <p class="q-prompt" id="q-prompt"></p>
         <div class="options" id="q-options"></div>
         <div class="instant-feedback" id="instant-feedback" hidden></div>

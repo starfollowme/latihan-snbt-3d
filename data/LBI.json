@@ -1,0 +1,327 @@
+{
+  "subtest": "LBI",
+  "updatedAt": "2026-12-03T00:15:49.102Z",
+  "count": 20,
+  "questions": [
+    {
+      "answer": 1,
+      "explanation": "Teks menegaskan kopi hasil sangrai 'tidak dijual' dan disebut 'perekat kebersamaan', jadi maknanya adalah sarana mempererat hubungan warga.",
+      "id": "lbi1",
+      "options": [
+        "Sumber penghasilan utama yang harus dijual",
+        "Sarana mempererat kebersamaan warga",
+        "Minuman yang hanya ada di kafe kota",
+        "Komoditas ekspor yang paling menguntungkan",
+        "Alasan untuk membuka balai desa"
+      ],
+      "passage": "Kopi tidak selalu identik dengan kafe di kota besar. Di beberapa desa di lereng gunung, kopi justru menjadi alasan warga berkumpul. Setiap panen raya, petani memilah biji kopi terbaik untuk disangrai bersama. Hasil sangrai itu tidak dijual, melainkan diseduh dan diminum bersama di balai desa sambil membicarakan musim tanam berikutnya. Bagi warga, secangkir kopi adalah perekat kebersamaan, bukan sekadar komoditas.",
+      "prompt": "Makna kopi bagi warga desa dalam teks tersebut adalah …",
+      "subtest": "LBI",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Teks menyebut hasil sangrai diseduh dan diminum bersama di balai desa. Pilihan lain bertentangan dengan isi teks.",
+      "id": "lbi2",
+      "options": [
+        "Hasil sangrai kopi dijual ke kafe kota besar",
+        "Warga berkumpul di balai desa saat panen raya",
+        "Petani memilah biji kopi terburuk untuk disangrai",
+        "Kopi dianggap warga sebagai komoditas semata",
+        "Musim tanam dibicarakan di kafe"
+      ],
+      "passage": "Kopi tidak selalu identik dengan kafe di kota besar. Di beberapa desa di lereng gunung, kopi justru menjadi alasan warga berkumpul. Setiap panen raya, petani memilah biji kopi terbaik untuk disangrai bersama. Hasil sangrai itu tidak dijual, melainkan diseduh dan diminum bersama di balai desa sambil membicarakan musim tanam berikutnya. Bagi warga, secangkir kopi adalah perekat kebersamaan, bukan sekadar komoditas.",
+      "prompt": "Pernyataan yang sesuai dengan isi teks adalah …",
+      "subtest": "LBI",
+      "source": "original"
+    },
+    {
+      "answer": 2,
+      "explanation": "Kalimat terakhir teks merangkum: 'Kuncinya bukan durasi semata, melainkan keteraturan dan kualitas perhatian.'",
+      "id": "lbi3",
+      "options": [
+        "Belajar lama selalu lebih baik daripada belajar sebentar",
+        "Istirahat saat belajar hanya membuang waktu",
+        "Belajar efektif ditentukan keteraturan dan kualitas perhatian, bukan durasi semata",
+        "Ingatan jangka panjang tidak memerlukan jeda",
+        "Teknik 25 menit cocok untuk semua orang tanpa kecuali"
+      ],
+      "passage": "Banyak orang mengira belajar yang efektif adalah belajar selama mungkin. Padahal, otak membutuhkan jeda untuk memindahkan informasi ke ingatan jangka panjang. Teknik belajar dengan selang waktu, misalnya belajar 25 menit lalu beristirahat 5 menit, terbukti membantu banyak pelajar mempertahankan fokus. Kuncinya bukan durasi semata, melainkan keteraturan dan kualitas perhatian selama belajar.",
+      "prompt": "Simpulan yang paling tepat dari teks tersebut adalah …",
+      "subtest": "LBI",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Dalam konteks 'otak membutuhkan jeda', jeda berarti waktu berhenti/istirahat sementara di antara kegiatan belajar.",
+      "id": "lbi4",
+      "options": [
+        "Tambahan waktu",
+        "Waktu berhenti sementara",
+        "Ujian singkat",
+        "Pengulangan materi",
+        "Gangguan belajar"
+      ],
+      "passage": "Banyak orang mengira belajar yang efektif adalah belajar selama mungkin. Padahal, otak membutuhkan jeda untuk memindahkan informasi ke ingatan jangka panjang. Teknik belajar dengan selang waktu, misalnya belajar 25 menit lalu beristirahat 5 menit, terbukti membantu banyak pelajar mempertahankan fokus. Kuncinya bukan durasi semata, melainkan keteraturan dan kualitas perhatian selama belajar.",
+      "prompt": "Kata 'jeda' dalam teks tersebut bermakna …",
+      "subtest": "LBI",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Teks secara eksplisit menyebut keunggulan pasar tradisional adalah interaksi sosial yang melahirkan kepercayaan.",
+      "id": "lbi5",
+      "options": [
+        "Harga yang selalu lebih murah",
+        "Interaksi sosial dan kepercayaan antara penjual dan pembeli",
+        "Fasilitas yang lebih modern",
+        "Pembayaran yang serba digital",
+        "Lokasi yang selalu dekat rumah"
+      ],
+      "passage": "Pasar tradisional sering dianggap kalah bersaing dengan toko modern. Namun, pasar tradisional memiliki keunggulan yang tidak dimiliki toko modern: interaksi sosial. Di pasar, pembeli dapat menawar, bertanya asal-usul bahan makanan, bahkan memesan potongan daging sesuai keinginan. Hubungan penjual dan pembeli yang terjalin bertahun-tahun menciptakan kepercayaan yang sulit digantikan oleh layar gawai.",
+      "prompt": "Keunggulan pasar tradisional menurut teks adalah …",
+      "subtest": "LBI",
+      "source": "original"
+    },
+    {
+      "answer": 2,
+      "explanation": "Penulis menyoroti keunggulan dan nilai kepercayaan di pasar tradisional, menunjukkan sikap apresiatif/positif.",
+      "id": "lbi6",
+      "options": [
+        "Menolak keberadaannya",
+        "Netral tanpa penilaian",
+        "Mengapresiasi nilai sosialnya",
+        "Menganggapnya kuno",
+        "Meragukan masa depannya"
+      ],
+      "passage": "Pasar tradisional sering dianggap kalah bersaing dengan toko modern. Namun, pasar tradisional memiliki keunggulan yang tidak dimiliki toko modern: interaksi sosial. Di pasar, pembeli dapat menawar, bertanya asal-usul bahan makanan, bahkan memesan potongan daging sesuai keinginan. Hubungan penjual dan pembeli yang terjalin bertahun-tahun menciptakan kepercayaan yang sulit digantikan oleh layar gawai.",
+      "prompt": "Sikap penulis terhadap pasar tradisional adalah …",
+      "subtest": "LBI",
+      "source": "original"
+    },
+    {
+      "answer": 2,
+      "explanation": "Teks berurutan: hujan turun sejak sore → sungai meluap → warga mengungsi → petugas menyiagakan perahu.",
+      "id": "lbi7",
+      "options": [
+        "Warga mengungsi, lalu hujan turun",
+        "Sungai meluap karena warga mengungsi",
+        "Hujan turun, sungai meluap, warga mengungsi",
+        "Perahu disiagakan sebelum hujan turun",
+        "Dokumen dibawa setelah evakuasi selesai"
+      ],
+      "passage": "Hujan yang turun sejak sore membuat sungai meluap. Warga di bantaran sungai segera mengungsi ke tempat yang lebih tinggi. Mereka membawa dokumen penting dan pakaian secukupnya. Petugas gabungan menyiagakan perahu karet untuk mengevakuasi warga yang masih bertahan di rumah.",
+      "prompt": "Urutan peristiwa yang benar menurut teks adalah …",
+      "subtest": "LBI",
+      "source": "original"
+    },
+    {
+      "answer": 0,
+      "explanation": "'Mengungsi' berarti pergi menyelamatkan diri ke tempat yang aman untuk sementara waktu karena bencana.",
+      "id": "lbi8",
+      "options": [
+        "Pindah ke tempat aman untuk sementara",
+        "Pulang ke kampung halaman selamanya",
+        "Berlibur ke tempat tinggi",
+        "Membangun rumah baru",
+        "Menjual rumah lama"
+      ],
+      "passage": "Hujan yang turun sejak sore membuat sungai meluap. Warga di bantaran sungai segera mengungsi ke tempat yang lebih tinggi. Mereka membawa dokumen penting dan pakaian secukupnya. Petugas gabungan menyiagakan perahu karet untuk mengevakuasi warga yang masih bertahan di rumah.",
+      "prompt": "Kata 'mengungsi' dalam teks berarti …",
+      "subtest": "LBI",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Seluruh teks menjelaskan proses dan manfaat mengolah sampah organik menjadi kompos.",
+      "id": "lbi9",
+      "options": [
+        "Cara menjual pupuk kompos ke kota lain",
+        "Pengolahan sampah organik menjadi kompos yang bermanfaat",
+        "Sejarah tempat pembuangan akhir",
+        "Jenis-jenis tanaman yang mudah tumbuh",
+        "Harga pupuk kimia di pasaran"
+      ],
+      "passage": "Di sejumlah kota, sampah organik rumah tangga mulai diolah menjadi kompos. Warga memilah sisa makanan dan daun kering, lalu memasukkannya ke dalam wadah pengomposan. Setelah beberapa minggu, bahan itu berubah menjadi pupuk yang menyuburkan tanaman. Selain mengurangi sampah yang dibuang ke tempat pembuangan akhir, kebiasaan ini juga menghemat pengeluaran warga untuk membeli pupuk.",
+      "prompt": "Gagasan utama teks tersebut adalah …",
+      "subtest": "LBI",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Teks menyebut pengomposan 'menghemat pengeluaran warga untuk membeli pupuk', artinya kebutuhan membeli pupuk berkurang.",
+      "id": "lbi10",
+      "options": [
+        "Kompos langsung jadi dalam satu hari",
+        "Pengomposan membuat warga tidak perlu membeli pupuk sebanyak sebelumnya",
+        "Sampah organik dibuang seluruhnya ke tempat pembuangan akhir",
+        "Daun kering tidak dapat dijadikan kompos",
+        "Warga mengolah sampah anorganik menjadi kompos"
+      ],
+      "passage": "Di sejumlah kota, sampah organik rumah tangga mulai diolah menjadi kompos. Warga memilah sisa makanan dan daun kering, lalu memasukkannya ke dalam wadah pengomposan. Setelah beberapa minggu, bahan itu berubah menjadi pupuk yang menyuburkan tanaman. Selain mengurangi sampah yang dibuang ke tempat pembuangan akhir, kebiasaan ini juga menghemat pengeluaran warga untuk membeli pupuk.",
+      "prompt": "Pernyataan yang sesuai dengan isi teks adalah …",
+      "subtest": "LBI",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "'Memilah' berarti memisahkan atau mengelompokkan sesuatu menurut jenisnya, dalam teks ini memisahkan sampah organik.",
+      "id": "lbi11",
+      "options": [
+        "Membuang sembarangan",
+        "Memisahkan menurut jenisnya",
+        "Menimbang beratnya",
+        "Menjual kembali",
+        "Membakar sampai habis"
+      ],
+      "passage": "Di sejumlah kota, sampah organik rumah tangga mulai diolah menjadi kompos. Warga memilah sisa makanan dan daun kering, lalu memasukkannya ke dalam wadah pengomposan. Setelah beberapa minggu, bahan itu berubah menjadi pupuk yang menyuburkan tanaman. Selain mengurangi sampah yang dibuang ke tempat pembuangan akhir, kebiasaan ini juga menghemat pengeluaran warga untuk membeli pupuk.",
+      "prompt": "Kata 'memilah' dalam teks tersebut bermakna …",
+      "subtest": "LBI",
+      "source": "original"
+    },
+    {
+      "answer": 0,
+      "explanation": "Teks menyebut dua manfaat: mengurangi sampah yang dibuang (lingkungan) dan menghemat pengeluaran pupuk (ekonomi warga).",
+      "id": "lbi12",
+      "options": [
+        "Mengolah sampah organik bermanfaat bagi lingkungan dan pengeluaran warga",
+        "Kompos lebih mahal daripada pupuk kimia",
+        "Sampah organik sebaiknya dibiarkan menumpuk",
+        "Hanya kota besar yang dapat membuat kompos",
+        "Tanaman tidak membutuhkan pupuk"
+      ],
+      "passage": "Di sejumlah kota, sampah organik rumah tangga mulai diolah menjadi kompos. Warga memilah sisa makanan dan daun kering, lalu memasukkannya ke dalam wadah pengomposan. Setelah beberapa minggu, bahan itu berubah menjadi pupuk yang menyuburkan tanaman. Selain mengurangi sampah yang dibuang ke tempat pembuangan akhir, kebiasaan ini juga menghemat pengeluaran warga untuk membeli pupuk.",
+      "prompt": "Simpulan yang paling tepat dari teks tersebut adalah …",
+      "subtest": "LBI",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Kalimat pertama teks menyatakan penambahan armada dan perbaikan halte bertujuan 'agar warga beralih dari kendaraan pribadi'.",
+      "id": "lbi13",
+      "options": [
+        "Menambah pendapatan dari tarif bus",
+        "Mendorong warga beralih dari kendaraan pribadi ke bus",
+        "Mengurangi jumlah halte di kota",
+        "Melarang kendaraan pribadi sepenuhnya",
+        "Menguji aplikasi pemantau jadwal"
+      ],
+      "passage": "Pemerintah kota menambah armada bus dan memperbaiki halte agar warga beralih dari kendaraan pribadi. Tarif bus dibuat terjangkau dan jadwal kedatangan dapat dipantau lewat aplikasi. Meski jumlah penumpang meningkat, sebagian warga masih memilih kendaraan pribadi karena merasa lebih fleksibel. Pemerintah berharap perbaikan layanan yang konsisten akan mengubah kebiasaan itu secara bertahap.",
+      "prompt": "Tujuan pemerintah kota menambah armada bus menurut teks adalah …",
+      "subtest": "LBI",
+      "source": "original"
+    },
+    {
+      "answer": 2,
+      "explanation": "Teks menyatakan sebagian warga memilih kendaraan pribadi 'karena merasa lebih fleksibel'.",
+      "id": "lbi14",
+      "options": [
+        "Tarif bus terlalu mahal",
+        "Halte bus terlalu jauh",
+        "Kendaraan pribadi dirasa lebih fleksibel",
+        "Aplikasi jadwal sulit digunakan",
+        "Jumlah bus belum ditambah"
+      ],
+      "passage": "Pemerintah kota menambah armada bus dan memperbaiki halte agar warga beralih dari kendaraan pribadi. Tarif bus dibuat terjangkau dan jadwal kedatangan dapat dipantau lewat aplikasi. Meski jumlah penumpang meningkat, sebagian warga masih memilih kendaraan pribadi karena merasa lebih fleksibel. Pemerintah berharap perbaikan layanan yang konsisten akan mengubah kebiasaan itu secara bertahap.",
+      "prompt": "Alasan sebagian warga masih memilih kendaraan pribadi adalah …",
+      "subtest": "LBI",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Penulis menyampaikan harapan bahwa perbaikan layanan yang konsisten mengubah kebiasaan 'secara bertahap' — sikap mendukung yang realistis.",
+      "id": "lbi15",
+      "options": [
+        "Menolak dan mencemooh upaya itu",
+        "Mendukung dengan harapan perubahan terjadi bertahap",
+        "Menganggap upaya itu sudah gagal total",
+        "Tidak peduli sama sekali",
+        "Mengusulkan pelarangan bus kota"
+      ],
+      "passage": "Pemerintah kota menambah armada bus dan memperbaiki halte agar warga beralih dari kendaraan pribadi. Tarif bus dibuat terjangkau dan jadwal kedatangan dapat dipantau lewat aplikasi. Meski jumlah penumpang meningkat, sebagian warga masih memilih kendaraan pribadi karena merasa lebih fleksibel. Pemerintah berharap perbaikan layanan yang konsisten akan mengubah kebiasaan itu secara bertahap.",
+      "prompt": "Sikap penulis terhadap upaya pemerintah kota adalah …",
+      "subtest": "LBI",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "'Konsisten' berarti tetap, tidak berubah-ubah, dan dilakukan terus-menerus sesuai rencana.",
+      "id": "lbi16",
+      "options": [
+        "Dilakukan sesekali saja",
+        "Terus-menerus dan tidak berubah-ubah",
+        "Dilakukan terburu-buru",
+        "Membutuhkan biaya besar",
+        "Menggunakan teknologi modern"
+      ],
+      "passage": "Pemerintah kota menambah armada bus dan memperbaiki halte agar warga beralih dari kendaraan pribadi. Tarif bus dibuat terjangkau dan jadwal kedatangan dapat dipantau lewat aplikasi. Meski jumlah penumpang meningkat, sebagian warga masih memilih kendaraan pribadi karena merasa lebih fleksibel. Pemerintah berharap perbaikan layanan yang konsisten akan mengubah kebiasaan itu secara bertahap.",
+      "prompt": "Kata 'konsisten' dalam teks tersebut bermakna …",
+      "subtest": "LBI",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Teks diawali rusaknya jembatan bambu karena banjir, dan seluruh isi teks berkisar pada masalah itu serta penyelesaiannya.",
+      "id": "lbi17",
+      "options": [
+        "Anak-anak enggan bersekolah",
+        "Rusaknya jembatan penghubung dua dusun akibat banjir",
+        "Mahalnya harga kayu untuk jembatan",
+        "Perselisihan antara dua dusun",
+        "Banjir yang menggenangi sekolah"
+      ],
+      "passage": "Jembatan bambu yang menghubungkan dua dusun rusak diterjang banjir. Selama ini jembatan itu menjadi jalan pintas anak-anak menuju sekolah. Tanpa jembatan, mereka harus memutar sejauh tiga kilometer. Warga kedua dusun sepakat bergotong royong membangun jembatan baru dari kayu yang lebih kuat. Dalam dua pekan, jembatan selesai dan anak-anak kembali bersekolah dengan aman.",
+      "prompt": "Masalah utama yang diceritakan dalam teks adalah …",
+      "subtest": "LBI",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Teks menyebut warga 'sepakat bergotong royong membangun jembatan baru dari kayu yang lebih kuat' dan selesai dalam dua pekan.",
+      "id": "lbi18",
+      "options": [
+        "Menunggu bantuan pemerintah selama berbulan-bulan",
+        "Bergotong royong membangun jembatan baru yang lebih kuat",
+        "Memindahkan sekolah ke dusun seberang",
+        "Menyewa perahu setiap hari",
+        "Meliburkan anak-anak sampai jembatan diperbaiki dinas"
+      ],
+      "passage": "Jembatan bambu yang menghubungkan dua dusun rusak diterjang banjir. Selama ini jembatan itu menjadi jalan pintas anak-anak menuju sekolah. Tanpa jembatan, mereka harus memutar sejauh tiga kilometer. Warga kedua dusun sepakat bergotong royong membangun jembatan baru dari kayu yang lebih kuat. Dalam dua pekan, jembatan selesai dan anak-anak kembali bersekolah dengan aman.",
+      "prompt": "Cara warga mengatasi masalah dalam teks adalah …",
+      "subtest": "LBI",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Teks secara eksplisit menyebut jarak memutar tiga kilometer; pilihan lain bertentangan dengan isi teks (dua pekan, kayu, dua dusun).",
+      "id": "lbi19",
+      "options": [
+        "Jembatan baru selesai dibangun dalam dua bulan",
+        "Tanpa jembatan, anak-anak harus memutar sejauh tiga kilometer",
+        "Jembatan baru dibangun dari bambu seperti sebelumnya",
+        "Hanya satu dusun yang membangun jembatan",
+        "Anak-anak berhenti sekolah setelah jembatan rusak"
+      ],
+      "passage": "Jembatan bambu yang menghubungkan dua dusun rusak diterjang banjir. Selama ini jembatan itu menjadi jalan pintas anak-anak menuju sekolah. Tanpa jembatan, mereka harus memutar sejauh tiga kilometer. Warga kedua dusun sepakat bergotong royong membangun jembatan baru dari kayu yang lebih kuat. Dalam dua pekan, jembatan selesai dan anak-anak kembali bersekolah dengan aman.",
+      "prompt": "Pernyataan yang sesuai dengan isi teks adalah …",
+      "subtest": "LBI",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Warga dua dusun bekerja bersama menyelesaikan masalah bersama, yang mencerminkan nilai gotong royong dan kepedulian.",
+      "id": "lbi20",
+      "options": [
+        "Persaingan antarwarga",
+        "Gotong royong dan kepedulian bersama",
+        "Kemandirian tanpa bantuan siapa pun",
+        "Kepatuhan pada aturan desa",
+        "Penghematan biaya sekolah"
+      ],
+      "passage": "Jembatan bambu yang menghubungkan dua dusun rusak diterjang banjir. Selama ini jembatan itu menjadi jalan pintas anak-anak menuju sekolah. Tanpa jembatan, mereka harus memutar sejauh tiga kilometer. Warga kedua dusun sepakat bergotong royong membangun jembatan baru dari kayu yang lebih kuat. Dalam dua pekan, jembatan selesai dan anak-anak kembali bersekolah dengan aman.",
+      "prompt": "Nilai yang paling menonjol dari tindakan warga dalam teks adalah …",
+      "subtest": "LBI",
+      "source": "original"
+    }
+  ]
+}

@@ -1,0 +1,309 @@
+{
+  "subtest": "PPU",
+  "updatedAt": "2026-12-03T00:15:49.099Z",
+  "count": 20,
+  "questions": [
+    {
+      "answer": 1,
+      "explanation": "'Ambisius' berarti berkeinginan keras mencapai sesuatu / bercita-cita tinggi.",
+      "id": "ppu1",
+      "options": [
+        "Pemalas",
+        "Bercita-cita tinggi",
+        "Rendah hati",
+        "Sederhana",
+        "Pasrah"
+      ],
+      "prompt": "Sinonim kata 'ambisius' adalah …",
+      "subtest": "PPU",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Optimis (berpandangan baik/penuh harapan) berlawanan dengan pesimis (berpandangan buruk/putus asa).",
+      "id": "ppu2",
+      "options": [
+        "Realistis",
+        "Pesimis",
+        "Antusias",
+        "Objektif",
+        "Dinamis"
+      ],
+      "prompt": "Antonim kata 'optimis' adalah …",
+      "subtest": "PPU",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "'Gulung tikar' adalah ungkapan untuk usaha yang bangkrut atau berhenti beroperasi.",
+      "id": "ppu3",
+      "options": [
+        "Pindah rumah",
+        "Bangkrut",
+        "Berlibur",
+        "Membuka usaha baru",
+        "Menang undian"
+      ],
+      "prompt": "Makna ungkapan 'gulung tikar' adalah …",
+      "subtest": "PPU",
+      "source": "original"
+    },
+    {
+      "answer": 2,
+      "explanation": "'Signifikan' berarti berarti, penting, atau cukup besar pengaruhnya.",
+      "id": "ppu4",
+      "options": [
+        "Sedikit",
+        "Tidak jelas",
+        "Berarti/penting",
+        "Sementara",
+        "Mendadak"
+      ],
+      "prompt": "Kata 'signifikan' dalam kalimat 'Kenaikan harga beras berpengaruh signifikan terhadap inflasi' bermakna …",
+      "subtest": "PPU",
+      "source": "original"
+    },
+    {
+      "answer": 0,
+      "explanation": "Relasinya adalah profesi dengan orang yang dilayaninya: dokter melayani pasien, guru mengajar murid.",
+      "id": "ppu5",
+      "options": [
+        "Guru : Murid",
+        "Buku : Halaman",
+        "Roda : Mobil",
+        "Pena : Tinta",
+        "Kunci : Pintu"
+      ],
+      "prompt": "Pasangan kata yang berelasi sama dengan 'Dokter : Pasien' adalah …",
+      "subtest": "PPU",
+      "source": "original"
+    },
+    {
+      "answer": 4,
+      "explanation": "Melati, mawar, kamboja, dan anggrek dikenal sebagai tanaman bunga hias berbunga mencolok; kaktus adalah tanaman sukulen berduri dari daerah kering.",
+      "id": "ppu6",
+      "options": [
+        "Melati",
+        "Mawar",
+        "Kamboja",
+        "Anggrek",
+        "Kaktus"
+      ],
+      "prompt": "Kata yang tidak termasuk kelompoknya adalah …",
+      "subtest": "PPU",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Paragraf membahas lamanya plastik terurai dan upaya pembatasan penggunaannya, jadi gagasan utamanya adalah upaya mengurangi sampah plastik.",
+      "id": "ppu7",
+      "options": [
+        "Plastik adalah bahan yang murah",
+        "Upaya mengurangi sampah plastik yang sulit terurai",
+        "Cara membuat tas belanja sendiri",
+        "Sejarah penggunaan kantong plastik",
+        "Harga kantong plastik di kota-kota"
+      ],
+      "passage": "Sampah plastik membutuhkan waktu puluhan hingga ratusan tahun untuk terurai. Karena itu, sejumlah kota mulai membatasi penggunaan kantong plastik sekali pakai dan mendorong warga membawa tas belanja sendiri.",
+      "prompt": "Gagasan utama paragraf tersebut adalah …",
+      "subtest": "PPU",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "'Konservasi' berarti pemeliharaan dan perlindungan sesuatu secara teratur untuk mencegah kerusakan/kepunahan.",
+      "id": "ppu8",
+      "options": [
+        "Perusakan lingkungan",
+        "Pelestarian dan perlindungan sumber daya alam",
+        "Pembangunan gedung",
+        "Perdagangan bebas",
+        "Perpindahan penduduk"
+      ],
+      "prompt": "Makna kata 'konservasi' adalah …",
+      "subtest": "PPU",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "'Akurat' berarti tepat, cermat, dan tidak menyimpang dari yang sebenarnya.",
+      "id": "ppu9",
+      "options": [
+        "Cepat",
+        "Tepat",
+        "Kabur",
+        "Umum",
+        "Kasar"
+      ],
+      "prompt": "Sinonim kata 'akurat' adalah …",
+      "subtest": "PPU",
+      "source": "original"
+    },
+    {
+      "answer": 2,
+      "explanation": "'Permanen' berarti tetap untuk selamanya; lawan katanya adalah 'sementara' (hanya untuk waktu tertentu).",
+      "id": "ppu10",
+      "options": [
+        "Tetap",
+        "Kekal",
+        "Sementara",
+        "Pasti",
+        "Langgeng"
+      ],
+      "prompt": "Antonim kata 'permanen' adalah …",
+      "subtest": "PPU",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "'Tangan kanan' adalah ungkapan untuk orang kepercayaan yang menjadi pembantu utama seseorang.",
+      "id": "ppu11",
+      "options": [
+        "Anggota tubuh sebelah kanan",
+        "Orang kepercayaan atau pembantu utama",
+        "Tangan yang paling kuat",
+        "Pekerja lapangan",
+        "Pemilik perusahaan"
+      ],
+      "prompt": "Makna ungkapan 'tangan kanan' dalam kalimat 'Budi adalah tangan kanan direktur perusahaan itu' adalah …",
+      "subtest": "PPU",
+      "source": "original"
+    },
+    {
+      "answer": 0,
+      "explanation": "Relasinya adalah alat dengan fungsi/kegiatannya: gunting untuk memotong, sapu untuk menyapu.",
+      "id": "ppu12",
+      "options": [
+        "Sapu : Menyapu",
+        "Buku : Halaman",
+        "Roda : Sepeda",
+        "Air : Gelas",
+        "Meja : Kayu"
+      ],
+      "prompt": "Pasangan kata yang berelasi sama dengan 'Gunting : Memotong' adalah …",
+      "subtest": "PPU",
+      "source": "original"
+    },
+    {
+      "answer": 4,
+      "explanation": "Senin, Selasa, Rabu, dan Kamis adalah nama hari; Januari adalah nama bulan.",
+      "id": "ppu13",
+      "options": [
+        "Senin",
+        "Selasa",
+        "Rabu",
+        "Kamis",
+        "Januari"
+      ],
+      "prompt": "Kata yang tidak termasuk kelompoknya adalah …",
+      "subtest": "PPU",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Dalam konteks teknologi, 'virtual' berarti berlangsung secara maya/daring, bukan tatap muka langsung.",
+      "id": "ppu14",
+      "options": [
+        "Nyata dan langsung",
+        "Secara maya melalui jaringan internet",
+        "Secara rahasia",
+        "Secara singkat",
+        "Secara tertutup"
+      ],
+      "prompt": "Kata 'virtual' dalam kalimat 'Rapat itu diadakan secara virtual karena peserta berada di kota yang berbeda' bermakna …",
+      "subtest": "PPU",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Seluruh kalimat mendukung gagasan bahwa perpustakaan keliling membawa buku mendekat ke warga desa sehingga akses membaca menjadi mudah.",
+      "id": "ppu15",
+      "options": [
+        "Cara membeli mobil perpustakaan",
+        "Perpustakaan keliling memudahkan warga desa mengakses buku",
+        "Harga buku di perpustakaan kota",
+        "Jadwal kegiatan warga desa",
+        "Jumlah petugas perpustakaan"
+      ],
+      "passage": "Perpustakaan keliling menjangkau desa-desa yang jauh dari perpustakaan kota. Dengan mobil berisi ratusan buku, petugas berhenti di balai desa setiap pekan. Anak-anak dapat meminjam buku tanpa biaya, dan warga dewasa pun mulai ikut membaca di sela kegiatan mereka.",
+      "prompt": "Gagasan utama paragraf tersebut adalah …",
+      "subtest": "PPU",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "'Inisiatif' berarti prakarsa: usaha atau tindakan yang dimulai atas dorongan diri sendiri.",
+      "id": "ppu16",
+      "options": [
+        "Perintah",
+        "Prakarsa",
+        "Kebiasaan",
+        "Larangan",
+        "Keraguan"
+      ],
+      "prompt": "Sinonim kata 'inisiatif' adalah …",
+      "subtest": "PPU",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "'Boros' berarti memakai sesuatu melebihi kebutuhan; lawan katanya 'hemat', yaitu memakai secukupnya.",
+      "id": "ppu17",
+      "options": [
+        "Mewah",
+        "Hemat",
+        "Miskin",
+        "Royal",
+        "Sia-sia"
+      ],
+      "prompt": "Antonim kata 'boros' adalah …",
+      "subtest": "PPU",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "'Naik daun' adalah ungkapan untuk seseorang atau sesuatu yang sedang populer dan banyak dibicarakan.",
+      "id": "ppu18",
+      "options": [
+        "Jatuh sakit",
+        "Sedang populer atau terkenal",
+        "Pensiun",
+        "Pindah tempat",
+        "Sedang marah"
+      ],
+      "prompt": "Makna ungkapan 'naik daun' adalah …",
+      "subtest": "PPU",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Relasinya adalah profesi dengan tempat bekerjanya: petani bekerja di sawah, nelayan bekerja di laut.",
+      "id": "ppu19",
+      "options": [
+        "Guru : Papan tulis",
+        "Nelayan : Laut",
+        "Dokter : Obat",
+        "Penulis : Buku",
+        "Tukang : Palu"
+      ],
+      "prompt": "Pasangan kata yang berelasi sama dengan 'Petani : Sawah' adalah …",
+      "subtest": "PPU",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "'Efektif' berarti berhasil guna: memberikan hasil sesuai tujuan yang diharapkan.",
+      "id": "ppu20",
+      "options": [
+        "Cepat selesai",
+        "Berhasil guna",
+        "Sangat mahal",
+        "Sulit dilakukan",
+        "Baru ditemukan"
+      ],
+      "prompt": "Kata 'efektif' dalam kalimat 'Cara belajar kelompok itu efektif untuk memahami materi sulit' bermakna …",
+      "subtest": "PPU",
+      "source": "original"
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "subtest": "PK",
+  "updatedAt": "2026-12-03T00:15:49.105Z",
+  "count": 20,
+  "questions": [
+    {
+      "answer": 2,
+      "explanation": "15% × 240 = 0,15 × 240 = 36.",
+      "id": "pk1",
+      "options": [
+        "24",
+        "30",
+        "36",
+        "40",
+        "48"
+      ],
+      "prompt": "Hasil dari 15% dari 240 adalah …",
+      "subtest": "PK",
+      "source": "original"
+    },
+    {
+      "answer": 2,
+      "explanation": "3x = 22 − 7 = 15, sehingga x = 5.",
+      "id": "pk2",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "prompt": "Jika 3x + 7 = 22, maka nilai x adalah …",
+      "subtest": "PK",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Jumlah = 50, dibagi 5 bilangan = 10.",
+      "id": "pk3",
+      "options": [
+        "9",
+        "10",
+        "11",
+        "12",
+        "13"
+      ],
+      "prompt": "Rata-rata dari bilangan 6, 8, 10, 12, dan 14 adalah …",
+      "subtest": "PK",
+      "source": "original"
+    },
+    {
+      "answer": 2,
+      "explanation": "Diskon = 20% × 150.000 = 30.000. Harga akhir = 150.000 − 30.000 = Rp120.000,00.",
+      "id": "pk4",
+      "options": [
+        "Rp110.000,00",
+        "Rp115.000,00",
+        "Rp120.000,00",
+        "Rp125.000,00",
+        "Rp130.000,00"
+      ],
+      "prompt": "Sebuah toko memberi diskon 20% untuk baju seharga Rp150.000,00. Harga setelah diskon adalah …",
+      "subtest": "PK",
+      "source": "original"
+    },
+    {
+      "answer": 2,
+      "explanation": "Usia anak = 2/5 × 40 = 16 tahun.",
+      "id": "pk5",
+      "options": [
+        "10 tahun",
+        "14 tahun",
+        "16 tahun",
+        "18 tahun",
+        "20 tahun"
+      ],
+      "prompt": "Perbandingan usia Ayah dan Anak adalah 5 : 2. Jika usia Ayah 40 tahun, usia Anak adalah …",
+      "subtest": "PK",
+      "source": "original"
+    },
+    {
+      "answer": 2,
+      "explanation": "3/4 = 0,75 yang lebih besar dari 0,7, jadi P > Q.",
+      "id": "pk6",
+      "options": [
+        "P < Q",
+        "P = Q",
+        "P > Q",
+        "P = 2Q",
+        "Tidak dapat ditentukan"
+      ],
+      "prompt": "Diketahui P = 3/4 dan Q = 0,7. Pernyataan yang benar adalah …",
+      "subtest": "PK",
+      "source": "original"
+    },
+    {
+      "answer": 3,
+      "explanation": "18/30 × 100% = 60%.",
+      "id": "pk7",
+      "options": [
+        "40%",
+        "50%",
+        "55%",
+        "60%",
+        "65%"
+      ],
+      "prompt": "Dalam sebuah kelas terdapat 30 siswa. Jika 18 siswa menyukai matematika, persentase siswa yang menyukai matematika adalah …",
+      "subtest": "PK",
+      "source": "original"
+    },
+    {
+      "answer": 3,
+      "explanation": "a² + 2ab = 4 + 2(2)(3) = 4 + 12 = 16.",
+      "id": "pk8",
+      "options": [
+        "10",
+        "12",
+        "14",
+        "16",
+        "20"
+      ],
+      "prompt": "Jika a = 2 dan b = 3, nilai dari a² + 2ab adalah …",
+      "subtest": "PK",
+      "source": "original"
+    },
+    {
+      "answer": 2,
+      "explanation": "25% × 480 = 1/4 × 480 = 120.",
+      "id": "pk9",
+      "options": [
+        "100",
+        "110",
+        "120",
+        "125",
+        "140"
+      ],
+      "prompt": "Hasil dari 25% dari 480 adalah …",
+      "subtest": "PK",
+      "source": "original"
+    },
+    {
+      "answer": 2,
+      "explanation": "2x = 9 + 5 = 14, sehingga x = 7.",
+      "id": "pk10",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "prompt": "Jika 2x − 5 = 9, maka nilai x adalah …",
+      "subtest": "PK",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Jumlah = 4 + 6 + 9 + 11 + 15 = 45, dibagi 5 bilangan = 9.",
+      "id": "pk11",
+      "options": [
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "prompt": "Rata-rata dari bilangan 4, 6, 9, 11, dan 15 adalah …",
+      "subtest": "PK",
+      "source": "original"
+    },
+    {
+      "answer": 2,
+      "explanation": "Kenaikan = 10% × 80.000 = 8.000. Harga baru = 80.000 + 8.000 = Rp88.000,00.",
+      "id": "pk12",
+      "options": [
+        "Rp84.000,00",
+        "Rp86.000,00",
+        "Rp88.000,00",
+        "Rp90.000,00",
+        "Rp98.000,00"
+      ],
+      "prompt": "Harga sebuah tas Rp80.000,00 naik sebesar 10%. Harga tas setelah kenaikan adalah …",
+      "subtest": "PK",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Samakan penyebut: 3/5 = 12/20 dan 1/4 = 5/20, sehingga jumlahnya 17/20.",
+      "id": "pk13",
+      "options": [
+        "4/9",
+        "17/20",
+        "7/10",
+        "13/20",
+        "1"
+      ],
+      "prompt": "Hasil dari 3/5 + 1/4 adalah …",
+      "subtest": "PK",
+      "source": "original"
+    },
+    {
+      "answer": 2,
+      "explanation": "Total bagian = 3 + 4 = 7, nilai satu bagian = 35 ÷ 7 = 5. Bilangan terbesar = 4 × 5 = 20.",
+      "id": "pk14",
+      "options": [
+        "15",
+        "18",
+        "20",
+        "21",
+        "25"
+      ],
+      "prompt": "Dua bilangan berbanding 3 : 4 dan jumlahnya 35. Bilangan yang lebih besar adalah …",
+      "subtest": "PK",
+      "source": "original"
+    },
+    {
+      "answer": 2,
+      "explanation": "Pernyataan (1) memuat dua variabel sehingga tidak cukup sendiri; (2) hanya memberi nilai y. Bersama-sama: x = 10 − 4 = 6, jadi keduanya bersama cukup.",
+      "id": "pk15",
+      "options": [
+        "Pernyataan (1) saja cukup, tetapi pernyataan (2) saja tidak cukup",
+        "Pernyataan (2) saja cukup, tetapi pernyataan (1) saja tidak cukup",
+        "Kedua pernyataan bersama-sama cukup, tetapi masing-masing saja tidak cukup",
+        "Masing-masing pernyataan saja sudah cukup",
+        "Kedua pernyataan bersama-sama pun tidak cukup"
+      ],
+      "prompt": "Berapakah nilai x? (1) x + y = 10. (2) y = 4.",
+      "subtest": "PK",
+      "source": "original"
+    },
+    {
+      "answer": 2,
+      "explanation": "4/9 ≈ 0,444 yang lebih kecil dari 0,45, jadi P > Q.",
+      "id": "pk16",
+      "options": [
+        "P < Q",
+        "P = Q",
+        "P > Q",
+        "P = 2Q",
+        "Tidak dapat ditentukan"
+      ],
+      "prompt": "Diketahui P = 0,45 dan Q = 4/9. Pernyataan yang benar adalah …",
+      "subtest": "PK",
+      "source": "original"
+    },
+    {
+      "answer": 2,
+      "explanation": "Barisan aritmetika dengan beda 4: suku ke-10 = 7 + (10 − 1) × 4 = 7 + 36 = 43.",
+      "id": "pk17",
+      "options": [
+        "39",
+        "41",
+        "43",
+        "45",
+        "47"
+      ],
+      "prompt": "Suku ke-10 dari barisan 7, 11, 15, 19, … adalah …",
+      "subtest": "PK",
+      "source": "original"
+    },
+    {
+      "answer": 2,
+      "explanation": "Luas persegi = sisi × sisi = 9 × 9 = 81 cm².",
+      "id": "pk18",
+      "options": [
+        "36 cm²",
+        "72 cm²",
+        "81 cm²",
+        "90 cm²",
+        "99 cm²"
+      ],
+      "prompt": "Luas sebuah persegi dengan sisi 9 cm adalah …",
+      "subtest": "PK",
+      "source": "original"
+    },
+    {
+      "answer": 2,
+      "explanation": "Total = 24 ÷ 40% = 24 ÷ 0,4 = 60 orang.",
+      "id": "pk19",
+      "options": [
+        "48 orang",
+        "56 orang",
+        "60 orang",
+        "64 orang",
+        "72 orang"
+      ],
+      "prompt": "Di sebuah sekolah, 40% siswanya adalah 24 orang. Jumlah seluruh siswa sekolah itu adalah …",
+      "subtest": "PK",
+      "source": "original"
+    },
+    {
+      "answer": 2,
+      "explanation": "2³ × 2² = 2^(3+2) = 2⁵ = 32.",
+      "id": "pk20",
+      "options": [
+        "16",
+        "24",
+        "32",
+        "64",
+        "128"
+      ],
+      "prompt": "Nilai dari 2³ × 2² adalah …",
+      "subtest": "PK",
+      "source": "original"
+    }
+  ]
+}

@@ -22,7 +22,8 @@ const DRILL_COUNTS = [5, 10, 15, 20];
 const TRYOUT_COUNTS = [7, 14, 21, 28, 35];
 const DAILY_GOAL = 10;
 
-let BANK = null;
+let BANK = null;            // { subtests:[], totalQuestions, driveQuestionCount, split: boolean, questions?: [] }
+let SUBTEST_CACHE = new Map(); // code -> Question[] (lazy-loaded dari data/<CODE>.json)
 let CATALOG = null;
 let FILE_BY_ID = new Map();
 
@@ -41,6 +42,45 @@ const $$ = (s) => [...document.querySelectorAll(s)];
 
 function escHtml(s) {
   return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function renderMath(el) {
+  if (!el || typeof renderMathInElement !== "function") return;
+  try {
+    renderMathInElement(el, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "$", right: "$", display: false },
+        { left: "\\(", right: "\\)", display: false },
+        { left: "\\[", right: "\\]", display: true },
+      ],
+      throwOnError: false,
+    });
+  } catch { /* abaikan error render LaTeX */ }
+}
+
+async function loadSubtestQuestions(code) {
+  if (SUBTEST_CACHE.has(code)) return SUBTEST_CACHE.get(code);
+  const st = BANK?.subtests?.find(s => s.code === code);
+  if (BANK?.split && st?.file) {
+    const res = await fetch(st.file);
+    if (!res.ok) throw new Error(`Gagal memuat ${st.file}`);
+    const data = await res.json();
+    const list = Array.isArray(data.questions) ? data.questions : [];
+    SUBTEST_CACHE.set(code, list);
+    return list;
+  }
+  // Fallback legacy questions.json
+  const list = (BANK?.questions || []).filter(q => q.subtest === code);
+  SUBTEST_CACHE.set(code, list);
+  return list;
+}
+
+function getDrillCountsFor(total) {
+  const counts = DRILL_COUNTS.filter(n => n < total);
+  if (total >= 30) counts.push(30);
+  if (total >= 50) counts.push(50);
+  return counts;
 }
 
 function shuffle(arr) {
@@ -259,7 +299,7 @@ function renderDashboard() {
       <h4>${escHtml(st.name)}</h4>
       <div class="progress-track sm"><div class="progress-fill" style="width:${score}%"></div></div>
       <div class="sub-mini-meta">
-        <span>${st.questionCount} soal kuis</span>
+        <span>${st.questionCount} soal kuis${st.driveQuestionCount ? ` (${st.driveQuestionCount} AI)` : ""}</span>
         <span>${pkgCnt} paket Drive</span>
       </div>
       <div class="sub-mini-actions">
@@ -315,11 +355,11 @@ function renderQuizHub() {
       <p>${escHtml(st.blurb)}</p>
       <div class="progress-track sm"><div class="progress-fill" style="width:${score}%"></div></div>
       <div class="chips" data-code="${st.code}">
-        ${DRILL_COUNTS.map(n => `<button class="chip ${count === n ? "selected" : ""}" data-n="${n}" type="button">${n}</button>`).join("")}
+        ${getDrillCountsFor(st.questionCount).map(n => `<button class="chip ${count === n ? "selected" : ""}" data-n="${n}" type="button">${n}</button>`).join("")}
         <button class="chip ${count === "all" ? "selected" : ""}" data-n="all" type="button">Semua (${st.questionCount})</button>
       </div>
       <div class="card-actions">
-        <button class="btn primary start-drill" data-code="${st.code}" type="button">Mulai ${count === "all" ? st.questionCount : count} Soal</button>
+        <button class="btn primary start-drill" data-code="${st.code}" type="button">Mulai ${count === "all" ? st.questionCount : Math.min(count, st.questionCount)} Soal</button>
         ${pkgCnt ? `<button class="btn secondary jump-catalog" data-code="${st.code}" type="button">${pkgCnt} Paket PDF</button>` : ""}
       </div>`;
     wrap.appendChild(card);
@@ -715,12 +755,23 @@ function initScene() {
   animate();
 }
 
-/* ---------- Kuis Interaktif (Mode Belajar + Mode Ujian) ---------- */
-function startDrill(code, overrideCount = null) {
+/* ---------- Kuis Interaktif (Lazy-Load + Mode Belajar + Mode Ujian + KaTeX) ---------- */
+async function startDrill(code, overrideCount = null) {
   const st = BANK.subtests.find(s => s.code === code);
   if (!st) return;
+  let list = [];
+  try {
+    list = await loadSubtestQuestions(code);
+  } catch (e) {
+    alert(`Gagal memuat bank soal ${code}: ${e.message}`);
+    return;
+  }
+  if (!list.length) {
+    alert(`Belum ada soal di subtes ${code}.`);
+    return;
+  }
   const want = overrideCount ?? (chosenCount[code] ?? 10);
-  const pool = shuffle(BANK.questions.filter(q => q.subtest === code));
+  const pool = shuffle(list);
   const n = want === "all" ? pool.length : Math.min(want, pool.length);
   startQuiz({
     mode: `Latihan ${st.code} — ${st.name}`,
@@ -732,15 +783,23 @@ function startDrill(code, overrideCount = null) {
   });
 }
 
-function startTryout() {
+async function startTryout() {
   const per = Math.max(1, Math.round(tryoutCount / 7));
-  let picked = [];
-  for (const st of BANK.subtests) {
-    picked.push(...shuffle(BANK.questions.filter(q => q.subtest === st.code)).slice(0, per));
+  let allLists;
+  try {
+    allLists = await Promise.all(BANK.subtests.map(st => loadSubtestQuestions(st.code)));
+  } catch (e) {
+    alert(`Gagal memuat soal tryout: ${e.message}`);
+    return;
   }
+  let picked = [];
+  allLists.forEach((list) => {
+    picked.push(...shuffle(list).slice(0, per));
+  });
   picked = shuffle(picked).slice(0, tryoutCount);
+  if (!picked.length) return;
   startQuiz({
-    mode: `Tryout Campuran (${tryoutCount} soal)`,
+    mode: `Tryout Campuran (${picked.length} soal)`,
     title: "Tryout Campuran",
     questions: picked,
     minutesPerQuestion: 1.5,
@@ -816,7 +875,36 @@ function renderQuestion() {
 
   $("#quiz-progress-fill").style.width = `${Math.round((answeredCount / quiz.questions.length) * 100)}%`;
   $("#q-count").textContent = `Soal ${quiz.index + 1} dari ${quiz.questions.length} • ${q.subtest}`;
-  $("#q-prompt").textContent = q.prompt;
+
+  // Tampilkan sumber PDF & peringatan diagram jika soal berasal dari AI/Drive
+  const srcBar = $("#q-source-bar");
+  const diagNote = $("#q-diagram-note");
+  if (q.sourceTitle || q.sourceFileId) {
+    srcBar.hidden = false;
+    const driveLink = q.sourceFileId ? `https://drive.google.com/file/d/${q.sourceFileId}/view` : null;
+    const keyBadge = q.keyVerified === false
+      ? `<span class="badge soft" title="Kunci diselesaikan otomatis oleh Gemini AI">Analisis AI</span>`
+      : `<span class="badge ok">Kunci Pembahasan</span>`;
+    srcBar.innerHTML = `
+      <div class="q-source-meta">
+        <span>Sumber: <strong>${escHtml(q.sourceTitle || "Google Drive")}</strong></span>
+        ${keyBadge}
+      </div>
+      ${driveLink ? `<a class="btn ghost sm" href="${driveLink}" target="_blank" rel="noopener">Lihat PDF Asli &nearr;</a>` : ""}
+    `;
+  } else {
+    srcBar.hidden = true;
+  }
+  if (q.hasDiagram) {
+    diagNote.hidden = false;
+    diagNote.textContent = "Catatan: Soal ini merujuk gambar, grafik, atau diagram pada dokumen asli. Klik 'Lihat PDF Asli' di atas untuk melihat visual lengkapnya.";
+  } else {
+    diagNote.hidden = true;
+  }
+
+  const promptEl = $("#q-prompt");
+  promptEl.textContent = q.prompt;
+  renderMath(promptEl);
 
   const flagBtn = $("#flag-q");
   flagBtn.classList.toggle("flagged-active", quiz.flags[quiz.index]);
@@ -840,6 +928,7 @@ function renderQuestion() {
     b.addEventListener("click", () => selectQuizOption(i));
     optBox.appendChild(b);
   });
+  renderMath(optBox);
 
   // Mode Belajar: Instant Feedback + Pembahasan langsung
   const fb = $("#instant-feedback");
@@ -848,6 +937,7 @@ function renderQuestion() {
     fb.hidden = false;
     fb.className = `instant-feedback ${ok ? "ok" : "no"}`;
     fb.innerHTML = `<strong>${ok ? "Benar!" : `Kurang tepat — Kunci: ${LETTERS[q.answer]}`}</strong><div>${escHtml(q.explanation)}</div>`;
+    renderMath(fb);
   } else {
     fb.hidden = true;
   }
@@ -890,17 +980,22 @@ function finishQuiz(timeUp = false) {
       ? "Bagus! Review pembahasan di bawah untuk menembus 80%+."
       : "Langkah awal yang bagus — pelajari pembahasan tiap nomor di bawah lalu coba lagi.";
 
-  $("#review-list").innerHTML = quiz.questions.map((q, i) => {
+  const reviewEl = $("#review-list");
+  reviewEl.innerHTML = quiz.questions.map((q, i) => {
     const mine = quiz.answers[i];
     const ok = mine === q.answer;
+    const pdfLink = q.sourceFileId
+      ? ` &nbsp;<a href="https://drive.google.com/file/d/${q.sourceFileId}/view" target="_blank" rel="noopener" style="color:var(--sky);font-size:.82rem;">PDF Asli &nearr;</a>`
+      : "";
     return `<article class="review-item ${ok ? "correct" : "wrong"}">
-      <p><strong>${i + 1}. ${q.subtest}</strong> &nbsp;<span class="badge ${ok ? "ok" : "no"}">${ok ? "Benar" : "Salah"}</span></p>
-      <p>${escHtml(q.prompt)}</p>
+      <p><strong>${i + 1}. ${q.subtest}</strong> &nbsp;<span class="badge ${ok ? "ok" : "no"}">${ok ? "Benar" : "Salah"}</span>${pdfLink}</p>
+      <p style="white-space:pre-line">${escHtml(q.prompt)}</p>
       <p>Jawabanmu: <strong>${mine == null ? "— (tidak dijawab)" : `${LETTERS[mine]}. ${escHtml(q.options[mine])}`}</strong></p>
       <p>Kunci: <strong>${LETTERS[q.answer]}. ${escHtml(q.options[q.answer])}</strong></p>
       <div class="exp"><strong>Pembahasan:</strong> ${escHtml(q.explanation)}</div>
     </article>`;
   }).join("");
+  renderMath(reviewEl);
 
   quiz = null;
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1125,22 +1220,30 @@ document.addEventListener("keydown", (e) => {
 document.addEventListener("DOMContentLoaded", async () => {
   initTheme();
   try {
-    const [qRes, cRes] = await Promise.all([
-      fetch("questions.json"),
+    const [idxRes, cRes] = await Promise.all([
+      fetch("data/index.json").catch(() => null),
       fetch("catalog.json").catch(() => null),
     ]);
-    BANK = await qRes.json();
+    if (idxRes && idxRes.ok) {
+      const idx = await idxRes.json();
+      BANK = { ...idx, split: true };
+    } else {
+      const qRes = await fetch("questions.json");
+      const legacy = await qRes.json();
+      BANK = { ...legacy, totalQuestions: (legacy.questions || []).length, split: false };
+    }
     if (cRes && cRes.ok) {
       CATALOG = await cRes.json();
       FILE_BY_ID = new Map((CATALOG.files || []).map(f => [f.id, f]));
     }
   } catch (e) {
-    document.body.innerHTML = "<p style='padding:40px'>Gagal memuat questions.json. Buka situs ini lewat server lokal atau GitHub Pages.</p>";
+    document.body.innerHTML = "<p style='padding:40px'>Gagal memuat bank soal. Buka situs ini lewat server lokal atau GitHub Pages.</p>";
     return;
   }
 
   // Stats
-  $("#stat-total").textContent = String(BANK.questions.length);
+  const totalQ = BANK.totalQuestions ?? (BANK.questions || []).length;
+  $("#stat-total").textContent = totalQ.toLocaleString("id-ID");
   $("#stat-catalog").textContent = CATALOG ? CATALOG.totalFiles.toLocaleString("id-ID") : "0";
   $("#stat-paired").textContent = CATALOG ? (CATALOG.pairedCount || 0).toLocaleString("id-ID") : "0";
   $("#nav-catalog-count").textContent = CATALOG ? String(CATALOG.totalFiles) : "0";

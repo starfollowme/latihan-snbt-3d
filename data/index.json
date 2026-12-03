@@ -1,0 +1,85 @@
+{
+  "version": 2,
+  "updatedAt": "2026-12-03T00:15:49.119Z",
+  "totalQuestions": 140,
+  "driveQuestionCount": 0,
+  "subtests": [
+    {
+      "code": "PU",
+      "short": "PU",
+      "name": "Penalaran Umum",
+      "blurb": "Logika, pola, dan penarikan kesimpulan dari informasi.",
+      "color": "#a78bfa",
+      "minutesPerQuestion": 1.2,
+      "questionCount": 20,
+      "driveQuestionCount": 0,
+      "file": "data/PU.json"
+    },
+    {
+      "code": "PPU",
+      "short": "PPU",
+      "name": "Pengetahuan & Pemahaman Umum",
+      "blurb": "Makna kata, padanan, dan pemahaman wacana umum.",
+      "color": "#2dd4bf",
+      "minutesPerQuestion": 1,
+      "questionCount": 20,
+      "driveQuestionCount": 0,
+      "file": "data/PPU.json"
+    },
+    {
+      "code": "PBM",
+      "short": "PBM",
+      "name": "Pemahaman Bacaan & Menulis",
+      "blurb": "Ejaan, kalimat efektif, dan kepaduan paragraf.",
+      "color": "#fb7185",
+      "minutesPerQuestion": 1,
+      "questionCount": 20,
+      "driveQuestionCount": 0,
+      "file": "data/PBM.json"
+    },
+    {
+      "code": "LBI",
+      "short": "LBI",
+      "name": "Literasi Bahasa Indonesia",
+      "blurb": "Memahami, menganalisis, dan mengevaluasi teks Indonesia.",
+      "color": "#a3e635",
+      "minutesPerQuestion": 1.5,
+      "questionCount": 20,
+      "driveQuestionCount": 0,
+      "file": "data/LBI.json"
+    },
+    {
+      "code": "LBE",
+      "short": "LBE",
+      "name": "Literasi Bahasa Inggris",
+      "blurb": "Reading comprehension and vocabulary in English texts.",
+      "color": "#38bdf8",
+      "minutesPerQuestion": 1.5,
+      "questionCount": 20,
+      "driveQuestionCount": 0,
+      "file": "data/LBE.json"
+    },
+    {
+      "code": "PK",
+      "short": "PK",
+      "name": "Pengetahuan Kuantitatif",
+      "blurb": "Aritmetika, aljabar dasar, dan kecukupan data.",
+      "color": "#fb923c",
+      "minutesPerQuestion": 1.5,
+      "questionCount": 20,
+      "driveQuestionCount": 0,
+      "file": "data/PK.json"
+    },
+    {
+      "code": "PM",
+      "short": "PM",
+      "name": "Penalaran Matematika",
+      "blurb": "Soal cerita dan penalaran matematis terapan.",
+      "color": "#f472b6",
+      "minutesPerQuestion": 2,
+      "questionCount": 20,
+      "driveQuestionCount": 0,
+      "file": "data/PM.json"
+    }
+  ]
+}

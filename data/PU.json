@@ -1,0 +1,307 @@
+{
+  "subtest": "PU",
+  "updatedAt": "2026-12-03T00:15:49.097Z",
+  "count": 20,
+  "questions": [
+    {
+      "answer": 1,
+      "explanation": "Sebagian peserta adalah pelajar, dan semua peserta memakai nomor dada. Jadi sebagian pelajar (yang menjadi peserta) memakai nomor dada.",
+      "id": "pu1",
+      "options": [
+        "Semua pelajar memakai nomor dada",
+        "Sebagian pelajar memakai nomor dada",
+        "Semua yang memakai nomor dada adalah pelajar",
+        "Sebagian peserta lomba lari bukan pelajar",
+        "Tidak ada pelajar yang memakai nomor dada"
+      ],
+      "prompt": "Semua peserta lomba lari memakai nomor dada. Sebagian peserta lomba lari adalah pelajar. Kesimpulan yang paling tepat adalah …",
+      "subtest": "PU",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Selisihnya bertambah 2 setiap langkah: +3, +5, +7, +9, lalu +11. Jadi 27 + 11 = 38.",
+      "id": "pu2",
+      "options": [
+        "36",
+        "38",
+        "40",
+        "42",
+        "45"
+      ],
+      "prompt": "Perhatikan pola berikut: 3, 6, 11, 18, 27, … Suku berikutnya adalah …",
+      "subtest": "PU",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Modus tollens: jika P → Q dan ternyata bukan Q, maka bukan P. Jalanan tidak basah berarti hujan tidak turun.",
+      "id": "pu3",
+      "options": [
+        "Hujan turun",
+        "Hujan tidak turun",
+        "Jalanan kering karena panas",
+        "Hujan akan turun",
+        "Tidak dapat disimpulkan"
+      ],
+      "prompt": "Jika hujan turun, maka jalanan basah. Jalanan tidak basah. Kesimpulan yang sah adalah …",
+      "subtest": "PU",
+      "source": "original"
+    },
+    {
+      "answer": 0,
+      "explanation": "Dedi > Andi > Budi > Cici, sehingga dari terpendek: Cici, Budi, Andi, Dedi.",
+      "id": "pu4",
+      "options": [
+        "Cici, Budi, Andi, Dedi",
+        "Budi, Cici, Andi, Dedi",
+        "Cici, Andi, Budi, Dedi",
+        "Dedi, Andi, Budi, Cici",
+        "Cici, Budi, Dedi, Andi"
+      ],
+      "prompt": "Andi lebih tinggi dari Budi. Cici lebih pendek dari Budi. Dedi lebih tinggi dari Andi. Urutan dari yang paling pendek adalah …",
+      "subtest": "PU",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Silogisme sederhana: semua isi rak A adalah novel dan buku X di rak A, maka buku X adalah novel.",
+      "id": "pu5",
+      "options": [
+        "Buku X bukan novel",
+        "Buku X adalah novel",
+        "Semua novel ada di rak A",
+        "Buku X adalah buku pelajaran",
+        "Tidak ada novel di luar rak A"
+      ],
+      "prompt": "Semua buku di rak A adalah novel. Buku X ada di rak A. Pernyataan yang pasti benar adalah …",
+      "subtest": "PU",
+      "source": "original"
+    },
+    {
+      "answer": 0,
+      "explanation": "Setiap huruf digeser +2: K→M, U→W, C→E, I→K, N→P, G→I. Maka A→C, N→P, J→L, I→K, N→P, G→I = CPLKPI.",
+      "id": "pu6",
+      "options": [
+        "CPLKPI",
+        "CPMKPI",
+        "COLKPI",
+        "CPLJPI",
+        "DPMKPI"
+      ],
+      "prompt": "Dalam sebuah kode, KUCING ditulis MWEKPI. Dengan kode yang sama, kata ANJING ditulis …",
+      "subtest": "PU",
+      "source": "original"
+    },
+    {
+      "answer": 2,
+      "explanation": "Korelasi tidak otomatis berarti sebab-akibat. Faktor lain (tidur cukup, kebiasaan belajar) bisa ikut berperan, jadi kesimpulan paling tepat adalah adanya hubungan tanpa klaim kausal.",
+      "id": "pu7",
+      "options": [
+        "Sarapan pasti menyebabkan konsentrasi meningkat",
+        "Siswa yang tidak sarapan pasti tidak bisa berkonsentrasi",
+        "Ada hubungan antara sarapan dan konsentrasi, tetapi sebab-akibat belum terbukti",
+        "Konsentrasi hanya ditentukan oleh sarapan",
+        "Survei tersebut pasti salah"
+      ],
+      "prompt": "Sebuah survei menunjukkan siswa yang sarapan cenderung berkonsentrasi lebih baik di kelas. Kesimpulan yang paling hati-hati dari temuan ini adalah …",
+      "subtest": "PU",
+      "source": "original"
+    },
+    {
+      "answer": 2,
+      "explanation": "Selisihnya berlipat dua: +1, +2, +4, +8, lalu +16. Jadi 17 + 16 = 33.",
+      "id": "pu8",
+      "options": [
+        "25",
+        "31",
+        "33",
+        "34",
+        "35"
+      ],
+      "prompt": "Pola: 2, 3, 5, 9, 17, … Suku berikutnya adalah …",
+      "subtest": "PU",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Semua anggota klub gemar membaca, dan Rina anggota klub, maka Rina pasti gemar membaca.",
+      "id": "pu9",
+      "options": [
+        "Rina mungkin gemar membaca",
+        "Rina gemar membaca",
+        "Rina tidak gemar membaca",
+        "Semua orang yang gemar membaca adalah anggota klub baca",
+        "Tidak ada kesimpulan yang dapat ditarik"
+      ],
+      "prompt": "Tidak ada anggota klub baca yang tidak gemar membaca. Rina adalah anggota klub baca. Kesimpulan yang pasti benar adalah …",
+      "subtest": "PU",
+      "source": "original"
+    },
+    {
+      "answer": 2,
+      "explanation": "Pola tersebut adalah bilangan kuadrat: 1², 2², 3², 4², 5², sehingga suku berikutnya 6² = 36.",
+      "id": "pu10",
+      "options": [
+        "30",
+        "32",
+        "36",
+        "40",
+        "49"
+      ],
+      "prompt": "Perhatikan pola berikut: 1, 4, 9, 16, 25, … Suku berikutnya adalah …",
+      "subtest": "PU",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Modus tollens: persetujuan mensyaratkan semua syarat terpenuhi. Karena tidak disetujui, berarti tidak semua syarat terpenuhi — setidaknya satu syarat tidak dipenuhi.",
+      "id": "pu11",
+      "options": [
+        "Dita tidak pernah mengajukan permohonan",
+        "Setidaknya satu syarat tidak dipenuhi oleh Dita",
+        "Semua syarat tidak dipenuhi oleh Dita",
+        "Permohonan Dita ditolak karena terlambat",
+        "Syarat permohonan terlalu sulit"
+      ],
+      "prompt": "Jika semua syarat terpenuhi, permohonan akan disetujui. Permohonan Dita tidak disetujui. Kesimpulan yang sah adalah …",
+      "subtest": "PU",
+      "source": "original"
+    },
+    {
+      "answer": 0,
+      "explanation": "Rantai urutannya: Wati → Sinta → Rudi → Tono.",
+      "id": "pu12",
+      "options": [
+        "Wati, Sinta, Rudi, Tono",
+        "Sinta, Wati, Rudi, Tono",
+        "Wati, Rudi, Sinta, Tono",
+        "Tono, Rudi, Sinta, Wati",
+        "Wati, Sinta, Tono, Rudi"
+      ],
+      "prompt": "Wati menyelesaikan tugas sebelum Sinta. Sinta selesai sebelum Rudi. Rudi selesai sebelum Tono. Urutan penyelesaian tugas dari yang pertama adalah …",
+      "subtest": "PU",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Kilometer, meter, centimeter, dan milimeter adalah satuan panjang; kilogram adalah satuan massa.",
+      "id": "pu13",
+      "options": [
+        "Kilometer",
+        "Kilogram",
+        "Meter",
+        "Centimeter",
+        "Milimeter"
+      ],
+      "prompt": "Kata yang tidak termasuk kelompoknya adalah …",
+      "subtest": "PU",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Sebagian dokter adalah peneliti, dan semua peneliti menulis jurnal, maka sebagian dokter (yang menjadi peneliti) menulis jurnal.",
+      "id": "pu14",
+      "options": [
+        "Semua dokter menulis jurnal",
+        "Sebagian dokter menulis jurnal",
+        "Semua penulis jurnal adalah dokter",
+        "Semua peneliti adalah dokter",
+        "Tidak ada dokter yang menulis jurnal"
+      ],
+      "prompt": "Sebagian dokter adalah peneliti. Semua peneliti menulis jurnal. Kesimpulan yang pasti benar adalah …",
+      "subtest": "PU",
+      "source": "original"
+    },
+    {
+      "answer": 2,
+      "explanation": "Jarak antarhuruf bertambah satu: A→C (+2), C→F (+3), F→J (+4), J→O (+5), maka berikutnya +6: O→U.",
+      "id": "pu15",
+      "options": [
+        "S",
+        "T",
+        "U",
+        "V",
+        "W"
+      ],
+      "prompt": "Perhatikan pola huruf berikut: A, C, F, J, O, … Huruf berikutnya adalah …",
+      "subtest": "PU",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Dua peristiwa yang berurutan tidak otomatis berarti sebab-akibat; bisa ada faktor lain seperti harga, musim, atau promosi. Kesimpulan paling hati-hati adalah adanya kemungkinan hubungan.",
+      "id": "pu16",
+      "options": [
+        "Gerai baru pasti menyebabkan penjualan kedai lama menurun",
+        "Penurunan itu mungkin berkaitan dengan gerai baru, tetapi faktor lain juga bisa berperan",
+        "Gerai baru harus segera ditutup",
+        "Penjualan kedai lama pasti naik bulan depan",
+        "Data penjualan tersebut pasti keliru"
+      ],
+      "prompt": "Setelah sebuah gerai kopi baru dibuka di seberang jalan, penjualan kedai kopi lama menurun selama sebulan. Kesimpulan yang paling hati-hati adalah …",
+      "subtest": "PU",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Ingkaran dari 'semua …' adalah 'ada/terdapat yang tidak …'. Jadi ingkarannya: ada siswa yang tidak membawa bekal.",
+      "id": "pu17",
+      "options": [
+        "Semua siswa tidak membawa bekal",
+        "Ada siswa yang tidak membawa bekal",
+        "Tidak ada siswa yang membawa bekal",
+        "Sebagian siswa membawa bekal",
+        "Semua siswa membawa bekal setiap hari"
+      ],
+      "prompt": "Ingkaran yang tepat dari pernyataan 'Semua siswa membawa bekal' adalah …",
+      "subtest": "PU",
+      "source": "original"
+    },
+    {
+      "answer": 0,
+      "explanation": "P+1=Q, E+2=G, N+1=O, A+2=C, sehingga PENA menjadi QGOC.",
+      "id": "pu18",
+      "options": [
+        "QGOC",
+        "QFOC",
+        "QGOB",
+        "RGOC",
+        "QGOA"
+      ],
+      "prompt": "Dalam sebuah kode, BUKU ditulis CWLW: huruf pertama digeser +1, kedua +2, ketiga +1, keempat +2, dan seterusnya bergantian. Dengan kode yang sama, kata PENA ditulis …",
+      "subtest": "PU",
+      "source": "original"
+    },
+    {
+      "answer": 2,
+      "explanation": "Setiap suku diperoleh dari suku sebelumnya dikali 2 lalu dikurangi 1: 4→7→13→25→49, maka berikutnya 49 × 2 − 1 = 97.",
+      "id": "pu19",
+      "options": [
+        "73",
+        "85",
+        "97",
+        "98",
+        "100"
+      ],
+      "prompt": "Perhatikan pola berikut: 4, 7, 13, 25, 49, … Suku berikutnya adalah …",
+      "subtest": "PU",
+      "source": "original"
+    },
+    {
+      "answer": 1,
+      "explanation": "Bermain melawan sepuluh pemain adalah penjelasan lain yang kuat atas kemenangan, sehingga melemahkan klaim bahwa kemenangan disebabkan kembalinya pemain bintang.",
+      "id": "pu20",
+      "options": [
+        "Pemain bintang mencetak satu gol pada pertandingan itu",
+        "Tim lawan bermain dengan sepuluh pemain sejak menit ke-10 karena kartu merah",
+        "Tim berlatih lebih keras pada pekan itu",
+        "Jumlah penonton lebih banyak dari biasanya",
+        "Wasit memimpin pertandingan dengan adil"
+      ],
+      "prompt": "Seorang pelatih menyatakan timnya menang karena pemain bintangnya kembali bermain setelah cedera. Pernyataan yang paling melemahkan kesimpulan pelatih tersebut adalah …",
+      "subtest": "PU",
+      "source": "original"
+    }
+  ]
+}

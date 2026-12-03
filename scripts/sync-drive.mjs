@@ -1,85 +1,170 @@
 #!/usr/bin/env node
 /**
- * sync-drive.mjs — Tarik soal SNBT dari Google Drive ke questions.json.
+ * sync-drive.mjs — Full Parse soal SNBT (PDF & PPTX) dari Google Drive / lokal
+ * ke kuis interaktif native terpecah per subtes (`data/<SUBTEST>.json` + `data/index.json`).
  *
- * Cara kerja:
- *  1. Membaca daftar file PDF dari folder-folder Drive (lihat FOLDERS) lewat
- *     Google Drive API v3 — butuh kredensial di .env (lihat .env.example).
- *  2. Mengunduh PDF (dengan cache di scripts/.cache/), mengekstrak teks
- *     dengan pdfjs-dist; halaman hasil scan (hampir tanpa teks) di-OCR
- *     dengan tesseract.js (ind+eng) setelah diraster oleh `pdftoppm`
- *     (poppler-utils — wajib terpasang untuk OCR).
- *  3. Mem-parse teks menjadi soal (nomor, pertanyaan, pilihan A–E, kunci,
- *     pembahasan), lalu menggabungkan ke questions.json yang sudah ada
- *     (soal lama dipertahankan, soal baru ditambahkan, duplikat dibuang).
- *  4. Menulis laporan ke scripts/sync-report.md setiap kali jalan.
+ * Fitur utama (Branch feat/ai-full-parse):
+ *  1. Gemini AI Multimodal (`@google/genai` Interactions API, default `gemini-4-hydrogen`):
+ *     - Membaca PDF (termasuk hasil scan!) dan PPTX langsung sebagai `document`.
+ *     - Jika paket Soal punya file Pembahasan pasangan di `catalog.json`, KEDUANYA dikirim
+ *       sekaligus agar kunci jawaban dan pembahasan 100% akurat.
+ *     - Output JSON terstruktur dengan rumus matematika dalam LaTeX (`$...$` / `$$...$$`),
+ *       wacana/stimulus utuh per soal, dan flag `hasDiagram` untuk soal bergambar.
+ *  2. Output terpecah per subtes (`data/PU.json`, ..., `data/PM.json` + `data/index.json`)
+ *     supaya web tetap ringan (lazy-load per subtes).
+ *  3. Batch bertahap & resumable: progres tiap file dicatat di `scripts/.ai-state.json`
+ *     dan langsung disimpan setelah tiap file selesai — aman dihentikan (Ctrl+C) & dilanjutkan.
+ *  4. Fallback parser regex + pdfjs-dist jika dijalankan dengan `--regex-only`.
  *
- * Mode tanpa kredensial (untuk menguji parser):
- *  node scripts/sync-drive.mjs --local-dir <folder berisi PDF> --subtest PU [--dry-run] [--out <file>]
- *
- * Flag:
- *  --dry-run        List + parse + tulis laporan saja; questions.json tidak diubah.
- *  --limit N        Proses maksimal N file PDF.
- *  --local-dir DIR  Baca PDF dari folder lokal, bukan dari Drive.
- *  --subtest CODE   Subtes untuk file di --local-dir (PU/PKU/PM/PPU/PBM/LBI/LBE).
- *  --out FILE       Tulis hasil merge ke FILE (default: questions.json di root proyek).
- *  --no-ocr         Jangan jalankan OCR (halaman scan dilaporkan gagal).
- *
- * Kredensial TIDAK PERNAH dicetak ke log. Jangan commit .env.
+ * Contoh penggunaan:
+ *   npm run sync:ai -- --subtest PU --batch 5
+ *   npm run sync:ai -- --subtest PK --batch 10 --model gemini-3.5-flash-lite
+ *   npm run sync:ai:dry -- --subtest PU --batch 10
+ *   node scripts/sync-drive.mjs --local-dir ./contoh-pdf --subtest PU --ai
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import dotenv from 'dotenv';
 import { google } from 'googleapis';
+import { GoogleGenAI } from '@google/genai';
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 import { createWorker } from 'tesseract.js';
+import {
+  PROJECT_ROOT,
+  VALID_SUBTESTS,
+  mergeQuestionsIntoSubtest,
+  rebuildDataIndex,
+  seedFromLegacyIfEmpty,
+} from './data-store.mjs';
 
 const execFileAsync = promisify(execFile);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const PROJECT_ROOT = path.resolve(__dirname, '..');
 const CACHE_DIR = path.join(__dirname, '.cache');
+const CATALOG_PATH = path.join(PROJECT_ROOT, 'catalog.json');
+const STATE_PATH = path.join(__dirname, '.ai-state.json');
 const REPORT_PATH = path.join(__dirname, 'sync-report.md');
-const DEFAULT_OUT = path.join(PROJECT_ROOT, 'questions.json');
 
 dotenv.config({ path: path.join(PROJECT_ROOT, '.env') });
 
-// ---------------------------------------------------------------------------
-// Folder Drive (jangan diubah tanpa memeriksa tautan di README)
-// ---------------------------------------------------------------------------
-const FOLDERS = {
-  PU: { id: '1ngFS4qDmGoJ77LiZxOL6BpsMdIGWpY7B', name: 'PU' },
-  PK: { id: '1yjHPExx2PklxPrOmIeVGQnRL-KuFgCNQ', name: 'PK' },
-  PM: { id: '1IT-lHyq01C3nEp4dNM1wv6ZpoYZVeNRQ', name: 'PM' },
-  PPU: { id: '1-bV-CcsKlG3fY9m3Emu93Q5sJ27SRrRT', name: 'PPU' },
-  PBM: { id: '1FBNhgmjGoDBN0XjoWB-vQnXPdbZNeyAS', name: 'PBM' },
-  LBI: { id: '1lfW26Le_eaxOC-zl843xwyRGlv1jPegf', name: 'LBI' },
-  LBE: { id: '1fRMzDh8ExhbsDJWvkoYW4ba_vuVqzpEU', name: 'LBE' },
+const INLINE_BYTE_LIMIT = 14 * 1024 * 1024; // 14 MB: di atas ini pakai Gemini Files API
+const DEFAULT_AI_MODEL = process.env.GEMINI_MODEL || 'gemini-4-hydrogen';
+
+const TYPE_TO_MIME = {
+  PDF: 'application/pdf',
+  PPTX: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  PPT: 'application/vnd.ms-powerpoint',
+  DOCX: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  DOC: 'application/msword',
+  SLIDES: 'application/pdf', // Google Slides diekspor sebagai PDF
+  DOCS: 'application/pdf',   // Google Docs diekspor sebagai PDF
 };
-const TRYOUT_FOLDER = { id: '1m1bhCgEVX0ilFikJF9KP2WsjKQnrtGrE', name: 'Tryout' };
-const ROOT_FOLDER = { id: '1zzAkjKvvCm5YTdSCNC5H_pefV_eiTED8', name: 'SNBT' };
-const SUBTEST_CODES = Object.keys(FOLDERS);
 
-const DRIVE_FILE_URL = (id) => `https://drive.google.com/file/d/${id}/view`;
-const DRIVE_FOLDER_URL = (id) => `https://drive.google.com/drive/folders/${id}`;
+const EXT_TO_MIME = {
+  '.pdf': 'application/pdf',
+  '.pptx': 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  '.ppt': 'application/vnd.ms-powerpoint',
+  '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+};
+
+const EXTRACTION_SCHEMA = {
+  type: 'object',
+  properties: {
+    questions: {
+      type: 'array',
+      description: 'Daftar semua soal pilihan ganda SNBT/UTBK yang diekstrak dari dokumen.',
+      items: {
+        type: 'object',
+        properties: {
+          number: { type: 'integer', description: 'Nomor urut soal di dokumen' },
+          subtest: {
+            type: 'string',
+            enum: ['PU', 'PPU', 'PBM', 'LBI', 'LBE', 'PK', 'PM'],
+            description: 'Kode subtes SNBT yang sesuai',
+          },
+          passage: {
+            type: 'string',
+            description: 'Teks bacaan/wacana/stimulus jika soal mengacu pada bacaan bersama; string kosong jika tidak ada.',
+          },
+          prompt: {
+            type: 'string',
+            description: 'Teks pertanyaan lengkap. Rumus matematika/simbol ilmiah wajib ditulis dalam LaTeX inline $...$ atau blok $$...$$.',
+          },
+          options: {
+            type: 'array',
+            items: { type: 'string' },
+            minItems: 5,
+            maxItems: 5,
+            description: 'Tepat 5 pilihan jawaban A sampai E secara berurutan, TANPA awalan huruf "A. ", "B. ", dst.',
+          },
+          answerIndex: {
+            type: 'integer',
+            minimum: 0,
+            maximum: 4,
+            description: 'Indeks jawaban benar: 0=A, 1=B, 2=C, 3=D, 4=E.',
+          },
+          keyVerified: {
+            type: 'boolean',
+            description: 'true jika kunci jawaban tertulis jelas pada dokumen soal/pembahasan; false jika ditentukan dari penyelesaian AI.',
+          },
+          explanation: {
+            type: 'string',
+            description: 'Pembahasan ringkas namun jelas dan terstruktur (bahasa Indonesia, pakai LaTeX untuk rumus).',
+          },
+          hasDiagram: {
+            type: 'boolean',
+            description: 'true jika soal memerlukan gambar, grafik, bangun geometri, atau tabel visual yang tidak bisa direpresentasikan penuh dengan teks.',
+          },
+        },
+        required: ['number', 'subtest', 'prompt', 'options', 'answerIndex', 'keyVerified', 'explanation', 'hasDiagram'],
+      },
+    },
+  },
+  required: ['questions'],
+};
 
 // ---------------------------------------------------------------------------
-// Util
+// CLI Args
 // ---------------------------------------------------------------------------
 function parseArgs(argv) {
-  const args = { dryRun: false, limit: 0, localDir: null, subtest: null, out: DEFAULT_OUT, ocr: true };
+  const args = {
+    ai: null, // null = auto (AI jika GEMINI_API_KEY ada)
+    regexOnly: false,
+    dryRun: false,
+    batch: 0,
+    subtest: null,
+    pairedOnly: false,
+    pdfOnly: false,
+    replace: false,
+    retryFailed: false,
+    resetState: false,
+    delay: 1500,
+    model: DEFAULT_AI_MODEL,
+    localDir: null,
+    noOcr: false,
+    help: false,
+  };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
-    if (a === '--dry-run') args.dryRun = true;
-    else if (a === '--no-ocr') args.ocr = false;
-    else if (a === '--limit') args.limit = parseInt(argv[++i], 10) || 0;
-    else if (a === '--local-dir') args.localDir = argv[++i];
+    if (a === '--ai') args.ai = true;
+    else if (a === '--regex-only') args.regexOnly = true;
+    else if (a === '--dry-run') args.dryRun = true;
+    else if (a === '--paired-only') args.pairedOnly = true;
+    else if (a === '--pdf-only') args.pdfOnly = true;
+    else if (a === '--replace') args.replace = true;
+    else if (a === '--retry-failed') args.retryFailed = true;
+    else if (a === '--reset-state') args.resetState = true;
+    else if (a === '--no-ocr') args.noOcr = true;
+    else if (a === '--batch' || a === '--limit') args.batch = parseInt(argv[++i], 10) || 0;
+    else if (a === '--delay') args.delay = parseInt(argv[++i], 10) || 0;
     else if (a === '--subtest') args.subtest = (argv[++i] || '').toUpperCase();
-    else if (a === '--out') args.out = path.resolve(argv[++i]);
+    else if (a === '--model') args.model = argv[++i] || DEFAULT_AI_MODEL;
+    else if (a === '--local-dir') args.localDir = argv[++i];
     else if (a === '--help' || a === '-h') args.help = true;
     else console.warn(`[sync] Flag tidak dikenal, diabaikan: ${a}`);
   }
@@ -89,22 +174,29 @@ function parseArgs(argv) {
 function printHelp() {
   console.log(`
 Penggunaan:
-  npm run sync -- [--dry-run] [--limit N] [--no-ocr]
-  node scripts/sync-drive.mjs --local-dir <folder PDF> --subtest PU [--dry-run] [--out <file>]
+  npm run sync:ai -- [--subtest PU] [--batch 5] [--paired-only] [--model gemini-4-hydrogen]
+  npm run sync:ai:dry -- [--subtest PU] [--batch 10]
+  node scripts/sync-drive.mjs --local-dir <folder> --subtest PU [--ai | --regex-only]
 
-Kredensial (di .env, JANGAN di-commit):
-  GOOGLE_DRIVE_API_KEY=...            untuk file Drive yang dibagikan publik
-  GOOGLE_SERVICE_ACCOUNT_JSON=...     path ke file JSON service account
+Opsi:
+  --ai                  Gunakan Gemini AI multimodal (default bila GEMINI_API_KEY tersedia)
+  --regex-only          Paksa parser regex + pdfjs-dist tanpa Gemini AI
+  --subtest CODE        Filter 1 subtes: PU, PPU, PBM, LBI, LBE, PK, PM, atau TRYOUT
+  --batch N / --limit N Proses maksimal N file per batch (default AI: 10, regex: semua)
+  --paired-only         Hanya proses paket Soal yang punya pasangan file Pembahasan (paling akurat)
+  --pdf-only            Hanya proses file PDF (lewati PPTX)
+  --model MODEL         Model Gemini (default: ${DEFAULT_AI_MODEL}; hemat: gemini-3.5-flash-lite)
+  --delay MS            Jeda antar panggilan AI dalam milidetik (default: 1500)
+  --replace             Hapus 140 soal bawaan saat merge (hanya simpan soal hasil Drive)
+  --retry-failed        Coba ulang file yang sebelumnya gagal diparse
+  --reset-state         Reset checkpoint scripts/.ai-state.json
+  --dry-run             Tampilkan antrean file tanpa memanggil AI / mengubah data
+  --local-dir DIR       Baca PDF/PPTX dari folder lokal (wajib bersama --subtest)
 `);
 }
 
-function normalizeText(s) {
-  return (s || '')
-    .toLowerCase()
-    .replace(/[“”"']/g, '"')
-    .replace(/[^a-z0-9\u00C0-\u024F ]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+function sleep(ms) {
+  return new Promise((r) => setTimeout(r, ms));
 }
 
 function ensureDir(dir) {
@@ -112,7 +204,25 @@ function ensureDir(dir) {
 }
 
 // ---------------------------------------------------------------------------
-// Autentikasi Drive
+// Checkpoint State (Resumable Batch)
+// ---------------------------------------------------------------------------
+function loadState() {
+  if (!fs.existsSync(STATE_PATH)) return { processed: {}, updatedAt: null };
+  try {
+    const parsed = JSON.parse(fs.readFileSync(STATE_PATH, 'utf8'));
+    return { processed: parsed.processed || {}, updatedAt: parsed.updatedAt || null };
+  } catch {
+    return { processed: {}, updatedAt: null };
+  }
+}
+
+function saveState(state) {
+  state.updatedAt = new Date().toISOString();
+  fs.writeFileSync(STATE_PATH, JSON.stringify(state, null, 2), 'utf8');
+}
+
+// ---------------------------------------------------------------------------
+// Google Drive Client & Download Cache
 // ---------------------------------------------------------------------------
 function buildDriveClient() {
   const saPath = process.env.GOOGLE_SERVICE_ACCOUNT_JSON;
@@ -130,517 +240,562 @@ function buildDriveClient() {
   if (apiKey) {
     return google.drive({ version: 'v3', auth: apiKey });
   }
-  return null; // mode lokal
+  return null;
+}
+
+async function downloadDriveFile(drive, fileEntry, stats) {
+  ensureDir(CACHE_DIR);
+  const isGoogleNative = fileEntry.type === 'SLIDES' || fileEntry.type === 'DOCS';
+  const ext = isGoogleNative ? '.pdf' : `.${(fileEntry.type || 'pdf').toLowerCase()}`;
+  const cachedPath = path.join(CACHE_DIR, `${fileEntry.id}${ext}`);
+  if (fs.existsSync(cachedPath) && fs.statSync(cachedPath).size > 200) {
+    stats.cacheHits++;
+    return { localPath: cachedPath, mimeType: TYPE_TO_MIME[fileEntry.type] || 'application/pdf' };
+  }
+
+  let res;
+  if (isGoogleNative) {
+    res = await drive.files.export(
+      { fileId: fileEntry.id, mimeType: 'application/pdf' },
+      { responseType: 'arraybuffer' }
+    );
+  } else {
+    res = await drive.files.get(
+      { fileId: fileEntry.id, alt: 'media', supportsAllDrives: true },
+      { responseType: 'arraybuffer' }
+    );
+  }
+  fs.writeFileSync(cachedPath, Buffer.from(res.data));
+  stats.downloaded++;
+  return { localPath: cachedPath, mimeType: TYPE_TO_MIME[fileEntry.type] || 'application/pdf' };
 }
 
 // ---------------------------------------------------------------------------
-// Listing Drive (rekursif, dengan paginasi)
+// Gemini Multimodal Parser (Interactions API — @google/genai >= 3.5)
 // ---------------------------------------------------------------------------
-async function listFolderFiles(drive, folderId) {
-  const files = [];
-  let pageToken = undefined;
-  do {
-    const res = await drive.files.list({
-      q: `'${folderId}' in parents and trashed = false`,
-      fields: 'nextPageToken, files(id, name, mimeType, modifiedTime, size, shortcutDetails)',
-      pageSize: 100,
-      pageToken,
-      supportsAllDrives: true,
-      includeItemsFromAllDrives: true,
-    });
-    files.push(...(res.data.files || []));
-    pageToken = res.data.nextPageToken;
-  } while (pageToken);
-  return files;
+function buildGeminiClient() {
+  const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
+  if (!apiKey) return null;
+  return new GoogleGenAI({ apiKey });
 }
 
-async function collectDrivePdfs(drive, stats) {
-  const found = []; // {id, name, subtest, isTryout, isPembahasan, folderPath, modifiedTime, size}
-  async function walk(folderId, folderPath, subtest, isTryout) {
-    const items = await listFolderFiles(drive, folderId);
-    for (const item of items) {
-      const childPath = folderPath ? `${folderPath}/${item.name}` : item.name;
-      if (item.mimeType === 'application/vnd.google-apps.folder') {
-        const isPembahasan = /pembahasan/i.test(item.name);
-        const codeInName = SUBTEST_CODES.find((c) => new RegExp(`\\b${c}\\b`, 'i').test(item.name));
-        await walk(item.id, childPath, codeInName || subtest, isTryout);
-        // tandai folder pembahasan lewat nama saat file diproses di bawah
-        void isPembahasan;
-      } else if (item.mimeType === 'application/vnd.google-apps.shortcut') {
-        stats.skippedShortcuts++;
-      } else if (item.mimeType === 'application/pdf') {
-        found.push({
-          id: item.id,
-          name: item.name,
-          subtest,
-          isTryout,
-          isPembahasan: /pembahasan/i.test(childPath),
-          folderPath: childPath,
-          modifiedTime: item.modifiedTime,
-          size: item.size,
-        });
-      } else {
-        stats.skippedNonPdf++;
+function buildExtractionPrompt({ subtest, title, hasPairedPembahasan }) {
+  const subtestHint = VALID_SUBTESTS.has(subtest)
+    ? `Semua soal berasal dari subtes "${subtest}" (gunakan "${subtest}" untuk field subtest).`
+    : `File ini adalah paket Tryout campuran — klasifikasikan tiap soal ke kode subtes SNBT paling tepat: PU, PPU, PBM, LBI, LBE, PK, atau PM.`;
+
+  const docDesc = hasPairedPembahasan
+    ? `Kamu diberikan DUA dokumen: Dokumen 1 adalah SOAL ("${title}"), dan Dokumen 2 adalah PEMBAHASAN/KUNCI pasangannya. Cocokkan nomor soal dari Dokumen 1 dengan kunci & pembahasan di Dokumen 2.`
+    : `Kamu diberikan SATU dokumen soal SNBT ("${title}"). Ekstrak semua soal pilihan ganda beserta kunci dan pembahasan jika tersedia di dokumen; jika kunci belum tertulis, selesaikan soalnya dengan teliti lalu set keyVerified=false.`;
+
+  return `Tugas: Ekstrak SELURUH soal pilihan ganda UTBK-SNBT dari dokumen berikut menjadi JSON terstruktur sesuai skema.
+
+${docDesc}
+${subtestHint}
+
+Aturan WAJIB:
+1. Jangan mengarang soal baru; ekstrak hanya soal yang benar-benar ada di dokumen.
+2. Jika ada teks wacana/bacaan bersama (mis. "Teks berikut untuk soal nomor 1–4"), salin teks bacaan relevan ke field "passage" di SETIAP soal yang mengacunya agar tiap soal tetap mandiri saat diacak! Jika tidak ada wacana, isi "".
+3. Semua rumus matematika, pecahan, akar, pangkat, integral, matriks, atau simbol matematika WAJIB ditulis dengan sintaks LaTeX valid: inline $...$ (mis. $x^2 - 4x + 3 = 0$, $\\frac{1}{2}$, $\\sqrt{5}$) atau blok $$...$$.
+4. Field "options" harus berisi tepat 5 string pilihan A–E secara berurutan, TANPA awalan huruf seperti "A. ", "B) ", dll. (Jika soal cuma punya 4 pilihan atau bukan pilihan ganda 5 opsi, lewati soal itu).
+5. "answerIndex": 0=A, 1=B, 2=C, 3=D, 4=E. Pastikan 100% cocok dengan kunci di dokumen/pembahasan (jika ada, set keyVerified=true).
+6. "explanation": tulis pembahasan langkah demi langkah yang mudah dipahami siswa SMA dalam bahasa Indonesia (gunakan LaTeX untuk perhitungan).
+7. "hasDiagram": set true HANYA jika soal benar-benar bergantung pada gambar/grafik/diagram/bangun datar yang tidak terbaca dari teks saja.
+8. Jika dokumen hanya berisi rangkuman materi tanpa soal pilihan ganda, kembalikan {"questions": []}.`;
+}
+
+function extractInteractionText(interaction) {
+  if (interaction?.output_text) return interaction.output_text;
+  if (Array.isArray(interaction?.steps)) {
+    const chunks = [];
+    for (const step of interaction.steps) {
+      if (step.type === 'model_output' && Array.isArray(step.content)) {
+        for (const c of step.content) {
+          if (c.type === 'text' && c.text) chunks.push(c.text);
+        }
       }
     }
+    if (chunks.length) return chunks.join('\n');
   }
-  for (const [code, folder] of Object.entries(FOLDERS)) {
-    await walk(folder.id, folder.name, code, false);
-  }
-  await walk(TRYOUT_FOLDER.id, TRYOUT_FOLDER.name, null, true);
-  return found;
+  return '';
 }
 
-// ---------------------------------------------------------------------------
-// Download + cache
-// ---------------------------------------------------------------------------
-async function downloadPdf(drive, file, stats) {
-  ensureDir(CACHE_DIR);
-  const pdfPath = path.join(CACHE_DIR, `${file.id}.pdf`);
-  const metaPath = path.join(CACHE_DIR, `${file.id}.json`);
-  if (fs.existsSync(pdfPath) && fs.existsSync(metaPath)) {
-    try {
-      const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
-      if (meta.modifiedTime === file.modifiedTime && String(meta.size) === String(file.size)) {
-        stats.cacheHits++;
-        return pdfPath;
+async function prepareDocumentBlock(ai, localPath, mimeType, uploadedToClean) {
+  const size = fs.statSync(localPath).size;
+  if (size <= INLINE_BYTE_LIMIT) {
+    const base64 = fs.readFileSync(localPath).toString('base64');
+    return { type: 'document', data: base64, mime_type: mimeType };
+  }
+  const uploaded = await ai.files.upload({
+    file: localPath,
+    config: { mimeType },
+  });
+  uploadedToClean.push(uploaded.name);
+  return { type: 'document', uri: uploaded.uri, mime_type: mimeType };
+}
+
+function cleanOptionText(s) {
+  return String(s || '').replace(/^\s*[A-E][\.\)\-:]\s+/i, '').trim();
+}
+
+function sanitizeAiQuestions(rawList, { file, defaultSubtest }) {
+  const valid = [];
+  const seenLocal = new Set();
+  for (const item of rawList || []) {
+    if (!item || typeof item.prompt !== 'string') continue;
+    const subtest = VALID_SUBTESTS.has(item.subtest) ? item.subtest : (VALID_SUBTESTS.has(defaultSubtest) ? defaultSubtest : null);
+    if (!subtest) continue;
+    if (!Array.isArray(item.options) || item.options.length !== 5) continue;
+    const options = item.options.map(cleanOptionText);
+    if (options.some((o) => !o)) continue;
+    const answer = Number(item.answerIndex);
+    if (!Number.isInteger(answer) || answer < 0 || answer > 4) continue;
+
+    const passage = typeof item.passage === 'string' ? item.passage.trim() : '';
+    const promptBody = item.prompt.trim();
+    const fullPrompt = passage ? `${passage}\n\n${promptBody}` : promptBody;
+    if (fullPrompt.length < 15) continue;
+
+    const hash = crypto.createHash('sha1').update(`${file.id}:${item.number}:${fullPrompt.slice(0, 80)}`).digest('hex').slice(0, 10);
+    if (seenLocal.has(hash)) continue;
+    seenLocal.add(hash);
+
+    valid.push({
+      id: `ai_${subtest.toLowerCase()}_${hash}`,
+      subtest,
+      prompt: fullPrompt,
+      options,
+      answer,
+      explanation: String(item.explanation || '').trim() || 'Lihat pembahasan pada dokumen sumber.',
+      source: 'drive-ai',
+      sourceFileId: file.id || null,
+      sourcePairId: file.pairId || null,
+      sourceTitle: file.title || file.name,
+      hasDiagram: Boolean(item.hasDiagram),
+      keyVerified: Boolean(item.keyVerified),
+    });
+  }
+  return valid;
+}
+
+async function parseWithGemini(ai, { soalPath, soalMime, pembPath, pembMime, file, model }) {
+  const uploadedToClean = [];
+  try {
+    const input = [
+      {
+        type: 'text',
+        text: buildExtractionPrompt({
+          subtest: file.subtest,
+          title: file.title || file.name,
+          hasPairedPembahasan: Boolean(pembPath),
+        }),
+      },
+      await prepareDocumentBlock(ai, soalPath, soalMime, uploadedToClean),
+    ];
+    if (pembPath) {
+      input.push(await prepareDocumentBlock(ai, pembPath, pembMime, uploadedToClean));
+    }
+
+    let lastErr = null;
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        const interaction = await ai.interactions.create({
+          model,
+          store: false,
+          input,
+          response_format: {
+            type: 'text',
+            mime_type: 'application/json',
+            schema: EXTRACTION_SCHEMA,
+          },
+        });
+        const text = extractInteractionText(interaction).trim();
+        if (!text) throw new Error('Gemini mengembalikan respons kosong');
+        const cleaned = text.replace(/^```json\s*/i, '').replace(/```\s*$/, '');
+        const parsed = JSON.parse(cleaned);
+        return sanitizeAiQuestions(parsed.questions, { file, defaultSubtest: file.subtest });
+      } catch (err) {
+        lastErr = err;
+        const msg = String(err?.message || err);
+        const isRetryable = /429|rate|quota|503|500|timeout|network|ECONNRESET/i.test(msg);
+        if (!isRetryable || attempt === 3) break;
+        const waitMs = attempt * 4000;
+        console.warn(`[sync:ai]   retry ${attempt}/3 setelah ${waitMs / 1000}s (${msg.slice(0, 90)})`);
+        await sleep(waitMs);
       }
-    } catch { /* cache rusak -> unduh ulang */ }
+    }
+    throw lastErr;
+  } finally {
+    for (const name of uploadedToClean) {
+      try { await ai.files.delete({ name }); } catch { /* abaikan */ }
+    }
   }
-  const res = await drive.files.get({ fileId: file.id, alt: 'media' }, { responseType: 'arraybuffer' });
-  fs.writeFileSync(pdfPath, Buffer.from(res.data));
-  fs.writeFileSync(metaPath, JSON.stringify({ modifiedTime: file.modifiedTime, size: file.size }));
-  stats.downloaded++;
-  return pdfPath;
 }
 
 // ---------------------------------------------------------------------------
-// Ekstraksi teks PDF (+ OCR fallback untuk halaman hasil scan)
+// Fallback Regex + PDF.js Parser (dipakai bila --regex-only)
 // ---------------------------------------------------------------------------
 let ocrWorker = null;
-async function getOcrWorker() {
-  if (!ocrWorker) {
-    ocrWorker = await createWorker(['ind', 'eng']);
-  }
-  return ocrWorker;
-}
-
 async function ocrPage(pdfPath, pageNum, tmpDir) {
   const prefix = path.join(tmpDir, `page-${pageNum}`);
   await execFileAsync('pdftoppm', ['-png', '-r', '200', '-f', String(pageNum), '-l', String(pageNum), pdfPath, prefix]);
   const png = fs.readdirSync(tmpDir).find((f) => f.startsWith(`page-${pageNum}-`) && f.endsWith('.png'));
   if (!png) throw new Error('pdftoppm tidak menghasilkan gambar');
-  const worker = await getOcrWorker();
-  const { data } = await worker.recognize(path.join(tmpDir, png));
+  if (!ocrWorker) ocrWorker = await createWorker(['ind', 'eng']);
+  const { data } = await ocrWorker.recognize(path.join(tmpDir, png));
   return data.text || '';
 }
 
-async function extractText(pdfPath, { useOcr }) {
+async function parsePdfWithRegex(pdfPath, { file, useOcr }) {
   const data = new Uint8Array(fs.readFileSync(pdfPath));
   const pdf = await getDocument({ data, isEvalSupported: false }).promise;
-  const pages = [];
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'snbt-ocr-'));
+  let fullText = '';
   try {
     for (let n = 1; n <= pdf.numPages; n++) {
       const page = await pdf.getPage(n);
-      const content = await page.getTextContent();
-      let text = content.items.map((it) => it.str).join('\n');
-      let ocrUsed = false;
-      if (text.trim().length < 30 && useOcr) {
-        try {
-          const ocrText = await ocrPage(pdfPath, n, tmpDir);
-          if (ocrText.trim().length > text.trim().length) {
-            text = ocrText;
-            ocrUsed = true;
-          }
-        } catch (e) {
-          pages.push({ num: n, text, ocrUsed, ocrError: e.message });
-          continue;
-        }
+      const tc = await page.getTextContent();
+      let text = tc.items.map((it) => it.str + (it.hasEOL ? '\n' : ' ')).join('');
+      if (text.trim().length < 40 && useOcr) {
+        try { text = await ocrPage(pdfPath, n, tmpDir); } catch { /* abaikan */ }
       }
-      pages.push({ num: n, text, ocrUsed });
+      fullText += '\n' + text;
     }
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
-  return { numPages: pdf.numPages, text: pages.map((p) => p.text).join('\n'), pages };
-}
 
-// ---------------------------------------------------------------------------
-// Parsing soal dari teks
-// ---------------------------------------------------------------------------
-const QUESTION_START = /^(?:Soal\s+)?(\d{1,3})[\.\)]\s*(.*)$/;
-const OPTION_LINE = /^([A-E])[\.\)]\s*(.*)$/;
-const OPTION_INLINE = /\b([A-E])[\.\)]\s*/g;
-const SECTION_HEADER = /^(kunci\s+jawaban|kunci|pembahasan|jawaban)\b/i;
-
-function parseKeySection(text) {
-  // Mengembalikan Map nomor -> huruf kunci, dari bagian "Kunci Jawaban".
   const keys = new Map();
-  const lines = text.split('\n');
-  let inKeySection = false;
-  for (const raw of lines) {
+  let inKey = false;
+  for (const raw of fullText.split('\n')) {
     const line = raw.trim();
-    if (/^kunci\s+jawaban/i.test(line)) { inKeySection = true; continue; }
-    if (inKeySection && SECTION_HEADER.test(line) && !/^kunci\s+jawaban/i.test(line)) break;
-    if (!inKeySection) continue;
-    // Format: "1. B", "1 B", "1. B - ...", "1. B. ..." ; juga "1. B  2. C" sebaris
-    const matches = [...line.matchAll(/(\d{1,3})\s*[\.\)\-:]\s*([A-E])\b/g)];
-    for (const m of matches) keys.set(parseInt(m[1], 10), m[2]);
-  }
-  return keys;
-}
-
-function parsePembahasanSection(text) {
-  // Mengembalikan Map nomor -> { key, explanation } dari bagian "Pembahasan".
-  const out = new Map();
-  const lines = text.split('\n');
-  let idx = -1;
-  for (const raw of lines) {
-    const line = raw.trim();
-    if (/^pembahasan/i.test(line)) { idx = 0; continue; }
-    if (idx === -1) continue;
-    const m = line.match(/^(\d{1,3})[\.\)]\s*(?:([A-E])[\.\)]?\s*)?(.*)$/);
-    if (m && m[3]) {
-      out.set(parseInt(m[1], 10), { key: m[2] || null, explanation: m[3].trim() });
-    } else if (out.size > 0 && line) {
-      const last = [...out.values()].pop();
-      if (last && last.explanation.length < 1000) last.explanation += ' ' + line;
+    if (/^kunci\s+jawaban/i.test(line)) { inKey = true; continue; }
+    if (inKey && /^pembahasan/i.test(line)) break;
+    if (!inKey) continue;
+    for (const m of line.matchAll(/(\d{1,3})\s*[\.\)\-:]\s*([A-E])\b/g)) {
+      keys.set(parseInt(m[1], 10), m[2]);
     }
+  }
+
+  const blocks = [];
+  let cur = null;
+  for (const raw of fullText.split('\n')) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (/^(kunci\s+jawaban|pembahasan)\b/i.test(line)) { cur = null; continue; }
+    const qm = line.match(/^(?:Soal\s+)?(\d{1,3})[\.\)]\s*(.*)$/);
+    if (qm) {
+      cur = { num: parseInt(qm[1], 10), lines: qm[2] ? [qm[2]] : [] };
+      blocks.push(cur);
+    } else if (cur) {
+      cur.lines.push(line);
+    }
+  }
+
+  const out = [];
+  const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+  for (const b of blocks) {
+    const opts = [];
+    const promptLines = [];
+    let activeOpt = -1;
+    for (const l of b.lines) {
+      const om = l.match(/^([A-E])[\.\)]\s*(.*)$/);
+      if (om) {
+        activeOpt = LETTERS.indexOf(om[1]);
+        opts[activeOpt] = om[2].trim();
+      } else if (activeOpt >= 0) {
+        opts[activeOpt] = `${opts[activeOpt]} ${l}`.trim();
+      } else {
+        promptLines.push(l);
+      }
+    }
+    const keyLetter = keys.get(b.num);
+    if (opts.filter(Boolean).length !== 5 || !keyLetter || !VALID_SUBTESTS.has(file.subtest)) continue;
+    const prompt = promptLines.join('\n').trim();
+    const hash = crypto.createHash('sha1').update(`${file.id}:${b.num}:${prompt.slice(0, 60)}`).digest('hex').slice(0, 10);
+    out.push({
+      id: `rx_${file.subtest.toLowerCase()}_${hash}`,
+      subtest: file.subtest,
+      prompt,
+      options: opts,
+      answer: LETTERS.indexOf(keyLetter),
+      explanation: 'Diekstrak otomatis dari PDF sumber.',
+      source: 'drive-regex',
+      sourceFileId: file.id || null,
+      sourceTitle: file.title || file.name,
+      hasDiagram: false,
+      keyVerified: true,
+    });
   }
   return out;
 }
 
-function splitInlineOptions(text) {
-  // ".... A. xxx B. yyy C. zzz" -> { prompt, options }
-  const parts = text.split(OPTION_INLINE);
-  if (parts.length < 3) return null;
-  const prompt = parts[0].trim();
-  const options = [];
-  for (let i = 1; i + 1 < parts.length; i += 2) {
-    options.push(parts[i + 1].trim());
+// ---------------------------------------------------------------------------
+// Queue Builder (dari catalog.json atau --local-dir)
+// ---------------------------------------------------------------------------
+function buildQueueFromCatalog(args, state) {
+  if (!fs.existsSync(CATALOG_PATH)) {
+    throw new Error('catalog.json belum ada. Jalankan `npm run sync:catalog` terlebih dahulu.');
   }
-  return options.length >= 2 ? { prompt, options } : null;
+  const catalog = JSON.parse(fs.readFileSync(CATALOG_PATH, 'utf8'));
+  const byId = new Map((catalog.files || []).map((f) => [f.id, f]));
+
+  const candidates = (catalog.files || []).filter((f) => {
+    if (f.isPembahasan) return false; // Pembahasan ikut otomatis lewat pairId
+    if (args.subtest && f.subtest !== args.subtest) return false;
+    if (args.pairedOnly && !f.pairId) return false;
+    if (args.pdfOnly && f.type !== 'PDF') return false;
+    if (!TYPE_TO_MIME[f.type]) return false;
+
+    const prev = state.processed[f.id];
+    if (prev) {
+      if (prev.status === 'ok') return false;
+      if (prev.status === 'empty') return false;
+      if (prev.status === 'failed' && !args.retryFailed) return false;
+    }
+    return true;
+  });
+
+  // Prioritaskan paket yang punya Pembahasan pasangan (pairId) di urutan paling atas!
+  candidates.sort((a, b) => Number(Boolean(b.pairId)) - Number(Boolean(a.pairId)));
+
+  return { candidates, byId, totalCatalog: catalog.totalFiles };
 }
 
-function parseQuestionsFromText(text, { fileName, subtest }) {
-  const keys = parseKeySection(text);
-  const pembahasan = parsePembahasanSection(text);
-  const lines = text.split('\n').map((l) => l.trimEnd());
-  const blocks = []; // { num, lines: [] }
-  let current = null;
-  let inKeyOrPembahasan = false;
-  for (const raw of lines) {
-    const line = raw.trim();
-    if (!line) continue;
-    if (/^kunci\s+jawaban/i.test(line) || /^pembahasan/i.test(line)) { inKeyOrPembahasan = true; current = null; continue; }
-    if (inKeyOrPembahasan && QUESTION_START.test(line) && !SECTION_HEADER.test(line)) {
-      // Nomor di dalam bagian pembahasan: bukan soal baru.
-      if (current) current.lines.push(line);
-      continue;
-    }
-    if (inKeyOrPembahasan && SECTION_HEADER.test(line)) continue;
-    if (inKeyOrPembahasan) { if (current) current.lines.push(line); continue; }
-    const qm = line.match(QUESTION_START);
-    if (qm) {
-      current = { num: parseInt(qm[1], 10), lines: qm[2] ? [qm[2]] : [] };
-      blocks.push(current);
-      continue;
-    }
-    if (current) current.lines.push(line);
+function buildQueueFromLocalDir(args) {
+  if (!args.subtest || !VALID_SUBTESTS.has(args.subtest)) {
+    throw new Error('Mode --local-dir wajib menyertakan --subtest (PU/PPU/PBM/LBI/LBE/PK/PM).');
   }
-
-  const questions = [];
-  const skipped = [];
-  for (const block of blocks) {
-    const joined = block.lines.join('\n');
-    // Kumpulkan opsi dari baris "A. ..." / "A) ..."
-    let promptLines = [];
-    let options = [];
-    let currentOpt = -1;
-    for (const line of block.lines) {
-      const om = line.trim().match(OPTION_LINE);
-      if (om) {
-        currentOpt = 'ABCDE'.indexOf(om[1]);
-        options[currentOpt] = om[2].trim();
-      } else if (currentOpt >= 0 && line.trim()) {
-        options[currentOpt] += ' ' + line.trim();
-      } else {
-        promptLines.push(line);
-      }
-    }
-    let prompt = promptLines.join(' ').replace(/\s+/g, ' ').trim();
-    // Opsi sebaris di dalam prompt (mis. "A. x B. y C. z")
-    if (options.filter(Boolean).length < 5) {
-      const inline = splitInlineOptions(prompt);
-      if (inline && inline.options.length === 5) {
-        prompt = inline.prompt;
-        options = inline.options;
-      }
-    }
-    options = options.filter((o) => o !== undefined && o !== null && String(o).trim() !== '');
-    const keyLetter = keys.get(block.num) || pembahasan.get(block.num)?.key || null;
-    const explanation = pembahasan.get(block.num)?.explanation || '';
-    if (!prompt || prompt.length < 10) { skipped.push({ num: block.num, reason: 'teks soal terlalu pendek / tidak terbaca' }); continue; }
-    if (options.length !== 5) { skipped.push({ num: block.num, reason: `pilihan jawaban hanya ${options.length} (butuh 5)` }); continue; }
-    if (!keyLetter) { skipped.push({ num: block.num, reason: 'kunci jawaban tidak ditemukan' }); continue; }
-    questions.push({
-      num: block.num,
-      subtest,
-      prompt,
-      options,
-      answer: 'ABCDE'.indexOf(keyLetter),
-      explanation,
-      keyVerified: true,
-    });
-  }
-  return { questions, skipped, keyCount: keys.size, pembahasanCount: pembahasan.size };
+  const absDir = path.resolve(args.localDir);
+  if (!fs.existsSync(absDir)) throw new Error(`Folder tidak ditemukan: ${absDir}`);
+  const entries = fs.readdirSync(absDir).filter((name) => {
+    const ext = path.extname(name).toLowerCase();
+    return Boolean(EXT_TO_MIME[ext]);
+  });
+  return entries.map((name) => {
+    const full = path.join(absDir, name);
+    const ext = path.extname(name).toLowerCase();
+    return {
+      id: `local_${crypto.createHash('sha1').update(full).digest('hex').slice(0, 10)}`,
+      title: name.replace(/\.[^.]+$/, ''),
+      name,
+      subtest: args.subtest,
+      type: ext.slice(1).toUpperCase(),
+      localPath: full,
+      mimeType: EXT_TO_MIME[ext],
+    };
+  });
 }
 
 // ---------------------------------------------------------------------------
-// File lokal (mode --local-dir)
+// Laporan Markdown
 // ---------------------------------------------------------------------------
-function walkLocalPdfs(dir) {
-  const out = [];
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) out.push(...walkLocalPdfs(full));
-    else if (entry.isFile() && /\.pdf$/i.test(entry.name)) out.push(full);
-  }
-  return out.sort();
-}
-
-function subtestFromPath(filePath, fallback) {
-  const parts = filePath.split(path.sep);
-  for (const part of parts) {
-    const code = SUBTEST_CODES.find((c) => c.toLowerCase() === part.toLowerCase());
-    if (code) return code;
-  }
-  return fallback || null;
-}
-
-// ---------------------------------------------------------------------------
-// Merge + laporan
-// ---------------------------------------------------------------------------
-function loadBank(outPath) {
-  if (!fs.existsSync(outPath)) return null;
-  return JSON.parse(fs.readFileSync(outPath, 'utf8'));
-}
-
-function mergeBank(existing, parsed, stats) {
-  const seen = new Set(existing.questions.map((q) => normalizeText(q.prompt)));
-  const maxNum = {};
-  for (const q of existing.questions) {
-    const m = q.id.match(/^([a-z]+)(\d+)$/i);
-    if (m) maxNum[q.subtest] = Math.max(maxNum[q.subtest] || 0, parseInt(m[2], 10));
-  }
-  const added = [];
-  for (const q of parsed) {
-    const norm = normalizeText(q.prompt);
-    if (seen.has(norm)) { stats.duplicates++; continue; }
-    seen.add(norm);
-    maxNum[q.subtest] = (maxNum[q.subtest] || 0) + 1;
-    const id = `${q.subtest.toLowerCase()}${maxNum[q.subtest]}`;
-    added.push({
-      id,
-      subtest: q.subtest,
-      prompt: q.prompt,
-      options: q.options,
-      answer: q.answer,
-      explanation: q.explanation || '',
-      ...(q.source ? { source: q.source } : {}),
-      keyVerified: q.keyVerified === true,
-    });
-    stats.added++;
-  }
-  const bank = {
-    ...existing,
-    questions: [...existing.questions, ...added],
-  };
-  for (const st of bank.subtests) {
-    st.questionCount = bank.questions.filter((q) => q.subtest === st.code).length;
-  }
-  return { bank, added };
-}
-
-function writeReport(stats, { dryRun, startedAt }) {
-  const lines = [];
-  lines.push('# Laporan Sinkronisasi Soal dari Drive');
-  lines.push('');
-  lines.push(`- Waktu: ${new Date(startedAt).toISOString()} (dijalankan ${dryRun ? 'dalam mode --dry-run (questions.json TIDAK diubah)' : 'normal'})`);
-  lines.push(`- PDF ditemukan: ${stats.pdfsFound}`);
-  lines.push(`- PDF diunduh: ${stats.downloaded} (dari cache: ${stats.cacheHits})`);
-  lines.push(`- PDF berhasil diparse menjadi soal: ${stats.pdfsParsed}`);
-  lines.push(`- Soal baru ditambahkan: ${stats.added}`);
-  lines.push(`- Duplikat dilewati: ${stats.duplicates}`);
-  lines.push(`- Shortcut dilewati: ${stats.skippedShortcuts}`);
-  lines.push(`- File non-PDF dilewati: ${stats.skippedNonPdf}`);
-  lines.push('');
-  lines.push('## Soal per subtes (total setelah merge)');
-  for (const [code, n] of Object.entries(stats.perSubtest)) lines.push(`- ${code}: ${n}`);
-  lines.push('');
-  lines.push('## File gagal diparse');
-  if (stats.failures.length === 0) lines.push('Tidak ada.');
-  for (const f of stats.failures) lines.push(`- **${f.file}** — ${f.reason}`);
-  lines.push('');
-  lines.push('## Soal dilewati (tanpa kunci / format tidak lengkap)');
-  if (stats.skippedQuestions.length === 0) lines.push('Tidak ada.');
-  for (const s of stats.skippedQuestions) lines.push(`- ${s.file} soal no. ${s.num} — ${s.reason}`);
-  lines.push('');
-  lines.push('## Catatan');
-  lines.push('- Halaman hasil scan di-OCR dengan tesseract.js (ind+eng); hasil OCR bisa salah baca — periksa soal yang ditandai dari OCR di questions.json.');
-  lines.push('- Kunci jawaban dicocokkan dengan nomor soal dari bagian "Kunci Jawaban"/"Pembahasan"; soal tanpa kunci tidak dimasukkan.');
-  lines.push('- Live Drive belum dites tanpa kredensial; isi .env dulu (lihat README) lalu jalankan `npm run sync`.');
-  fs.writeFileSync(REPORT_PATH, lines.join('\n'));
-  return REPORT_PATH;
+function writeReport({ mode, model, dryRun, stats, indexData, failures, remainingCount }) {
+  const lines = [
+    '# Laporan Sinkronisasi Soal SNBT (Full Parse)',
+    '',
+    `- Waktu: ${new Date().toISOString()}${dryRun ? ' (**--dry-run**, data tidak diubah)' : ''}`,
+    `- Mode Parser: **${mode}**${mode === 'Gemini AI' ? ` (\`${model}\`)` : ''}`,
+    `- File diproses batch ini: ${stats.processed}`,
+    `- File diunduh: ${stats.downloaded} (cache hit: ${stats.cacheHits})`,
+    `- Soal baru ditambahkan: **${stats.added}** (duplikat dilewati: ${stats.skippedDup})`,
+    `- Soal ditandai butuh gambar/diagram: ${stats.diagramFlagged}`,
+    `- File gagal: ${failures.length}`,
+    `- Sisa antrean file belum diproses: ${remainingCount}`,
+    '',
+    '## Total Soal per Subtes (`data/<SUBTEST>.json`)',
+    ...(indexData?.subtests || []).map(
+      (s) => `- **${s.code}** (${s.name}): **${s.questionCount}** soal (${s.driveQuestionCount || 0} dari Drive) → \`${s.file}\``
+    ),
+    '',
+    '## File Gagal pada Batch Ini',
+    ...(failures.length
+      ? failures.map((f) => `- \`${f.title}\` (${f.subtest}): ${f.error}`)
+      : ['Tidak ada.']),
+  ];
+  fs.writeFileSync(REPORT_PATH, lines.join('\n') + '\n', 'utf8');
 }
 
 // ---------------------------------------------------------------------------
 // Main
 // ---------------------------------------------------------------------------
 async function main() {
-  const startedAt = Date.now();
   const args = parseArgs(process.argv.slice(2));
   if (args.help) { printHelp(); return; }
-  if (args.subtest && !SUBTEST_CODES.includes(args.subtest)) {
-    console.error(`[sync] Subtes tidak dikenal: ${args.subtest} (pilih: ${SUBTEST_CODES.join(', ')})`);
-    process.exitCode = 2;
-    return;
+
+  const t0 = Date.now();
+  // Pastikan `data/*.json` sudah ter-seed dari 140 soal bawaan jika belum ada
+  seedFromLegacyIfEmpty();
+
+  const state = args.resetState ? { processed: {}, updatedAt: null } : loadState();
+  if (args.resetState && !args.dryRun) saveState(state);
+
+  const ai = args.regexOnly ? null : buildGeminiClient();
+  const useAi = args.regexOnly ? false : (args.ai === true ? true : Boolean(ai));
+  if (useAi && !ai && !args.dryRun) {
+    throw new Error('GEMINI_API_KEY belum diisi di .env! Ambil gratis di https://aistudio.google.com/apikey lalu isi GEMINI_API_KEY=... di .env (atau jalankan dengan --regex-only).');
+  }
+  if (useAi && !ai && args.dryRun) {
+    console.log('[sync] Catatan: GEMINI_API_KEY belum diisi di .env (aman untuk --dry-run, wajib diisi saat menjalankan tanpa --dry-run).');
   }
 
-  const stats = {
-    pdfsFound: 0, downloaded: 0, cacheHits: 0, pdfsParsed: 0,
-    added: 0, duplicates: 0, skippedShortcuts: 0, skippedNonPdf: 0,
-    perSubtest: {}, failures: [], skippedQuestions: [],
-  };
-
-  let filesToProcess = []; // {pdfPath, name, subtest, isTryout, isPembahasan, source, id?}
+  let queue = [];
+  let byId = new Map();
   let drive = null;
-
   if (args.localDir) {
-    const dir = path.resolve(args.localDir);
-    if (!fs.existsSync(dir)) { console.error(`[sync] Folder tidak ditemukan: ${dir}`); process.exitCode = 2; return; }
-    const pdfs = walkLocalPdfs(dir);
-    for (const p of pdfs) {
-      const subtest = subtestFromPath(p, args.subtest);
-      filesToProcess.push({
-        pdfPath: p, name: path.basename(p), subtest,
-        isTryout: /tryout/i.test(p), isPembahasan: /pembahasan/i.test(p),
-        source: `local:${path.relative(PROJECT_ROOT, p)}`,
-      });
-    }
-    console.log(`[sync] Mode lokal: ${pdfs.length} PDF di ${dir}`);
+    queue = buildQueueFromLocalDir(args);
   } else {
     drive = buildDriveClient();
-    if (!drive) {
-      console.error('[sync] Tidak ada kredensial Drive di .env.\nIsi GOOGLE_DRIVE_API_KEY atau GOOGLE_SERVICE_ACCOUNT_JSON di .env (lihat .env.example),\natau uji parser dengan: node scripts/sync-drive.mjs --local-dir <folder PDF> --subtest PU --dry-run');
-      process.exitCode = 2;
-      return;
+    if (!drive && !args.dryRun) {
+      throw new Error('GOOGLE_DRIVE_API_KEY atau GOOGLE_SERVICE_ACCOUNT_JSON belum diisi di .env.');
     }
-    console.log('[sync] Mengumpulkan daftar PDF dari Drive…');
-    const found = await collectDrivePdfs(drive, stats);
-    filesToProcess = found.map((f) => ({
-      pdfPath: null, name: f.name, subtest: f.subtest, isTryout: f.isTryout,
-      isPembahasan: f.isPembahasan, source: DRIVE_FILE_URL(f.id), driveFile: f,
-    }));
-    console.log(`[sync] Ditemukan ${found.length} PDF.`);
+    const built = buildQueueFromCatalog(args, state);
+    queue = built.candidates;
+    byId = built.byId;
   }
 
-  if (args.limit > 0) filesToProcess = filesToProcess.slice(0, args.limit);
-  stats.pdfsFound = filesToProcess.length;
+  const batchSize = args.batch > 0 ? args.batch : (useAi ? 10 : queue.length);
+  const toProcess = queue.slice(0, batchSize);
+  const remainingAfter = Math.max(0, queue.length - toProcess.length);
 
-  // Kumpulkan entri pembahasan per subtes (untuk mencocokkan kunci soal lain).
-  const pembahasanBySubtest = new Map(); // subtest -> Map<num, {key, explanation}>
-  const parsedQuestions = [];
-
-  for (const file of filesToProcess) {
-    try {
-      let pdfPath = file.pdfPath;
-      if (file.driveFile) pdfPath = await downloadPdf(drive, file.driveFile, stats);
-      const { text, pages } = await extractText(pdfPath, { useOcr: args.ocr });
-      const ocrPages = pages.filter((p) => p.ocrUsed).length;
-      const { questions, skipped, keyCount } = parseQuestionsFromText(text, {
-        fileName: file.name, subtest: file.subtest,
-      });
-
-      if (file.isPembahasan) {
-        // File pembahasan: simpan kunci + penjelasan per nomor untuk dipakai soal lain.
-        const pb = parsePembahasanSection(text);
-        const keys = parseKeySection(text);
-        const map = pembahasanBySubtest.get(file.subtest) || new Map();
-        for (const [num, entry] of pb) map.set(num, entry);
-        for (const [num, letter] of keys) {
-          if (!map.has(num)) map.set(num, { key: letter, explanation: '' });
-          else if (!map.get(num).key) map.get(num).key = letter;
-        }
-        pembahasanBySubtest.set(file.subtest, map);
-        if (questions.length === 0 && keyCount === 0 && pb.size === 0) {
-          stats.failures.push({ file: file.name, reason: 'tidak ada kunci/pembahasan yang bisa dibaca' });
-        }
-        continue;
-      }
-
-      if (!file.subtest) {
-        stats.failures.push({ file: file.name, reason: 'subtes tidak bisa ditentukan (bukan dari folder subtes / Tryout campuran)' });
-        continue;
-      }
-      if (questions.length === 0) {
-        stats.failures.push({ file: file.name, reason: skipped.length ? `tidak ada soal lolos parse (${skipped[0].reason})` : 'tidak ada soal terdeteksi di teks' });
-      } else {
-        stats.pdfsParsed++;
-      }
-      for (const s of skipped) stats.skippedQuestions.push({ file: file.name, num: s.num, reason: s.reason });
-      for (const q of questions) {
-        q.source = file.source;
-        if (ocrPages > 0) q.ocrUsed = true;
-        parsedQuestions.push(q);
-      }
-      console.log(`[sync] ${file.name}: ${questions.length} soal${ocrPages ? ` (OCR di ${ocrPages} halaman)` : ''}`);
-    } catch (e) {
-      stats.failures.push({ file: file.name, reason: `error: ${e.message}` });
-      console.error(`[sync] GAGAL ${file.name}: ${e.message}`);
-    }
-  }
-
-  // Lengkapi kunci/penjelasan soal dari file pembahasan di subtes yang sama.
-  let completedFromPembahasan = 0;
-  for (const q of parsedQuestions) {
-    const map = pembahasanBySubtest.get(q.subtest);
-    if (!map) continue;
-    const entry = map.get(q.num);
-    if (entry) {
-      if (entry.key) q.answer = 'ABCDE'.indexOf(entry.key);
-      if (entry.explanation && !q.explanation) q.explanation = entry.explanation;
-      completedFromPembahasan++;
-    }
-  }
-  if (completedFromPembahasan) console.log(`[sync] ${completedFromPembahasan} soal dilengkapi dari file pembahasan.`);
-
-  // Merge ke bank soal.
-  const existing = loadBank(args.out);
-  if (!existing) {
-    console.error(`[sync] File bank soal tidak ditemukan: ${args.out}`);
-    process.exitCode = 2;
-    return;
-  }
-  const { bank, added } = mergeBank(existing, parsedQuestions, stats);
-  for (const st of bank.subtests) stats.perSubtest[st.code] = st.questionCount;
+  console.log(`[sync] Mode: ${useAi ? `Gemini AI (${args.model})` : 'Regex + PDF.js'}`);
+  console.log(`[sync] Antrean cocok: ${queue.length} file | Batch ini: ${toProcess.length} file${args.dryRun ? ' (DRY-RUN)' : ''}`);
 
   if (args.dryRun) {
-    console.log(`[sync] DRY-RUN: ${added.length} soal baru akan ditambahkan (tidak ditulis).`);
-  } else {
-    fs.writeFileSync(args.out, JSON.stringify(bank, null, 2) + '\n');
-    console.log(`[sync] questions.json diperbarui: ${existing.questions.length} -> ${bank.questions.length} soal (${added.length} baru).`);
+    toProcess.forEach((f, idx) => {
+      const pairNote = f.pairId ? ' [+ Pembahasan]' : '';
+      console.log(`  ${String(idx + 1).padStart(2, ' ')}. [${f.subtest}] [${f.type}] ${f.title}${pairNote}`);
+    });
+    const idxData = rebuildDataIndex();
+    writeReport({
+      mode: useAi ? 'Gemini AI' : 'Regex',
+      model: args.model,
+      dryRun: true,
+      stats: { processed: 0, downloaded: 0, cacheHits: 0, added: 0, skippedDup: 0, diagramFlagged: 0 },
+      indexData: idxData,
+      failures: [],
+      remainingCount: queue.length,
+    });
+    console.log(`[sync] DRY-RUN selesai. Laporan ditulis ke scripts/sync-report.md`);
+    return;
   }
 
-  const reportPath = writeReport(stats, { dryRun: args.dryRun, startedAt });
-  console.log(`[sync] Laporan: ${path.relative(PROJECT_ROOT, reportPath)}`);
-  console.log(`[sync] Selesai dalam ${((Date.now() - startedAt) / 1000).toFixed(1)} dtk. PDF: ${stats.pdfsFound}, soal baru: ${stats.added}, gagal: ${stats.failures.length}.`);
+  const stats = { processed: 0, downloaded: 0, cacheHits: 0, added: 0, skippedDup: 0, diagramFlagged: 0 };
+  const failures = [];
+  let replaceApplied = new Set();
+
+  for (let i = 0; i < toProcess.length; i++) {
+    const file = toProcess[i];
+    const tag = `[${i + 1}/${toProcess.length}] [${file.subtest}] ${file.title}`;
+    console.log(`[sync] Memproses ${tag}${file.pairId ? ' (+ Pembahasan)' : ''}...`);
+
+    try {
+      let soalPath = file.localPath;
+      let soalMime = file.mimeType;
+      let pembPath = null;
+      let pembMime = null;
+
+      if (!soalPath) {
+        const dl = await downloadDriveFile(drive, file, stats);
+        soalPath = dl.localPath;
+        soalMime = dl.mimeType;
+        if (file.pairId && byId.has(file.pairId)) {
+          const pairEntry = byId.get(file.pairId);
+          try {
+            const pdl = await downloadDriveFile(drive, pairEntry, stats);
+            pembPath = pdl.localPath;
+            pembMime = pdl.mimeType;
+          } catch (e) {
+            console.warn(`[sync]   gagal unduh file Pembahasan pasangan (${e.message}), lanjut pakai file Soal saja.`);
+          }
+        }
+      }
+
+      let extracted = [];
+      if (useAi) {
+        extracted = await parseWithGemini(ai, {
+          soalPath,
+          soalMime,
+          pembPath,
+          pembMime,
+          file,
+          model: args.model,
+        });
+      } else {
+        if (soalMime !== 'application/pdf') {
+          throw new Error('Mode --regex-only hanya mendukung file PDF (gunakan --ai untuk PPTX).');
+        }
+        extracted = await parsePdfWithRegex(soalPath, { file, useOcr: !args.noOcr });
+      }
+
+      // Kelompokkan per subtes (berguna untuk file TRYOUT campuran!)
+      const bySub = new Map();
+      for (const q of extracted) {
+        if (!bySub.has(q.subtest)) bySub.set(q.subtest, []);
+        bySub.get(q.subtest).push(q);
+        if (q.hasDiagram) stats.diagramFlagged++;
+      }
+
+      let fileAdded = 0;
+      for (const [code, list] of bySub.entries()) {
+        const shouldReplace = args.replace && !replaceApplied.has(code);
+        const res = mergeQuestionsIntoSubtest(code, list, { replaceOriginal: shouldReplace });
+        if (shouldReplace) replaceApplied.add(code);
+        stats.added += res.added;
+        stats.skippedDup += res.skippedDup;
+        fileAdded += res.added;
+      }
+
+      stats.processed++;
+      state.processed[file.id] = {
+        status: extracted.length > 0 ? 'ok' : 'empty',
+        subtest: file.subtest,
+        title: file.title,
+        extracted: extracted.length,
+        added: fileAdded,
+        model: useAi ? args.model : 'regex',
+        at: new Date().toISOString(),
+      };
+      // Checkpoint segera setelah tiap file agar aman di-Ctrl+C kapan saja
+      saveState(state);
+      rebuildDataIndex();
+      console.log(`[sync]   -> ${extracted.length} soal diekstrak, ${fileAdded} baru disimpan.`);
+    } catch (err) {
+      const msg = err?.message || String(err);
+      console.error(`[sync]   GAGAL: ${msg}`);
+      failures.push({ id: file.id, subtest: file.subtest, title: file.title, error: msg });
+      state.processed[file.id] = {
+        status: 'failed',
+        subtest: file.subtest,
+        title: file.title,
+        error: msg,
+        at: new Date().toISOString(),
+      };
+      saveState(state);
+    }
+
+    if (useAi && args.delay > 0 && i < toProcess.length - 1) {
+      await sleep(args.delay);
+    }
+  }
 
   if (ocrWorker) await ocrWorker.terminate();
+  const idxData = rebuildDataIndex();
+  writeReport({
+    mode: useAi ? 'Gemini AI' : 'Regex',
+    model: args.model,
+    dryRun: false,
+    stats,
+    indexData: idxData,
+    failures,
+    remainingCount: remainingAfter,
+  });
+
+  const sec = ((Date.now() - t0) / 1000).toFixed(1);
+  console.log(`[sync] Selesai dalam ${sec} dtk. Total bank soal: ${idxData.totalQuestions} (+${stats.added} baru). Sisa antrean: ${remainingAfter}.`);
 }
 
-main().catch((e) => {
-  console.error('[sync] FATAL:', e.message);
-  process.exitCode = 1;
+main().catch((err) => {
+  console.error('[sync] Fatal:', err.message);
+  process.exit(1);
 });
