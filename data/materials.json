@@ -1,0 +1,2350 @@
+{
+  "generatedAt": "2026-12-04T11:20:23.057Z",
+  "totalFiles": 293,
+  "files": [
+    {
+      "id": "10DWe_wRKB_yPJZqiGBn12_qxQ1VCSdvJ",
+      "title": "+50 FUNDAMENTAL MTK ALTERNATIFA",
+      "subtest": "ALL",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "• CATATAN MATEMATIKA DASAR/FUNDAMENTAL MATEMATIKA ALTERNATIFA"
+    },
+    {
+      "id": "1zx_wWUQkxI6DxDAO3pXxUcQj61JnTGE6",
+      "title": "001 SISTEM BILANGAN",
+      "subtest": "ALL",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "• CATATAN MATEMATIKA DASAR"
+    },
+    {
+      "id": "1pa14mNHEWOA2eC0id627dj9xVDqDXxT0",
+      "title": "002 OPERASI BILANGAN",
+      "subtest": "ALL",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "• CATATAN MATEMATIKA DASAR"
+    },
+    {
+      "id": "1ZC3dDJncX-E6QyJeSNr9kfXoaiOS7un7",
+      "title": "003 FPB",
+      "subtest": "ALL",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "• CATATAN MATEMATIKA DASAR"
+    },
+    {
+      "id": "1a7slJvYKkvFN0r7ahOLNLtTWFHfI1PxI",
+      "title": "004 KPK",
+      "subtest": "ALL",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "• CATATAN MATEMATIKA DASAR"
+    },
+    {
+      "id": "1RQx2VX8EQ3uJk-e_cqAQF2NX5XIOMIeV",
+      "title": "005 PECAHAN",
+      "subtest": "ALL",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "• CATATAN MATEMATIKA DASAR"
+    },
+    {
+      "id": "1DSqZ2xbBByYhfdt7btDDVINixZ_7CJYE",
+      "title": "006 EKSPONEN",
+      "subtest": "PK",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "• CATATAN MATEMATIKA DASAR"
+    },
+    {
+      "id": "1PSy6rfflog9-NuUWrxKPWU61Nn9ICOau",
+      "title": "007 LOGARITMA",
+      "subtest": "PK",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "• CATATAN MATEMATIKA DASAR"
+    },
+    {
+      "id": "13HUGCNevsf3PDGl4EAc8UjGdHflqSjAb",
+      "title": "008 BENTUK AKAR",
+      "subtest": "ALL",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "• CATATAN MATEMATIKA DASAR"
+    },
+    {
+      "id": "1267OT4qgrQL4e2yOhuditr2KbeGtEbDf",
+      "title": "009 ALJABAR",
+      "subtest": "PK",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "• CATATAN MATEMATIKA DASAR"
+    },
+    {
+      "id": "1BYpH2JDbqYtQVxxp8vVfcYJFlPkrP6NJ",
+      "title": "010 PERSAMAAN LINEAR",
+      "subtest": "ALL",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "• CATATAN MATEMATIKA DASAR"
+    },
+    {
+      "id": "1eBV9_u4vG6rFudEElGoDT7HbkEEs-ZaH",
+      "title": "011 PERSAMAAN KUADRAT",
+      "subtest": "ALL",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "• CATATAN MATEMATIKA DASAR"
+    },
+    {
+      "id": "1arhGWrQSbocPpX8LbuowF2x_8qNPkaDx",
+      "title": "012 PERTIDAKSAMAAN LINEAR & KUADRAT",
+      "subtest": "ALL",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "• CATATAN MATEMATIKA DASAR"
+    },
+    {
+      "id": "1MnaU6xin-0ldULbMNRWKj-51sMPescMJ",
+      "title": "013 FUNGSI LINEAR",
+      "subtest": "PK",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "• CATATAN MATEMATIKA DASAR"
+    },
+    {
+      "id": "1DYrBjJbzLUbaxBfSkJ2I1NslVzE9G8RT",
+      "title": "014 FUNGSI KUADRAT",
+      "subtest": "PK",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "• CATATAN MATEMATIKA DASAR"
+    },
+    {
+      "id": "1NKjCDCxkkgd8PKcEOpulJDwq6nyFK9pw",
+      "title": "015 GARIS & SUDUT",
+      "subtest": "ALL",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "• CATATAN MATEMATIKA DASAR"
+    },
+    {
+      "id": "1Vgy-zhtn0CuqVveSQjXCCdBTzGMM_Udb",
+      "title": "016 KONSEP LUAS",
+      "subtest": "ALL",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "• CATATAN MATEMATIKA DASAR"
+    },
+    {
+      "id": "1W4XiFjYZG3p-v-cyMsYJ2qDbOZH_4QJ6",
+      "title": "017 TRIGONOMETRI",
+      "subtest": "PM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "• CATATAN MATEMATIKA DASAR"
+    },
+    {
+      "id": "1_NsbvSQBSfqwXzOoyKWRvlIMoJ1Uf18E",
+      "title": "018 KONSEP VOLUME",
+      "subtest": "ALL",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "• CATATAN MATEMATIKA DASAR"
+    },
+    {
+      "id": "1Wjdb-6bGCVx4iR6eSivWD39MFAIC954r",
+      "title": "019 STATISTIKA",
+      "subtest": "PM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "• CATATAN MATEMATIKA DASAR"
+    },
+    {
+      "id": "1Fl-78Iku5NWPyDIGQRpyhfprZrBT2H-B",
+      "title": "020 BARISAN ARITMETIKA & GEOMETRI",
+      "subtest": "PK",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "• CATATAN MATEMATIKA DASAR"
+    },
+    {
+      "id": "1dhk_Km1JtavbRkosyn1asR0XPXX7kQwZ",
+      "title": "001 NOUN",
+      "subtest": "LBE",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBE/(A) CATATAN BAHASA INGGRIS"
+    },
+    {
+      "id": "10eoznjRUd-Rq6f_ifa5zZVw5kaPdSnFI",
+      "title": "002 PRONOUN",
+      "subtest": "LBE",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBE/(A) CATATAN BAHASA INGGRIS"
+    },
+    {
+      "id": "1xBococa_Yg76P2Uewy5jAAg6XD5A1UkR",
+      "title": "003 VERB",
+      "subtest": "LBE",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBE/(A) CATATAN BAHASA INGGRIS"
+    },
+    {
+      "id": "1441NA6r-UlXcrDnmsh2l0lr6fWeiiFzi",
+      "title": "004 AGREEMENT",
+      "subtest": "LBE",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBE/(A) CATATAN BAHASA INGGRIS"
+    },
+    {
+      "id": "1VFA_KB4oJIbBs65xF_XgL99xcNRmqvZT",
+      "title": "005 ADJECTIVE",
+      "subtest": "LBE",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBE/(A) CATATAN BAHASA INGGRIS"
+    },
+    {
+      "id": "1NH7i9ls8S8EYRPsQDBycFBvWPR1LIB37",
+      "title": "006 ADVERB",
+      "subtest": "LBE",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBE/(A) CATATAN BAHASA INGGRIS"
+    },
+    {
+      "id": "1AVujr-P-LQdCKXuzku4e0SVJpIQXtUzg",
+      "title": "007 CONDITIONAL",
+      "subtest": "LBE",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBE/(A) CATATAN BAHASA INGGRIS"
+    },
+    {
+      "id": "10wf_OCN8Lf76-o4MW5S5rbSPF0OiBP-y",
+      "title": "008 PASSIVE VOICE",
+      "subtest": "LBE",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBE/(A) CATATAN BAHASA INGGRIS"
+    },
+    {
+      "id": "11uPlPiA8AiEPiug6HVUFEUQRkG0VULeJ",
+      "title": "009 PARTS OF SPEECH",
+      "subtest": "LBE",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBE/(A) CATATAN BAHASA INGGRIS"
+    },
+    {
+      "id": "10toScQWu6gIjkQ-LtOVh9POiq2YSH-X8",
+      "title": "010 SENTENCE",
+      "subtest": "LBE",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBE/(A) CATATAN BAHASA INGGRIS"
+    },
+    {
+      "id": "13XBOxTnoTASNgVAeD-kPguw87yaO2fYl",
+      "title": "011 CONJUNCTION",
+      "subtest": "LBE",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBE/(A) CATATAN BAHASA INGGRIS"
+    },
+    {
+      "id": "1hwwdu6w9DYECuIGu55PX4MwFsFReO7Kn",
+      "title": "001 MAIN IDEA, TOPICS, AND SUPPORTING DETAILS",
+      "subtest": "LBE",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBE/(B) MATERI LITERASI BAHASA INGGRIS "
+    },
+    {
+      "id": "14FQVh2qsefF8Bm7tz_BcWeUpbvjHgEYN",
+      "title": "002 PREDICTING IDEA",
+      "subtest": "LBE",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBE/(B) MATERI LITERASI BAHASA INGGRIS "
+    },
+    {
+      "id": "1_S1z1GXQEqB2SeU-gM3PTlPmdWIWT1Lg",
+      "title": "003 SUMMARY",
+      "subtest": "LBE",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBE/(B) MATERI LITERASI BAHASA INGGRIS "
+    },
+    {
+      "id": "1p_vSwMvktW-V4YJEMBJfAJVaIrfDFYzC",
+      "title": "004 CONCLUSION",
+      "subtest": "LBE",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBE/(B) MATERI LITERASI BAHASA INGGRIS "
+    },
+    {
+      "id": "1PDHOhN448wLv8TY5EnjN2gAmjVLUtKdd",
+      "title": "005 AUTHOR'S RELATED QUESTION",
+      "subtest": "LBE",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBE/(B) MATERI LITERASI BAHASA INGGRIS "
+    },
+    {
+      "id": "1a3UqOHpmF49a0Tybv4G33Hl92lFziFnw",
+      "title": "006 STATEMENTS",
+      "subtest": "LBE",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBE/(B) MATERI LITERASI BAHASA INGGRIS "
+    },
+    {
+      "id": "1G0h4_7iF2PYOxz7PapH9SLnwn7JJHpq6",
+      "title": "007 RELATION BETWEEN TEXT",
+      "subtest": "LBE",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBE/(B) MATERI LITERASI BAHASA INGGRIS "
+    },
+    {
+      "id": "1xqxA-mzyJiB0GsDyUY6ntzY6ZZ7nc-p_",
+      "title": "1. Basic English Grammar",
+      "subtest": "LBE",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBE/(C) OPTIONAL/BETTY AZAR BOOK "
+    },
+    {
+      "id": "1oMFkpu4HAY5g8i0rdkFsVrK50OF00TYm",
+      "title": "2. Fundamentals Of English Grammar",
+      "subtest": "LBE",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBE/(C) OPTIONAL/BETTY AZAR BOOK "
+    },
+    {
+      "id": "1cmvnBfd1fusC7qulrvjY4lKC5WswNQvc",
+      "title": "2. Understanding And Using English Grammar",
+      "subtest": "LBE",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBE/(C) OPTIONAL/BETTY AZAR BOOK "
+    },
+    {
+      "id": "1SLTRMpF7Qo6fD3rsYRhdFlJegDJrsnRy",
+      "title": "American Oxford 3000",
+      "subtest": "LBE",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBE/(C) OPTIONAL/PDF OXFORD VOCABULARY "
+    },
+    {
+      "id": "1xi6QaKQ4oTZeIt41TyUvlfqs6nMaafrc",
+      "title": "American Oxford 3000 (CEFR Level)",
+      "subtest": "LBE",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBE/(C) OPTIONAL/PDF OXFORD VOCABULARY "
+    },
+    {
+      "id": "13HHIMHbh03PzYy7cOjNNDD4dGmG3Q0TL",
+      "title": "American Oxford 5000",
+      "subtest": "LBE",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBE/(C) OPTIONAL/PDF OXFORD VOCABULARY "
+    },
+    {
+      "id": "1pNHgw8Kdt_IUc4A7QeNzlDoh9anDUHME",
+      "title": "American Oxford 5000 (CEFR Level)",
+      "subtest": "LBE",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBE/(C) OPTIONAL/PDF OXFORD VOCABULARY "
+    },
+    {
+      "id": "1tmF6A5zw05Ruz79C2nPxzOf3z1129MX_",
+      "title": "(D) PDF EYD V",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI"
+    },
+    {
+      "id": "1rxlkU6NHgApVRLR1ogw-2YcDL9KRvWyD",
+      "title": "+35 FUNDAMENTAL BAHASA ALTERNATIFA",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(A) MATERI BAHASA /FUNDAMENTAL BAHASA ALTERNATIFA"
+    },
+    {
+      "id": "1C6Kl9JksKkxDhfjNqAUY35giE7OgBGEb",
+      "title": "001 HURUF KAPITAL",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(A) MATERI BAHASA "
+    },
+    {
+      "id": "1RMMEoT2CEZYu8CmeZE2li1_wjaaTvTIM",
+      "title": "002 HURUF KAPITAL PADA NAMA JENIS DAN NAMA GEOGRAFI",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(A) MATERI BAHASA "
+    },
+    {
+      "id": "1T1Vh1BrhaPJn2GqXIGC3PoGDBqH6aqtm",
+      "title": "003 HURUF MIRING & HURUF TEBAL",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(A) MATERI BAHASA "
+    },
+    {
+      "id": "1tejYlPpRAmt8rRTElFu_cczuMnlQN8DA",
+      "title": "004 AFIKSASI",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(A) MATERI BAHASA "
+    },
+    {
+      "id": "19g3sQETm5Ze88Sw53stmy6g3rjHZNJmK",
+      "title": "005 PREPOSISI",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(A) MATERI BAHASA "
+    },
+    {
+      "id": "1z6ti6BpqdGWDguWjM9FzcEWJaPf-L_DV",
+      "title": "006 PARTIKEL",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(A) MATERI BAHASA "
+    },
+    {
+      "id": "1Y4nvf8L4s71vpbv9Yv20jRWW65xnr7Pr",
+      "title": "007 KONJUNGSI",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(A) MATERI BAHASA "
+    },
+    {
+      "id": "1gFyGFHBvNL5-bDciYoSDBzG81IZwL0Ce",
+      "title": "008 ANGKA DAN BILANGAN",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(A) MATERI BAHASA "
+    },
+    {
+      "id": "1O-HRbH15gvoaAKxbMD32rTesZpEclfzf",
+      "title": "009 KLITIK",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(A) MATERI BAHASA "
+    },
+    {
+      "id": "1dHayVtjte7zAcbSBvfS-IZlLewBcdV8V",
+      "title": "010 GABUNGAN KATA",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(A) MATERI BAHASA "
+    },
+    {
+      "id": "1aOW4TeEpG2uWoil2ncLU-wbYuQzKGnBH",
+      "title": "011 KATA ULANG",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(A) MATERI BAHASA "
+    },
+    {
+      "id": "1lTMFSFazgNqXrCcXuQsviriyFKDF3vjG",
+      "title": "012 SINGKATAN DAN AKRONIM",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(A) MATERI BAHASA "
+    },
+    {
+      "id": "1Yj67OqcU0FR0TBrb_8DtjyFBcGEU5eyv",
+      "title": "013 TANDA TITIK DAN TANDA KOMA",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(A) MATERI BAHASA "
+    },
+    {
+      "id": "16un7P2Nt9iVcGamVor3RXV7BG_blqIeb",
+      "title": "014 TANDA TITIK KOMA DAN TANDA TITIK DUA",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(A) MATERI BAHASA "
+    },
+    {
+      "id": "172PeiUdcWbCrGg96cMD5BDbNa8n2kGUt",
+      "title": "015 TANDA HUBUNG DAN TANDA PISAH",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(A) MATERI BAHASA "
+    },
+    {
+      "id": "1soZprGWLYZc8i3Ea9LO3CDEnpKNfSHyG",
+      "title": "016 TANDA PETIK DAN TANDA PETIK TUNGGAL",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(A) MATERI BAHASA "
+    },
+    {
+      "id": "1WLCpsbsWKOrowCA-mBvhq6lIHFjTb_1A",
+      "title": "017 TANDA KURUNG DAN TANDA KURUNG SIKU",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(A) MATERI BAHASA "
+    },
+    {
+      "id": "1XjNqub7y3O6c1UxKeHk-MinBVT-eaqYH",
+      "title": "018 TANDA TANYA, TANDA SERU, DAN TANDA GARIS MIRING",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(A) MATERI BAHASA "
+    },
+    {
+      "id": "1LFGdIzDayuZJaJ6BlaDajGjpkCiPER1u",
+      "title": "019 TANDA ELIPSIS DAN TANDA APOSTROF",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(A) MATERI BAHASA "
+    },
+    {
+      "id": "1MFa1Y3p8cGRlI8nQ6CT76XgZbnbpvzGA",
+      "title": "020 VERBA",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(A) MATERI BAHASA "
+    },
+    {
+      "id": "1PJ2kxGJRmoDaTNF9wn2cxD7LdlM4cYGW",
+      "title": "021 ADJEKTIVA",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(A) MATERI BAHASA "
+    },
+    {
+      "id": "1oJmR-BLNnzPcZv09v-nVzL9YasIXwC34",
+      "title": "022 NOMINA",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(A) MATERI BAHASA "
+    },
+    {
+      "id": "13HM2oPuYwe5ArxvBiVj3ZEROLxoYN2ng",
+      "title": "023 PRONOMINA",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(A) MATERI BAHASA "
+    },
+    {
+      "id": "1CF6AuKHYWeKGKROQB1iBLxtsdE9RxMGf",
+      "title": "024 ADVERBIA",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(A) MATERI BAHASA "
+    },
+    {
+      "id": "1j4eH4mUwQfL0OEhZ5cECeX3Jr6-YEiHA",
+      "title": "025 NUMERALIA",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(A) MATERI BAHASA "
+    },
+    {
+      "id": "16HJhCJMOss8o_0L-gGukQhVfz2N_M0Px",
+      "title": "026 INTERJEKSI",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(A) MATERI BAHASA "
+    },
+    {
+      "id": "1ciKKl62H_w3NPI3O5PGxj4DK_fVA0LBm",
+      "title": "027 ARTIKULA",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(A) MATERI BAHASA "
+    },
+    {
+      "id": "1muOxCpD_NfrSsARs5wnBfwzelYrhtQss",
+      "title": "028 SEMANTIK",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(A) MATERI BAHASA "
+    },
+    {
+      "id": "1ZIaZuEaSyMDBeXmvu4RwEJTWRAAUGGfi",
+      "title": "029 MAJAS",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(A) MATERI BAHASA "
+    },
+    {
+      "id": "1_3al-d2NnNiymMUX7KBRcGmZAYd1Zna9",
+      "title": "030 FRASA",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(A) MATERI BAHASA "
+    },
+    {
+      "id": "11jioSYFZQXPRY77TuYYEUqQGxGGBJ0hr",
+      "title": "031 KLAUSA & KALIMAT",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(A) MATERI BAHASA "
+    },
+    {
+      "id": "1iEOoV5iNLDmib4dcorwGRvv4RRK_kD7d",
+      "title": "032 POLA PENYUSUN KALIMAT",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(A) MATERI BAHASA "
+    },
+    {
+      "id": "1vTkD5QNhoiA3sH7wWFl3Pl1lzExo9AEn",
+      "title": "1. Buku Seri Penyuluhan : Ejaaan",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(B) BUKU SERI PENYULUHAN"
+    },
+    {
+      "id": "1J-5rLmXVa9Btsa4hVo-z_Qj7HY_9wXOF",
+      "title": "2. Buku Seri Penyuluhan : Bentuk dan Pilihan Kata",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(B) BUKU SERI PENYULUHAN"
+    },
+    {
+      "id": "1kWBQVsiwl9Hqc8uVM6Q7PtwSY7ae542u",
+      "title": "3. Buku Seri Penyuluhan : Kalimat",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(B) BUKU SERI PENYULUHAN"
+    },
+    {
+      "id": "1oGj_6DuH7JJWhduk-z_f-EkKeVixZNXV",
+      "title": "4. Buku Seri Penyuluhan : Paragraf",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(B) BUKU SERI PENYULUHAN"
+    },
+    {
+      "id": "1oa061r9iWP3od1VzkRlskFYFv3jq3utz",
+      "title": "5. Buku Seri Penyuluhan : Tata Istilah",
+      "subtest": "LBI",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN LBI/(B) BUKU SERI PENYULUHAN"
+    },
+    {
+      "id": "1t3RRV1goTbAKkqLkg3fuXUKgteQSjBFS",
+      "title": "PASSING GRADE SNBT 2023",
+      "subtest": "ALL",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "Catatan Materi"
+    },
+    {
+      "id": "1Jal9KvYbXMTxYSknv8rENdCacIpmG5c7",
+      "title": "Ref ptn 💢",
+      "subtest": "ALL",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "Catatan Materi"
+    },
+    {
+      "id": "1Z0gcmW2PA_CJynV_zYozfZ2Qc_4cIM7Y",
+      "title": "Adalah atau Merupakan",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1pzbLnSy6n9qKnIDa9VJTPfDcKvpZ_KOb",
+      "title": "Afiks",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1tAxk3Wru7TCMMRIqIjSh-BiFLw8mZkO9",
+      "title": "Akronim",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1p9WFOvtp2A-Xaj9s9CRbDBhXfjlOFSJS",
+      "title": "Aku, Kau, Engkau",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1nyC1CxQLZ6BHQTZpDeUTO0Plbf0tpiwc",
+      "title": "Ataupun Maupun",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1i9pKnLnQR7IC7JMbESatv3wTyVl2_gkZ",
+      "title": "Auto atau Oto",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1j0fHBhHk3vy6qNhNZQMx8ivRlk5D01oP",
+      "title": "Ber Ter",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1nWwvN8p_u0DSSxwBTIYHJ1ObTuuiVRYv",
+      "title": "Berbagai Pelbagai",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1hNUEemEhh7fbkxceA5dngGR7OLWujLnt",
+      "title": "Cek Kebahasaan 1",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1nXEd_p-XsmlZpLWaErl5ljmty_7wON8f",
+      "title": "Dan Serta",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1m1fiS8Z42GLmQ1ey8hP-3ARXy8AeuZUn",
+      "title": "Di",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1oAJX5dBLfOwQxG8zdoafyLy2UigZUc2_",
+      "title": "Di Ke Pada Kepada",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1LPN_vcVONThwlFUcgLL68883tcfCGZL3",
+      "title": "Di mana",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1wNgRIqjVBsTUQJyEcGD6Ix8mv_j6JCV_",
+      "title": "Dikarenakan",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1PcbrdBWLsxNJc1nbnweZXz4nbHJoK7sT",
+      "title": "Gabungan Kata",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1zAPGkhvkvE4_-xq0rFNgt3aokG30-1a8",
+      "title": "Huruf Kapital",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1vfW24MBaLGrtHlZqPAuhipkzt4GscisG",
+      "title": "Huruf Miring",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "11bZlLJtkIhb0N3E5dbQATXp8fPALKPdi",
+      "title": "Huruf Miring atau Tanda Petik",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1kBOtx-7umR5Wk0vZ6HkYCs1t9wBHDFSI",
+      "title": "Imbuhan me",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1somnNluOBYY5gFAtDcafU7hRHBIXqiaa",
+      "title": "Jenis Konjungsi",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "18kvDCRBhIsSppoyOss_3zS7f0nEqx9xs",
+      "title": "Jika dan Bahwa",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1CX7SI8HZxaVMSwdBEkwlgNKmSQGcZzG0",
+      "title": "Jika Maka",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1dcEsKVqC1RU609TYh-cY-qvD4BJdJf5a",
+      "title": "Jurnalisme atau Jurnalistik",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1ZC_AYSLmLk0LJ9Z_nb_XA2HGuIi5Jr1s",
+      "title": "Kal Efektif",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1ns9VLYvO0kQpXEJsAW2z9QqHI-E2dSqA",
+      "title": "Kalimat Efektif-Paralelisme",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1TtTH_5YrhJXe_Vy8ZiTkf1T8GbanTxaG",
+      "title": "Kalimat Pasif",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1ZmFUBsN_HMWTzs9ESeIC-kOqhQVrBd3B",
+      "title": "Kapitalisasi Judul",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1yxRnMXc_MHRGnBtYzF03Qe7TtExewxAG",
+      "title": "Kata Baku",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "11r0tLNGteA9WNdDdm5lB0fJRUKgqv5mp",
+      "title": "Kata Benda Berpenanda",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "17-aCAwbC3GewGPj73zUSoZhHdGYMkUqA",
+      "title": "Kata Hubung",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1GzGpy_tAQxPL34yCl7tvo22u7AAAxNJo",
+      "title": "Kata Pemerinci",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1K8A7bQq7B5eY1DaxQFDqEK3CWeDYuQfQ",
+      "title": "Kata Penghubung-Koma",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1zaF_VrP74X-xW6-8HEpGznlwPGe9RGru",
+      "title": "Kata Serapan",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1lVBm7LDAbuByso66kzTGBfcG0G7gEuBS",
+      "title": "Kata Ulang",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1hdVbaICHlEdbz4HT2b8v2WbSvyP9nc2n",
+      "title": "Keluar atau Ke luar",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1dJPxdzmk2sRwn7FcblbIpo_lDbriFn70",
+      "title": "Keterangan Aposisi",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "19RCDjBVAFZIH5T-kYHBxEzwkgLdqdEqw",
+      "title": "Klitik",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1UiUaEptJ19QWVjhY7ZcPFKqfxBf4c386",
+      "title": "Konj. Subordinatif",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "13lmG_-CC1QNVFAKko6OE5JG6iY9gOZBN",
+      "title": "Konjungsi (general)",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1aGILu_M3VPgcKBcsnvu2Un3dg2X1mbh4",
+      "title": "Konjungsi Antarkalimat",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "19GnobOJk_QR3BJXHMEz9T60oe8OQzC_O",
+      "title": "Kritis atau Krisis",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1MgfrfdYuwQtoeANUTCXaRwWGTpCPiFah",
+      "title": "Live ltmpt",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1VmdfurizsccalqUyvJuCOVRSON_crO96",
+      "title": "Lulus atau Lolos",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1rerOp4FBRaEQ_qivNIB18DYDOVIh3NLw",
+      "title": "Me- Pe + KPST",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1w9E12Qa2x7UthaOfBveHv7fXgIqPrPJm",
+      "title": "Me-kan atau Me-i",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1Cwzf8_c1PzulG9dOSvwua_uEklWThD7w",
+      "title": "Me-kan dan Pe-an",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1sWyreCc1WXGlTubdFWofBkblRjSuDJ6k",
+      "title": "Membawahkan Membawahi",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1ZZRzzYCbaNjYNT0WaYaOMbNh3bvLu0x3",
+      "title": "Membedakan Di sebagai Imbuhan atau Kata Depan",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "16cGBr85nQXOd8Ma7yfKhSQRya5RA0jc5",
+      "title": "Memenangkan Memenangi",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1XetjyTOn42rfkG3hn8r5_nZU3i2vmAr1",
+      "title": "Meneladankan Meneladani",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1ku77_q5ANZJ6hEMAmzkmGXBUyilPfwmn",
+      "title": "Menulis Angka dan Bilangan",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1Br9vmakGwp_cwICzy8nV-DHYpZc4csBw",
+      "title": "Menyebar Tersebar",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1qwMV4doudBTMwHz-tWdou04sbQvtrOnI",
+      "title": "Mudik",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1CoiBVZyQzHyQp9IIF6T2zUWAFKrFnG7p",
+      "title": "Padanan Istilah-Istilah Teknologi",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1UrQsIPQ5cx_7Gmi02SW3EvBD6RpwM0cE",
+      "title": "Padanan Nama Zodiak",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1OThVuCaRwweSejxH6tKpxtBhhQaB4Uey",
+      "title": "Parkir Bebas",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1D_sIhg4eMhGMQcwpJM-BGgNuhhK6Z2R0",
+      "title": "Partikelcom",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1tn2j1v_g1M4DOOCqLL1jGauJHgo50w4E",
+      "title": "Pelafalan Desimal",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "19Lz1XbH3oJjsZIUnb4n9u6I9CYofsoZQ",
+      "title": "Penamaan Hari",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1OcCExmE-akB9tnbfURaspdwTRKzBOTQD",
+      "title": "Penulisan Angka dan Bilangam",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1ogjZLr-T4NIpYMfxaJoQpeBMIDrJy2bB",
+      "title": "Penulisan Harga",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1-UTDgVRXFM-9T3avt8jF1v1t9-pT_umC",
+      "title": "Penulisan Nominal",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1OyQT5ZMWAsbKIntC__hChGCTy6GgzBMA",
+      "title": "Perempuan dan Wanita",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "12GnRDg7iuVHR0TfiN3kDTk9FbMAFMTgw",
+      "title": "Perkiraan, Ramalan, Prediksi, atau Prakiraan",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1Sg0mYvFx7tkwJH8RtvFDST2FJ6jRATj2",
+      "title": "Persen",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1pXkls-bWbE7S-vb7u9DBIMNkUioquCmh",
+      "title": "Petik Tunggal",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1ZQ8Ah0gtbWtR-TETVfCeOTGoOPEQUmml",
+      "title": "Pramu",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1zYXyRs8_UptKmx2eT4eL21bLzv7KCCK7",
+      "title": "Predikat",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1R4ko7bNIdU0reA2TRbrBe5KS53_JwDN8",
+      "title": "Preposisi",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1oCk9x7PO4-c1t7oP55WdgoTdnL7dodW8",
+      "title": "PUEBI",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1wSxtdE6EwJFkPo-WffY-m8nEMGo1u9aR",
+      "title": "Rampung",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "12jFZuKD63j_Jc4hfokHKBHb0_Gsj6a1s",
+      "title": "Rumus Ber Ter",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1erqNzwO49xAKcyGjyiUVFaqKPH9Nj8UC",
+      "title": "Saat atau Ketika",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1FEWU8D0iXAzi6EHkJhmU0hdFOBD34Mhz",
+      "title": "Sebab Akibat",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1smU77PRhwkgjTJAd904QDFdRkILTJT-K",
+      "title": "Sekali dkk",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1FpWSgjWrvbZ4wE2WFFAQUWNfIDAMVLhd",
+      "title": "SP",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1lE1Nu9JhocKCN2QddyRTRKvyDzdCjgiR",
+      "title": "Subjek Predikat",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1p9qKOa7-zMIQAYR1GTFhqOzX_6bwp-l4",
+      "title": "Tak",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1RmM2lSU8VFGCHBkmwaoxFDhVqiyUtpWl",
+      "title": "Tebak Predikat (Level 1)",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "19FVNMesiz4OaY8puYtPyGXDsGi_l6UMI",
+      "title": "Tebak Struktur (Level 2)",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1Eh1-p9OujgFVl3ke3GNJZoTg0r3dDF7x",
+      "title": "Terdiri Atas atau Terdiri Dari",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1BaILKDfwEgeJZF5cTmlbaTYA19ona2AI",
+      "title": "Tetapi, namun, meski",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1xGWGMlDqwpLe8ikurMSynqSjd8Hdo_fO",
+      "title": "Titik Dua",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1hj-uQ_lY3LmKvBAOzNh7i9-nnaDSsjv-",
+      "title": "Verba Transitif dan Intransitif",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "18E_icC8S6tYBEw3GG6BGnffo2ue_HPcp",
+      "title": "Verba, Adjektifa, Nomina",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1t8l8D-pq2Kpz_RB7xp9prCx8mvTTOKVx",
+      "title": "Wisata dan Pariwisata",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "1Hkm6mJa4xAu-Wc2Bl6ANMp4Vau_YNMCn",
+      "title": "Yang Mana",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM #2"
+    },
+    {
+      "id": "128Ddj9pay00DXzHmfy4cMoWt_K0JiXR3",
+      "title": "TPS PBM (adalah dan merupakan) - @bucinbelajartps",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM/🖇️ Adalah dan Merupakan "
+    },
+    {
+      "id": "1DmqoxDEdbiCnWXJ9I-bwIycF8PoE3dzb",
+      "title": "TPS (PBM) Aturan KPST - @bucinbelajartps",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM/🖇️ Aturan KPST"
+    },
+    {
+      "id": "1rTAhVxld9ov48ng0eA0A6QaNQOg4Eh3D",
+      "title": "TPS (PBM) Bentuk Terikat - @bucinbelajartps",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM/🖇️ Bentuk Terikat"
+    },
+    {
+      "id": "1QvgZg64jV0qjBzYzoCpHO_ZgSTt37qVk",
+      "title": "TPS (PBM) GAGASAN POKOK - @bucinbelajartps",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM/🖇️ Gagasan Pokok"
+    },
+    {
+      "id": "1ZzocEQSRIFxHd_AdI6q8vrjZG445UcjK",
+      "title": "TPS (PBM) JUDUL - @bucinbelajartps",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM/🖇️ Judul"
+    },
+    {
+      "id": "1dDdQcTzqw58wC4D_rizj_1oN4nGQZG3X",
+      "title": "TPS Kalimat Inti - @bucinbelajartps",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM/🖇️ Kalimat Inti"
+    },
+    {
+      "id": "1f6nsRHOgpidB9Y5GH2eRKgqKv_qMgLFs",
+      "title": "TPS (PBM) Kata Pemerinci - @bucinbelajartps",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM/🖇️ Kata Pemerinci"
+    },
+    {
+      "id": "1-PUSxRDQv3X5In1BbM70szElSQ4EJ3bT",
+      "title": "TPS (PBM) Kata Ulang - @bucinbelajartps",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM/🖇️ Kata Ulang"
+    },
+    {
+      "id": "11mshPHHedfaXfx28R8EWRRwzLoAJJnEU",
+      "title": "TPS (PBM) Konjungsi - @bucinbelajartps",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM/🖇️ Konjungsi"
+    },
+    {
+      "id": "1rgndCSU0nl6zPCjsXhRedNGJ58AcOUqM",
+      "title": "TPS (PBM) Me-kan dan Me-i - @bucinbelajartps",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM/🖇️ Me-kan dan me-i"
+    },
+    {
+      "id": "1ov5ihHQQRYcZw4UHoJ9FcYD_iQfbetdI",
+      "title": "TPS (PBM) Partikel - @bucinbelajartps",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM/🖇️ Partikel"
+    },
+    {
+      "id": "1h4GK-EExaG_J94MNUDhy8GvFgd8zXrt1",
+      "title": "TPS (PBM) PENGGUNAAN ANGKA DAN BILANGAN - @bucinbelajartps",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM/🖇️ Penulisan Angka dan Bilangan "
+    },
+    {
+      "id": "1s_eNGjLNWVF-A6tD0J218SNOj_MqCfCy",
+      "title": "TPS (PBM) Penulisan Istilah Asing dalam Bahasa Indonesia - @bucinbelajartps",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM/🖇️ Penulisan Istilah Asing dalam Bahasa Indonesia "
+    },
+    {
+      "id": "1YJJYVuh9GxXlt0uakQGWJ2EwDLzDaeIJ",
+      "title": "TPS (PBM) PENULISAN SIMBOL - - @bucinbelajartps",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM/🖇️ Penulisan Simbol %"
+    },
+    {
+      "id": "1HYvIvON0OITubNqbRVPdPKEbSzsyAnqq",
+      "title": "TPS (PBM) Penulisan Simbol Mata Uang - @bucinbelajartps",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM/🖇️ Penulisan Simbol Mata Uang "
+    },
+    {
+      "id": "1zPLlyAk1qbKtXyC346uOy85ryAzG3FXP",
+      "title": "TPS (PBM) Semua, seluruh, segenap, segala, dan sekalian - @bucinbelajartps",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM/🖇️ Semua, Seluruh, Segenap, Segala, dan Sekalian"
+    },
+    {
+      "id": "1DHOwSdLXj-HL3cWJu5vMWnKQoN1NRqOc",
+      "title": "PicsArt_05-26-09.25.38 (1)",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM/Versi pdf 📜"
+    },
+    {
+      "id": "1lIgTul3X93s2jVVkaJmt019raEf5EWbG",
+      "title": "TPS (PBM) Aturan KPST - @bucinbelajartps",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM/Versi pdf 📜"
+    },
+    {
+      "id": "1m3QAPNIK1jemv4KlERScMEoKnBpbV546",
+      "title": "TPS (PBM) GAGASAN POKOK - @bucinbelajartps",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM/Versi pdf 📜"
+    },
+    {
+      "id": "19_5bHm-lk6RBh5fdzXRI9YOJPpunb7qc",
+      "title": "TPS (PBM) JUDUL - @bucinbelajartps",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM/Versi pdf 📜"
+    },
+    {
+      "id": "13FY-HxhNT_LXJEYSeTB0N9HRTNOqq32T",
+      "title": "TPS (PBM) Kata Pemerinci - @bucinbelajartps",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM/Versi pdf 📜"
+    },
+    {
+      "id": "16Jln6O5TKDCNFHTFcGv2keOp3lha0ANY",
+      "title": "TPS (PBM) Kata Ulang - @bucinbelajartps",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM/Versi pdf 📜"
+    },
+    {
+      "id": "1Yz0L2sFX5rih5XM3V1xxsOJkAwfQphv9",
+      "title": "TPS (PBM) Konjungsi - @bucinbelajartps",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM/Versi pdf 📜"
+    },
+    {
+      "id": "1b1AKXhg05Jz_1urJHn60p9wZDUJ6okKY",
+      "title": "TPS (PBM) Me-kan dan Me-i - @bucinbelajartps",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM/Versi pdf 📜"
+    },
+    {
+      "id": "1yaeRoK-2VsP9dyoxkEHE5FN1K6bssMek",
+      "title": "TPS (PBM) Partikel - @bucinbelajartps",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM/Versi pdf 📜"
+    },
+    {
+      "id": "1d-3ixlu14kLVqT59u8tZfk6AzGtM8dGx",
+      "title": "TPS (PBM) PENGGUNAAN ANGKA DAN BILANGAN - @bucinbelajartps",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM/Versi pdf 📜"
+    },
+    {
+      "id": "1ycd6E2auJc5d8sCjnNhtnHFh3xfnyWKw",
+      "title": "TPS (PBM) Penulisan Istilah Asing dalam Bahasa Indonesia - @bucinbelajartps",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM/Versi pdf 📜"
+    },
+    {
+      "id": "1-Bz-X_GEydWGVrpzjPBbwvc7cqrQgA5o",
+      "title": "TPS (PBM) PENULISAN SIMBOL % - @bucinbelajartps",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM/Versi pdf 📜"
+    },
+    {
+      "id": "1a31QIDwaBJtBPiUrlytUTckNaRXDM3K1",
+      "title": "TPS (PBM) Penulisan Simbol Mata Uang - @bucinbelajartps",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM/Versi pdf 📜"
+    },
+    {
+      "id": "1bz5sJ9dtjv0_bIEvIDhOw7QCGRrxnofw",
+      "title": "TPS (PBM) Semua, seluruh, segenap, segala, dan sekalian - @bucinbelajartps",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM/Versi pdf 📜"
+    },
+    {
+      "id": "1yzVVqnuFyYFcrNPIc6pWcVbO6ud9Ewpu",
+      "title": "TPS Kalimat Inti - @bucinbelajartps",
+      "subtest": "PBM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PBM/Versi pdf 📜"
+    },
+    {
+      "id": "1UHlKbgiwFomchhj7FrqlBnNNAEpvU6sh",
+      "title": "Deret",
+      "subtest": "PM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PM"
+    },
+    {
+      "id": "1ayGsjxbDP10GL-3652AxDgMLIR1jG0CH",
+      "title": "Eksponen",
+      "subtest": "PK",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PM"
+    },
+    {
+      "id": "1z5tKu46NJkqF4TmG5zuDd1Z1q64yglpM",
+      "title": "Fungsi",
+      "subtest": "PK",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PM"
+    },
+    {
+      "id": "10-IhVDUJ3QGCx6nBwUmN0ZT7tCIvlDZG",
+      "title": "Limit Fungsi",
+      "subtest": "PK",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PM"
+    },
+    {
+      "id": "1h9FJ3Jsgl6yOZNT5Qua8W_8M-OAJNHFS",
+      "title": "Logaritma",
+      "subtest": "PK",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PM"
+    },
+    {
+      "id": "199UB1rVXY-oKa6KzJ4qbw1pCzpWKXjH8",
+      "title": "Logika Matematika",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PM"
+    },
+    {
+      "id": "1F9X2maz4GdwkcwsYSv4OQyb60gGsviTL",
+      "title": "Matriks",
+      "subtest": "PK",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PM"
+    },
+    {
+      "id": "1Yr0Bm8VjuAGRir8k2MEMcSd7irVxXq6i",
+      "title": "Peluang",
+      "subtest": "PM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PM"
+    },
+    {
+      "id": "1agNSYCBAnp1YHrhEbBV3KDFp92nyT4Mn",
+      "title": "Persamaan",
+      "subtest": "PM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PM"
+    },
+    {
+      "id": "14MksSAsu7uGTVrnyY7v82N6CcNApqfg6",
+      "title": "Persamaan dan Fungsi Kuadrat",
+      "subtest": "PK",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PM"
+    },
+    {
+      "id": "1Wmlv679ZDdMnaQB5xYXN5FC9dTRWk-YX",
+      "title": "Persamaan Garis dan Gradien-1",
+      "subtest": "PM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PM"
+    },
+    {
+      "id": "1pEpqlTWErq9WJ1kZo8X84564TwRby2Db",
+      "title": "Pertidaksamaan",
+      "subtest": "PM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PM"
+    },
+    {
+      "id": "12Z5ZV3xjhES2-9y5DKQgqTrUi0HAa334",
+      "title": "Program Linear",
+      "subtest": "PM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PM"
+    },
+    {
+      "id": "12gFRXIH9VtasAERh8p_LTxkIjDkCoxpd",
+      "title": "Statistika",
+      "subtest": "PM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PM"
+    },
+    {
+      "id": "1uOsJ5kfxTpM04aQVJIsei1pLuySWAuhT",
+      "title": "Trigonometri",
+      "subtest": "PM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PM"
+    },
+    {
+      "id": "1d5FlbvGWjNqn8Do6kbXr-LNLPqkca_s2",
+      "title": "Turunan",
+      "subtest": "PM",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PM"
+    },
+    {
+      "id": "1KDKpJIxM19ObeM09ja_Hc_lVIQKaElaP",
+      "title": "002 HUBUNGAN SEBAB-AKIBAT",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PU/(A) MATERI PU/VERSI CORAT CORET🦸🏻‍♀️"
+    },
+    {
+      "id": "15uy9FjhzbsO8o8dyluQJurgQqj_lsi_h",
+      "title": "003 PONENS",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PU/(A) MATERI PU/VERSI CORAT CORET🦸🏻‍♀️"
+    },
+    {
+      "id": "1Ka2q3mcrnb3BZX9cTXV-5P-A5FPCNxhp",
+      "title": "004 TOLLENS",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PU/(A) MATERI PU/VERSI CORAT CORET🦸🏻‍♀️"
+    },
+    {
+      "id": "1Xs3lBPZ79SHDXMkvlwQ7TlQagSOqPXh1",
+      "title": "005 POLA BILANGAN",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PU/(A) MATERI PU/VERSI CORAT CORET🦸🏻‍♀️"
+    },
+    {
+      "id": "1s9BpRaGLVPwBdG_tDo9zhCH0e_h1IRDI",
+      "title": "006 NEGASI",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PU/(A) MATERI PU/VERSI CORAT CORET🦸🏻‍♀️"
+    },
+    {
+      "id": "1W4tfZF47TF7cBi258l9FaJuP-AXXO2oH",
+      "title": "007 EKUIVALENSI",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PU/(A) MATERI PU/VERSI CORAT CORET🦸🏻‍♀️"
+    },
+    {
+      "id": "1yKnAD5MNraaOEWM09Kl3wBbxjoZUplQ-",
+      "title": "008 EKUIVALENSI (PART 2)",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PU/(A) MATERI PU/VERSI CORAT CORET🦸🏻‍♀️"
+    },
+    {
+      "id": "1mnfMpTQ_M0wVXEXo5P3NcEPHnKKYe_o7",
+      "title": "009 SILOGISME",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PU/(A) MATERI PU/VERSI CORAT CORET🦸🏻‍♀️"
+    },
+    {
+      "id": "1GPPBSYaTmWSTub9rz7C-scnLtis-NGmT",
+      "title": "010 LOGIKA KUANTOR",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PU/(A) MATERI PU/VERSI CORAT CORET🦸🏻‍♀️"
+    },
+    {
+      "id": "1lrRkUaDSctI3mA6GEsCg9L6XoGryPNFo",
+      "title": "011 KUALITAS SIMPULAN",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PU/(A) MATERI PU/VERSI CORAT CORET🦸🏻‍♀️"
+    },
+    {
+      "id": "1kIunW_Sso-76D1DKBL55JOkyED2FE9UV",
+      "title": "012 ANALISIS KESESUAIAN BACAAN",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PU/(A) MATERI PU/VERSI CORAT CORET🦸🏻‍♀️"
+    },
+    {
+      "id": "1cMxcMjMsvIy8KWsfK2XS8XD34aofT198",
+      "title": "013 MEMPERKUAT DAN MEMPERLEMAH",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PU/(A) MATERI PU/VERSI CORAT CORET🦸🏻‍♀️"
+    },
+    {
+      "id": "1d-VSC4rXFLs-LdKh0J0pBbh9SS4v6rJK",
+      "title": "014 BAHASA PANDA",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PU/(A) MATERI PU/VERSI CORAT CORET🦸🏻‍♀️"
+    },
+    {
+      "id": "1_B7ijONFUMs0ifOfYE_0nb1sIvOYFyYT",
+      "title": "015 ANALITIK KUANTITATIF",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PU/(A) MATERI PU/VERSI CORAT CORET🦸🏻‍♀️"
+    },
+    {
+      "id": "1O824aPonRsE6eQE4cED4yz5K4BrhzgBN",
+      "title": "016 INTERPRETASI DATA",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PU/(A) MATERI PU/VERSI CORAT CORET🦸🏻‍♀️"
+    },
+    {
+      "id": "1_R9LVrI6IgrcJm_-AtLln4gHpGvC97gA",
+      "title": "000 PERSEBARAN MATERI PU",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PU/(A) MATERI PU/VERSI KOSONGAN🦸🏻‍♀️"
+    },
+    {
+      "id": "1b-RygxQ-N4Vbbvbn5G27s-emsabLs8Wt",
+      "title": "001 REVIEW LOGIKA",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PU/(A) MATERI PU/VERSI KOSONGAN🦸🏻‍♀️"
+    },
+    {
+      "id": "1IZqX3BGqia2wIBPAw0OUEFLT7WgK8FBw",
+      "title": "002 HUBUNGAN SEBAB-AKIBAT",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PU/(A) MATERI PU/VERSI KOSONGAN🦸🏻‍♀️"
+    },
+    {
+      "id": "1pFWQBEbAdH-7rmG4NL_2o6eAp10x1n44",
+      "title": "003 PONENS",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PU/(A) MATERI PU/VERSI KOSONGAN🦸🏻‍♀️"
+    },
+    {
+      "id": "1bH4C65fPB0-I4y8_s1_W2PnCF5b3-xN1",
+      "title": "004 TOLLENS",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PU/(A) MATERI PU/VERSI KOSONGAN🦸🏻‍♀️"
+    },
+    {
+      "id": "1O_Al4Y--_6MdZdz1wRT8bmDP3lXu8H39",
+      "title": "005 POLA BILANGAN",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PU/(A) MATERI PU/VERSI KOSONGAN🦸🏻‍♀️"
+    },
+    {
+      "id": "1VlIDyqYVrRSe8BirWjNPCERLtrQYuFZi",
+      "title": "006 NEGASI",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PU/(A) MATERI PU/VERSI KOSONGAN🦸🏻‍♀️"
+    },
+    {
+      "id": "1-hu4oVYWWBT6eIFmgzdXkIhVmLJcqsks",
+      "title": "007 EKUIVALENSI",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PU/(A) MATERI PU/VERSI KOSONGAN🦸🏻‍♀️"
+    },
+    {
+      "id": "1hX-j_65Rs_XCjK2iF39M90ync3rhm1tl",
+      "title": "008 EKUIVALENSI (PART 2)",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PU/(A) MATERI PU/VERSI KOSONGAN🦸🏻‍♀️"
+    },
+    {
+      "id": "1x5goAurtji6Z7Epmn525l4lTSpq4qoYN",
+      "title": "009 SILOGISME",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PU/(A) MATERI PU/VERSI KOSONGAN🦸🏻‍♀️"
+    },
+    {
+      "id": "1lYENOm0_ChTfcYwnvyCYkq-HAf1kcuPF",
+      "title": "010 LOGIKA KUANTOR",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PU/(A) MATERI PU/VERSI KOSONGAN🦸🏻‍♀️"
+    },
+    {
+      "id": "1snPiSsVJUqDeNHnRweWrbfqekMkSBsUV",
+      "title": "011 KUALITAS SIMPULAN",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PU/(A) MATERI PU/VERSI KOSONGAN🦸🏻‍♀️"
+    },
+    {
+      "id": "1RDB2HXuoO15cfkQYVk5MPk6dL89FnZ0N",
+      "title": "012 ANALISIS KESESUAIAN BACAAN",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PU/(A) MATERI PU/VERSI KOSONGAN🦸🏻‍♀️"
+    },
+    {
+      "id": "16pvXxLvLrohFNg9d_eaY-CSvNA2TuXUS",
+      "title": "013 MEMPERKUAT DAN MEMPERLEMAH",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PU/(A) MATERI PU/VERSI KOSONGAN🦸🏻‍♀️"
+    },
+    {
+      "id": "1f3qrLtP4BbD17OOxsJ-vlvrIkMcPaIc0",
+      "title": "014 BAHASA PANDA",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PU/(A) MATERI PU/VERSI KOSONGAN🦸🏻‍♀️"
+    },
+    {
+      "id": "10mbQCtysgVhZ-B1xmRyfa2KiC0pA90Av",
+      "title": "015 ANALITIK KUANTITATIF",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PU/(A) MATERI PU/VERSI KOSONGAN🦸🏻‍♀️"
+    },
+    {
+      "id": "1gYfxiJf7EAFWhSi05hml--snb_kLWHqY",
+      "title": "016 INTERPRETASI DATA",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PU/(A) MATERI PU/VERSI KOSONGAN🦸🏻‍♀️"
+    },
+    {
+      "id": "1x9rvBKOH_53LNpGIrUSPMkIBdDV90K6B",
+      "title": "+50 FUNDAMENTAL LOGIKA ALTERNATIFA",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "CATATAN PU/(B) FUNDAMENTAL LOGIKA ALTERNATIFA"
+    },
+    {
+      "id": "12usvQYcX1krPwyT4cchdfzQOxFaLQKDx",
+      "title": "[Materi] Dasar Berpikir Logika",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "MATERI PU"
+    },
+    {
+      "id": "13UYlqY1DhqBAKfneXwK0MaAdsy1Bzfj1",
+      "title": "001 - Evaluasi ALTO 001 PU",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "MATERI PU"
+    },
+    {
+      "id": "1E8TLQsY5HHUIToxCm0_NnmZtuDUmGo7j",
+      "title": "002 - Evaluasi ALTO 001 PU",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "MATERI PU"
+    },
+    {
+      "id": "1WsvBxOQEnW8mQFHyO9KQwG6YtSU9M55u",
+      "title": "003 - Evaluasi ALTO 002 PU",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "MATERI PU"
+    },
+    {
+      "id": "1mYuaKjyxjYa_SVFPFzCkNerj-0ubE83P",
+      "title": "004 - Evaluasi ALTO 002 PU",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "MATERI PU"
+    },
+    {
+      "id": "1Iwhz_1DX-rK_3u__XraoV_QruCHoe0mC",
+      "title": "006 - Sahurrrr Penalaran Umum",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "MATERI PU"
+    },
+    {
+      "id": "15s96EeaioYmPo_YMBSAALm-H727aB5zD",
+      "title": "007 - Analitik Kuantitatif",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "MATERI PU"
+    },
+    {
+      "id": "1UX9F67Fp1d9FdJ0UmoA0P6uFne7rm05l",
+      "title": "008 - Memperkuat dan Memperlemah",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "MATERI PU"
+    },
+    {
+      "id": "1KTQl4gKnQtqwYj535GK1bCPAanIddvKE",
+      "title": "009 - Memperkuat dan Memperlemah",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "MATERI PU"
+    },
+    {
+      "id": "1wTuU4MtW5eY3g6qLW6AtAQM9POizOtIa",
+      "title": "010 - Simpulan yang Didukung 001",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "MATERI PU"
+    },
+    {
+      "id": "1LPEWwfezAmBcCQ31Al0bvXXag0JioEES",
+      "title": "011 - Simpulan yang Didukung 002",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "MATERI PU"
+    },
+    {
+      "id": "12s5HCmEtTwYhHyH61y8aEUpcv0POWfwj",
+      "title": "012 - Katanya Soal SNBT UTBK 2023",
+      "subtest": "PU",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "MATERI PU"
+    },
+    {
+      "id": "1E3rJ8IWSL5bDWWfdYyal0vOvqbLgW5io",
+      "title": "FPB DAN KPK",
+      "subtest": "ALL",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "SOAL MATEMATIKA DASAR"
+    },
+    {
+      "id": "1Kcc4VJeOVFXkFS9iu6cc8aMIocCcL5Nj",
+      "title": "Memfaktorkan Kuadrat",
+      "subtest": "ALL",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "SOAL MATEMATIKA DASAR"
+    },
+    {
+      "id": "1bkWYtf85ynifGaJkpUsKeGk-fR7ecG-l",
+      "title": "Merasionalkan penyebut",
+      "subtest": "ALL",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "SOAL MATEMATIKA DASAR"
+    },
+    {
+      "id": "1RI5GmXkyXnvXT5TlC_Q8sGvESfQ9fWGU",
+      "title": "Pembahasan memfaktotkan kuadrat",
+      "subtest": "ALL",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "SOAL MATEMATIKA DASAR"
+    },
+    {
+      "id": "1pQXQ91RrVXZeS-nXJRo4hHuffjo8m-xz",
+      "title": "Pembahasan Persamaan Linear",
+      "subtest": "ALL",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "SOAL MATEMATIKA DASAR"
+    },
+    {
+      "id": "1ERCKVAlCuZmRphA6-uEtyZ93pVaHa-E4",
+      "title": "Persamaan Linear",
+      "subtest": "ALL",
+      "category": "Catatan Materi",
+      "type": "PDF",
+      "folder": "SOAL MATEMATIKA DASAR"
+    },
+    {
+      "id": "1e1YACpeij2xGPheN8twejZCkb_HnJ7hN",
+      "title": "E-book Bestie 2023",
+      "subtest": "ALL",
+      "category": "E-Book SNBT",
+      "type": "PDF",
+      "folder": "Bestie 2023"
+    },
+    {
+      "id": "1TD80UJ17_vhgur4VpjfiVt_4E5H0C7SW",
+      "title": "Bahasa Panda AlFaiz",
+      "subtest": "ALL",
+      "category": "E-Book SNBT",
+      "type": "PDF",
+      "folder": "E-Book SNBT"
+    },
+    {
+      "id": "1FRbF0peVEVu0w3XTI7568DKGtroZOIzW",
+      "title": "BAHASA PANDA UTBK BY THE  KING",
+      "subtest": "ALL",
+      "category": "E-Book SNBT",
+      "type": "PDF",
+      "folder": "E-Book SNBT"
+    },
+    {
+      "id": "1Bb9oB1hKxGcGyl9Aqxy_f4ppIaOglaxK",
+      "title": "Cara Memilih Jurusan Kuliah (SFILE.MOBI)",
+      "subtest": "ALL",
+      "category": "E-Book SNBT",
+      "type": "PDF",
+      "folder": "E-Book SNBT"
+    },
+    {
+      "id": "1aiBuxqCtvcX4v9lILHE0EOVx755WLiw-",
+      "title": "E-Book SBMPTN Saintek",
+      "subtest": "ALL",
+      "category": "E-Book SNBT",
+      "type": "PDF",
+      "folder": "E-Book SNBT"
+    },
+    {
+      "id": "1lWlWhzzLopeG5zDD_pRJJtvLGmIqCw0d",
+      "title": "E-Book SBMPTN SOSHUM",
+      "subtest": "ALL",
+      "category": "E-Book SNBT",
+      "type": "PDF",
+      "folder": "E-Book SNBT"
+    },
+    {
+      "id": "1OGrVnWaRV2_8z1ck-NmK9nrIxrufp10G",
+      "title": "E-Book susu ultra",
+      "subtest": "ALL",
+      "category": "E-Book SNBT",
+      "type": "PDF",
+      "folder": "E-Book SNBT"
+    },
+    {
+      "id": "137A9Li6MQ4EaS3yYndbKkUy_yW_zLIZ-",
+      "title": "E-BOOK TES KOGNITIF 5 PAKET-1",
+      "subtest": "ALL",
+      "category": "E-Book SNBT",
+      "type": "PDF",
+      "folder": "E-Book SNBT"
+    },
+    {
+      "id": "1qfRWQmGr2n01aPfCl5w6i04H1ULwa7jP",
+      "title": "Menguasai Tes Potensi Akademik Sistem Kebut Semalam - Muhammad Doddy AB, Tim Penulis Pustaka Gema Media",
+      "subtest": "ALL",
+      "category": "E-Book SNBT",
+      "type": "PDF",
+      "folder": "E-Book SNBT"
+    },
+    {
+      "id": "1crJsAvapXKzJSvO9yt9OQF4t2ihvxpHX",
+      "title": "E-Book Kitab Lite Ruangguru",
+      "subtest": "ALL",
+      "category": "E-Book SNBT",
+      "type": "PDF",
+      "folder": "Kitab Lite Ruangguru"
+    },
+    {
+      "id": "1PpgqB-wZkrrJzo1FWt9ej2_OaS6SRkn9",
+      "title": "Kitab Materi SNBT (Rekomen by awan)",
+      "subtest": "ALL",
+      "category": "E-Book SNBT",
+      "type": "PDF",
+      "folder": "Kitab Materi SNBT"
+    },
+    {
+      "id": "1_f8Fl8iY6s-yaMAwI_SvCpA102fhKBo3",
+      "title": "E-Book Paten SNBT 2024",
+      "subtest": "ALL",
+      "category": "E-Book SNBT",
+      "type": "PDF",
+      "folder": "Paten 2024"
+    },
+    {
+      "id": "1akma3adfyA347aoRjLKyDogR4SHmKEvn",
+      "title": "Buku Paten UTBK-SNBT TPS 2025",
+      "subtest": "ALL",
+      "category": "E-Book SNBT",
+      "type": "PDF",
+      "folder": "Paten 2025🍒"
+    },
+    {
+      "id": "1nOhvb3jck_TB_1RPYVLfPizU7SnUmOEv",
+      "title": "E-Book The King 2024",
+      "subtest": "ALL",
+      "category": "E-Book SNBT",
+      "type": "PDF",
+      "folder": "The king 2024"
+    },
+    {
+      "id": "1imRVTJY3AUYDzqMvw7MaWpG2ThncF20O",
+      "title": "E-book The King SNBT 2025",
+      "subtest": "ALL",
+      "category": "E-Book SNBT",
+      "type": "PDF",
+      "folder": "The king 2025"
+    },
+    {
+      "id": "1D0SHWL6Itr3AK2_bKbtWOoeYQx7W3tTZ",
+      "title": "1000 Latihan Soal SNBT",
+      "subtest": "ALL",
+      "category": "E-Book SNBT",
+      "type": "PDF",
+      "folder": "Utama"
+    },
+    {
+      "id": "1NYvnCsEO-mnlAOm1c8qSWaufDtiLJABL",
+      "title": "Ebook Cerebrum — Materi & Soal UTBK",
+      "subtest": "ALL",
+      "category": "E-Book SNBT",
+      "type": "PDF",
+      "folder": "Utama"
+    },
+    {
+      "id": "11zgJ2xRoAOFMKelKE_oZSudxk0JwU3B4",
+      "title": "E-Book Wangsit 2024",
+      "subtest": "ALL",
+      "category": "E-Book SNBT",
+      "type": "PDF",
+      "folder": "Wangsit 2024"
+    },
+    {
+      "id": "1LRTnwnnrtRzyZwovFGLLyjoL_xuU53lE",
+      "title": "Wangsit 2025 PBM,PPU,LBI,LBE",
+      "subtest": "PPU",
+      "category": "E-Book SNBT",
+      "type": "PDF",
+      "folder": "Wangsit 2025 "
+    },
+    {
+      "id": "1ZKhQjr3cwb3bFbo1c438kzRVmZhs9xRx",
+      "title": "wangsit 2025 PK,PM",
+      "subtest": "PK",
+      "category": "E-Book SNBT",
+      "type": "PDF",
+      "folder": "Wangsit 2025 "
+    },
+    {
+      "id": "17By8Y3KSTDIqcbX04GneZ7S8jBGqqgIJ",
+      "title": "Wangsit 2025 PU",
+      "subtest": "PU",
+      "category": "E-Book SNBT",
+      "type": "PDF",
+      "folder": "Wangsit 2025 "
+    }
+  ]
+}

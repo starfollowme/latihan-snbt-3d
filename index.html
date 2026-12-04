@@ -1,103 +1,1005 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Latihan SNBT 3D — Latihan &amp; Tryout SNBT</title>
-<meta name="description" content="Latihan SNBT 3D: 4.375 soal 7 subtes (PU, PPU, PBM, LBI, LBE, PK, PM), tryout campuran, timer, skor, dan bank soal di Google Drive.">
+<meta name="theme-color" content="#00a8b5">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<title>RuangSNBT — Belajar &amp; Tryout UTBK-SNBT</title>
+<meta name="description" content="Ruang belajar SNBT bergaya Ruangguru: pilih subtes, latihan soal dengan pembahasan tutor instan, tryout UTBK, dan 1.498 paket PDF/PPTX lengkap dengan LJK.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <link rel="stylesheet" href="styles.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
+<script>
+  try {
+    var t = JSON.parse(localStorage.getItem("snbt3d-theme") || "null");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <!-- Three.js sebagai ES module via importmap (UMD three.min.js sudah dideprecate upstream).
+       Modul ini dimuat dinamis lewat `import()` di dalam initScene(), jadi bila CDN
+       gagal, hanya peta 3D yang fallback — kuis/katalog/semua fitur lain tetap jalan. -->
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.module.min.js" } }
+  </script>
 </head>
 <body>
-<header class="hero">
-  <div class="hero-text">
-    <p class="eyebrow">SELEKSI NASIONAL BERDASARKAN TES</p>
-    <h1>Latihan <span class="grad">SNBT 3D</span></h1>
-    <p class="tagline">Putar peta 3D-nya, ketuk kristal subtesnya, dan mulai latihan. 4.375 soal (140 orisinal + 4.235 dari bank soal Drive), tryout campuran, timer, skor, dan pembahasan — plus bank soal lengkap di Google Drive.</p>
-    <div class="hero-stats" id="hero-stats">
-      <div class="stat"><strong id="stat-total">4.375</strong><span>soal latihan</span></div>
-      <div class="stat"><strong>7</strong><span>subtes</span></div>
-      <div class="stat"><strong>35</strong><span>soal tryout maks.</span></div>
+<a class="skip-link" href="#main">Lewati ke konten</a>
+
+<!-- ============ TOP NAVBAR (RUANGGURU STYLE) ============ -->
+<header class="navbar" id="topbar">
+  <div class="nav-inner">
+    <button class="brand" id="brand-home" type="button" aria-label="Ke Beranda">
+      <span class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-4 10 4-10 4-10-4z"/><path d="M6 9v6c0 1.7 2.7 3 6 3s6-1.3 6-3V9"/><path d="M22 7v6"/></svg>
+      </span>
+      <span class="brand-name">ruang<strong>snbt</strong></span>
+    </button>
+
+    <nav class="nav-links" role="tablist" aria-label="Menu utama">
+      <button class="nav-tab active" data-tab="home" role="tab" aria-selected="true" type="button">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Belajar</span>
+      </button>
+      <button class="nav-tab" data-tab="basics" role="tab" aria-selected="false" type="button">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span>Kelas Dasar</span>
+      </button>
+      <button class="nav-tab" data-tab="quiz-hub" role="tab" aria-selected="false" type="button">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v6a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v2a3 3 0 0 0 3 3"/><path d="M17 6h3v2a3 3 0 0 1-3 3"/></svg>
+        <span>Tryout &amp; Kuis</span>
+      </button>
+      <button class="nav-tab" data-tab="catalog" role="tab" aria-selected="false" type="button">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M8 7h6"/></svg>
+        <span>Bank Modul</span>
+        <span class="nav-badge" id="nav-catalog-count">0</span>
+      </button>
+      <button class="nav-tab" data-tab="progress" role="tab" aria-selected="false" type="button">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>
+        <span>Rapor</span>
+      </button>
+    </nav>
+
+    <div class="nav-right">
+      <div class="xp-pill" title="Total XP belajar">
+        <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+        <strong id="xp-count">0</strong><span>XP</span>
+      </div>
+      <div class="streak-pill" title="Streak belajar harian">
+        <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.8 2.3a.75.75 0 0 0-1.15.22c-1.08 1.98-1.9 3.65-2.06 5.45-.58-.55-.94-1.3-.99-2.2a.75.75 0 0 0-1.3-.47C5.4 7.42 4.5 9.8 4.5 12.25 4.5 16.53 7.86 20 12 20s7.5-3.47 7.5-7.75c0-3.77-2.22-7.14-6.7-9.95Z"/></svg>
+        <strong id="streak-count">0</strong>
+      </div>
+      <button class="icon-btn" id="sfx-toggle" type="button" aria-label="Suara efek kuis" title="Aktifkan atau matikan efek suara">
+        <svg class="ic ic-vol-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        <svg class="ic ic-vol-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+      </button>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Ganti tema terang atau gelap" title="Ganti tema">
+        <svg class="ic ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="ic ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
     </div>
-  </div>
-  <div class="scene-wrap">
-    <canvas id="scene"></canvas>
-    <div id="labels"></div>
-    <p class="scene-hint">🖱️ Seret untuk memutar &nbsp;•&nbsp; Klik kristal untuk mulai latihan</p>
   </div>
 </header>
 
-<main>
-  <section id="home-view">
-    <h2>🪐 Pilih Subtes</h2>
-    <p class="section-sub">Pilih jumlah soal, lalu tekan mulai. Soal diacak setiap sesi. Skor terbaikmu tersimpan di perangkat ini.</p>
-    <div class="cards" id="subtest-cards"></div>
-
-    <section class="tryout-panel" id="tryout-panel">
-      <h2>🏆 Tryout Campuran</h2>
-      <p>Soal dari ketujuh subtes sekaligus, seperti tryout sungguhan. Pilih jumlah soal:</p>
-      <div class="chips" id="tryout-chips"></div>
-      <button class="btn primary big" id="start-tryout">Mulai Tryout Campuran</button>
-      <p class="best" id="tryout-best"></p>
-    </section>
-
-    <section class="drive-section">
-      <h2>📂 Materi &amp; Bank Soal di Drive</h2>
-      <p class="section-sub">Bank soal lengkap (ribuan file PDF soal + pembahasan) ada di folder SNBT di Google Drive. Soal latihan di web ini orisinal dan terpisah dari bank soal Drive.</p>
-      <div class="drive-list" id="drive-list"></div>
-      <a class="btn drive-main" href="https://drive.google.com/drive/folders/1zzAkjKvvCm5YTdSCNC5H_pefV_eiTED8" target="_blank" rel="noopener">📁 Buka Folder SNBT di Drive</a>
-    </section>
-
-    <section class="progress-section">
-      <h2>📈 Progresmu</h2>
-      <div id="progress-list"></div>
-    </section>
-  </section>
-
-  <section id="quiz-view" hidden>
-    <div class="quiz-top">
-      <button class="btn ghost" id="quit-quiz">← Beranda</button>
-      <div class="quiz-meta">
-        <strong id="quiz-title">Latihan</strong>
-        <span id="quiz-timer" class="timer">00:00</span>
-      </div>
-    </div>
-    <div class="quiz-body">
-      <div class="question-box">
-        <p class="q-count" id="q-count">Soal 1 dari 5</p>
-        <p class="q-prompt" id="q-prompt"></p>
-        <div class="options" id="q-options"></div>
-        <div class="q-nav">
-          <button class="btn" id="prev-q">← Sebelumnya</button>
-          <button class="btn primary" id="next-q">Berikutnya →</button>
-          <button class="btn success" id="finish-quiz">Selesai &amp; Lihat Skor</button>
+<main class="container" id="main">
+  <!-- ================= TAB 1: BERANDA BELAJAR (RUANGGURU HOME) ================= -->
+  <section id="tab-home" class="tab-panel">
+    <!-- Hero Banner Teal Melengkung -->
+    <div class="rg-hero">
+      <div class="rg-hero-left">
+        <div class="hero-badges">
+          <div class="target-chip" id="target-ptn-btn" role="button" tabindex="0" title="Klik untuk ubah target PTN & tanggal UTBK">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+            <span id="target-ptn-text">Target: PTN Impianmu (Klik untuk atur)</span>
+            <svg class="ic edit-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </div>
+          <button class="countdown-chip" id="utbk-countdown" type="button" title="Klik untuk ubah tanggal target UTBK">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span id="utbk-countdown-text">H-— Menuju UTBK</span>
+          </button>
+        </div>
+        <h1 class="rg-hero-title">Halo, Pejuang PTN! Siap belajar hari ini?</h1>
+        <p class="rg-hero-sub">Pilih subtes di bawah untuk latihan dengan pembahasan tutor instan, catatan materi &amp; rumus cepat, atau 1.498 paket PDF/PPTX lengkap dengan LJK.</p>
+        <div class="rg-hero-cta">
+          <button class="btn orange lg" id="hero-start-smart" type="button">
+            <svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>
+            Mulai Pemanasan 5 Soal
+          </button>
+          <button class="btn glass lg" id="hero-start-sprint" type="button">
+            <svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+            Sprint 5 Menit
+          </button>
+          <button class="btn glass lg" id="hero-open-catalog" type="button">Bank Modul &amp; Materi</button>
         </div>
       </div>
-      <aside class="num-nav">
-        <p>Navigasi Soal</p>
+
+      <!-- Daily Target Card di dalam Hero -->
+      <div class="rg-hero-card">
+        <div class="row-between">
+          <span class="kicker">TARGET HARIAN</span>
+          <span class="pill teal" id="mission-status">0 / 10 poin</span>
+        </div>
+        <h3 id="mission-title">Yuk mulai ritme belajarmu!</h3>
+        <div class="bar"><div class="bar-fill" id="mission-bar" style="width:0%"></div></div>
+        <p class="muted-sm" id="mission-desc">1 soal kuis = 1 poin (+10 XP), 1 modul PDF selesai = 5 poin (+50 XP).</p>
+        <div class="hero-mini-stats">
+          <div><strong id="stat-total">0</strong><span>Soal Kuis</span></div>
+          <div><strong id="stat-catalog">0</strong><span>Modul Drive</span></div>
+          <div><strong id="stat-paired">0</strong><span>+ Pembahasan</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal / Inline Editor Target PTN & Tanggal UTBK -->
+    <div class="target-editor" id="target-editor" hidden>
+      <div class="target-editor-inner">
+        <strong>Atur Target PTN, Jurusan Impian &amp; Tanggal UTBK</strong>
+        <div class="target-inputs">
+          <input type="text" id="input-ptn" placeholder="Contoh: ITB, UI, UGM, UNAIR">
+          <input type="text" id="input-jurusan" placeholder="Contoh: Teknik Informatika, Kedokteran">
+          <input type="date" id="input-utbk-date" aria-label="Tanggal target UTBK" title="Tanggal target UTBK">
+          <button class="btn primary sm" id="save-target-ptn" type="button">Simpan</button>
+          <button class="btn ghost sm" id="cancel-target-ptn" type="button">Batal</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Jalur Belajar Hari Ini (3 Langkah Mudah) -->
+    <div class="section-head">
+      <div>
+        <h2>Jalur Belajar Hari Ini</h2>
+        <p class="section-sub">Ikuti 3 langkah ringan ini supaya belajar nggak terasa berat.</p>
+      </div>
+      <div class="continue-inline" id="continue-inline">
+        <span class="pill muted" id="continue-badge">Terakhir</span>
+        <span class="continue-name" id="continue-title">Belum ada sesi</span>
+        <button class="btn outline sm" id="continue-btn" type="button">Mulai</button>
+      </div>
+    </div>
+
+    <div class="steps-grid">
+      <article class="step-card" id="step-1-card">
+        <span class="step-num">1</span>
+        <div class="step-body">
+          <div class="row-between">
+            <strong id="rec-title">Pemanasan 5 Soal</strong>
+            <span class="pill teal" id="rec-badge">Prioritas</span>
+          </div>
+          <p id="rec-desc">Mulai dari subtes terlemahmu dengan pembahasan tutor langsung tiap nomor.</p>
+          <button class="btn primary sm" id="rec-start-quiz" type="button">Kerjakan Sekarang</button>
+        </div>
+      </article>
+
+      <article class="step-card" id="step-2-card">
+        <span class="step-num">2</span>
+        <div class="step-body">
+          <div class="row-between">
+            <strong>Bedah 1 Modul PDF + Pembahasan</strong>
+            <span class="pill ok">563 Paket</span>
+          </div>
+          <p>Latihan pakai soal asli di Drive berdampingan dengan LJK dan tombol Pembahasan 1-klik.</p>
+          <button class="btn outline sm" id="rec-open-pkg" type="button">Buka Modul Subtes</button>
+        </div>
+      </article>
+
+      <article class="step-card" id="step-3-card">
+        <span class="step-num">3</span>
+        <div class="step-body">
+          <div class="row-between">
+            <strong>Uji Kecepatan di Tryout</strong>
+            <span class="pill orange">Simulasi</span>
+          </div>
+          <p>Campuran 7 subtes sekaligus dengan timer hitung mundur seperti ujian UTBK asli.</p>
+          <button class="btn outline sm" id="go-quiz-hub" type="button">Buka Tryout</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- Akses Cepat Kelas Dasar Pemula -->
+    <div class="basics-banner">
+      <div class="basics-banner-copy">
+        <span class="pill teal">BARU MULAI DARI NOL?</span>
+        <h3>Kelas Dasar Ramah Pemula (12 Bab × 3 Jalur) + 4.589 Kartu Hafalan</h3>
+        <p class="muted-sm">Belajar dari nol pelan-pelan: Inggris (12 Bab + 2.997 Vocab Oxford &amp; kalimat), B. Indo (12 Bab + 1.361 kartu termasuk 1.010 Kata Baku KBBI V A–Z, Serapan, Diksi &amp; Majas), PU (12 Bab + 120 soal bertingkat &amp; 231 pola logika Pemula → SNBT).</p>
+      </div>
+      <div class="basics-banner-btns">
+        <button class="btn primary sm" id="home-basics-en" type="button">Inggris Pemula</button>
+        <button class="btn outline sm" id="home-basics-id" type="button">B. Indo Pemula</button>
+        <button class="btn outline sm" id="home-basics-pu" type="button">PU Pemula</button>
+      </div>
+    </div>
+
+    <!-- Peta Orbit 3D Interaktif -->
+    <div class="orbit-section">
+      <div class="orbit-head">
+        <div>
+          <div class="orbit-title-row">
+            <span class="pill teal">GALAKSI BELAJAR 3D</span>
+            <h3>Peta Orbit Subtes Interaktif</h3>
+          </div>
+          <p class="section-sub">Seret dengan inersia untuk memutar, klik kristal untuk fokus &amp; preview cepat (klik lagi untuk masuk Ruang Subtes). Kristal berevolusi sesuai penguasaanmu.</p>
+        </div>
+        <div class="orbit-controls" role="group" aria-label="Kontrol tampilan 3D">
+          <button class="hud-btn" id="scene-zoom-in" type="button" title="Perbesar (Zoom In)" aria-label="Perbesar tampilan 3D">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>
+          </button>
+          <button class="hud-btn" id="scene-zoom-out" type="button" title="Perkecil (Zoom Out)" aria-label="Perkecil tampilan 3D">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6"/></svg>
+          </button>
+          <button class="hud-btn active" id="scene-auto-spin" type="button" title="Jeda atau lanjutkan rotasi otomatis" aria-label="Toggle rotasi otomatis 3D" aria-pressed="true">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+            <span>Orbit</span>
+          </button>
+          <button class="hud-btn" id="scene-reset" type="button" title="Reset sudut kamera 3D" aria-label="Reset posisi kamera 3D">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>Reset</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="scene-stage" id="scene-stage" role="group" aria-label="Peta orbit tujuh subtes. Gunakan tombol panah, plus, minus, nol, atau spasi untuk mengatur tampilan.">
+        <p class="sr-only" id="scene-announcer" aria-live="polite" aria-atomic="true"></p>
+        <canvas id="scene" aria-label="Peta 3D tujuh subtes SNBT"></canvas>
+        <div class="scene-vignette" aria-hidden="true"></div>
+        <div id="labels"></div>
+        <div class="scene-tooltip" id="scene-tooltip" hidden></div>
+        <aside class="scene-preview-panel" id="scene-preview-panel" hidden aria-live="polite">
+          <div class="preview-head">
+            <div class="preview-badges">
+              <span class="preview-code" id="preview-code">PU</span>
+              <span class="pill teal" id="preview-tier">Belum Diuji</span>
+            </div>
+            <button class="icon-btn sm preview-close" id="preview-close" type="button" aria-label="Tutup panel preview">&times;</button>
+          </div>
+          <h4 id="preview-name">Penalaran Umum</h4>
+          <p class="preview-blurb" id="preview-blurb"></p>
+          <div class="preview-progress">
+            <div class="row-between"><span>Penguasaan</span><strong id="preview-score">0%</strong></div>
+            <div class="bar thin"><div class="bar-fill" id="preview-bar" style="width:0%"></div></div>
+          </div>
+          <p class="preview-stats" id="preview-stats"></p>
+          <div class="preview-actions">
+            <button class="btn orange sm full" id="preview-btn-quiz" type="button">Latihan 5 Soal</button>
+            <button class="btn primary sm full" id="preview-btn-hub" type="button">Buka Ruang Subtes &rarr;</button>
+            <button class="btn glass sm full" id="preview-btn-pdf" type="button">Materi &amp; Rumus</button>
+          </div>
+        </aside>
+        <div class="scene-dock" id="scene-dock" aria-label="Pilih cepat subtes di orbit 3D"></div>
+      </div>
+    </div>
+
+    <!-- 7 Subtes ala Mata Pelajaran Ruangguru -->
+    <div class="section-head">
+      <div>
+        <h2>Pilih Subtes UTBK-SNBT</h2>
+        <p class="section-sub">Klik kartu subtes untuk masuk ke Ruang Subtes (Kuis Interaktif + Modul PDF/PPTX dalam 1 tempat).</p>
+      </div>
+    </div>
+    <div class="subject-cards-rg" id="home-subtest-strip"></div>
+  </section>
+
+  <!-- ================= RUANG SUBTES (1-PINTU ALA RUANGBELAJAR) ================= -->
+  <section id="subtest-hub" class="tab-panel" hidden>
+    <div class="subhub-banner" id="subhub-banner">
+      <button class="btn glass sm" id="subhub-back" type="button">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        Semua Subtes
+      </button>
+      <div class="subhub-info">
+        <span class="subhub-code" id="subhub-code">PU</span>
+        <div>
+          <h1 id="subhub-name">Penalaran Umum</h1>
+          <p id="subhub-blurb">Logika, pola, dan penarikan kesimpulan dari informasi.</p>
+        </div>
+      </div>
+      <div class="subhub-progress">
+        <div class="row-between"><span>Penguasaanmu</span><strong id="subhub-score">0%</strong></div>
+        <div class="bar light-track"><div class="bar-fill white-fill" id="subhub-bar" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <!-- 4-Tab Ruang Subtes -->
+    <div class="subhub-tabs" id="subhub-tabs" role="tablist" aria-label="Bagian Ruang Subtes">
+      <button class="subhub-tab active" data-subtab="materi" role="tab" aria-selected="true" type="button">Materi &amp; Rumus</button>
+      <button class="subhub-tab" data-subtab="latihan" role="tab" aria-selected="false" type="button">Latihan Soal</button>
+      <button class="subhub-tab" data-subtab="modul" role="tab" aria-selected="false" type="button">Modul PDF/PPTX</button>
+      <button class="subhub-tab" data-subtab="salah" role="tab" aria-selected="false" type="button">
+        Bank Salah <span class="tab-badge" id="subhub-mistake-badge">0</span>
+      </button>
+    </div>
+
+    <!-- Subtab 1: Materi & Rumus Cepat -->
+    <div id="subhub-panel-materi" class="subhub-panel">
+      <div class="subhub-basics-callout" id="subhub-basics-callout" hidden>
+        <div>
+          <span class="pill orange">JALUR PEMULA TERSTRUKTUR</span>
+          <strong id="subhub-basics-title">Ingin belajar dari dasar dulu?</strong>
+          <p class="muted-sm" id="subhub-basics-desc">Tersedia 6 bab terstruktur, kartu hafalan vocab/pola, dan kuis pemula.</p>
+        </div>
+        <button class="btn orange sm" id="subhub-open-basics" type="button">Buka Kelas Dasar &rarr;</button>
+      </div>
+
+      <div class="rg-card">
+        <div class="row-between" style="margin-bottom:12px;">
+          <div>
+            <span class="pill teal">RINGKASAN KONSEP &amp; RUMUS</span>
+            <h3 style="margin:6px 0 2px;">Cheat Sheet Cepat Subtes</h3>
+            <p class="muted-sm">Pelajari pola &amp; rumus inti, atau uji ingatanmu dengan mode Flashcard.</p>
+          </div>
+          <div class="row-gap" style="flex-wrap:wrap;">
+            <div class="segmented sm" id="cheatsheet-mode-toggle" role="group" aria-label="Mode tampilan rumus">
+              <button class="seg-btn active" data-csmode="read" type="button">Baca</button>
+              <button class="seg-btn" data-csmode="flashcard" type="button">Flashcard</button>
+            </div>
+            <button class="btn primary sm" id="subhub-go-latihan" type="button">Lanjut Latihan &rarr;</button>
+          </div>
+        </div>
+        <div class="cheatsheet-grid" id="subhub-cheatsheets"></div>
+
+        <!-- Mode Flashcard Uji Ingatan Rumus -->
+        <div class="flashcard-stage" id="subhub-flashcard-stage" hidden>
+          <div class="row-between">
+            <span class="muted-sm" id="fc-progress">Kartu 1 / 4</span>
+            <span class="pill ok" id="fc-mastered">0 / 4 Hafal</span>
+          </div>
+          <div class="flashcard-card" id="fc-card">
+            <div class="row-between">
+              <span class="pill teal" id="fc-tag">Rumus Inti</span>
+              <span class="pill muted" id="fc-status">Belum dicek</span>
+            </div>
+            <h4 id="fc-title">Judul Konsep</h4>
+            <p class="fc-hint" id="fc-hint">Coba ingat rumus atau trik intinya di kepalamu dulu, lalu klik "Lihat Rumus" untuk memeriksa.</p>
+            <div class="fc-body" id="fc-body" hidden></div>
+          </div>
+          <div class="fc-controls">
+            <button class="btn outline sm" id="fc-prev-btn" type="button">&larr; Sebelumnya</button>
+            <button class="btn primary" id="fc-reveal-btn" type="button">Lihat Rumus &amp; Jawaban</button>
+            <div class="row-gap" id="fc-grade-row" hidden>
+              <button class="btn outline sm" id="fc-again-btn" type="button">Ulangi Lagi</button>
+              <button class="btn orange sm" id="fc-known-btn" type="button">Sudah Hafal &check;</button>
+            </div>
+            <button class="btn outline sm" id="fc-next-btn" type="button">Berikutnya &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rg-card" style="margin-top:16px;">
+        <div class="row-between" style="margin-bottom:10px;">
+          <div>
+            <span class="pill orange">GOOGLE DRIVE MATERI</span>
+            <h3 style="margin:6px 0 2px;">Catatan Materi &amp; E-Book SNBT</h3>
+            <p class="muted-sm" id="subhub-materials-meta">Memuat daftar catatan &amp; e-book...</p>
+          </div>
+          <button class="btn outline sm" id="subhub-see-all-materials" type="button">Semua Materi &rarr;</button>
+        </div>
+        <div class="subhub-pkg-list" id="subhub-materials-list"></div>
+      </div>
+    </div>
+
+    <!-- Subtab 2: Latihan Soal & Sprint -->
+    <div id="subhub-panel-latihan" class="subhub-panel" hidden>
+      <div class="rg-card">
+        <div class="row-between">
+          <div>
+            <span class="pill teal">LATIHAN INTERAKTIF</span>
+            <h3 style="margin:6px 0 2px;">Latihan Soal &amp; Pembahasan Tutor</h3>
+            <p class="muted-sm" id="subhub-quiz-meta">20 soal siap dikerjakan</p>
+          </div>
+          <div class="segmented sm" id="subhub-mode-toggle">
+            <button class="seg-btn active" data-mode="study" type="button">Belajar</button>
+            <button class="seg-btn" data-mode="exam" type="button">Ujian</button>
+          </div>
+        </div>
+
+        <div class="topic-filter-block">
+          <span class="kicker">FILTER BAB / TOPIK</span>
+          <div class="chips scroll-x" id="subhub-topic-chips" style="margin-top:8px;"></div>
+        </div>
+
+        <div class="quiz-filter-toggles">
+          <label class="unseen-toggle">
+            <input type="checkbox" id="subhub-unseen-only">
+            <span><strong>Hanya soal belum dijawab</strong></span>
+            <small class="muted-sm" id="subhub-unseen-info"></small>
+          </label>
+          <label class="unseen-toggle">
+            <input type="checkbox" id="subhub-skip-diagram">
+            <span><strong>Lewati soal bergambar</strong></span>
+            <small class="muted-sm" id="subhub-diagram-info"></small>
+          </label>
+        </div>
+
+        <div class="chips" id="subhub-count-chips" style="margin:14px 0;"></div>
+
+        <div class="subhub-latihan-actions">
+          <button class="btn primary lg" id="subhub-start-quiz" type="button">Mulai Latihan Sekarang</button>
+          <button class="btn orange lg" id="subhub-start-sprint" type="button">
+            <svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+            Sprint 5 Menit (Combo XP)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtab 3: Modul PDF/PPTX -->
+    <div id="subhub-panel-modul" class="subhub-panel" hidden>
+      <div class="rg-card">
+        <div class="row-between">
+          <div>
+            <span class="pill orange">MODUL DRIVE</span>
+            <h3 style="margin:6px 0 2px;">Paket Soal PDF &amp; PPTX</h3>
+            <p class="muted-sm" id="subhub-pkg-meta">Tersedia modul + LJK + Pembahasan 1-klik</p>
+          </div>
+          <button class="btn outline sm" id="subhub-see-all-pkg" type="button">Lihat Semua &rarr;</button>
+        </div>
+        <div class="chips scroll-x" id="subhub-pkg-filters" style="margin:12px 0 4px;">
+          <button class="chip selected" data-mfilter="all" type="button">Semua</button>
+          <button class="chip" data-mfilter="paired" type="button">+ Pembahasan 1-Klik</button>
+          <button class="chip" data-mfilter="prosus" type="button">Prosus Inten</button>
+          <button class="chip" data-mfilter="ruangguru" type="button">Ruang Guru</button>
+          <button class="chip" data-mfilter="go" type="button">GO</button>
+        </div>
+        <div class="subhub-pkg-list" id="subhub-pkg-list"></div>
+      </div>
+    </div>
+
+    <!-- Subtab 4: Bank Salah (Mistake Bank) -->
+    <div id="subhub-panel-salah" class="subhub-panel" hidden>
+      <div class="rg-card">
+        <div class="row-between" style="margin-bottom:12px;">
+          <div>
+            <span class="pill no">BANK SALAH OTOMATIS</span>
+            <h3 style="margin:6px 0 2px;">Soal yang Pernah Salah</h3>
+            <p class="muted-sm" id="subhub-mistake-meta">Setiap soal yang salah otomatis masuk sini dan hilang saat kamu berhasil menjawab benar!</p>
+          </div>
+          <button class="btn orange sm" id="subhub-retry-mistakes" type="button" hidden>Ulangi Semua Soal Salah</button>
+        </div>
+        <div class="mistake-list" id="subhub-mistake-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 1B: KELAS DASAR PEMULA TERSTRUKTUR ================= -->
+  <section id="tab-basics" class="tab-panel" hidden>
+    <div class="section-head first">
+      <div>
+        <h2>Kelas Dasar Pemula SNBT</h2>
+        <p class="section-sub">Kurikulum bertahap dari nol untuk Bahasa Inggris, Bahasa Indonesia, dan Penalaran Umum — lengkap dengan vocab, kata sambung, aturan kalimat, flashcard &amp; kuis.</p>
+      </div>
+    </div>
+
+    <!-- 3 Kartu Jalur Pemula -->
+    <div class="basics-tracks" id="basics-track-cards"></div>
+
+    <!-- Banner Jalur Aktif -->
+    <div class="basics-hero" id="basics-hero">
+      <div>
+        <span class="pill white-pill" id="basics-hero-code">LBE • KURIKULUM PEMULA</span>
+        <h3 id="basics-hero-title">Bahasa Inggris Pemula</h3>
+        <p id="basics-hero-sub"></p>
+      </div>
+      <div class="basics-hero-prog">
+        <div class="row-between"><span>Progres Kurikulum</span><strong id="basics-progress-text">0%</strong></div>
+        <div class="bar light-track"><div class="bar-fill white-fill" id="basics-progress-bar" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <!-- 3 Sub-Tab Kelas Dasar -->
+    <div class="subhub-tabs" id="basics-subtabs" role="tablist" aria-label="Bagian Kelas Dasar">
+      <button class="subhub-tab active" data-bsub="materi" role="tab" aria-selected="true" type="button"><span id="basics-materi-tab-label">Peta Materi (12 Bab)</span></button>
+      <button class="subhub-tab" data-bsub="vocab" role="tab" aria-selected="false" type="button"><span id="basics-vocab-tab-label">3.000 Vocab &amp; Kalimat</span></button>
+      <button class="subhub-tab" data-bsub="quiz" role="tab" aria-selected="false" type="button">Kuis Pemula</button>
+    </div>
+
+    <!-- Sub-Panel 1: Peta Materi 6 Bab + Reader -->
+    <div id="basics-panel-materi" class="subhub-panel">
+      <div class="basics-roadmap" id="basics-lessons-grid"></div>
+
+      <article class="rg-card lesson-reader" id="basics-lesson-reader">
+        <div class="row-between" style="margin-bottom:10px;">
+          <div class="row-gap" style="flex-wrap:wrap;">
+            <span class="pill teal" id="bl-level">Bab 1</span>
+            <span class="pill muted" id="bl-duration">8 menit</span>
+            <span class="pill ok" id="bl-done-badge" hidden>Sudah Selesai &check;</span>
+          </div>
+          <button class="btn orange sm" id="bl-start-quiz-top" type="button">Kuis Bab Ini (5 Soal)</button>
+        </div>
+        <h3 class="lesson-title" id="bl-title">Judul Bab</h3>
+        <p class="lesson-explanation" id="bl-explanation"></p>
+
+        <div class="lesson-box">
+          <span class="kicker">ATURAN INTI &amp; POLA PENGGUNAAN</span>
+          <ul class="lesson-rules" id="bl-rules"></ul>
+        </div>
+
+        <div class="lesson-box" id="bl-comp-wrap">
+          <span class="kicker">PERBANDINGAN: SALAH vs BENAR</span>
+          <div class="comp-list" id="bl-comparisons"></div>
+        </div>
+
+        <div class="lesson-tip-box">
+          <strong>Trik Hafal Cepat:</strong>
+          <p id="bl-tip"></p>
+        </div>
+
+        <div class="lesson-drive-refs" id="bl-drive-refs" hidden></div>
+
+        <div class="lesson-nav">
+          <button class="btn outline sm" id="bl-prev-lesson" type="button">&larr; Bab Sebelumnya</button>
+          <button class="btn primary" id="bl-mark-done" type="button">Tandai Bab Selesai (+25 XP)</button>
+          <button class="btn orange" id="bl-start-quiz" type="button">Kerjakan Kuis Bab Ini (5 Soal)</button>
+          <button class="btn outline sm" id="bl-next-lesson" type="button">Bab Berikutnya &rarr;</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- Sub-Panel 2: Bank Vocab / Kata Baku / Pola Hafalan + Audio + Flashcard -->
+    <div id="basics-panel-vocab" class="subhub-panel" hidden>
+      <div class="rg-card">
+        <div class="row-between" style="margin-bottom:12px;">
+          <div>
+            <span class="pill teal">BANK HAFALAN TERSTRUKTUR</span>
+            <h3 style="margin:6px 0 2px;" id="basics-vocab-heading">Vocab &amp; Kata Sambung Wajib Hafal</h3>
+            <p class="muted-sm" id="basics-vocab-meta"></p>
+          </div>
+          <div class="row-gap" style="flex-wrap:wrap;">
+            <div class="segmented sm" id="basics-vocab-mode" role="group" aria-label="Mode tampilan hafalan">
+              <button class="seg-btn active" data-vmode="list" type="button">Daftar</button>
+              <button class="seg-btn" data-vmode="flashcard" type="button">Flashcard</button>
+            </div>
+            <button class="btn orange sm" id="basics-vocab-quiz-btn" type="button">Kuis Hafalan (10 Soal)</button>
+          </div>
+        </div>
+
+        <div class="vocab-toolbar">
+          <div class="chips scroll-x" id="basics-vocab-cats"></div>
+          <div class="chips scroll-x alpha-bar" id="basics-vocab-alpha" hidden aria-label="Filter huruf awal A sampai Z"></div>
+          <div class="filter-row">
+            <label class="search">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <span class="sr-only">Cari vocab atau pola</span>
+              <input type="search" id="basics-vocab-search" placeholder="Cari kata, arti, atau contoh kalimat...">
+            </label>
+            <label class="unseen-toggle" style="flex:0 0 auto;padding:7px 12px;">
+              <input type="checkbox" id="basics-vocab-unmastered">
+              <span>Belum hafal saja</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="vocab-grid" id="basics-vocab-grid"></div>
+        <div class="vocab-pager" id="basics-vocab-pager" hidden>
+          <button class="btn outline sm" id="vocab-prev-page" type="button">&larr; Sebelumnya</button>
+          <span class="muted-sm" id="vocab-page-info">Hal 1 / 1</span>
+          <button class="btn outline sm" id="vocab-next-page" type="button">Berikutnya &rarr;</button>
+        </div>
+
+        <!-- Mode Flashcard Vocab / Hafalan -->
+        <div class="flashcard-stage" id="basics-vfc-stage" hidden>
+          <div class="row-between">
+            <div class="row-gap">
+              <span class="muted-sm" id="vfc-progress">Kartu 1 / 20</span>
+              <button class="btn ghost sm" id="vfc-dir-btn" type="button">Arah: Tebak Arti</button>
+            </div>
+            <span class="pill ok" id="vfc-mastered">0 Hafal</span>
+          </div>
+          <div class="flashcard-card" id="vfc-card">
+            <div class="row-between">
+              <div class="row-gap">
+                <span class="pill teal" id="vfc-cat">Kategori</span>
+                <span class="pill muted" id="vfc-pos">pos</span>
+              </div>
+              <button class="btn ghost sm" id="vfc-speak-btn" type="button" title="Dengar pelafalan">🔊 Dengar</button>
+            </div>
+            <h4 class="vfc-front" id="vfc-front">However</h4>
+            <p class="fc-hint" id="vfc-hint">Sebutkan arti atau penggunaannya dulu, lalu klik "Lihat Jawaban".</p>
+            <div class="fc-body" id="vfc-back" hidden></div>
+          </div>
+          <div class="fc-controls">
+            <button class="btn outline sm" id="vfc-prev" type="button">&larr; Sebelumnya</button>
+            <button class="btn primary" id="vfc-reveal" type="button">Lihat Jawaban</button>
+            <div class="row-gap" id="vfc-grade-row" hidden>
+              <button class="btn outline sm" id="vfc-again" type="button">Ulangi Lagi</button>
+              <button class="btn orange sm" id="vfc-known" type="button">Sudah Hafal &check;</button>
+            </div>
+            <button class="btn outline sm" id="vfc-next" type="button">Berikutnya &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub-Panel 3: Kuis Campuran Jalur Pemula -->
+    <div id="basics-panel-quiz" class="subhub-panel" hidden>
+      <div class="basics-quiz-grid" id="basics-quiz-cards"></div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 2: TRYOUT & KUIS ================= -->
+  <section id="tab-quiz-hub" class="tab-panel" hidden>
+    <div class="tryout-hero">
+      <div class="tryout-copy">
+        <div class="row-between" style="margin-bottom:8px;">
+          <span class="pill white-pill">SIMULASI UTBK-SNBT</span>
+          <div class="segmented sm tryout-seg" id="tryout-format-toggle" role="group" aria-label="Format tryout">
+            <button class="seg-btn active" data-format="mixed" type="button">Campuran</button>
+            <button class="seg-btn" data-format="utbk-blocks" type="button">Blok 7 Subtes Resmi</button>
+          </div>
+        </div>
+        <h2 id="tryout-hero-title">Tryout Campuran 7 Subtes</h2>
+        <p id="tryout-hero-desc">Uji kemampuanmu di semua subtes sekaligus dengan timer hitung mundur dan rapor skor otomatis.</p>
+        <div class="chips" id="tryout-chips"></div>
+      </div>
+      <div class="tryout-cta">
+        <button class="btn orange lg" id="start-tryout" type="button">Mulai Tryout Sekarang</button>
+        <p class="tryout-best" id="tryout-best"></p>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <h2>Latihan per Subtes</h2>
+        <p class="section-sub" id="mode-banner">Mode Belajar menampilkan pembahasan tutor langsung setelah kamu memilih jawaban.</p>
+      </div>
+      <div class="segmented" id="quiz-mode-toggle" role="group" aria-label="Mode kuis">
+        <button class="seg-btn active" data-mode="study" type="button">Mode Belajar</button>
+        <button class="seg-btn" data-mode="exam" type="button">Mode Ujian</button>
+      </div>
+    </div>
+
+    <div class="subject-grid" id="subtest-cards"></div>
+  </section>
+
+  <!-- ================= TAB 3: BANK MODUL (1.498 PDF/PPTX) ================= -->
+  <section id="tab-catalog" class="tab-panel" hidden>
+    <div class="section-head first">
+      <div>
+        <h2>Bank Modul Soal &amp; Pembahasan</h2>
+        <p class="section-sub">Kerjakan 1.498 PDF &amp; PPTX dari Google Drive langsung di web, lengkap dengan LJK dan tombol Pembahasan 1-klik.</p>
+      </div>
+    </div>
+
+    <div class="filters">
+      <div class="chips scroll-x" id="catalog-tabs" aria-label="Filter subtes"></div>
+      <div class="filter-row">
+        <label class="search">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="sr-only">Cari modul</span>
+          <input type="search" id="catalog-search" placeholder="Cari modul, mis. Paket 001, Ruang Guru, Prosus Inten...">
+        </label>
+        <label class="select-wrap">
+          <span class="sr-only">Filter koleksi</span>
+          <select id="catalog-folder-select" class="select"><option value="ALL">Semua koleksi</option></select>
+        </label>
+      </div>
+      <div class="chips scroll-x" id="catalog-type-chips" aria-label="Filter jenis">
+        <button class="chip selected" data-filter="soal" type="button">Paket Soal</button>
+        <button class="chip" data-filter="paired" type="button">Ada Pembahasan 1-Klik</button>
+        <button class="chip" data-filter="materials" type="button">Catatan &amp; E-Book</button>
+        <button class="chip" data-filter="todo" type="button">Belum Selesai</button>
+        <button class="chip" data-filter="fav" type="button">Favorit</button>
+        <button class="chip" data-filter="pembahasan" type="button">File Pembahasan</button>
+        <button class="chip" data-filter="PDF" type="button">PDF</button>
+        <button class="chip" data-filter="PPTX" type="button">PPTX</button>
+        <button class="chip" data-filter="all" type="button">Semua File</button>
+      </div>
+    </div>
+
+    <p class="meta-line" id="catalog-meta"></p>
+    <div class="pkg-grid" id="catalog-grid"></div>
+    <div class="center">
+      <button class="btn outline" id="catalog-more" hidden type="button">Tampilkan Lebih Banyak</button>
+    </div>
+  </section>
+
+  <!-- ================= TAB 4: RAPOR & PROGRES ================= -->
+  <section id="tab-progress" class="tab-panel" hidden>
+    <div class="section-head first">
+      <div>
+        <h2>Rapor Belajar Kamu</h2>
+        <p class="section-sub">Pantau XP, streak harian, penguasaan tiap subtes, dan modul favoritmu.</p>
+      </div>
+    </div>
+
+    <div class="kpi-grid" id="progress-kpis"></div>
+
+    <!-- Estimasi Skor UTBK (Skala 200-1000) -->
+    <article class="rg-card utbk-card" id="utbk-score-card" style="margin-bottom:16px;"></article>
+
+    <!-- Visual Analytics: Radar 7 Subtes + Heatmap Kalender 12 Minggu -->
+    <div class="two-col" style="margin-bottom:16px;">
+      <article class="rg-card">
+        <h3>Radar Penguasaan 7 Subtes</h3>
+        <div class="radar-wrap" id="radar-chart-box"></div>
+      </article>
+      <article class="rg-card">
+        <div class="row-between" style="margin-bottom:8px;">
+          <h3 style="margin:0;">Kalender Belajar (12 Minggu)</h3>
+          <span class="pill teal" id="heatmap-summary">0 hari aktif</span>
+        </div>
+        <div class="heatmap-wrap" id="heatmap-box"></div>
+        <div class="heatmap-legend" aria-hidden="true">
+          <span>Kurang</span>
+          <i class="hm-swatch lvl-0"></i><i class="hm-swatch lvl-1"></i><i class="hm-swatch lvl-2"></i><i class="hm-swatch lvl-3"></i><i class="hm-swatch lvl-4"></i>
+          <span>Aktif</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="two-col">
+      <article class="rg-card">
+        <h3>Penguasaan 7 Subtes</h3>
+        <div class="mastery-list" id="mastery-list"></div>
+      </article>
+      <article class="rg-card">
+        <h3>Modul Favorit</h3>
+        <div id="favorites-list"></div>
+      </article>
+    </div>
+
+    <div class="two-col" style="margin-top:16px;">
+      <article class="rg-card">
+        <div class="row-between" style="margin-bottom:10px;">
+          <h3 style="margin:0;">Soal Tersimpan &amp; Bank Salah</h3>
+          <div class="row-gap">
+            <button class="btn orange sm" id="btn-drill-mistakes" type="button" hidden>Latih Salah</button>
+            <button class="btn primary sm" id="btn-drill-saved" type="button" hidden>Latih Tersimpan</button>
+          </div>
+        </div>
+        <div id="saved-questions-list"></div>
+      </article>
+
+      <article class="rg-card">
+        <h3>Backup &amp; Restore Progres</h3>
+        <p class="muted-sm" style="margin-bottom:12px;">Simpan seluruh progres (XP, streak, skor, bank salah, bookmark, catatan soal, dan LJK) ke file JSON agar aman saat ganti browser atau perangkat.</p>
+        <div class="backup-bar">
+          <button class="btn primary sm" id="btn-export-backup" type="button">Export Backup (.json)</button>
+          <button class="btn outline sm" id="btn-import-backup" type="button">Import Backup</button>
+          <input type="file" id="input-import-backup" accept=".json,application/json" hidden>
+        </div>
+        <p class="muted-sm" id="backup-status" style="margin-top:10px;"></p>
+      </article>
+    </div>
+
+    <article class="rg-card" style="margin-top:16px;">
+      <h3>Riwayat Latihan &amp; Tryout</h3>
+      <div class="table-wrap" id="progress-list"></div>
+    </article>
+
+    <article class="rg-card" style="margin-top:16px;">
+      <div class="row-between" style="margin-bottom:12px;">
+        <h3 style="margin:0;">Folder Sumber Google Drive</h3>
+        <a class="btn outline sm" href="https://drive.google.com/drive/folders/1zzAkjKvvCm5YTdSCNC5H_pefV_eiTED8" target="_blank" rel="noopener">Buka Folder Utama &nearr;</a>
+      </div>
+      <div class="drive-list" id="drive-list"></div>
+    </article>
+  </section>
+
+  <!-- ================= WORKSPACE: KUIS INTERAKTIF ================= -->
+  <section id="quiz-view" class="workspace" hidden>
+    <div class="ws-bar">
+      <button class="btn ghost sm" id="quit-quiz" type="button">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        Keluar
+      </button>
+      <div class="ws-title">
+        <strong id="quiz-title">Latihan</strong>
+        <span class="pill teal" id="quiz-mode-badge">Mode Belajar</span>
+        <span class="pill info" id="quiz-block-badge" hidden>Blok 1/7</span>
+        <span class="pill orange combo-pill" id="quiz-combo-pill" hidden>Combo x2</span>
+      </div>
+      <div class="ws-tools">
+        <button class="btn ghost sm" id="quiz-ambient-btn" type="button" title="Putar suara latar fokus (Hujan / Brown Noise)">Suara: Mati</button>
+        <button class="btn outline sm" id="toggle-scratchpad" type="button" title="Buka papan coret-coretan hitung (C)">Coret-coretan</button>
+        <span class="timer" id="quiz-timer">00:00</span>
+      </div>
+    </div>
+    <div class="bar thin"><div class="bar-fill" id="quiz-progress-fill" style="width:0%"></div></div>
+
+    <div class="quiz-layout" id="quiz-layout">
+      <div class="question-card">
+        <div class="q-head">
+          <div class="q-count-wrap">
+            <p class="q-count" id="q-count">Soal 1 dari 5</p>
+            <span class="pill muted" id="q-topic-pill" hidden></span>
+          </div>
+          <div class="q-head-actions">
+            <button class="btn ghost sm" id="bookmark-q" type="button" title="Simpan soal ini (B)">Simpan</button>
+            <button class="btn ghost sm" id="flag-q" type="button">Tandai Ragu</button>
+          </div>
+        </div>
+        <div class="q-source" id="q-source-bar" hidden></div>
+        <div class="q-note" id="q-diagram-note" hidden></div>
+        <div class="q-prompt" id="q-prompt"></div>
+        <div class="options" id="q-options"></div>
+        <div class="tutor-box" id="instant-feedback" hidden></div>
+        <details class="q-personal-note" id="q-personal-note">
+          <summary>Catatan Pribadi Soal Ini <span class="pill teal" id="q-note-badge" hidden>Ada catatan</span></summary>
+          <textarea id="q-note-input" rows="2" placeholder="Tulis trik cepat atau pengingat untuk soal ini (tersimpan otomatis)..."></textarea>
+        </details>
+        <div class="q-nav">
+          <button class="btn outline" id="prev-q" type="button">&larr; Sebelumnya</button>
+          <button class="btn primary" id="next-q" type="button">Berikutnya &rarr;</button>
+          <button class="btn orange" id="finish-quiz" type="button">Selesai &amp; Lihat Skor</button>
+        </div>
+      </div>
+
+      <aside class="scratchpad-panel" id="scratchpad-panel" hidden>
+        <div class="sp-head">
+          <strong>Papan Coret-coretan</strong>
+          <button class="icon-btn sm" id="sp-close" type="button" aria-label="Tutup coret-coretan">&times;</button>
+        </div>
+        <div class="sp-toolbar">
+          <div class="sp-colors" role="group" aria-label="Pilih warna pena">
+            <button class="sp-color active" data-color="#00a8b5" style="background:#00a8b5" type="button" aria-label="Pena tosca"></button>
+            <button class="sp-color" data-color="#0f172a" style="background:#0f172a" type="button" aria-label="Pena gelap"></button>
+            <button class="sp-color" data-color="#f97316" style="background:#f97316" type="button" aria-label="Pena oranye"></button>
+            <button class="sp-color" data-color="#ef4444" style="background:#ef4444" type="button" aria-label="Pena merah"></button>
+          </div>
+          <div class="sp-btns">
+            <button class="btn ghost sm" id="sp-eraser" type="button">Hapus</button>
+            <button class="btn ghost sm" id="sp-undo" type="button">Undo</button>
+            <button class="btn ghost sm" id="sp-clear" type="button">Bersih</button>
+          </div>
+        </div>
+        <canvas id="scratchpad-canvas" aria-label="Kanvas coret-coretan hitung"></canvas>
+      </aside>
+
+      <aside class="num-panel">
+        <p class="num-title">Navigasi Nomor</p>
         <div class="num-grid" id="num-grid"></div>
-        <p class="legend"><span class="dot answered"></span> Terjawab &nbsp; <span class="dot current"></span> Saat ini</p>
+        <div class="legend">
+          <span><i class="dot answered"></i>Dijawab</span>
+          <span><i class="dot flagged"></i>Ragu</span>
+        </div>
+        <p class="kbd-hint">Pintasan: <kbd>A</kbd>–<kbd>E</kbd> pilih, <kbd>&larr;</kbd> <kbd>&rarr;</kbd> pindah, <kbd>R</kbd> ragu, <kbd>B</kbd> simpan, <kbd>C</kbd> coret</p>
       </aside>
     </div>
   </section>
 
-  <section id="result-view" hidden>
-    <h2 id="result-title">Hasil Latihan</h2>
-    <p class="result-score"><strong id="result-score"></strong></p>
-    <p id="result-detail"></p>
-    <div class="result-actions">
-      <button class="btn primary" id="retry-quiz">🔄 Ulangi Latihan</button>
-      <button class="btn" id="back-home">🏠 Kembali ke Beranda</button>
+  <!-- ================= WORKSPACE: HASIL KUIS ================= -->
+  <section id="result-view" class="workspace" hidden>
+    <div class="result-card">
+      <div class="result-badges">
+        <span class="pill orange" id="result-xp-badge">+50 XP Didapat!</span>
+        <span class="pill teal" id="result-utbk-badge">Estimasi UTBK: —</span>
+      </div>
+      <h2 class="result-title" id="result-title">Hasil Latihan</h2>
+      <p class="result-score" id="result-score"></p>
+      <p class="section-sub" id="result-detail"></p>
+      <div class="result-actions">
+        <button class="btn primary lg" id="retry-quiz" type="button">Latihan Lagi</button>
+        <button class="btn outline lg" id="back-home" type="button">Kembali ke Beranda</button>
+      </div>
     </div>
-    <h3>📝 Pembahasan</h3>
-    <div id="review-list"></div>
+    <div class="rg-card" id="result-block-summary" hidden style="margin-top:16px;"></div>
+    <div class="rg-card timetrap-card" id="result-timetrap-box" hidden style="margin-top:16px;"></div>
+    <h3 style="margin:24px 0 12px;">Pembahasan Tutor</h3>
+    <div class="review-list" id="review-list"></div>
+  </section>
+
+  <!-- ================= WORKSPACE: VIEWER + LJK ================= -->
+  <section id="viewer-view" class="workspace" hidden>
+    <div class="ws-bar viewer-bar">
+      <button class="btn ghost sm" id="quit-viewer" type="button">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        Kembali
+      </button>
+      <div class="ws-title">
+        <span class="pill teal" id="viewer-subtest-badge">PU</span>
+        <strong id="viewer-title">Paket Soal</strong>
+      </div>
+      <div class="viewer-tools">
+        <div class="segmented sm" id="viewer-pair-switch" hidden>
+          <button class="seg-btn active" data-side="soal" type="button">Soal</button>
+          <button class="seg-btn" data-side="pembahasan" type="button">Pembahasan</button>
+        </div>
+        <div class="timer-group">
+          <label class="sr-only" for="ljk-timer-preset">Durasi</label>
+          <select id="ljk-timer-preset" class="select sm">
+            <option value="900">15 mnt</option>
+            <option value="1200" selected>20 mnt</option>
+            <option value="1500">25 mnt</option>
+            <option value="1800">30 mnt</option>
+            <option value="2700">45 mnt</option>
+            <option value="3600">60 mnt</option>
+            <option value="0">Stopwatch</option>
+          </select>
+          <span class="timer" id="viewer-timer">20:00</span>
+          <button class="btn outline sm" id="viewer-timer-toggle" type="button">Mulai</button>
+          <button class="icon-btn sm" id="viewer-timer-reset" type="button" aria-label="Reset timer" title="Reset timer">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+        </div>
+        <button class="btn ghost sm" id="viewer-ambient-btn" type="button" title="Putar suara latar fokus">Suara: Mati</button>
+        <button class="icon-btn sm" id="viewer-fav-btn" type="button" aria-label="Simpan ke favorit" title="Favorit">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>
+        </button>
+        <button class="btn ghost sm" id="viewer-toggle-ljk" type="button">Sembunyikan LJK</button>
+        <button class="btn ghost sm" id="viewer-focus-btn" type="button">Fokus</button>
+        <a class="btn ghost sm" id="viewer-open-drive" href="#" target="_blank" rel="noopener">Drive</a>
+      </div>
+    </div>
+
+    <div class="viewer-body" id="viewer-body">
+      <div class="doc-frame">
+        <div class="doc-loading" id="iframe-loading">Memuat dokumen…</div>
+        <iframe id="viewer-iframe" title="Dokumen soal" allow="autoplay"></iframe>
+      </div>
+
+      <aside class="ljk" id="ljk-panel">
+        <div class="ljk-head">
+          <div>
+            <strong>Lembar Jawab (LJK)</strong>
+            <p class="ljk-stats" id="ljk-stats">Dijawab 0 / 20</p>
+          </div>
+          <label class="ljk-count">Soal
+            <select id="ljk-count-select" class="select sm">
+              <option value="10">10</option>
+              <option value="15">15</option>
+              <option value="20" selected>20</option>
+              <option value="25">25</option>
+              <option value="30">30</option>
+              <option value="40">40</option>
+              <option value="50">50</option>
+            </select>
+          </label>
+        </div>
+        <div class="bar thin"><div class="bar-fill" id="ljk-progress-bar" style="width:0%"></div></div>
+        <div class="ljk-rows" id="ljk-rows"></div>
+
+        <details class="ljk-grade">
+          <summary>Koreksi dengan Kunci Jawaban</summary>
+          <label class="ljk-hint" for="ljk-key-input">Tempel kunci, mis. <code>ABCDE ABCDE</code> atau <code>1.A 2.B</code></label>
+          <textarea id="ljk-key-input" rows="3" placeholder="A B C D E ..."></textarea>
+          <div class="row-gap">
+            <button class="btn primary sm" id="ljk-grade-btn" type="button">Hitung Skor</button>
+            <button class="btn ghost sm" id="ljk-clear-grade" type="button">Hapus</button>
+          </div>
+          <p class="ljk-result" id="ljk-grade-result"></p>
+        </details>
+
+        <div class="ljk-foot">
+          <button class="btn ghost sm" id="ljk-reset-btn" type="button">Reset</button>
+          <button class="btn orange sm" id="ljk-done-btn" type="button">Selesai (+50 XP)</button>
+        </div>
+      </aside>
+    </div>
   </section>
 </main>
 
-<footer>
-  <p>Latihan SNBT 3D — 4.375 soal latihan (140 orisinal + 4.235 dari bank soal Drive, kunci terverifikasi). Bukan soal resmi SNPMB. Bank soal Drive adalah koleksi materi belajar dari berbagai sumber.</p>
+<footer class="site-footer" id="site-footer">
+  <p>RuangSNBT &mdash; Latihan UTBK-SNBT interaktif dengan pembahasan tutor, tryout, dan 1.498 modul PDF/PPTX.</p>
 </footer>
 
-<script src="app.js"></script>
+<!-- ============ BOTTOM NAV (MOBILE) ============ -->
+<nav class="bottom-nav" aria-label="Navigasi bawah">
+  <button class="nav-tab active" data-tab="home" type="button">
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+    <span>Belajar</span>
+  </button>
+  <button class="nav-tab" data-tab="basics" type="button">
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+    <span>Dasar</span>
+  </button>
+  <button class="nav-tab" data-tab="quiz-hub" type="button">
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v6a5 5 0 0 1-10 0V4z"/></svg>
+    <span>Tryout</span>
+  </button>
+  <button class="nav-tab" data-tab="catalog" type="button">
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>
+    <span>Modul</span>
+  </button>
+  <button class="nav-tab" data-tab="progress" type="button">
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/></svg>
+    <span>Rapor</span>
+  </button>
+</nav>
+
+<script type="module" src="app.js"></script>
 </body>
 </html>
