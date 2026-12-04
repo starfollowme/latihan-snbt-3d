@@ -1203,7 +1203,7 @@ body.focus-mode .ljk { height: calc(100vh - 90px); }
 .roadmap-card p { margin: 0; font-size: 0.78rem; color: var(--muted); line-height: 1.45; }
 
 .lesson-reader { display: flex; flex-direction: column; gap: 14px; }
-.lesson-reader code, .tutor-box code, .review-item .exp code {
+.lesson-reader code, .tutor-box code, .review-item .exp code, .vocab-card code, .flashcard-box code {
   background: var(--teal-soft); color: var(--teal-ink);
   padding: 1px 6px; border-radius: 6px;
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;

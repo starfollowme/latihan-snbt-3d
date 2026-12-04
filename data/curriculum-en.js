@@ -9,9 +9,9 @@ export const EN_TRACK = {
   title: "Bahasa Inggris Lengkap (Pemula → SNBT)",
   subtitle: "12 bab terstruktur dari nol sampai mahir: Grammar, Kata Sambung, Reading SNBT + 3.000 Vocab Oxford & contoh kalimat.",
   accent: "#3b82f6",
-  vocabLabel: "3.000 Vocab & Kalimat",
+  vocabLabel: "Vocab & Kalimat Oxford",
   vocabFile: "data/vocab-en-3000.json",
-  vocabCountHint: 3000,
+  vocabCountHint: 2997,
   speechLang: "en-US",
   lessons: [
     {

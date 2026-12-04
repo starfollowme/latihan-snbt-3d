@@ -90,6 +90,7 @@ let basicsState = {
   lessonIdx: 0,
   vocabCat: "ALL",
   vocabAlpha: "ALL",
+  vocabLevel: "ALL",
   vocabQuery: "",
   vocabUnmastered: false,
   vocabMode: "list",
@@ -473,6 +474,7 @@ function openBasicsTrack(trackId, subtab = "materi") {
     basicsState.lessonIdx = 0;
     basicsState.vocabCat = "ALL";
     basicsState.vocabAlpha = "ALL";
+    basicsState.vocabLevel = "ALL";
     basicsState.vocabQuery = "";
     basicsState.vocabPage = 1;
     basicsState.vfcIdx = 0;
@@ -1074,9 +1076,11 @@ function getFilteredBasicsVocab(track) {
   const known = getKnownVocab();
   const q = basicsState.vocabQuery.trim().toLowerCase();
   const alpha = basicsState.vocabAlpha || "ALL";
+  const lvl = basicsState.vocabLevel || "ALL";
   return (track?.vocab || []).filter(v => {
     if (basicsState.vocabCat !== "ALL" && v.category !== basicsState.vocabCat) return false;
-    if (alpha !== "ALL" && !String(v.term || "").toUpperCase().startsWith(alpha)) return false;
+    if (track.id !== "pu" && alpha !== "ALL" && !String(v.term || "").toUpperCase().startsWith(alpha)) return false;
+    if (track.id === "pu" && lvl !== "ALL" && v.level !== lvl) return false;
     if (basicsState.vocabUnmastered && known[v.id]) return false;
     if (q) {
       const hay = `${v.term} ${v.pos} ${v.level || ""} ${v.meaning} ${v.example} ${v.translation} ${v.category}`.toLowerCase();
@@ -1100,6 +1104,7 @@ function renderBasicsTab() {
     const doneCnt = tr.lessons.filter(l => doneMap[l.id]).length;
     const knownCnt = tr.vocab.filter(v => knownMap[v.id]).length;
     const vocabTotal = VOCAB_LOADED.has(tr.id) || !tr.vocabCountHint ? tr.vocab.length : tr.vocabCountHint;
+    const lessonQCount = tr.lessons.reduce((s, l) => s + l.quiz.length, 0);
     const on = tr.id === track.id;
     return `<button class="basics-track-card ${on ? "active" : ""}" data-track="${tr.id}" style="--c:${tr.accent}" type="button">
       <div class="row-between">
@@ -1107,7 +1112,7 @@ function renderBasicsTab() {
         <span class="pill ok">${doneCnt}/${tr.lessons.length} selesai</span>
       </div>
       <h3>${escHtml(tr.title)}</h3>
-      <p>${vocabTotal.toLocaleString("id-ID")} kartu hafalan (${knownCnt} hafal) • ${tr.lessons.length * 5} soal bab</p>
+      <p>${vocabTotal.toLocaleString("id-ID")} kartu hafalan (${knownCnt} hafal) • ${lessonQCount} soal bab</p>
     </button>`;
   }).join("");
   tracksWrap.querySelectorAll(".basics-track-card").forEach(btn => {
@@ -1117,6 +1122,7 @@ function renderBasicsTab() {
       basicsState.lessonIdx = 0;
       basicsState.vocabCat = "ALL";
       basicsState.vocabAlpha = "ALL";
+      basicsState.vocabLevel = "ALL";
       basicsState.vocabQuery = "";
       basicsState.vocabPage = 1;
       basicsState.vfcIdx = 0;
@@ -1289,10 +1295,27 @@ function renderBasicsVocab(track) {
     });
   });
 
-  // Bar Filter Abjad A-Z untuk Bank Besar (3.000 Vocab Inggris)
+  // Bar Filter Sekunder: Abjad A-Z (Inggris & B. Indo) atau Level Pemula->SNBT (PU)
   const alphaWrap = $("#basics-vocab-alpha");
   if (alphaWrap) {
-    if (track.vocab.length > 100) {
+    if (track.id === "pu") {
+      const levels = ["ALL", "Pemula", "Menengah", "SNBT"];
+      alphaWrap.hidden = false;
+      alphaWrap.innerHTML = levels.map(lv => {
+        const cnt = lv === "ALL" ? track.vocab.length : track.vocab.filter(v => v.level === lv).length;
+        const label = lv === "ALL" ? `Semua Level (${cnt})` : `${lv} (${cnt})`;
+        return `<button class="chip ${basicsState.vocabLevel === lv ? "selected" : ""}" data-vlvl="${lv}" type="button">${label}</button>`;
+      }).join("");
+      alphaWrap.querySelectorAll(".chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          basicsState.vocabLevel = btn.dataset.vlvl;
+          basicsState.vocabPage = 1;
+          basicsState.vfcIdx = 0;
+          basicsState.vfcRevealed = false;
+          renderBasicsVocab(track);
+        });
+      });
+    } else if (track.vocab.length > 100) {
       alphaWrap.hidden = false;
       const letters = ["ALL", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("")];
       alphaWrap.innerHTML = letters.map(ch =>
@@ -1318,7 +1341,9 @@ function renderBasicsVocab(track) {
 
   const filtered = getFilteredBasicsVocab(track);
   const knownTotal = track.vocab.filter(v => knownMap[v.id]).length;
-  const loadingNote = track.vocabFile && !VOCAB_LOADED.has(track.id) ? " (memuat 3.000 kosakata Oxford…)" : "";
+  const loadingNote = track.vocabFile && !VOCAB_LOADED.has(track.id)
+    ? ` (memuat ${(track.vocabCountHint || 0).toLocaleString("id-ID")}+ kartu hafalan…)`
+    : "";
   $("#basics-vocab-meta").textContent = `Menampilkan ${filtered.length.toLocaleString("id-ID")} dari ${track.vocab.length.toLocaleString("id-ID")} kartu • ${knownTotal.toLocaleString("id-ID")} sudah hafal${loadingNote}`;
 
   const gridEl = $("#basics-vocab-grid");
@@ -1344,24 +1369,26 @@ function renderBasicsVocab(track) {
 
       gridEl.innerHTML = pageItems.map(v => {
         const isKnown = Boolean(knownMap[v.id]);
+        const tipText = track.id === "en" ? fmtRichText(v.translation) : `💡 ${fmtRichText(v.translation)}`;
         return `<article class="vocab-card ${isKnown ? "known" : ""}">
           <div class="vocab-term-row">
             <div>
-              <span class="vocab-term">${escHtml(v.term)}</span>
+              <span class="vocab-term">${fmtRichText(v.term)}</span>
               <span class="pill muted" style="margin-left:5px;">${escHtml(v.pos)}</span>
               ${v.level ? `<span class="pill info" style="margin-left:4px;">${escHtml(v.level)}</span>` : ""}
             </div>
             ${track.id === "en" ? `<button class="btn ghost sm vocab-speak-btn" data-text="${escHtml(v.term)}" type="button" title="Dengar pelafalan bahasa Inggris">🔊</button>` : ""}
           </div>
-          <p class="vocab-meaning">${escHtml(v.meaning)}</p>
-          <p class="vocab-example"><em>"${escHtml(v.example)}"</em></p>
-          <p class="vocab-trans">${escHtml(v.translation)}</p>
+          <p class="vocab-meaning">${fmtRichText(v.meaning)}</p>
+          <p class="vocab-example"><em>"${fmtRichText(v.example)}"</em></p>
+          <p class="vocab-trans">${tipText}</p>
           <div class="vocab-foot">
             <span class="pill teal">${escHtml(v.category)}</span>
             <button class="btn ${isKnown ? "outline" : "primary"} sm vocab-known-btn" data-vid="${escHtml(v.id)}" type="button">${isKnown ? "Hafal ✓" : "Tandai Hafal"}</button>
           </div>
         </article>`;
       }).join("");
+      renderMath(gridEl);
 
       gridEl.querySelectorAll(".vocab-speak-btn").forEach(btn => {
         btn.addEventListener("click", () => speakText(btn.dataset.text, track.speechLang));
@@ -1417,13 +1444,15 @@ function renderBasicsVocabFlashcard(track, list) {
   speakBtn.hidden = track.id !== "en";
   speakBtn.onclick = () => speakText(`${item.term}. ${item.example}`, track.speechLang);
 
-  $("#vfc-front").textContent = basicsState.vfcReverse ? item.meaning : item.term;
+  $("#vfc-front").innerHTML = fmtRichText(basicsState.vfcReverse ? item.meaning : item.term);
   $("#vfc-hint").hidden = basicsState.vfcRevealed;
   const backEl = $("#vfc-back");
   backEl.hidden = !basicsState.vfcRevealed;
+  const vfcTip = track.id === "en" ? fmtRichText(item.translation) : `💡 ${fmtRichText(item.translation)}`;
   backEl.innerHTML = basicsState.vfcReverse
-    ? `<strong>${escHtml(item.term)}</strong> (${escHtml(item.pos)})<br><em>"${escHtml(item.example)}"</em><br><span class="muted-sm">${escHtml(item.translation)}</span>`
-    : `<strong>${escHtml(item.meaning)}</strong><br><em>"${escHtml(item.example)}"</em><br><span class="muted-sm">${escHtml(item.translation)}</span>`;
+    ? `<strong>${fmtRichText(item.term)}</strong> (${escHtml(item.pos)})<br><em>"${fmtRichText(item.example)}"</em><br><span class="muted-sm">${vfcTip}</span>`
+    : `<strong>${fmtRichText(item.meaning)}</strong><br><em>"${fmtRichText(item.example)}"</em><br><span class="muted-sm">${vfcTip}</span>`;
+  renderMath(stage);
 
   $("#vfc-reveal").hidden = basicsState.vfcRevealed;
   $("#vfc-grade-row").hidden = !basicsState.vfcRevealed;

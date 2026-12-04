@@ -1,15 +1,18 @@
 /* data/curriculum-id.js — Kurikulum Bahasa Indonesia Lengkap (12 Bab: Level 1-12)
    Selaras 100% dengan seluruh catatan Drive LBI & PBM (001-029 EYD V, Kelas Kata, Afiksasi,
    Semantik, Majas, Kalimat Efektif, Kata Baku, Paragraf, Bacaan Panjang).
-   Memuat 12 bab terstruktur, 60 soal kuis, tautan PDF catatan Drive, & 90 kartu hafalan. */
+   Memuat 12 bab terstruktur, 60 soal kuis, tautan PDF catatan Drive, & ~1.000 kartu hafalan
+   KBBI V ramah pemula (lazy-load dari data/vocab-id-1000.json + 90 kartu inti offline). */
 
 export const ID_TRACK = {
   id: "id",
   code: "LBI",
   title: "Bahasa Indonesia Lengkap (PBM • PPU • LBI)",
-  subtitle: "12 bab terstruktur dari nol: Kelas Kata, SPOK, Kalimat Efektif, EYD V, Tanda Baca, K-T-S-P, Semantik/Majas & 90 kartu hafalan.",
+  subtitle: "12 bab terstruktur dari nol + 1.361 kartu hafalan KBBI V (1.010 Kata Baku A–Z, Serapan, Diksi Mirip, Konjungsi, Majas & Peribahasa).",
   accent: "#10b981",
-  vocabLabel: "Kata Baku, Konjungsi & Semantik",
+  vocabLabel: "Kata Baku, Diksi & Majas",
+  vocabFile: "data/vocab-id-1000.json",
+  vocabCountHint: 1361,
   speechLang: "id-ID",
   lessons: [
     {

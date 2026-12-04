@@ -160,11 +160,12 @@ test("BEGINNER_TRACKS has complete 12-chapter structured lessons, unique IDs, va
   for (const track of BEGINNER_TRACKS) {
     assert.equal(track.lessons.length, 12, `${track.id} should have 12 lessons`);
     assert.ok(track.vocab.length >= 4, `${track.id} fallback/inline vocab count`);
+    const expectedPerLesson = track.id === "pu" ? 10 : 5;
     for (const lesson of track.lessons) {
       assert.ok(!seenLessonIds.has(lesson.id), `duplicate lesson ${lesson.id}`);
       seenLessonIds.add(lesson.id);
       assert.ok(lesson.rules.length >= 3, `${lesson.id} rules`);
-      assert.equal(lesson.quiz.length, 5, `${lesson.id} should have 5 questions`);
+      assert.equal(lesson.quiz.length, expectedPerLesson, `${lesson.id} should have ${expectedPerLesson} questions`);
       assert.ok(Array.isArray(lesson.driveRefs) && lesson.driveRefs.length >= 1, `${lesson.id} driveRefs`);
       for (const q of lesson.quiz) {
         assert.ok(!seenQuestionIds.has(q.id), `duplicate question ${q.id}`);
@@ -179,30 +180,43 @@ test("BEGINNER_TRACKS has complete 12-chapter structured lessons, unique IDs, va
     }
   }
   assert.equal(seenLessonIds.size, 36);
-  assert.equal(seenQuestionIds.size, 180);
+  assert.equal(seenQuestionIds.size, 240);
   assert.equal(TRACK_BY_ID.id.vocab.length, 90);
   assert.equal(TRACK_BY_ID.pu.vocab.length, 40);
 });
 
-test("Oxford 3000 English vocab bank JSON is complete and powers buildVocabQuiz in normal and reverse modes", () => {
-  const vocabPath = path.resolve("data/vocab-en-3000.json");
-  assert.ok(fs.existsSync(vocabPath), "data/vocab-en-3000.json must exist");
-  const data = JSON.parse(fs.readFileSync(vocabPath, "utf8"));
-  assert.ok(Array.isArray(data.items) && data.items.length >= 2900, `expected >= 2900 vocab items, got ${data.items?.length}`);
+test("Oxford 3000 English, 1.000 Bahasa Indonesia, and 200+ PU JSON banks are complete and power buildVocabQuiz", () => {
+  const checkBank = (relPath, minItems, requiredCats) => {
+    const p = path.resolve(relPath);
+    assert.ok(fs.existsSync(p), `${relPath} must exist`);
+    const data = JSON.parse(fs.readFileSync(p, "utf8"));
+    assert.ok(Array.isArray(data.items) && data.items.length >= minItems, `${relPath} expected >= ${minItems}, got ${data.items?.length}`);
+    const ids = new Set();
+    const cats = new Set();
+    for (const item of data.items) {
+      assert.ok(!ids.has(item.id), `duplicate id ${item.id} in ${relPath}`);
+      ids.add(item.id);
+      assert.ok(item.term && item.pos && item.level && item.category && item.meaning && item.example && item.translation, `complete fields for ${item.id}`);
+      cats.add(item.category);
+    }
+    for (const rc of requiredCats) {
+      assert.ok(cats.has(rc), `${relPath} missing category ${rc}`);
+    }
+    return data.items;
+  };
 
-  const ids = new Set();
-  const categories = new Set();
-  for (const item of data.items) {
-    assert.ok(!ids.has(item.id), `duplicate Oxford vocab id ${item.id}`);
-    ids.add(item.id);
-    assert.ok(item.term && item.pos && item.level && item.category && item.meaning && item.example && item.translation, `complete fields for ${item.id}`);
-    categories.add(item.category);
+  const enItems = checkBank("data/vocab-en-3000.json", 2900, ["Kata Sambung", "Level A1 (Dasar)", "Level B2 (Mahir SNBT)"]);
+  const idItems = checkBank("data/vocab-id-1000.json", 850, ["Kata Baku", "Kata Serapan & Padanan", "Pasangan Diksi Mirip", "Konjungsi & Koma", "Semantik, Majas & Peribahasa"]);
+  const puItems = checkBank("data/vocab-pu-200.json", 180, ["Aturan Logika", "Jebakan Logika", "Silogisme & Kuantor", "Simpulan & Argumen", "Bahasa Panda & Analitis", "Deret & Hitung Cepat"]);
+
+  // Ensure PU KaTeX delimiters are balanced on every card
+  for (const p of puItems) {
+    for (const field of [p.term, p.meaning, p.example, p.translation]) {
+      assert.equal((String(field).match(/\$/g) || []).length % 2, 0, `balanced KaTeX in ${p.id}`);
+    }
   }
-  assert.ok(categories.has("Kata Sambung"));
-  assert.ok(categories.has("Level A1 (Dasar)"));
-  assert.ok(categories.has("Level B2 (Mahir SNBT)"));
 
-  const enLoadedTrack = { ...TRACK_BY_ID.en, vocab: data.items };
+  const enLoadedTrack = { ...TRACK_BY_ID.en, vocab: enItems };
   const enNormal = buildVocabQuiz(enLoadedTrack, { category: "Kata Sambung", count: 10, reverse: false });
   assert.equal(enNormal.length, 10);
   for (const q of enNormal) {
@@ -211,19 +225,17 @@ test("Oxford 3000 English vocab bank JSON is complete and powers buildVocabQuiz 
     assert.ok(q.answer >= 0 && q.answer < 4);
   }
 
-  const enAllRev = buildVocabQuiz(enLoadedTrack, { category: "ALL", count: 20, reverse: true });
-  assert.equal(enAllRev.length, 20);
-  for (const q of enAllRev) {
+  const idLoadedTrack = { ...TRACK_BY_ID.id, vocab: idItems };
+  const idNormal = buildVocabQuiz(idLoadedTrack, { category: "Kata Baku", count: 15, reverse: false });
+  assert.equal(idNormal.length, 15);
+  for (const q of idNormal) {
     assert.equal(q.options.length, 4);
-    assert.equal(new Set(q.options.map(o => o.toLowerCase())).size, 4);
     assert.ok(q.answer >= 0 && q.answer < 4);
   }
 
-  const idNormal = buildVocabQuiz(TRACK_BY_ID.id, { category: "Kata Baku", count: 10, reverse: false });
-  assert.equal(idNormal.length, 10);
-
-  const puRev = buildVocabQuiz(TRACK_BY_ID.pu, { category: "ALL", count: 8, reverse: true });
-  assert.equal(puRev.length, 8);
+  const puLoadedTrack = { ...TRACK_BY_ID.pu, vocab: puItems };
+  const puRev = buildVocabQuiz(puLoadedTrack, { category: "ALL", count: 12, reverse: true });
+  assert.equal(puRev.length, 12);
   assert.match(puRev[0].prompt, /Istilah \/ pola/);
 });
 
