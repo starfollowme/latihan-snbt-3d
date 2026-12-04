@@ -9,6 +9,11 @@ import {
   calculateUtbkProfile,
   buildBackupPayload,
   restoreBackupPayload,
+  UTBK_BLOCK_PRESETS,
+  analyzeTimeTraps,
+  renderRadarChartSvg,
+  renderHeatmapSvg,
+  launchConfetti,
 } from "./study-tools.js";
 
 /* RuangSNBT — Ruang Belajar UTBK-SNBT bergaya Ruangguru
@@ -63,10 +68,18 @@ let returnTab = "home";
 let currentSubhubCode = null;
 let currentSubhubTab = "materi";
 let subhubPkgFilter = "all";
+let selectedTopic = "ALL";
 let unseenOnly = false;
+let skipDiagram = false;
+let cheatsheetMode = "read";
+let flashcardIndex = 0;
+let flashcardRevealed = false;
 let quizMode = "study";
 let chosenCount = {};
+let tryoutFormat = "mixed";
 let tryoutCount = 14;
+let tryoutBlockPreset = "mini";
+let utbkSession = null;
 let lastQuizCfg = null;
 let quiz = null;
 let catalogState = { subtest: "ALL", folder: "ALL", filter: "soal", query: "", limit: 24 };
@@ -195,6 +208,20 @@ function getMistakesForSubtest(code) {
   return Object.values(getMistakes())
     .filter(m => !code || m.subtest === code)
     .sort((a, b) => String(b.at || "").localeCompare(String(a.at || "")));
+}
+function getMistakeCountsBySubtest() {
+  const counts = {};
+  for (const m of Object.values(getMistakes())) {
+    if (m?.subtest) counts[m.subtest] = (counts[m.subtest] || 0) + 1;
+  }
+  return counts;
+}
+
+function getFlashcardMap() { return readJson("snbt3d-flashcards", {}); }
+function setFlashcardStatus(code, idx, status) {
+  const map = getFlashcardMap();
+  map[`${code}:${idx}`] = { status, at: new Date().toISOString() };
+  writeJson("snbt3d-flashcards", map);
 }
 
 function getBookmarkedQuestions() { return readJson("snbt3d-qbookmarks", {}); }
@@ -435,12 +462,52 @@ function switchSubhubTab(tabName) {
   });
 }
 
+function renderFlashcard(code) {
+  const sheets = CHEATSHEETS[code] || [];
+  const stage = $("#subhub-flashcard-stage");
+  if (!sheets.length || !stage) return;
+  flashcardIndex = ((flashcardIndex % sheets.length) + sheets.length) % sheets.length;
+  const item = sheets[flashcardIndex];
+  const fcMap = getFlashcardMap();
+  const masteredCnt = sheets.filter((_, idx) => fcMap[`${code}:${idx}`]?.status === "known").length;
+  const curStatus = fcMap[`${code}:${flashcardIndex}`]?.status || "";
+
+  $("#fc-progress").textContent = `Kartu ${flashcardIndex + 1} / ${sheets.length}`;
+  $("#fc-mastered").textContent = `${masteredCnt} / ${sheets.length} Hafal`;
+  $("#fc-tag").textContent = item.tag;
+  const stEl = $("#fc-status");
+  if (curStatus === "known") { stEl.textContent = "Sudah Hafal ✓"; stEl.className = "pill ok"; }
+  else if (curStatus === "review") { stEl.textContent = "Perlu Diulang"; stEl.className = "pill orange"; }
+  else { stEl.textContent = "Belum dicek"; stEl.className = "pill muted"; }
+
+  $("#fc-title").textContent = item.title;
+  $("#fc-hint").hidden = flashcardRevealed;
+  const bodyEl = $("#fc-body");
+  bodyEl.hidden = !flashcardRevealed;
+  bodyEl.textContent = item.body;
+  if (flashcardRevealed) renderMath(bodyEl);
+
+  $("#fc-reveal-btn").hidden = flashcardRevealed;
+  $("#fc-grade-row").hidden = !flashcardRevealed;
+}
+
 function renderSubhubMateri(code) {
   const sheets = CHEATSHEETS[code] || [];
   const csWrap = $("#subhub-cheatsheets");
+  const fcStage = $("#subhub-flashcard-stage");
+  $$("#cheatsheet-mode-toggle .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.csmode === cheatsheetMode));
+
   if (!sheets.length) {
+    csWrap.hidden = false;
+    fcStage.hidden = true;
     csWrap.innerHTML = `<p class="muted-sm">Ringkasan rumus untuk subtes ini akan segera ditambahkan.</p>`;
+  } else if (cheatsheetMode === "flashcard") {
+    csWrap.hidden = true;
+    fcStage.hidden = false;
+    renderFlashcard(code);
   } else {
+    csWrap.hidden = false;
+    fcStage.hidden = true;
     csWrap.innerHTML = sheets.map(s => `
       <article class="cheatsheet-card">
         <div class="cheatsheet-head">
@@ -451,6 +518,44 @@ function renderSubhubMateri(code) {
       </article>`).join("");
     renderMath(csWrap);
   }
+
+  $("#cheatsheet-mode-toggle").onclick = (e) => {
+    const btn = e.target.closest(".seg-btn");
+    if (!btn) return;
+    SoundFX.click();
+    cheatsheetMode = btn.dataset.csmode;
+    flashcardRevealed = false;
+    renderSubhubMateri(code);
+  };
+  $("#fc-reveal-btn").onclick = () => {
+    flashcardRevealed = true;
+    SoundFX.click();
+    renderFlashcard(code);
+  };
+  $("#fc-known-btn").onclick = () => {
+    setFlashcardStatus(code, flashcardIndex, "known");
+    SoundFX.correct(2);
+    flashcardIndex = (flashcardIndex + 1) % Math.max(1, sheets.length);
+    flashcardRevealed = false;
+    renderFlashcard(code);
+  };
+  $("#fc-again-btn").onclick = () => {
+    setFlashcardStatus(code, flashcardIndex, "review");
+    SoundFX.click();
+    flashcardIndex = (flashcardIndex + 1) % Math.max(1, sheets.length);
+    flashcardRevealed = false;
+    renderFlashcard(code);
+  };
+  $("#fc-prev-btn").onclick = () => {
+    flashcardIndex = (flashcardIndex - 1 + Math.max(1, sheets.length)) % Math.max(1, sheets.length);
+    flashcardRevealed = false;
+    renderFlashcard(code);
+  };
+  $("#fc-next-btn").onclick = () => {
+    flashcardIndex = (flashcardIndex + 1) % Math.max(1, sheets.length);
+    flashcardRevealed = false;
+    renderFlashcard(code);
+  };
 
   const mats = getMaterialsForSubtest(code);
   $("#subhub-materials-meta").textContent = `${mats.length} catatan materi & e-book tersedia dari Google Drive`;
@@ -484,15 +589,41 @@ function renderSubhubMateri(code) {
 
 function renderSubhubLatihan(st, loadedList = null) {
   const code = st.code;
-  const totalQ = loadedList ? loadedList.length : st.questionCount;
-  const seenCnt = countSeenForSubtest(code, loadedList);
+  const topics = Array.isArray(st.topics) ? st.topics : [];
+  const topicWrap = $("#subhub-topic-chips");
+  if (topicWrap) {
+    topicWrap.innerHTML = `<button class="chip ${selectedTopic === "ALL" ? "selected" : ""}" data-topic="ALL" type="button">Semua Bab (${st.questionCount})</button>` +
+      topics.map(t => `<button class="chip ${selectedTopic === t.name ? "selected" : ""}" data-topic="${escHtml(t.name)}" type="button">${escHtml(t.name)} (${t.count})</button>`).join("");
+    topicWrap.querySelectorAll(".chip").forEach(btn => btn.addEventListener("click", () => {
+      selectedTopic = btn.dataset.topic;
+      renderSubhubLatihan(st, SUBTEST_CACHE.get(code) || loadedList);
+    }));
+  }
+
+  const seenMap = getSeenMap();
+  let scoped = loadedList
+    ? (selectedTopic === "ALL" ? loadedList : loadedList.filter(q => q.topic === selectedTopic))
+    : null;
+  const totalQ = scoped
+    ? scoped.length
+    : (selectedTopic === "ALL" ? st.questionCount : (topics.find(t => t.name === selectedTopic)?.count || st.questionCount));
+
+  const diagramCnt = scoped ? scoped.filter(q => q.hasDiagram).length : 0;
+  let filteredPool = scoped || [];
+  if (scoped) {
+    if (skipDiagram) filteredPool = filteredPool.filter(q => !q.hasDiagram);
+    if (unseenOnly) filteredPool = filteredPool.filter(q => !seenMap[q.id]);
+  }
+  const seenCnt = scoped ? scoped.filter(q => Boolean(seenMap[q.id])).length : countSeenForSubtest(code, null);
   const unseenCnt = Math.max(0, totalQ - seenCnt);
-  const effectiveTotal = unseenOnly ? unseenCnt : totalQ;
+  const effectiveTotal = scoped ? filteredPool.length : (unseenOnly ? unseenCnt : totalQ);
 
   const driveNote = st.driveQuestionCount ? ` (${st.driveQuestionCount} hasil parse AI Drive)` : "";
-  $("#subhub-quiz-meta").textContent = `${totalQ} soal interaktif${driveNote}`;
+  $("#subhub-quiz-meta").textContent = `${totalQ} soal ${selectedTopic === "ALL" ? "interaktif" : `bab ${selectedTopic}`}${driveNote}`;
   $("#subhub-unseen-only").checked = unseenOnly;
   $("#subhub-unseen-info").textContent = `(${unseenCnt} belum dijawab dari ${totalQ} soal)`;
+  $("#subhub-skip-diagram").checked = skipDiagram;
+  $("#subhub-diagram-info").textContent = scoped ? `(${diagramCnt} soal bergambar)` : "";
 
   $$("#subhub-mode-toggle .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === quizMode));
   const count = chosenCount[code] ?? 10;
@@ -507,13 +638,14 @@ function renderSubhubLatihan(st, loadedList = null) {
   }));
 
   const startBtn = $("#subhub-start-quiz");
-  if (unseenOnly && unseenCnt === 0) {
+  if (effectiveTotal === 0) {
     startBtn.disabled = true;
-    startBtn.textContent = "Semua soal di subtes ini sudah pernah dijawab!";
+    startBtn.textContent = "Tidak ada soal cocok dengan filter aktif";
   } else {
     startBtn.disabled = false;
     const actualN = count === "all" ? effectiveTotal : Math.min(count, effectiveTotal);
-    startBtn.textContent = `Mulai ${actualN} Soal (${quizMode === "study" ? "Mode Belajar" : "Mode Ujian"})`;
+    const topicLbl = selectedTopic === "ALL" ? "" : ` • ${selectedTopic}`;
+    startBtn.textContent = `Mulai ${actualN} Soal${topicLbl} (${quizMode === "study" ? "Mode Belajar" : "Mode Ujian"})`;
   }
 }
 
@@ -601,6 +733,10 @@ function openSubtestHub(code, initialTab = "materi") {
   activeTab = "subhub";
   currentSubhubCode = code;
   subhubPkgFilter = "all";
+  selectedTopic = "ALL";
+  cheatsheetMode = "read";
+  flashcardIndex = 0;
+  flashcardRevealed = false;
   learningScene?.setVisible(false);
   $("#subtest-hub").hidden = false;
   $$(".nav-tab").forEach(btn => {
@@ -647,7 +783,11 @@ function openSubtestHub(code, initialTab = "materi") {
     unseenOnly = Boolean(e.target.checked);
     renderSubhubLatihan(st, SUBTEST_CACHE.get(code) || null);
   };
-  $("#subhub-start-quiz").onclick = () => startDrill(code, null, { unseenOnly });
+  $("#subhub-skip-diagram").onchange = (e) => {
+    skipDiagram = Boolean(e.target.checked);
+    renderSubhubLatihan(st, SUBTEST_CACHE.get(code) || null);
+  };
+  $("#subhub-start-quiz").onclick = () => startDrill(code, null, { unseenOnly, topic: selectedTopic, skipDiagram });
   $("#subhub-start-sprint").onclick = () => startSprint(code);
   $("#subhub-see-all-pkg").onclick = () => jumpToCatalogSubtest(code);
   $("#subhub-pkg-filters").onclick = (e) => {
@@ -820,14 +960,31 @@ function renderQuizHub() {
     ? "Mode Belajar aktif: pembahasan tutor langsung muncul setelah kamu memilih jawaban."
     : "Mode Ujian aktif: simulasi berwaktu seperti UTBK asli, pembahasan muncul setelah selesai.";
 
+  $$("#tryout-format-toggle .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.format === tryoutFormat));
   const tc = $("#tryout-chips");
-  tc.innerHTML = TRYOUT_COUNTS.map(n =>
-    `<button class="chip ${tryoutCount === n ? "selected" : ""}" data-n="${n}" type="button">${n} soal</button>`
-  ).join("");
-  tc.querySelectorAll(".chip").forEach(btn => {
-    btn.addEventListener("click", () => { tryoutCount = Number(btn.dataset.n); renderQuizHub(); });
-  });
-  $("#start-tryout").textContent = `Mulai Tryout (${tryoutCount} Soal)`;
+  if (tryoutFormat === "utbk-blocks") {
+    $("#tryout-hero-title").textContent = "Simulasi Blok UTBK-SNBT (7 Subtes Resmi)";
+    $("#tryout-hero-desc").textContent = "Timer terpisah per subtes (PU → PPU → PBM → PK → LBI → LBE → PM). Saat waktu 1 blok habis, otomatis lanjut ke blok berikutnya tanpa bisa kembali.";
+    const presets = Object.values(UTBK_BLOCK_PRESETS);
+    tc.innerHTML = presets.map(p =>
+      `<button class="chip ${tryoutBlockPreset === p.id ? "selected" : ""}" data-preset="${p.id}" type="button">${escHtml(p.label)}</button>`
+    ).join("");
+    tc.querySelectorAll(".chip").forEach(btn => {
+      btn.addEventListener("click", () => { tryoutBlockPreset = btn.dataset.preset; renderQuizHub(); });
+    });
+    const curPreset = UTBK_BLOCK_PRESETS[tryoutBlockPreset] || UTBK_BLOCK_PRESETS.mini;
+    $("#start-tryout").textContent = `Mulai ${curPreset.label.split("(")[0].trim()}`;
+  } else {
+    $("#tryout-hero-title").textContent = "Tryout Campuran 7 Subtes";
+    $("#tryout-hero-desc").textContent = "Uji kemampuanmu di semua subtes sekaligus dengan timer hitung mundur dan rapor skor otomatis.";
+    tc.innerHTML = TRYOUT_COUNTS.map(n =>
+      `<button class="chip ${tryoutCount === n ? "selected" : ""}" data-n="${n}" type="button">${n} soal</button>`
+    ).join("");
+    tc.querySelectorAll(".chip").forEach(btn => {
+      btn.addEventListener("click", () => { tryoutCount = Number(btn.dataset.n); renderQuizHub(); });
+    });
+    $("#start-tryout").textContent = `Mulai Tryout (${tryoutCount} Soal)`;
+  }
   $("#tryout-best").textContent = best["TRYOUT"] != null ? `Skor terbaikmu: ${best["TRYOUT"]}%` : "Belum pernah mencoba tryout";
 
   const wrap = $("#subtest-cards");
@@ -1044,6 +1201,17 @@ function renderProgressTab() {
     </div>
   `;
 
+  // Radar Chart 7 Subtes & Heatmap Kalender 12 Minggu
+  const radarBox = $("#radar-chart-box");
+  if (radarBox) radarBox.innerHTML = renderRadarChartSvg(BANK.subtests, best);
+  const hmBox = $("#heatmap-box");
+  if (hmBox) {
+    const hm = renderHeatmapSvg(getDailyLog(), 12);
+    hmBox.innerHTML = hm.svg;
+    const hmSum = $("#heatmap-summary");
+    if (hmSum) hmSum.textContent = `${hm.activeDays} hari aktif • ${hm.totalPoints} poin`;
+  }
+
   $("#mastery-list").innerHTML = BANK.subtests.map(st => {
     const val = best[st.code] ?? 0;
     return `<div class="mastery-row">
@@ -1138,6 +1306,7 @@ function initScene() {
     onInspect: showScenePreview,
     getScores: bestScores,
     getPackageCounts: () => CATALOG?.counts || {},
+    getMistakeCounts: getMistakeCountsBySubtest,
   }).then(instance => {
     learningScene = instance;
     window.__refreshSceneLabels = () => learningScene?.refreshProgress();
@@ -1160,21 +1329,28 @@ async function startDrill(code, overrideCount = null, opts = {}) {
   if (!list.length) { alert(`Belum ada soal di subtes ${code}.`); return; }
 
   let candidates = list;
+  if (opts.topic && opts.topic !== "ALL") {
+    candidates = candidates.filter(q => q.topic === opts.topic);
+  }
+  if (opts.skipDiagram) {
+    candidates = candidates.filter(q => !q.hasDiagram);
+  }
   if (opts.unseenOnly) {
     const seen = getSeenMap();
-    candidates = list.filter(q => !seen[q.id]);
-    if (!candidates.length) {
-      alert(`Semua soal di ${code} sudah pernah dijawab! Nonaktifkan filter 'Belum Pernah Dijawab' untuk mengulang.`);
-      return;
-    }
+    candidates = candidates.filter(q => !seen[q.id]);
+  }
+  if (!candidates.length) {
+    alert(`Tidak ada soal yang cocok dengan filter aktif di ${code}. Coba longgarkan filter bab/gambar/belum dijawab.`);
+    return;
   }
 
   const want = overrideCount ?? (chosenCount[code] ?? 10);
   const pool = shuffle(candidates);
   const n = want === "all" ? pool.length : Math.min(want, pool.length);
+  const topicSuffix = opts.topic && opts.topic !== "ALL" ? ` • ${opts.topic}` : "";
   startQuiz({
-    mode: `Latihan ${st.code} — ${st.name}${opts.unseenOnly ? " (Soal Baru)" : ""}`,
-    title: `Latihan ${st.code}`,
+    mode: `Latihan ${st.code} — ${st.name}${topicSuffix}${opts.unseenOnly ? " (Soal Baru)" : ""}`,
+    title: `Latihan ${st.code}${topicSuffix}`,
     questions: pool.slice(0, n),
     minutesPerQuestion: st.minutesPerQuestion,
     key: code,
@@ -1250,7 +1426,65 @@ async function startSpecificQuestionDrill(idList, code = null, label = "Latihan 
   });
 }
 
+async function startBlockedUtbk(presetId = "mini") {
+  const preset = UTBK_BLOCK_PRESETS[presetId] || UTBK_BLOCK_PRESETS.mini;
+  const startBtn = $("#start-tryout");
+  const prevText = startBtn?.textContent;
+  if (startBtn) { startBtn.disabled = true; startBtn.textContent = "Memuat 7 blok subtes…"; }
+  let listsByCode;
+  try {
+    const entries = await Promise.all(preset.blocks.map(async b => [b.code, await loadSubtestQuestions(b.code)]));
+    listsByCode = new Map(entries);
+  } catch (e) {
+    alert(`Gagal memuat soal Simulasi Blok UTBK: ${e.message}`);
+    return;
+  } finally {
+    if (startBtn) { startBtn.disabled = false; if (prevText) startBtn.textContent = prevText; }
+  }
+
+  const blocks = preset.blocks.map(b => {
+    const st = BANK.subtests.find(s => s.code === b.code);
+    const pool = shuffle(listsByCode.get(b.code) || []);
+    return {
+      code: b.code,
+      name: st?.name || b.code,
+      minutes: b.minutes,
+      questions: pool.slice(0, Math.min(b.count, pool.length)),
+    };
+  }).filter(b => b.questions.length > 0);
+
+  if (!blocks.length) return;
+  utbkSession = {
+    presetId: preset.id,
+    label: preset.label,
+    blocks,
+    blockIdx: 0,
+    results: [],
+  };
+  launchUtbkBlock(0);
+}
+
+function launchUtbkBlock(idx) {
+  if (!utbkSession || idx >= utbkSession.blocks.length) return;
+  utbkSession.blockIdx = idx;
+  const blk = utbkSession.blocks[idx];
+  startQuiz({
+    mode: `Blok UTBK ${idx + 1}/${utbkSession.blocks.length} — ${blk.code}`,
+    title: `${blk.code} — ${blk.name}`,
+    questions: blk.questions,
+    minutesPerQuestion: blk.minutes / Math.max(1, blk.questions.length),
+    countdownSeconds: Math.round(blk.minutes * 60),
+    isUtbkBlock: true,
+    blockLabel: `Blok ${idx + 1}/${utbkSession.blocks.length}: ${blk.code}`,
+    key: blk.code,
+    studyMode: false,
+  });
+}
+
 async function startTryout() {
+  if (tryoutFormat === "utbk-blocks") {
+    return startBlockedUtbk(tryoutBlockPreset);
+  }
   const per = Math.max(1, Math.round(tryoutCount / 7));
   let allLists;
   try { allLists = await Promise.all(BANK.subtests.map(st => loadSubtestQuestions(st.code))); }
@@ -1275,11 +1509,14 @@ function startQuiz(cfg) {
   setLastActivity({ type: "quiz", subtest: cfg.key, title: cfg.mode });
   hideAllViews();
 
+  if (!cfg.isUtbkBlock) utbkSession = null;
+
   quiz = {
     ...cfg,
     answers: new Array(cfg.questions.length).fill(null),
     flags: new Array(cfg.questions.length).fill(false),
     graded: new Array(cfg.questions.length).fill(false),
+    timeSpent: new Array(cfg.questions.length).fill(0),
     index: 0,
     combo: 0,
     maxCombo: 0,
@@ -1291,7 +1528,12 @@ function startQuiz(cfg) {
 
   $("#quiz-view").hidden = false;
   $("#quiz-title").textContent = cfg.title;
-  $("#quiz-mode-badge").textContent = cfg.isSprint ? "⚡ Sprint 5 Menit" : (cfg.studyMode ? "Mode Belajar" : "Mode Ujian");
+  $("#quiz-mode-badge").textContent = cfg.isUtbkBlock
+    ? "Simulasi UTBK"
+    : cfg.isSprint ? "⚡ Sprint 5 Menit" : (cfg.studyMode ? "Mode Belajar" : "Mode Ujian");
+  const blkBadge = $("#quiz-block-badge");
+  blkBadge.hidden = !cfg.isUtbkBlock;
+  if (cfg.isUtbkBlock) blkBadge.textContent = cfg.blockLabel || "";
   $("#quiz-combo-pill").hidden = true;
   syncAmbientUI();
   renderQuestion();
@@ -1307,6 +1549,7 @@ function startQuizTimer() {
     quiz.timerId = setInterval(() => {
       if (!quiz) return;
       quiz.elapsed++;
+      quiz.timeSpent[quiz.index] = (quiz.timeSpent[quiz.index] || 0) + 1;
       el.textContent = fmtTime(quiz.elapsed);
     }, 1000);
   } else {
@@ -1314,6 +1557,7 @@ function startQuizTimer() {
     quiz.timerId = setInterval(() => {
       if (!quiz) return;
       quiz.totalSeconds--;
+      quiz.timeSpent[quiz.index] = (quiz.timeSpent[quiz.index] || 0) + 1;
       el.textContent = fmtTime(Math.max(0, quiz.totalSeconds));
       if (quiz.totalSeconds <= 60) el.classList.add("low");
       if (quiz.totalSeconds <= 0) finishQuiz(true);
@@ -1379,6 +1623,11 @@ function renderQuestion() {
 
   $("#quiz-progress-fill").style.width = `${Math.round((answeredCount / quiz.questions.length) * 100)}%`;
   $("#q-count").textContent = `Soal ${quiz.index + 1} dari ${quiz.questions.length} • ${q.subtest}`;
+  const topicPill = $("#q-topic-pill");
+  if (topicPill) {
+    topicPill.hidden = !q.topic;
+    topicPill.textContent = q.topic || "";
+  }
 
   const srcBar = $("#q-source-bar");
   const diagNote = $("#q-diagram-note");
@@ -1477,12 +1726,62 @@ function renderQuestion() {
   });
 
   $("#prev-q").disabled = quiz.index === 0;
-  $("#next-q").textContent = quiz.index === quiz.questions.length - 1 ? "Selesai →" : "Berikutnya →";
+  const isLastQ = quiz.index === quiz.questions.length - 1;
+  if (quiz.isUtbkBlock && utbkSession) {
+    const hasMoreBlocks = utbkSession.blockIdx < utbkSession.blocks.length - 1;
+    $("#next-q").textContent = isLastQ
+      ? (hasMoreBlocks ? "Lanjut Blok →" : "Selesai UTBK →")
+      : "Berikutnya →";
+    $("#finish-quiz").textContent = hasMoreBlocks
+      ? `Kunci & Lanjut Blok ${utbkSession.blockIdx + 2}/${utbkSession.blocks.length} →`
+      : "Selesai & Lihat Rapor UTBK";
+  } else {
+    $("#next-q").textContent = isLastQ ? "Selesai →" : "Berikutnya →";
+    $("#finish-quiz").textContent = "Selesai & Lihat Skor";
+  }
+}
+
+function renderTimeTrapBox(questions, answers, timeSpent) {
+  const box = $("#result-timetrap-box");
+  if (!box) return;
+  const stats = analyzeTimeTraps(questions, answers, timeSpent);
+  if (!stats.totalSec && !stats.traps.length) {
+    box.hidden = true;
+    return;
+  }
+  box.hidden = false;
+  const slowTxt = stats.slowest
+    ? `Terlama: <strong>No. ${stats.slowest.index + 1} (${stats.slowest.subtest})</strong> — ${stats.slowest.sec} dtk`
+    : "";
+  box.innerHTML = `
+    <div class="row-between" style="margin-bottom:10px;">
+      <div>
+        <span class="pill orange">ANALISIS KECEPATAN &amp; TIME-TRAP</span>
+        <h3 style="margin:6px 0 2px;">Rata-rata ${stats.avgSec} detik / soal (Total ${fmtTime(stats.totalSec)})</h3>
+        <p class="muted-sm">${slowTxt}</p>
+      </div>
+      ${stats.traps.length ? `<button class="btn orange sm" id="drill-timetraps-btn" type="button">Latih ${stats.traps.length} Soal Jebakan Waktu</button>` : ""}
+    </div>
+    ${stats.traps.length ? stats.traps.map(t => `
+      <div class="timetrap-item">
+        <div style="min-width:0;flex:1;">
+          <strong>No. ${t.index + 1} (${escHtml(t.subtest)}${t.topic ? ` • ${escHtml(t.topic)}` : ""})</strong>
+          <span class="pill ${t.correct ? "ok" : "no"}" style="margin-left:6px;">${t.correct ? "Benar" : "Salah"} • ${t.sec} dtk</span>
+          <div class="muted-sm" style="margin-top:3px;">${escHtml(t.prompt)}${t.prompt.length >= 105 ? "…" : ""}</div>
+        </div>
+      </div>`).join("") : `<p class="muted-sm">Kecepatan pengerjaanmu stabil dan tidak ada soal yang terlalu menyita waktu. Mantap!</p>`}
+  `;
+  const btn = $("#drill-timetraps-btn");
+  if (btn) {
+    btn.onclick = () => startSpecificQuestionDrill(stats.traps.map(t => t.id), null, "Latihan Soal Jebakan Waktu");
+  }
 }
 
 function finishQuiz(timeUp = false) {
   if (!quiz) return;
   clearInterval(quiz.timerId);
+
+  const prevDaily = computeStreak().todayUnits;
   const answeredQuestions = [];
   let score = 0;
   quiz.questions.forEach((q, i) => {
@@ -1499,6 +1798,79 @@ function finishQuiz(timeUp = false) {
   });
   markSeenQuestions(answeredQuestions);
 
+  // Jika sedang dalam Simulasi Blok 7 Subtes Resmi UTBK
+  if (quiz.isUtbkBlock && utbkSession) {
+    const blkTotal = quiz.questions.length;
+    const blkPct = Math.round((score / Math.max(1, blkTotal)) * 100);
+    saveBest(quiz.key, blkPct);
+    utbkSession.results.push({
+      code: quiz.key,
+      name: utbkSession.blocks[utbkSession.blockIdx].name,
+      questions: quiz.questions,
+      answers: quiz.answers,
+      timeSpent: quiz.timeSpent,
+      score,
+      total: blkTotal,
+      pct: blkPct,
+      utbk: pctToUtbk(blkPct, quiz.key),
+    });
+
+    const nextIdx = utbkSession.blockIdx + 1;
+    if (nextIdx < utbkSession.blocks.length) {
+      SoundFX.click();
+      launchUtbkBlock(nextIdx);
+      return;
+    }
+
+    // Semua 7 blok selesai -> tampilkan Rapor Simulasi UTBK lengkap!
+    const allQ = utbkSession.results.flatMap(r => r.questions);
+    const allAns = utbkSession.results.flatMap(r => r.answers);
+    const allTime = utbkSession.results.flatMap(r => r.timeSpent);
+    const totalScore = utbkSession.results.reduce((s, r) => s + r.score, 0);
+    const totalCount = allQ.length;
+    const avgPct = Math.round((totalScore / Math.max(1, totalCount)) * 100);
+    const avgUtbk = Math.round(utbkSession.results.reduce((s, r) => s + r.utbk, 0) / utbkSession.results.length);
+    const earnedXp = totalCount * 10 + totalScore * 5 + 100;
+    saveBest("TRYOUT", avgPct);
+    saveAttempt({ mode: `Simulasi Blok ${utbkSession.label}`, score: totalScore, total: totalCount, pct: avgPct });
+    addDailyProgress(Math.max(1, allAns.filter(a => a != null).length));
+    addXp(earnedXp);
+    SoundFX.complete();
+    if (avgPct >= 75 || (prevDaily < DAILY_GOAL && computeStreak().todayUnits >= DAILY_GOAL)) launchConfetti();
+
+    $("#quiz-view").hidden = true;
+    $("#scratchpad-panel").hidden = true;
+    $("#quiz-layout")?.classList.remove("with-scratchpad");
+    $("#result-view").hidden = false;
+
+    $("#result-xp-badge").textContent = `+${earnedXp} XP Didapat! (Bonus UTBK +100)`;
+    $("#result-utbk-badge").textContent = `Rata-rata UTBK: ${avgUtbk}`;
+    $("#result-title").textContent = `Rapor ${utbkSession.label}`;
+    $("#result-score").textContent = `${totalScore} / ${totalCount} benar (${avgPct}%)`;
+    $("#result-detail").textContent = "Semua 7 blok subtes UTBK-SNBT selesai! Lihat rincian skor tiap subtes dan analisis kecepatan di bawah.";
+
+    const blkBox = $("#result-block-summary");
+    blkBox.hidden = false;
+    blkBox.innerHTML = `
+      <span class="kicker">RINCIAN 7 BLOK SUBTES UTBK</span>
+      <h3 style="margin:6px 0 12px;">Skor per Subtes</h3>
+      <div class="utbk-grid">
+        ${utbkSession.results.map(r => `
+          <div class="utbk-cell">
+            <span>${escHtml(r.code)} (${r.score}/${r.total})</span>
+            <strong>${r.utbk}</strong>
+          </div>`).join("")}
+      </div>
+    `;
+    renderTimeTrapBox(allQ, allAns, allTime);
+    renderReviewList(allQ, allAns, allTime);
+
+    quiz = null;
+    utbkSession = null;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+
   const total = quiz.isSprint ? Math.max(1, answeredQuestions.length) : quiz.questions.length;
   const pct = Math.round((score / total) * 100);
   const earnedXp = answeredQuestions.length * 10 + score * 5 + (quiz.bonusXp || 0);
@@ -1509,11 +1881,13 @@ function finishQuiz(timeUp = false) {
   addDailyProgress(Math.max(1, answeredQuestions.length));
   addXp(earnedXp);
   SoundFX.complete();
+  if (pct >= 80 || (prevDaily < DAILY_GOAL && computeStreak().todayUnits >= DAILY_GOAL)) launchConfetti();
 
   $("#quiz-view").hidden = true;
   $("#scratchpad-panel").hidden = true;
   $("#quiz-layout")?.classList.remove("with-scratchpad");
   $("#result-view").hidden = false;
+  $("#result-block-summary").hidden = true;
 
   const comboTxt = quiz.maxCombo >= 2 ? ` • Max Combo ${quiz.maxCombo}x` : "";
   $("#result-xp-badge").textContent = `+${earnedXp} XP Didapat!${comboTxt}`;
@@ -1527,15 +1901,24 @@ function finishQuiz(timeUp = false) {
       ? "Bagus! Pelajari pembahasan tutor di bawah — soal yang salah otomatis masuk Bank Salah."
       : "Nggak apa-apa, semua soal salah otomatis masuk Bank Salah agar bisa kamu ulangi sampai paham!";
 
+  renderTimeTrapBox(quiz.questions, quiz.answers, quiz.timeSpent);
+  renderReviewList(quiz.questions, quiz.answers, quiz.timeSpent);
+
+  quiz = null;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderReviewList(questions, answers, timeSpent = []) {
   const reviewEl = $("#review-list");
-  reviewEl.innerHTML = quiz.questions.map((q, i) => {
-    const mine = quiz.answers[i];
+  reviewEl.innerHTML = questions.map((q, i) => {
+    const mine = answers[i];
     const ok = mine === q.answer;
+    const sec = Number(timeSpent[i]) || 0;
     const pdfLink = q.sourceFileId
       ? ` &nbsp;<a href="https://drive.google.com/file/d/${q.sourceFileId}/view" target="_blank" rel="noopener" style="font-size:.82rem;">PDF Asli &nearr;</a>`
       : "";
     return `<article class="review-item ${ok ? "correct" : "wrong"}">
-      <p><strong>${i + 1}. ${q.subtest}</strong> &nbsp;<span class="pill ${ok ? "ok" : "no"}">${ok ? "Benar" : "Salah"}</span>${pdfLink}</p>
+      <p><strong>${i + 1}. ${q.subtest}</strong>${q.topic ? ` <span class="pill muted">${escHtml(q.topic)}</span>` : ""} &nbsp;<span class="pill ${ok ? "ok" : "no"}">${ok ? "Benar" : "Salah"}</span>${sec ? ` <span class="pill muted">${sec} dtk</span>` : ""}${pdfLink}</p>
       <p style="white-space:pre-line">${escHtml(q.prompt)}</p>
       <p>Jawabanmu: <strong>${mine == null ? "— (tidak dijawab)" : `${LETTERS[mine]}. ${escHtml(q.options[mine])}`}</strong></p>
       <p>Kunci: <strong>${LETTERS[q.answer]}. ${escHtml(q.options[q.answer])}</strong></p>
@@ -1543,9 +1926,6 @@ function finishQuiz(timeUp = false) {
     </article>`;
   }).join("");
   renderMath(reviewEl);
-
-  quiz = null;
-  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 /* ---------- Viewer PDF/PPTX + LJK + Switcher Soal <-> Pembahasan ---------- */
@@ -1716,6 +2096,7 @@ function gradeLjk() {
 }
 
 function exitWorkspace() {
+  utbkSession = null;
   if (returnTab === "subhub" && currentSubhubCode) openSubtestHub(currentSubhubCode);
   else switchTab(returnTab === "subhub" ? "home" : returnTab);
 }
@@ -1862,6 +2243,13 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   // Tryout & Quiz Hub
+  $("#tryout-format-toggle")?.addEventListener("click", (e) => {
+    const btn = e.target.closest(".seg-btn");
+    if (!btn) return;
+    SoundFX.click();
+    tryoutFormat = btn.dataset.format;
+    renderQuizHub();
+  });
   $("#quiz-mode-toggle").addEventListener("click", (e) => {
     const btn = e.target.closest(".seg-btn");
     if (!btn) return;
@@ -1920,7 +2308,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   $("#finish-quiz").addEventListener("click", () => finishQuiz());
   $("#quit-quiz").addEventListener("click", exitWorkspace);
   $("#retry-quiz").addEventListener("click", () => {
-    if (lastQuizCfg?.isSprint) startSprint(lastQuizCfg.key === "SPRINT" ? "MIX" : lastQuizCfg.key);
+    if (lastQuizCfg?.isUtbkBlock) startBlockedUtbk(tryoutBlockPreset);
+    else if (lastQuizCfg?.isSprint) startSprint(lastQuizCfg.key === "SPRINT" ? "MIX" : lastQuizCfg.key);
     else if (lastQuizCfg && BANK.subtests.some(s => s.code === lastQuizCfg.key)) startDrill(lastQuizCfg.key);
     else startTryout();
   });
@@ -2001,4 +2390,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   renderDashboard();
   initScene();
+
+  // Daftarkan PWA Service Worker agar 4.337 soal + Cheat Sheet bisa offline
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  }
 });

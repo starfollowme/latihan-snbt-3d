@@ -1,6 +1,16 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { pctToUtbk, calculateUtbkProfile, buildBackupPayload, restoreBackupPayload } from "./study-tools.js";
+import {
+  pctToUtbk,
+  calculateUtbkProfile,
+  buildBackupPayload,
+  restoreBackupPayload,
+  UTBK_BLOCK_PRESETS,
+  analyzeTimeTraps,
+  renderRadarChartSvg,
+  renderHeatmapSvg,
+} from "./study-tools.js";
+import { sanitizePdfText, detectDiagramRef, classifyTopic } from "./scripts/enrich-questions.mjs";
 import { getMasteryTier } from "./scene-effects.js";
 import { SceneState } from "./scene-state.js";
 
@@ -89,3 +99,52 @@ test("buildBackupPayload and restoreBackupPayload round-trip snbt3d-* entries sa
   assert.equal(store.get("snbt3d-xp"), "450");
   assert.throws(() => restoreBackupPayload({ app: "invalid" }));
 });
+
+test("sanitizePdfText cleans doubled Unicode math glyphs without corrupting normal text", () => {
+  assert.equal(sanitizePdfText("Nilai 𝟑𝟑√𝟑𝟑 dan ∠AA CCBB"), "Nilai 3√3 dan ∠ACB");
+  assert.equal(sanitizePdfText("Jika xx + yy = 10 pada tahun 2000"), "Jika x + y = 10 pada tahun 2000");
+  assert.equal(sanitizePdfText("Semua siswa belajar di sekolah."), "Semua siswa belajar di sekolah.");
+});
+
+test("detectDiagramRef and classifyTopic label SNBT questions accurately", () => {
+  assert.equal(detectDiagramRef("Perhatikan gambar di bawah ini! Hitung luas segitiga."), true);
+  assert.equal(detectDiagramRef("Hitung nilai x jika 2x + 4 = 10."), false);
+  assert.equal(classifyTopic("PK", "Putuskan apakah Pernyataan (1) dan Pernyataan (2) cukup untuk menjawab"), "Kecukupan Data");
+  assert.equal(classifyTopic("PU", "Semua dokter pandai. Sebagian dokter suka kopi. Kesimpulan yang tepat adalah"), "Logika & Silogisme");
+  assert.equal(classifyTopic("LBE", "What is the main idea of the passage above?"), "Main Idea & Purpose");
+});
+
+test("UTBK_BLOCK_PRESETS defines official 7-subtest block order", () => {
+  const order = UTBK_BLOCK_PRESETS.mini.blocks.map(b => b.code);
+  assert.deepEqual(order, ["PU", "PPU", "PBM", "PK", "LBI", "LBE", "PM"]);
+  const fullTotal = UTBK_BLOCK_PRESETS.full.blocks.reduce((s, b) => s + b.count, 0);
+  assert.equal(fullTotal, 160);
+});
+
+test("analyzeTimeTraps computes average speed and identifies slow/wrong traps", () => {
+  const qs = [
+    { id: "q1", subtest: "PK", topic: "Aljabar", prompt: "Soal cepat", answer: 0 },
+    { id: "q2", subtest: "PK", topic: "Geometri", prompt: "Soal lambat dan salah", answer: 2 },
+    { id: "q3", subtest: "PK", topic: "Fungsi", prompt: "Soal normal", answer: 1 },
+  ];
+  const res = analyzeTimeTraps(qs, [0, 1, 1], [20, 145, 30]);
+  assert.equal(res.totalSec, 195);
+  assert.equal(res.avgSec, 65);
+  assert.equal(res.slowest.id, "q2");
+  assert.equal(res.traps.length, 1);
+  assert.equal(res.traps[0].id, "q2");
+});
+
+test("renderRadarChartSvg and renderHeatmapSvg generate valid SVG analytics", () => {
+  const subtests = ["PU", "PPU", "PBM", "LBI", "LBE", "PK", "PM"].map(code => ({ code, name: code }));
+  const radar = renderRadarChartSvg(subtests, { PU: 80, PK: 65 });
+  assert.match(radar, /<svg[^>]+radar-svg/);
+  assert.match(radar, />80%</);
+  assert.match(radar, />PM</);
+
+  const hm = renderHeatmapSvg({ "2026-12-04": 12, "2026-12-03": 4 }, 12, new Date(2026, 11, 4));
+  assert.equal(hm.activeDays, 2);
+  assert.equal(hm.totalPoints, 16);
+  assert.equal((hm.svg.match(/hm-cell/g) || []).length, 84);
+});
+

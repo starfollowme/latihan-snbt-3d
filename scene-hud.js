@@ -10,7 +10,7 @@ function createButton(documentRef, className, label, title) {
 }
 
 export class SceneHud {
-  constructor({ document: documentRef = globalThis.document, labelBox, dock, tooltip, onSelect, onHover, scores = () => ({}), packageCounts = () => ({}) }) {
+  constructor({ document: documentRef = globalThis.document, labelBox, dock, tooltip, onSelect, onHover, scores = () => ({}), packageCounts = () => ({}), mistakeCounts = () => ({}) }) {
     if (!documentRef || !labelBox || !dock) throw new TypeError("Scene HUD needs a document, label container and dock");
     this.document = documentRef;
     this.labelBox = labelBox;
@@ -20,7 +20,9 @@ export class SceneHud {
     this.onHover = onHover || (() => {});
     this.scores = scores;
     this.packageCounts = packageCounts;
+    this.mistakeCounts = mistakeCounts;
     this.labels = new Map();
+    this.mistakeBadges = new Map();
     this.dockButtons = new Map();
     this.layout = [];
     this.destroyed = false;
@@ -32,6 +34,7 @@ export class SceneHud {
     this.labelBox.replaceChildren();
     this.dock.replaceChildren();
     this.labels.clear();
+    this.mistakeBadges.clear();
     this.dockButtons.clear();
     for (const node of layout) {
       this.labels.set(node.code, this.createLabel(node));
@@ -52,7 +55,11 @@ export class SceneHud {
     const score = this.document.createElement("span");
     score.className = "crystal-score";
     score.setAttribute("aria-label", "Progres terbaik");
-    button.append(dot, code, score);
+    const mistake = this.document.createElement("span");
+    mistake.className = "crystal-mistake";
+    mistake.hidden = true;
+    this.mistakeBadges.set(node.code, mistake);
+    button.append(dot, code, score, mistake);
     button.addEventListener("pointerenter", () => this.setHovered(node.code));
     button.addEventListener("pointerleave", () => this.clearHovered(node.code));
     button.addEventListener("focus", () => this.setHovered(node.code));
@@ -127,11 +134,18 @@ export class SceneHud {
 
   refreshProgress() {
     const progress = this.scores();
+    const mistakes = typeof this.mistakeCounts === "function" ? (this.mistakeCounts() || {}) : {};
     for (const [code, label] of this.labels) {
       const score = getSubtestProgress(code, progress);
       const scoreNode = label.querySelector(".crystal-score");
       scoreNode.textContent = score === null ? "" : `• ${score}%`;
       scoreNode.setAttribute("aria-label", score === null ? "Belum diuji" : `Skor terbaik ${score} persen`);
+      const mNode = this.mistakeBadges.get(code);
+      if (mNode) {
+        const cnt = Number(mistakes[code] || 0);
+        mNode.hidden = cnt <= 0;
+        mNode.textContent = cnt > 0 ? `${cnt} salah` : "";
+      }
     }
   }
 

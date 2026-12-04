@@ -13,7 +13,33 @@
       "minutesPerQuestion": 1.2,
       "questionCount": 822,
       "driveQuestionCount": 60,
-      "file": "data/PU.json"
+      "file": "data/PU.json",
+      "topics": [
+        {
+          "name": "Logika & Silogisme",
+          "count": 356
+        },
+        {
+          "name": "Penalaran Umum",
+          "count": 161
+        },
+        {
+          "name": "Aritmetika & Kuantitatif",
+          "count": 137
+        },
+        {
+          "name": "Pola Bilangan & Deret",
+          "count": 85
+        },
+        {
+          "name": "Pemahaman Argumen",
+          "count": 66
+        },
+        {
+          "name": "Penalaran Analitis",
+          "count": 17
+        }
+      ]
     },
     {
       "code": "PPU",
@@ -24,7 +50,33 @@
       "minutesPerQuestion": 1,
       "questionCount": 327,
       "driveQuestionCount": 0,
-      "file": "data/PPU.json"
+      "file": "data/PPU.json",
+      "topics": [
+        {
+          "name": "Pemahaman Bacaan & Bahasa",
+          "count": 119
+        },
+        {
+          "name": "Gagasan & Simpulan",
+          "count": 85
+        },
+        {
+          "name": "Makna & Kosakata",
+          "count": 50
+        },
+        {
+          "name": "Hubungan Paragraf & Kalimat",
+          "count": 42
+        },
+        {
+          "name": "Analogi & Pola Kalimat",
+          "count": 24
+        },
+        {
+          "name": "Imbuhan & Bentuk Kata",
+          "count": 7
+        }
+      ]
     },
     {
       "code": "PBM",
@@ -35,7 +87,33 @@
       "minutesPerQuestion": 1,
       "questionCount": 379,
       "driveQuestionCount": 0,
-      "file": "data/PBM.json"
+      "file": "data/PBM.json",
+      "topics": [
+        {
+          "name": "Tata Bahasa & Menulis",
+          "count": 100
+        },
+        {
+          "name": "Kohesi & Paragraf",
+          "count": 69
+        },
+        {
+          "name": "Tanda Baca",
+          "count": 64
+        },
+        {
+          "name": "EYD & Ejaan",
+          "count": 62
+        },
+        {
+          "name": "Kalimat Efektif & SPOK",
+          "count": 59
+        },
+        {
+          "name": "Kata Baku & Imbuhan",
+          "count": 25
+        }
+      ]
     },
     {
       "code": "LBI",
@@ -46,7 +124,33 @@
       "minutesPerQuestion": 1.5,
       "questionCount": 1158,
       "driveQuestionCount": 0,
-      "file": "data/LBI.json"
+      "file": "data/LBI.json",
+      "topics": [
+        {
+          "name": "Pemahaman Teks Indonesia",
+          "count": 532
+        },
+        {
+          "name": "Simpulan & Inferensi",
+          "count": 204
+        },
+        {
+          "name": "Informasi Tersurat",
+          "count": 176
+        },
+        {
+          "name": "Makna & Istilah",
+          "count": 103
+        },
+        {
+          "name": "Fakta, Opini & Sikap",
+          "count": 75
+        },
+        {
+          "name": "Gagasan Utama & Topik",
+          "count": 68
+        }
+      ]
     },
     {
       "code": "LBE",
@@ -57,7 +161,33 @@
       "minutesPerQuestion": 1.5,
       "questionCount": 481,
       "driveQuestionCount": 0,
-      "file": "data/LBE.json"
+      "file": "data/LBE.json",
+      "topics": [
+        {
+          "name": "Reading Comprehension",
+          "count": 235
+        },
+        {
+          "name": "Inference & Tone",
+          "count": 77
+        },
+        {
+          "name": "Detail & True/False",
+          "count": 67
+        },
+        {
+          "name": "Main Idea & Purpose",
+          "count": 54
+        },
+        {
+          "name": "Vocabulary in Context",
+          "count": 38
+        },
+        {
+          "name": "Reference & Structure",
+          "count": 10
+        }
+      ]
     },
     {
       "code": "PK",
@@ -68,7 +198,41 @@
       "minutesPerQuestion": 1.5,
       "questionCount": 739,
       "driveQuestionCount": 28,
-      "file": "data/PK.json"
+      "file": "data/PK.json",
+      "topics": [
+        {
+          "name": "Eksponen & Logaritma",
+          "count": 176
+        },
+        {
+          "name": "Geometri & Sudut",
+          "count": 126
+        },
+        {
+          "name": "Aljabar & Persamaan",
+          "count": 120
+        },
+        {
+          "name": "Fungsi & Matriks",
+          "count": 105
+        },
+        {
+          "name": "Bilangan & Perbandingan",
+          "count": 72
+        },
+        {
+          "name": "Peluang & Statistika",
+          "count": 66
+        },
+        {
+          "name": "Kuantitatif Umum",
+          "count": 55
+        },
+        {
+          "name": "Kecukupan Data",
+          "count": 19
+        }
+      ]
     },
     {
       "code": "PM",
@@ -79,7 +243,38 @@
       "minutesPerQuestion": 2,
       "questionCount": 431,
       "driveQuestionCount": 0,
-      "file": "data/PM.json"
+      "file": "data/PM.json",
+      "topics": [
+        {
+          "name": "Aritmetika Sosial & Laju",
+          "count": 148
+        },
+        {
+          "name": "Geometri Terapan",
+          "count": 75
+        },
+        {
+          "name": "Statistika & Data",
+          "count": 60
+        },
+        {
+          "name": "Peluang & Kombinatorika",
+          "count": 58
+        },
+        {
+          "name": "Pemodelan Matematika",
+          "count": 43
+        },
+        {
+          "name": "Aljabar & Model Matematika",
+          "count": 35
+        },
+        {
+          "name": "Barisan & Deret",
+          "count": 12
+        }
+      ]
     }
-  ]
+  ],
+  "enrichedAt": "2026-12-04T11:53:42.426Z"
 }

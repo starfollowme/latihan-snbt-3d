@@ -52,6 +52,42 @@ export function updateCrystalEffects(crystals, time, hoveredCode, reducedMotion 
   }
 }
 
+export function updateConstellationEffects(constellation, crystals, time, scores = null, reducedMotion = false) {
+  if (!constellation || !Array.isArray(crystals) || crystals.length < 2) return;
+  const ringPos = constellation.ringGeo?.attributes?.position;
+  if (ringPos) {
+    for (let i = 0; i < crystals.length; i++) {
+      const p = crystals[i].root.position;
+      ringPos.setXYZ(i, p.x, p.y, p.z);
+    }
+    const first = crystals[0].root.position;
+    ringPos.setXYZ(crystals.length, first.x, first.y, first.z);
+    ringPos.needsUpdate = true;
+  }
+  if (constellation.ringMat) {
+    const pulse = reducedMotion ? 0 : Math.sin(time * 1.4) * 0.06;
+    constellation.ringMat.opacity = 0.2 + pulse;
+  }
+
+  // Sorot jalur energi oranye ke kristal prioritas (skor terendah / belum diuji)
+  let priority = crystals[0];
+  let lowest = Infinity;
+  for (const c of crystals) {
+    const s = scores && Number.isFinite(scores[c.code]) ? scores[c.code] : -1;
+    if (s < lowest) { lowest = s; priority = c; }
+  }
+  const beamPos = constellation.beamGeo?.attributes?.position;
+  if (beamPos && priority) {
+    const p = priority.root.position;
+    beamPos.setXYZ(1, p.x, p.y, p.z);
+    beamPos.needsUpdate = true;
+  }
+  if (constellation.beamMat) {
+    const pulse = reducedMotion ? 0 : Math.sin(time * 2.6) * 0.2;
+    constellation.beamMat.opacity = 0.48 + pulse;
+  }
+}
+
 export function updateCoreEffects(core, stars, time, reducedMotion = false, overallMastery = 0) {
   const boost = Math.max(0, Math.min(1, (Number(overallMastery) || 0) / 100));
   if (core.core?.material) {

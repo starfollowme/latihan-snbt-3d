@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#00a8b5">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
 <title>RuangSNBT — Belajar &amp; Tryout UTBK-SNBT</title>
 <meta name="description" content="Ruang belajar SNBT bergaya Ruangguru: pilih subtes, latihan soal dengan pembahasan tutor instan, tryout UTBK, dan 1.498 paket PDF/PPTX lengkap dengan LJK.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -300,11 +302,43 @@
           <div>
             <span class="pill teal">RINGKASAN KONSEP &amp; RUMUS</span>
             <h3 style="margin:6px 0 2px;">Cheat Sheet Cepat Subtes</h3>
-            <p class="muted-sm">Pelajari pola &amp; rumus inti ini sebelum mengerjakan soal agar lebih hemat waktu.</p>
+            <p class="muted-sm">Pelajari pola &amp; rumus inti, atau uji ingatanmu dengan mode Flashcard.</p>
           </div>
-          <button class="btn primary sm" id="subhub-go-latihan" type="button">Lanjut Latihan &rarr;</button>
+          <div class="row-gap" style="flex-wrap:wrap;">
+            <div class="segmented sm" id="cheatsheet-mode-toggle" role="group" aria-label="Mode tampilan rumus">
+              <button class="seg-btn active" data-csmode="read" type="button">Baca</button>
+              <button class="seg-btn" data-csmode="flashcard" type="button">Flashcard</button>
+            </div>
+            <button class="btn primary sm" id="subhub-go-latihan" type="button">Lanjut Latihan &rarr;</button>
+          </div>
         </div>
         <div class="cheatsheet-grid" id="subhub-cheatsheets"></div>
+
+        <!-- Mode Flashcard Uji Ingatan Rumus -->
+        <div class="flashcard-stage" id="subhub-flashcard-stage" hidden>
+          <div class="row-between">
+            <span class="muted-sm" id="fc-progress">Kartu 1 / 4</span>
+            <span class="pill ok" id="fc-mastered">0 / 4 Hafal</span>
+          </div>
+          <div class="flashcard-card" id="fc-card">
+            <div class="row-between">
+              <span class="pill teal" id="fc-tag">Rumus Inti</span>
+              <span class="pill muted" id="fc-status">Belum dicek</span>
+            </div>
+            <h4 id="fc-title">Judul Konsep</h4>
+            <p class="fc-hint" id="fc-hint">Coba ingat rumus atau trik intinya di kepalamu dulu, lalu klik "Lihat Rumus" untuk memeriksa.</p>
+            <div class="fc-body" id="fc-body" hidden></div>
+          </div>
+          <div class="fc-controls">
+            <button class="btn outline sm" id="fc-prev-btn" type="button">&larr; Sebelumnya</button>
+            <button class="btn primary" id="fc-reveal-btn" type="button">Lihat Rumus &amp; Jawaban</button>
+            <div class="row-gap" id="fc-grade-row" hidden>
+              <button class="btn outline sm" id="fc-again-btn" type="button">Ulangi Lagi</button>
+              <button class="btn orange sm" id="fc-known-btn" type="button">Sudah Hafal &check;</button>
+            </div>
+            <button class="btn outline sm" id="fc-next-btn" type="button">Berikutnya &rarr;</button>
+          </div>
+        </div>
       </div>
 
       <div class="rg-card" style="margin-top:16px;">
@@ -335,11 +369,23 @@
           </div>
         </div>
 
-        <label class="unseen-toggle">
-          <input type="checkbox" id="subhub-unseen-only">
-          <span><strong>Hanya soal yang belum pernah dijawab</strong></span>
-          <small class="muted-sm" id="subhub-unseen-info"></small>
-        </label>
+        <div class="topic-filter-block">
+          <span class="kicker">FILTER BAB / TOPIK</span>
+          <div class="chips scroll-x" id="subhub-topic-chips" style="margin-top:8px;"></div>
+        </div>
+
+        <div class="quiz-filter-toggles">
+          <label class="unseen-toggle">
+            <input type="checkbox" id="subhub-unseen-only">
+            <span><strong>Hanya soal belum dijawab</strong></span>
+            <small class="muted-sm" id="subhub-unseen-info"></small>
+          </label>
+          <label class="unseen-toggle">
+            <input type="checkbox" id="subhub-skip-diagram">
+            <span><strong>Lewati soal bergambar</strong></span>
+            <small class="muted-sm" id="subhub-diagram-info"></small>
+          </label>
+        </div>
 
         <div class="chips" id="subhub-count-chips" style="margin:14px 0;"></div>
 
@@ -395,9 +441,15 @@
   <section id="tab-quiz-hub" class="tab-panel" hidden>
     <div class="tryout-hero">
       <div class="tryout-copy">
-        <span class="pill white-pill">SIMULASI UTBK-SNBT</span>
-        <h2>Tryout Campuran 7 Subtes</h2>
-        <p>Uji kemampuanmu di semua subtes sekaligus dengan timer hitung mundur dan rapor skor otomatis.</p>
+        <div class="row-between" style="margin-bottom:8px;">
+          <span class="pill white-pill">SIMULASI UTBK-SNBT</span>
+          <div class="segmented sm tryout-seg" id="tryout-format-toggle" role="group" aria-label="Format tryout">
+            <button class="seg-btn active" data-format="mixed" type="button">Campuran</button>
+            <button class="seg-btn" data-format="utbk-blocks" type="button">Blok 7 Subtes Resmi</button>
+          </div>
+        </div>
+        <h2 id="tryout-hero-title">Tryout Campuran 7 Subtes</h2>
+        <p id="tryout-hero-desc">Uji kemampuanmu di semua subtes sekaligus dengan timer hitung mundur dan rapor skor otomatis.</p>
         <div class="chips" id="tryout-chips"></div>
       </div>
       <div class="tryout-cta">
@@ -476,6 +528,26 @@
     <!-- Estimasi Skor UTBK (Skala 200-1000) -->
     <article class="rg-card utbk-card" id="utbk-score-card" style="margin-bottom:16px;"></article>
 
+    <!-- Visual Analytics: Radar 7 Subtes + Heatmap Kalender 12 Minggu -->
+    <div class="two-col" style="margin-bottom:16px;">
+      <article class="rg-card">
+        <h3>Radar Penguasaan 7 Subtes</h3>
+        <div class="radar-wrap" id="radar-chart-box"></div>
+      </article>
+      <article class="rg-card">
+        <div class="row-between" style="margin-bottom:8px;">
+          <h3 style="margin:0;">Kalender Belajar (12 Minggu)</h3>
+          <span class="pill teal" id="heatmap-summary">0 hari aktif</span>
+        </div>
+        <div class="heatmap-wrap" id="heatmap-box"></div>
+        <div class="heatmap-legend" aria-hidden="true">
+          <span>Kurang</span>
+          <i class="hm-swatch lvl-0"></i><i class="hm-swatch lvl-1"></i><i class="hm-swatch lvl-2"></i><i class="hm-swatch lvl-3"></i><i class="hm-swatch lvl-4"></i>
+          <span>Aktif</span>
+        </div>
+      </article>
+    </div>
+
     <div class="two-col">
       <article class="rg-card">
         <h3>Penguasaan 7 Subtes</h3>
@@ -535,6 +607,7 @@
       <div class="ws-title">
         <strong id="quiz-title">Latihan</strong>
         <span class="pill teal" id="quiz-mode-badge">Mode Belajar</span>
+        <span class="pill info" id="quiz-block-badge" hidden>Blok 1/7</span>
         <span class="pill orange combo-pill" id="quiz-combo-pill" hidden>Combo x2</span>
       </div>
       <div class="ws-tools">
@@ -548,7 +621,10 @@
     <div class="quiz-layout" id="quiz-layout">
       <div class="question-card">
         <div class="q-head">
-          <p class="q-count" id="q-count">Soal 1 dari 5</p>
+          <div class="q-count-wrap">
+            <p class="q-count" id="q-count">Soal 1 dari 5</p>
+            <span class="pill muted" id="q-topic-pill" hidden></span>
+          </div>
           <div class="q-head-actions">
             <button class="btn ghost sm" id="bookmark-q" type="button" title="Simpan soal ini (B)">Simpan</button>
             <button class="btn ghost sm" id="flag-q" type="button">Tandai Ragu</button>
@@ -618,6 +694,8 @@
         <button class="btn outline lg" id="back-home" type="button">Kembali ke Beranda</button>
       </div>
     </div>
+    <div class="rg-card" id="result-block-summary" hidden style="margin-top:16px;"></div>
+    <div class="rg-card timetrap-card" id="result-timetrap-box" hidden style="margin-top:16px;"></div>
     <h3 style="margin:24px 0 12px;">Pembahasan Tutor</h3>
     <div class="review-list" id="review-list"></div>
   </section>

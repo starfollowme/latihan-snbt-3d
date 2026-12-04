@@ -578,6 +578,12 @@ a { color: var(--teal); }
   font-size: 10px; font-weight: 700;
   color: #7eeef7; opacity: 0.92;
 }
+.crystal-mistake {
+  font-size: 9.5px; font-weight: 800;
+  padding: 1px 6px; border-radius: 999px;
+  background: rgba(239, 68, 68, 0.92); color: #fff;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.55);
+}
 
 .scene-tooltip {
   position: absolute; left: 16px; top: 16px; z-index: 12;
@@ -712,11 +718,36 @@ a { color: var(--teal); }
 
 .unseen-toggle {
   display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
-  margin-top: 14px; padding: 11px 14px;
+  padding: 10px 14px; flex: 1 1 260px;
   background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
-  cursor: pointer; font-size: 0.88rem;
+  cursor: pointer; font-size: 0.86rem;
 }
 .unseen-toggle input { width: 17px; height: 17px; accent-color: var(--teal); cursor: pointer; }
+.quiz-filter-toggles { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.topic-filter-block { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+
+/* Flashcard Uji Ingatan Rumus */
+.flashcard-stage { display: flex; flex-direction: column; gap: 12px; }
+.flashcard-card {
+  background: linear-gradient(145deg, var(--surface-2) 0%, var(--surface) 100%);
+  border: 1.5px solid color-mix(in srgb, var(--teal) 35%, var(--border));
+  border-radius: 16px; padding: 20px 22px; min-height: 175px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.flashcard-card h4 { margin: 2px 0 0; font-size: 1.12rem; font-weight: 800; }
+.fc-hint { margin: 0; font-size: 0.88rem; color: var(--muted); font-style: italic; }
+.fc-body {
+  background: var(--teal-soft); border-left: 4px solid var(--teal); border-radius: 11px;
+  padding: 13px 15px; font-size: 0.92rem; line-height: 1.7; color: var(--ink);
+  white-space: pre-line; overflow-wrap: anywhere;
+}
+.fc-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+/* Tryout Segmented on Gradient Hero */
+.tryout-seg { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.28); }
+.tryout-seg .seg-btn { color: rgba(255, 255, 255, 0.88); }
+.tryout-seg .seg-btn:hover { color: #fff; }
+.tryout-seg .seg-btn.active { background: #fff; color: #006c75; }
 .subhub-latihan-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .subhub-latihan-actions .btn { flex: 1 1 220px; }
 
@@ -851,6 +882,43 @@ a { color: var(--teal); }
 .utbk-cell.untested strong { color: var(--muted); font-weight: 600; }
 
 .backup-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Radar Chart & Heatmap SVG (Rapor Analytics) */
+.radar-wrap { display: grid; place-items: center; padding: 4px 0; }
+.radar-svg { width: 100%; max-width: 320px; height: auto; display: block; }
+.radar-ring { fill: none; stroke: var(--border-strong); stroke-width: 1; opacity: 0.7; }
+.radar-axis { stroke: var(--border-strong); stroke-width: 1; opacity: 0.55; }
+.radar-area {
+  fill: color-mix(in srgb, var(--teal) 28%, transparent);
+  stroke: var(--teal); stroke-width: 2.2; stroke-linejoin: round;
+}
+.radar-dot { fill: var(--orange); stroke: var(--surface); stroke-width: 1.8; cursor: pointer; }
+.radar-label { fill: var(--ink); font-size: 11px; font-weight: 800; }
+.radar-val { fill: var(--teal-ink); font-size: 10px; font-weight: 700; }
+
+.heatmap-wrap { width: 100%; overflow-x: auto; padding: 4px 0; }
+.heatmap-svg { width: 100%; max-width: 310px; height: auto; display: block; margin: 0 auto; }
+.hm-month, .hm-day { fill: var(--muted); font-size: 9.5px; font-weight: 700; }
+.hm-cell, .hm-swatch { transition: opacity 140ms var(--ease); }
+.hm-cell.lvl-0, .hm-swatch.lvl-0 { fill: var(--surface-2); background: var(--surface-2); }
+.hm-cell.lvl-1, .hm-swatch.lvl-1 { fill: color-mix(in srgb, var(--teal) 32%, var(--surface-2)); background: color-mix(in srgb, var(--teal) 32%, var(--surface-2)); }
+.hm-cell.lvl-2, .hm-swatch.lvl-2 { fill: color-mix(in srgb, var(--teal) 58%, var(--surface-2)); background: color-mix(in srgb, var(--teal) 58%, var(--surface-2)); }
+.hm-cell.lvl-3, .hm-swatch.lvl-3 { fill: var(--teal); background: var(--teal); }
+.hm-cell.lvl-4, .hm-swatch.lvl-4 { fill: var(--good); background: var(--good); }
+.heatmap-legend {
+  display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+  margin-top: 8px; font-size: 0.74rem; color: var(--muted);
+}
+.hm-swatch { display: inline-block; width: 11px; height: 11px; border-radius: 3px; border: 1px solid var(--border); }
+
+/* Time-Trap Detector Card */
+.timetrap-card { border-left: 4px solid var(--warn); }
+.timetrap-item {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 9px 12px; background: var(--surface-2); border-radius: 10px; font-size: 0.85rem;
+}
+.timetrap-item + .timetrap-item { margin-top: 7px; }
+.q-count-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
 .drive-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
 .drive-list a {

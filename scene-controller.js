@@ -1,7 +1,7 @@
 import { SCENE_CONFIG } from "./scene-config.js";
 import { applySceneKeyAction, getControlAnnouncement, getSceneKeyAction, isEditableTarget } from "./scene-accessibility.js";
 import { createCamera, createRenderer, createSceneAssembly } from "./scene-factory.js";
-import { updateCoreEffects, updateCrystalEffects, projectCrystalLabels } from "./scene-effects.js";
+import { updateConstellationEffects, updateCoreEffects, updateCrystalEffects, projectCrystalLabels } from "./scene-effects.js";
 import { SceneHud } from "./scene-hud.js";
 import { SceneInteraction } from "./scene-interaction.js";
 import { SceneLifecycle } from "./scene-lifecycle.js";
@@ -22,6 +22,7 @@ export async function createLearningScene({
   onInspect = null,
   getScores = () => ({}),
   getPackageCounts = () => ({}),
+  getMistakeCounts = () => ({}),
   importThree = () => import("three"),
   window: windowRef = globalThis.window,
   document: documentRef = globalThis.document,
@@ -76,6 +77,7 @@ export async function createLearningScene({
     onHover: code => state.setHovered(code),
     scores: getScores,
     packageCounts: getPackageCounts,
+    mistakeCounts: getMistakeCounts,
   });
   hud.render(assembly.layout);
   const raycaster = new THREE.Raycaster();
@@ -158,6 +160,7 @@ export async function createLearningScene({
     const overallMastery = scoreVals.length ? scoreVals.reduce((a, b) => a + b, 0) / subtests.length : 0;
     updateCoreEffects(assembly.core, assembly.stars, time, reducedMotion, overallMastery);
     updateCrystalEffects(assembly.crystals, time, state.hoveredCode, reducedMotion, { scores, selectedCode: state.selectedCode });
+    updateConstellationEffects(assembly.constellation, assembly.crystals, time, scores, reducedMotion);
     projectCrystalLabels({ crystals: assembly.crystals, labels: [...hud.labels].map(([code, el]) => ({ code, el })), camera, width: canvas.clientWidth, height: canvas.clientHeight, hoveredCode: state.hoveredCode || state.selectedCode });
     renderer.render(scene, camera);
   };

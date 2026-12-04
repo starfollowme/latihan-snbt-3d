@@ -345,3 +345,238 @@ export function restoreBackupPayload(payload) {
   }
   return count;
 }
+
+/* ---------- 6. Preset Tryout Blok 7 Subtes Resmi UTBK-SNBT ---------- */
+export const UTBK_BLOCK_PRESETS = {
+  mini: {
+    id: "mini",
+    label: "Mini UTBK (21 soal • 21 mnt)",
+    blocks: [
+      { code: "PU", count: 3, minutes: 3 },
+      { code: "PPU", count: 3, minutes: 2 },
+      { code: "PBM", count: 3, minutes: 3 },
+      { code: "PK", count: 3, minutes: 3 },
+      { code: "LBI", count: 3, minutes: 4 },
+      { code: "LBE", count: 3, minutes: 2 },
+      { code: "PM", count: 3, minutes: 4 },
+    ],
+  },
+  half: {
+    id: "half",
+    label: "Setengah UTBK (56 soal • 65 mnt)",
+    blocks: [
+      { code: "PU", count: 10, minutes: 10 },
+      { code: "PPU", count: 7, minutes: 6 },
+      { code: "PBM", count: 8, minutes: 9 },
+      { code: "PK", count: 7, minutes: 8 },
+      { code: "LBI", count: 10, minutes: 12 },
+      { code: "LBE", count: 7, minutes: 8 },
+      { code: "PM", count: 7, minutes: 12 },
+    ],
+  },
+  full: {
+    id: "full",
+    label: "UTBK Penuh (160 soal • 195 mnt)",
+    blocks: [
+      { code: "PU", count: 30, minutes: 30 },
+      { code: "PPU", count: 20, minutes: 15 },
+      { code: "PBM", count: 20, minutes: 25 },
+      { code: "PK", count: 20, minutes: 20 },
+      { code: "LBI", count: 30, minutes: 42 },
+      { code: "LBE", count: 20, minutes: 20 },
+      { code: "PM", count: 20, minutes: 43 },
+    ],
+  },
+};
+
+/* ---------- 7. Time-Trap Detector (Analisis Waktu per Soal) ---------- */
+export function analyzeTimeTraps(questions, answers, timeSpent) {
+  if (!Array.isArray(questions) || !questions.length) {
+    return { totalSec: 0, avgSec: 0, slowest: null, traps: [] };
+  }
+  const times = questions.map((_, i) => Math.max(0, Number(timeSpent?.[i]) || 0));
+  const totalSec = times.reduce((a, b) => a + b, 0);
+  const visitedCount = times.filter(t => t > 0).length || questions.length;
+  const avgSec = Math.round(totalSec / visitedCount);
+
+  const items = questions.map((q, i) => ({
+    index: i,
+    id: q.id,
+    subtest: q.subtest,
+    topic: q.topic || "",
+    sec: times[i],
+    answered: answers[i] != null,
+    correct: answers[i] === q.answer,
+    prompt: String(q.prompt || "").slice(0, 110),
+  }));
+
+  const slowest = [...items].sort((a, b) => b.sec - a.sec)[0] || null;
+  const threshold = Math.max(60, Math.round(avgSec * 1.6));
+  const traps = items
+    .filter(it => it.sec >= threshold || (!it.correct && it.answered && it.sec >= 40))
+    .sort((a, b) => (Number(a.correct) - Number(b.correct)) || (b.sec - a.sec))
+    .slice(0, 5);
+
+  return { totalSec, avgSec, slowest, traps };
+}
+
+/* ---------- 8. Radar Chart 7 Subtes (SVG Ringan) ---------- */
+export function renderRadarChartSvg(subtests, bestScoresMap) {
+  const cx = 160, cy = 138, maxR = 96;
+  const count = subtests.length || 7;
+  const angleAt = (i) => -Math.PI / 2 + (i * Math.PI * 2) / count;
+  const pt = (i, ratio) => {
+    const a = angleAt(i);
+    return [cx + Math.cos(a) * maxR * ratio, cy + Math.sin(a) * maxR * ratio];
+  };
+
+  const rings = [0.25, 0.5, 0.75, 1].map((r) => {
+    const pts = subtests.map((_, i) => pt(i, r).map(n => n.toFixed(1)).join(",")).join(" ");
+    return `<polygon class="radar-ring" points="${pts}" />`;
+  }).join("");
+
+  const axes = subtests.map((st, i) => {
+    const [x, y] = pt(i, 1);
+    const [lx, ly] = pt(i, 1.24);
+    const score = bestScoresMap[st.code];
+    const scoreTxt = score != null ? `${score}%` : "—";
+    return `
+      <line class="radar-axis" x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" />
+      <text class="radar-label" x="${lx.toFixed(1)}" y="${(ly - 4).toFixed(1)}" text-anchor="middle">${st.code}</text>
+      <text class="radar-val" x="${lx.toFixed(1)}" y="${(ly + 10).toFixed(1)}" text-anchor="middle">${scoreTxt}</text>`;
+  }).join("");
+
+  const polyPts = subtests.map((st, i) => {
+    const val = Math.max(6, Math.min(100, Number(bestScoresMap[st.code]) || 0)) / 100;
+    return pt(i, val).map(n => n.toFixed(1)).join(",");
+  }).join(" ");
+
+  const dots = subtests.map((st, i) => {
+    const raw = bestScoresMap[st.code];
+    const val = Math.max(6, Math.min(100, Number(raw) || 0)) / 100;
+    const [x, y] = pt(i, val);
+    return `<circle class="radar-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5"><title>${st.code} (${st.name}): ${raw != null ? `${raw}%` : "Belum diuji"}</title></circle>`;
+  }).join("");
+
+  return `<svg class="radar-svg" viewBox="0 0 320 278" role="img" aria-label="Grafik radar penguasaan 7 subtes">
+    ${rings}
+    ${axes}
+    <polygon class="radar-area" points="${polyPts}" />
+    ${dots}
+  </svg>`;
+}
+
+/* ---------- 9. Heatmap Kalender Belajar 12 Minggu (SVG) ---------- */
+export function renderHeatmapSvg(dailyLog = {}, weeks = 12, nowDate = new Date()) {
+  const totalDays = weeks * 7;
+  const end = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate());
+  const start = new Date(end);
+  start.setDate(end.getDate() - (totalDays - 1));
+
+  const cell = 14, gap = 4, padL = 26, padT = 20;
+  const width = padL + weeks * (cell + gap) + 6;
+  const height = padT + 7 * (cell + gap) + 8;
+
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+  const DAYS = ["M", "S", "S", "R", "K", "J", "S"];
+
+  let cellsHtml = "";
+  let monthsHtml = "";
+  let lastMonth = -1;
+  let activeDays = 0;
+  let totalPoints = 0;
+
+  for (let i = 0; i < totalDays; i++) {
+    const d = new Date(start);
+    d.setDate(start.getDate() + i);
+    const col = Math.floor(i / 7);
+    const row = i % 7;
+    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const val = Number(dailyLog[key]) || 0;
+    if (val > 0) activeDays++;
+    totalPoints += val;
+
+    const lvl = val >= 10 ? 4 : val >= 6 ? 3 : val >= 3 ? 2 : val >= 1 ? 1 : 0;
+    const x = padL + col * (cell + gap);
+    const y = padT + row * (cell + gap);
+
+    if (row === 0 && d.getMonth() !== lastMonth) {
+      lastMonth = d.getMonth();
+      monthsHtml += `<text class="hm-month" x="${x}" y="12">${MONTHS[lastMonth]}</text>`;
+    }
+    cellsHtml += `<rect class="hm-cell lvl-${lvl}" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3"><title>${key}: ${val} poin</title></rect>`;
+  }
+
+  const dayLabels = [1, 3, 5].map(r => {
+    const d = new Date(start);
+    d.setDate(start.getDate() + r);
+    const y = padT + r * (cell + gap) + 11;
+    return `<text class="hm-day" x="10" y="${y}" text-anchor="middle">${DAYS[d.getDay()]}</text>`;
+  }).join("");
+
+  return {
+    activeDays,
+    totalPoints,
+    svg: `<svg class="heatmap-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Kalender aktivitas belajar ${weeks} minggu terakhir">
+      ${monthsHtml}
+      ${dayLabels}
+      ${cellsHtml}
+    </svg>`,
+  };
+}
+
+/* ---------- 10. Celebration Confetti Burst ---------- */
+export function launchConfetti() {
+  if (typeof window === "undefined" || typeof document === "undefined") return;
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) return;
+
+  const canvas = document.createElement("canvas");
+  canvas.className = "confetti-canvas";
+  canvas.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:999;";
+  document.body.appendChild(canvas);
+
+  const ctx = canvas.getContext("2d");
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(window.innerWidth * dpr);
+  canvas.height = Math.round(window.innerHeight * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const colors = ["#00a8b5", "#f97316", "#10b981", "#fbbf24", "#38bdf8", "#a855f7"];
+  const pieces = Array.from({ length: 78 }, () => ({
+    x: window.innerWidth * (0.2 + Math.random() * 0.6),
+    y: window.innerHeight * 0.28 + (Math.random() - 0.5) * 60,
+    vx: (Math.random() - 0.5) * 11,
+    vy: -Math.random() * 10 - 3,
+    size: 5 + Math.random() * 6,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    rot: Math.random() * Math.PI * 2,
+    vrot: (Math.random() - 0.5) * 0.25,
+  }));
+
+  const start = performance.now();
+  const duration = 2200;
+  function frame(now) {
+    const elapsed = now - start;
+    if (elapsed > duration) {
+      canvas.remove();
+      return;
+    }
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    const alpha = Math.max(0, 1 - elapsed / duration);
+    for (const p of pieces) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.28;
+      p.rot += p.vrot;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size / 2, -p.size * 0.35, p.size, p.size * 0.7);
+      ctx.restore();
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}

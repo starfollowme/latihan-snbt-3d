@@ -259,6 +259,42 @@ export function createCrystal(THREE, node, index, parent) {
   };
 }
 
+export function createConstellationPath(THREE, crystals, parent) {
+  if (!Array.isArray(crystals) || crystals.length < 2) return null;
+  const ringPoints = [...crystals, crystals[0]].map(c => new THREE.Vector3(c.root.position.x, c.root.position.y, c.root.position.z));
+  const ringGeo = new THREE.BufferGeometry().setFromPoints(ringPoints);
+  const ringMat = new THREE.LineBasicMaterial({
+    color: SCENE_PALETTE.tealGlow,
+    transparent: true,
+    opacity: 0.22,
+  });
+  const ringLine = new THREE.Line(ringGeo, ringMat);
+  parent.add(ringLine);
+
+  const beamPoints = [
+    new THREE.Vector3(0, SCENE_CONFIG.core.y, 0),
+    new THREE.Vector3(crystals[0].root.position.x, crystals[0].root.position.y, crystals[0].root.position.z),
+  ];
+  const beamGeo = new THREE.BufferGeometry().setFromPoints(beamPoints);
+  const beamMat = new THREE.LineBasicMaterial({
+    color: 0xf97316,
+    transparent: true,
+    opacity: 0.55,
+  });
+  const priorityBeam = new THREE.Line(beamGeo, beamMat);
+  parent.add(priorityBeam);
+
+  return {
+    ringLine,
+    ringGeo,
+    ringMat,
+    priorityBeam,
+    beamGeo,
+    beamMat,
+    resources: [ringGeo, ringMat, beamGeo, beamMat],
+  };
+}
+
 export function createSceneAssembly(THREE, renderer, scene, subtests) {
   const root = new THREE.Group();
   scene.add(root);
@@ -266,17 +302,19 @@ export function createSceneAssembly(THREE, renderer, scene, subtests) {
   const platform = createPlatform(THREE, root);
   const core = createCore(THREE, root);
   const crystals = layout.map((node, index) => createCrystal(THREE, node, index, root));
+  const constellation = createConstellationPath(THREE, crystals, root);
   const stars = createStarfield(THREE, scene, { count: SCENE_CONFIG.stars.count });
   const environment = createEnvironment(THREE, renderer, scene);
   createLighting(THREE, scene);
   return {
-    root, layout, platform, core, crystals, stars, environment,
+    root, layout, platform, core, crystals, constellation, stars, environment,
     hitMeshes: crystals.map(crystal => crystal.outerMesh),
     dispose() {
       const resources = [
         ...platform.resources,
         ...core.resources,
         ...crystals.flatMap(crystal => crystal.resources),
+        ...(constellation?.resources || []),
       ];
       resources.forEach(resource => resource?.dispose?.());
       stars.dispose();
