@@ -1,11 +1,11 @@
 # Laporan Sinkronisasi Soal dari Drive
 
-- Waktu: 2026-12-03T16:38:52.525Z (dijalankan normal)
+- Waktu: 2026-12-04T07:03:51.225Z (dijalankan normal)
 - PDF ditemukan di Drive: 1408 (diproses: 1213)
-- PDF diunduh: 0 (dari cache: 875)
+- PDF diunduh: 875 (dari cache: 0)
 - PDF berhasil diparse menjadi soal: 337
-- Soal baru ditambahkan: 472
-- Duplikat dilewati: 5343
+- Soal baru ditambahkan: 1
+- Duplikat dilewati: 5803
 - Shortcut dilewati: 0
 - File non-PDF dilewati: 638
 - File Tryout campuran dilewati (subtes per soal belum didukung): 338
@@ -17,13 +17,11 @@
 - PPU: 329
 - PBM: 380
 - LBI: 1179
-- LBE: 504
+- LBE: 505
 - PK: 717
 - PM: 450
 
 ## File gagal diparse
-- **SAINSIN [PEMBAHASAN] Literasi Bahasa Indonesia.pdf** — tidak ada kunci/pembahasan yang bisa dibaca
-- **[PEMBAHASAN] Literasi Bahasa Inggris SAINSIN.pdf** — tidak ada kunci/pembahasan yang bisa dibaca
 - **Paket 3. Penalaran Umum.pdf** — tidak ada soal lolos parse (pilihan jawaban hanya 0 (butuh 5))
 - **Paket 6. Penalaran Umum.pdf** — tidak ada soal lolos parse (kunci jawaban tidak ditemukan)
 - **Paket 25. Penalaran Umum.pdf** — tidak ada soal lolos parse (pilihan jawaban hanya 0 (butuh 5))
@@ -57,16 +55,16 @@
 - **Paket 5. Pengetahuan Kuantitatif.pdf** — tidak ada soal lolos parse (pilihan jawaban hanya 4 (butuh 5))
 - **Paket 6. Pengetahuan Kuantitatif.pdf** — tidak ada soal lolos parse (pilihan jawaban hanya 4 (butuh 5))
 - **Paket 7. Pengetahuan Kuantitatif.pdf** — tidak ada soal lolos parse (teks soal terlalu pendek / tidak terbaca)
-- **Paket 10. Pengetahuan Kuantitatif.pdf** — tidak ada soal lolos parse (pilihan jawaban hanya 0 (butuh 5))
+- **Paket 10. Pengetahuan Kuantitatif.pdf** — tidak ada soal lolos parse (pilihan jawaban hanya 1 (butuh 5))
 - **Paket 11. Pengetahuan Kuantitatif.pdf** — tidak ada soal lolos parse (pilihan jawaban hanya 0 (butuh 5))
-- **Paket 12. Pengetahuan Kuantitatif.pdf** — tidak ada soal lolos parse (pilihan jawaban hanya 0 (butuh 5))
-- **Paket 13. Pengetahuan Kuantitatif.pdf** — tidak ada soal lolos parse (pilihan jawaban hanya 0 (butuh 5))
-- **Paket 14. Pengetahuan Kuantitatif.pdf** — tidak ada soal lolos parse (pilihan jawaban hanya 0 (butuh 5))
-- **Paket 15. Pengetahuan Kuantitatif.pdf** — tidak ada soal lolos parse (pilihan jawaban hanya 0 (butuh 5))
+- **Paket 12. Pengetahuan Kuantitatif.pdf** — tidak ada soal lolos parse (pilihan jawaban hanya 2 (butuh 5))
+- **Paket 13. Pengetahuan Kuantitatif.pdf** — tidak ada soal lolos parse (kunci jawaban tidak ditemukan)
+- **Paket 14. Pengetahuan Kuantitatif.pdf** — tidak ada soal lolos parse (pilihan jawaban hanya 4 (butuh 5))
+- **Paket 15. Pengetahuan Kuantitatif.pdf** — tidak ada soal lolos parse (kunci jawaban tidak ditemukan)
 - **Paket 16. Pengetahuan Kuantitatif.pdf** — tidak ada soal lolos parse (pilihan jawaban hanya 0 (butuh 5))
-- **Paket 17. Pengetahuan Kuantitatif.pdf** — tidak ada soal lolos parse (pilihan jawaban hanya 0 (butuh 5))
-- **Paket 18. Pengetahuan Kuantitatif.pdf** — tidak ada soal lolos parse (pilihan jawaban hanya 0 (butuh 5))
-- **Paket 19. Pengetahuan Kuantitatif.pdf** — tidak ada soal lolos parse (pilihan jawaban hanya 0 (butuh 5))
+- **Paket 17. Pengetahuan Kuantitatif.pdf** — tidak ada soal lolos parse (pilihan jawaban hanya 2 (butuh 5))
+- **Paket 18. Pengetahuan Kuantitatif.pdf** — tidak ada soal lolos parse (pilihan jawaban hanya 3 (butuh 5))
+- **Paket 19. Pengetahuan Kuantitatif.pdf** — tidak ada soal lolos parse (pilihan jawaban hanya 2 (butuh 5))
 - **PK 1.pdf** — tidak ada soal lolos parse (kunci jawaban tidak ditemukan)
 - **BOCORAN SOAL SNBT 2024 DAY 4 PKPM (hanapibani.com).pdf** — tidak ada soal lolos parse (pilihan jawaban hanya 0 (butuh 5))
 - **[SNBT-PK] Paket Soal 012.pdf** — tidak ada soal lolos parse (kunci jawaban tidak ditemukan)
@@ -239,34 +237,34 @@
 
 ## Soal dilewati (tanpa kunci / format tidak lengkap)
 - Paket 3. Penalaran Umum.pdf soal no. 1 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 3. Penalaran Umum.pdf soal no. 2 — teks soal terlalu pendek
-- Paket 3. Penalaran Umum.pdf soal no. 3 — teks soal terlalu pendek
-- Paket 3. Penalaran Umum.pdf soal no. 4 — teks soal terlalu pendek
-- Paket 3. Penalaran Umum.pdf soal no. 5 — teks soal terlalu pendek
-- Paket 3. Penalaran Umum.pdf soal no. 6 — teks soal terlalu pendek
-- Paket 3. Penalaran Umum.pdf soal no. 7 — teks soal terlalu pendek
-- Paket 3. Penalaran Umum.pdf soal no. 8 — teks soal terlalu pendek
-- Paket 3. Penalaran Umum.pdf soal no. 9 — teks soal terlalu pendek
-- Paket 3. Penalaran Umum.pdf soal no. 10 — teks soal terlalu pendek
-- Paket 3. Penalaran Umum.pdf soal no. 11 — teks soal terlalu pendek
-- Paket 3. Penalaran Umum.pdf soal no. 12 — teks soal terlalu pendek
-- Paket 3. Penalaran Umum.pdf soal no. 13 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 3. Penalaran Umum.pdf soal no. 14 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 3. Penalaran Umum.pdf soal no. 15 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 3. Penalaran Umum.pdf soal no. 16 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 3. Penalaran Umum.pdf soal no. 17 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 3. Penalaran Umum.pdf soal no. 18 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 3. Penalaran Umum.pdf soal no. 19 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 3. Penalaran Umum.pdf soal no. 20 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 3. Penalaran Umum.pdf soal no. 21 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 3. Penalaran Umum.pdf soal no. 22 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 3. Penalaran Umum.pdf soal no. 23 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 3. Penalaran Umum.pdf soal no. 24 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 3. Penalaran Umum.pdf soal no. 25 — pilihan jawaban hanya 0 (butuh 5)
+- Paket 3. Penalaran Umum.pdf soal no. 7 — pilihan jawaban hanya 0 (butuh 5)
+- Paket 3. Penalaran Umum.pdf soal no. 8 — pilihan jawaban hanya 0 (butuh 5)
+- Paket 3. Penalaran Umum.pdf soal no. 9 — pilihan jawaban hanya 0 (butuh 5)
+- Paket 3. Penalaran Umum.pdf soal no. 10 — pilihan jawaban hanya 0 (butuh 5)
+- Paket 3. Penalaran Umum.pdf soal no. 11 — pilihan jawaban hanya 0 (butuh 5)
+- Paket 3. Penalaran Umum.pdf soal no. 12 — pilihan jawaban hanya 0 (butuh 5)
+- Paket 3. Penalaran Umum.pdf soal no. 19 — pilihan jawaban hanya 4 (butuh 5)
 - Paket 3. Penalaran Umum.pdf soal no. 26 — pilihan jawaban hanya 0 (butuh 5)
 - Paket 3. Penalaran Umum.pdf soal no. 27 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 3. Penalaran Umum.pdf soal no. 28 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 3. Penalaran Umum.pdf soal no. 29 — pilihan jawaban hanya 0 (butuh 5)
+- Paket 3. Penalaran Umum.pdf soal no. 28 — pilihan jawaban hanya 1 (butuh 5)
+- Paket 3. Penalaran Umum.pdf soal no. 2 — kunci jawaban tidak ditemukan
+- Paket 3. Penalaran Umum.pdf soal no. 3 — kunci jawaban tidak ditemukan
+- Paket 3. Penalaran Umum.pdf soal no. 4 — kunci jawaban tidak ditemukan
+- Paket 3. Penalaran Umum.pdf soal no. 5 — kunci jawaban tidak ditemukan
+- Paket 3. Penalaran Umum.pdf soal no. 6 — kunci jawaban tidak ditemukan
+- Paket 3. Penalaran Umum.pdf soal no. 13 — kunci jawaban tidak ditemukan
+- Paket 3. Penalaran Umum.pdf soal no. 14 — kunci jawaban tidak ditemukan
+- Paket 3. Penalaran Umum.pdf soal no. 15 — kunci jawaban tidak ditemukan
+- Paket 3. Penalaran Umum.pdf soal no. 16 — kunci jawaban tidak ditemukan
+- Paket 3. Penalaran Umum.pdf soal no. 17 — kunci jawaban tidak ditemukan
+- Paket 3. Penalaran Umum.pdf soal no. 18 — kunci jawaban tidak ditemukan
+- Paket 3. Penalaran Umum.pdf soal no. 20 — kunci jawaban tidak ditemukan
+- Paket 3. Penalaran Umum.pdf soal no. 21 — kunci jawaban tidak ditemukan
+- Paket 3. Penalaran Umum.pdf soal no. 22 — kunci jawaban tidak ditemukan
+- Paket 3. Penalaran Umum.pdf soal no. 23 — kunci jawaban tidak ditemukan
+- Paket 3. Penalaran Umum.pdf soal no. 24 — kunci jawaban tidak ditemukan
+- Paket 3. Penalaran Umum.pdf soal no. 25 — kunci jawaban tidak ditemukan
+- Paket 3. Penalaran Umum.pdf soal no. 29 — kunci jawaban tidak ditemukan
 - Paket 6. Penalaran Umum.pdf soal no. 1 — kunci jawaban tidak ditemukan
 - Paket 6. Penalaran Umum.pdf soal no. 2 — kunci jawaban tidak ditemukan
 - Paket 6. Penalaran Umum.pdf soal no. 3 — kunci jawaban tidak ditemukan
@@ -895,119 +893,33 @@
 - Paket 7. Pengetahuan Kuantitatif.pdf soal no. 7 — kunci jawaban tidak ditemukan
 - Paket 7. Pengetahuan Kuantitatif.pdf soal no. 8 — kunci jawaban tidak ditemukan
 - Paket 7. Pengetahuan Kuantitatif.pdf soal no. 10 — kunci jawaban tidak ditemukan
-- Paket 10. Pengetahuan Kuantitatif.pdf soal no. 1 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 10. Pengetahuan Kuantitatif.pdf soal no. 2 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 10. Pengetahuan Kuantitatif.pdf soal no. 3 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 10. Pengetahuan Kuantitatif.pdf soal no. 4 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 10. Pengetahuan Kuantitatif.pdf soal no. 5 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 10. Pengetahuan Kuantitatif.pdf soal no. 6 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 10. Pengetahuan Kuantitatif.pdf soal no. 7 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 10. Pengetahuan Kuantitatif.pdf soal no. 8 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 10. Pengetahuan Kuantitatif.pdf soal no. 9 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 10. Pengetahuan Kuantitatif.pdf soal no. 10 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 11. Pengetahuan Kuantitatif.pdf soal no. 1 — pilihan jawaban hanya 0 (butuh 5)
+- Paket 10. Pengetahuan Kuantitatif.pdf soal no. 1 — pilihan jawaban hanya 1 (butuh 5)
 - Paket 11. Pengetahuan Kuantitatif.pdf soal no. 2 — pilihan jawaban hanya 0 (butuh 5)
 - Paket 11. Pengetahuan Kuantitatif.pdf soal no. 3 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 11. Pengetahuan Kuantitatif.pdf soal no. 4 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 11. Pengetahuan Kuantitatif.pdf soal no. 5 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 11. Pengetahuan Kuantitatif.pdf soal no. 6 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 11. Pengetahuan Kuantitatif.pdf soal no. 7 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 11. Pengetahuan Kuantitatif.pdf soal no. 9 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 11. Pengetahuan Kuantitatif.pdf soal no. 10 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 11. Pengetahuan Kuantitatif.pdf soal no. 11 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 11. Pengetahuan Kuantitatif.pdf soal no. 8 — kunci jawaban tidak ditemukan
-- Paket 12. Pengetahuan Kuantitatif.pdf soal no. 1 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 12. Pengetahuan Kuantitatif.pdf soal no. 2 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 12. Pengetahuan Kuantitatif.pdf soal no. 3 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 12. Pengetahuan Kuantitatif.pdf soal no. 4 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 12. Pengetahuan Kuantitatif.pdf soal no. 5 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 12. Pengetahuan Kuantitatif.pdf soal no. 6 — pilihan jawaban hanya 2 (butuh 5)
-- Paket 12. Pengetahuan Kuantitatif.pdf soal no. 7 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 12. Pengetahuan Kuantitatif.pdf soal no. 8 — pilihan jawaban hanya 3 (butuh 5)
-- Paket 12. Pengetahuan Kuantitatif.pdf soal no. 9 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 12. Pengetahuan Kuantitatif.pdf soal no. 10 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 12. Pengetahuan Kuantitatif.pdf soal no. 11 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 12. Pengetahuan Kuantitatif.pdf soal no. 12 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 13. Pengetahuan Kuantitatif.pdf soal no. 1 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 13. Pengetahuan Kuantitatif.pdf soal no. 2 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 13. Pengetahuan Kuantitatif.pdf soal no. 3 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 13. Pengetahuan Kuantitatif.pdf soal no. 4 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 13. Pengetahuan Kuantitatif.pdf soal no. 5 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 13. Pengetahuan Kuantitatif.pdf soal no. 6 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 13. Pengetahuan Kuantitatif.pdf soal no. 7 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 13. Pengetahuan Kuantitatif.pdf soal no. 8 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 13. Pengetahuan Kuantitatif.pdf soal no. 9 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 13. Pengetahuan Kuantitatif.pdf soal no. 10 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 13. Pengetahuan Kuantitatif.pdf soal no. 11 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 14. Pengetahuan Kuantitatif.pdf soal no. 1 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 14. Pengetahuan Kuantitatif.pdf soal no. 2 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 14. Pengetahuan Kuantitatif.pdf soal no. 3 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 14. Pengetahuan Kuantitatif.pdf soal no. 4 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 14. Pengetahuan Kuantitatif.pdf soal no. 5 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 14. Pengetahuan Kuantitatif.pdf soal no. 6 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 14. Pengetahuan Kuantitatif.pdf soal no. 7 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 14. Pengetahuan Kuantitatif.pdf soal no. 8 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 14. Pengetahuan Kuantitatif.pdf soal no. 9 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 15. Pengetahuan Kuantitatif.pdf soal no. 1 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 15. Pengetahuan Kuantitatif.pdf soal no. 2 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 15. Pengetahuan Kuantitatif.pdf soal no. 3 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 15. Pengetahuan Kuantitatif.pdf soal no. 4 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 15. Pengetahuan Kuantitatif.pdf soal no. 6 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 15. Pengetahuan Kuantitatif.pdf soal no. 7 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 15. Pengetahuan Kuantitatif.pdf soal no. 8 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 15. Pengetahuan Kuantitatif.pdf soal no. 9 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 15. Pengetahuan Kuantitatif.pdf soal no. 10 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 15. Pengetahuan Kuantitatif.pdf soal no. 11 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 15. Pengetahuan Kuantitatif.pdf soal no. 5 — kunci jawaban tidak ditemukan
+- Paket 11. Pengetahuan Kuantitatif.pdf soal no. 4 — kunci jawaban tidak ditemukan
+- Paket 12. Pengetahuan Kuantitatif.pdf soal no. 8 — pilihan jawaban hanya 2 (butuh 5)
+- Paket 12. Pengetahuan Kuantitatif.pdf soal no. 1 — kunci jawaban tidak ditemukan
+- Paket 13. Pengetahuan Kuantitatif.pdf soal no. 72 — kunci jawaban tidak ditemukan
+- Paket 14. Pengetahuan Kuantitatif.pdf soal no. 5 — pilihan jawaban hanya 4 (butuh 5)
+- Paket 15. Pengetahuan Kuantitatif.pdf soal no. 6 — kunci jawaban tidak ditemukan
 - Paket 16. Pengetahuan Kuantitatif.pdf soal no. 1 — pilihan jawaban hanya 0 (butuh 5)
 - Paket 16. Pengetahuan Kuantitatif.pdf soal no. 2 — pilihan jawaban hanya 0 (butuh 5)
 - Paket 16. Pengetahuan Kuantitatif.pdf soal no. 3 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 16. Pengetahuan Kuantitatif.pdf soal no. 4 — pilihan jawaban hanya 3 (butuh 5)
-- Paket 16. Pengetahuan Kuantitatif.pdf soal no. 5 — pilihan jawaban hanya 3 (butuh 5)
+- Paket 16. Pengetahuan Kuantitatif.pdf soal no. 4 — pilihan jawaban hanya 0 (butuh 5)
+- Paket 16. Pengetahuan Kuantitatif.pdf soal no. 5 — pilihan jawaban hanya 0 (butuh 5)
 - Paket 16. Pengetahuan Kuantitatif.pdf soal no. 6 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 16. Pengetahuan Kuantitatif.pdf soal no. 7 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 16. Pengetahuan Kuantitatif.pdf soal no. 8 — pilihan jawaban hanya 0 (butuh 5)
+- Paket 16. Pengetahuan Kuantitatif.pdf soal no. 7 — pilihan jawaban hanya 3 (butuh 5)
+- Paket 16. Pengetahuan Kuantitatif.pdf soal no. 8 — pilihan jawaban hanya 3 (butuh 5)
 - Paket 16. Pengetahuan Kuantitatif.pdf soal no. 9 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 17. Pengetahuan Kuantitatif.pdf soal no. 1 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 17. Pengetahuan Kuantitatif.pdf soal no. 5 — pilihan jawaban hanya 3 (butuh 5)
-- Paket 17. Pengetahuan Kuantitatif.pdf soal no. 6 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 17. Pengetahuan Kuantitatif.pdf soal no. 7 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 17. Pengetahuan Kuantitatif.pdf soal no. 8 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 17. Pengetahuan Kuantitatif.pdf soal no. 9 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 17. Pengetahuan Kuantitatif.pdf soal no. 10 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 17. Pengetahuan Kuantitatif.pdf soal no. 2 — kunci jawaban tidak ditemukan
-- Paket 17. Pengetahuan Kuantitatif.pdf soal no. 3 — kunci jawaban tidak ditemukan
-- Paket 17. Pengetahuan Kuantitatif.pdf soal no. 4 — kunci jawaban tidak ditemukan
-- Paket 18. Pengetahuan Kuantitatif.pdf soal no. 1 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 18. Pengetahuan Kuantitatif.pdf soal no. 2 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 18. Pengetahuan Kuantitatif.pdf soal no. 3 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 18. Pengetahuan Kuantitatif.pdf soal no. 4 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 18. Pengetahuan Kuantitatif.pdf soal no. 5 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 18. Pengetahuan Kuantitatif.pdf soal no. 6 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 18. Pengetahuan Kuantitatif.pdf soal no. 7 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 18. Pengetahuan Kuantitatif.pdf soal no. 8 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 18. Pengetahuan Kuantitatif.pdf soal no. 9 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 18. Pengetahuan Kuantitatif.pdf soal no. 10 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 18. Pengetahuan Kuantitatif.pdf soal no. 11 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 18. Pengetahuan Kuantitatif.pdf soal no. 12 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 18. Pengetahuan Kuantitatif.pdf soal no. 13 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 18. Pengetahuan Kuantitatif.pdf soal no. 14 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 18. Pengetahuan Kuantitatif.pdf soal no. 15 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 19. Pengetahuan Kuantitatif.pdf soal no. 1 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 19. Pengetahuan Kuantitatif.pdf soal no. 2 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 19. Pengetahuan Kuantitatif.pdf soal no. 3 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 19. Pengetahuan Kuantitatif.pdf soal no. 4 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 19. Pengetahuan Kuantitatif.pdf soal no. 5 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 19. Pengetahuan Kuantitatif.pdf soal no. 6 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 19. Pengetahuan Kuantitatif.pdf soal no. 7 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 19. Pengetahuan Kuantitatif.pdf soal no. 8 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 19. Pengetahuan Kuantitatif.pdf soal no. 9 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 19. Pengetahuan Kuantitatif.pdf soal no. 10 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 19. Pengetahuan Kuantitatif.pdf soal no. 11 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 19. Pengetahuan Kuantitatif.pdf soal no. 13 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 19. Pengetahuan Kuantitatif.pdf soal no. 14 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 19. Pengetahuan Kuantitatif.pdf soal no. 15 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 19. Pengetahuan Kuantitatif.pdf soal no. 12 — kunci jawaban tidak ditemukan
+- Paket 16. Pengetahuan Kuantitatif.pdf soal no. 10 — pilihan jawaban hanya 0 (butuh 5)
+- Paket 16. Pengetahuan Kuantitatif.pdf soal no. 11 — pilihan jawaban hanya 0 (butuh 5)
+- Paket 16. Pengetahuan Kuantitatif.pdf soal no. 12 — pilihan jawaban hanya 0 (butuh 5)
+- Paket 16. Pengetahuan Kuantitatif.pdf soal no. 13 — pilihan jawaban hanya 0 (butuh 5)
+- Paket 17. Pengetahuan Kuantitatif.pdf soal no. 5 — pilihan jawaban hanya 2 (butuh 5)
+- Paket 17. Pengetahuan Kuantitatif.pdf soal no. 7 — pilihan jawaban hanya 3 (butuh 5)
+- Paket 18. Pengetahuan Kuantitatif.pdf soal no. 11 — pilihan jawaban hanya 3 (butuh 5)
+- Paket 19. Pengetahuan Kuantitatif.pdf soal no. 12 — pilihan jawaban hanya 2 (butuh 5)
+- Paket 19. Pengetahuan Kuantitatif.pdf soal no. 7 — kunci jawaban tidak ditemukan
 - [ALTO-PK] Paket 001.pdf soal no. 11 — kunci jawaban tidak ditemukan
 - [ALTO-PK] Paket 001.pdf soal no. 12 — kunci jawaban tidak ditemukan
 - [ALTO-PK] Paket 001.pdf soal no. 13 — kunci jawaban tidak ditemukan
@@ -1116,9 +1028,9 @@
 - BOCORAN SOAL SNBT 2024 DAY 4 PKPM (hanapibani.com).pdf soal no. 2 — teks soal terlalu pendek / tidak terbaca
 - BOCORAN SOAL SNBT 2024 DAY 4 PKPM (hanapibani.com).pdf soal no. 3 — teks soal terlalu pendek / tidak terbaca
 - BOCORAN SOAL SNBT 2024 DAY 4 PKPM (hanapibani.com).pdf soal no. 4 — teks soal terlalu pendek / tidak terbaca
-- BOCORAN SOAL SNBT 2024 DAY 4 PKPM (hanapibani.com).pdf soal no. 5 — teks soal terlalu pendek / tidak terbaca
-- BOCORAN SOAL SNBT 2024 DAY 4 PKPM (hanapibani.com).pdf soal no. 6 — teks soal terlalu pendek / tidak terbaca
-- BOCORAN SOAL SNBT 2024 DAY 4 PKPM (hanapibani.com).pdf soal no. 7 — teks soal terlalu pendek / tidak terbaca
+- BOCORAN SOAL SNBT 2024 DAY 4 PKPM (hanapibani.com).pdf soal no. 5 — pilihan jawaban hanya 0 (butuh 5)
+- BOCORAN SOAL SNBT 2024 DAY 4 PKPM (hanapibani.com).pdf soal no. 6 — pilihan jawaban hanya 3 (butuh 5)
+- BOCORAN SOAL SNBT 2024 DAY 4 PKPM (hanapibani.com).pdf soal no. 7 — pilihan jawaban hanya 0 (butuh 5)
 - [SNBT-PK] Paket Soal 012.pdf soal no. 1 — kunci jawaban tidak ditemukan
 - [SNBT-PK] Paket Soal 012.pdf soal no. 2 — kunci jawaban tidak ditemukan
 - [SNBT-PK] Paket Soal 012.pdf soal no. 3 — kunci jawaban tidak ditemukan
@@ -1241,19 +1153,20 @@
 - Paket 14. Penalaran Matematika.pdf soal no. 4 — kunci jawaban tidak ditemukan
 - Paket 15. Penalaran Matematika.pdf soal no. 6 — kunci jawaban tidak ditemukan
 - Paket 16. Penalaran Matematika.pdf soal no. 1 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 16. Penalaran Matematika.pdf soal no. 8 — pilihan jawaban hanya 4 (butuh 5)
+- Paket 16. Penalaran Matematika.pdf soal no. 2 — pilihan jawaban hanya 0 (butuh 5)
 - Paket 16. Penalaran Matematika.pdf soal no. 9 — pilihan jawaban hanya 4 (butuh 5)
-- Paket 16. Penalaran Matematika.pdf soal no. 11 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 16. Penalaran Matematika.pdf soal no. 20 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 16. Penalaran Matematika.pdf soal no. 2 — kunci jawaban tidak ditemukan
-- Paket 16. Penalaran Matematika.pdf soal no. 4 — kunci jawaban tidak ditemukan
-- Paket 16. Penalaran Matematika.pdf soal no. 6 — kunci jawaban tidak ditemukan
-- Paket 16. Penalaran Matematika.pdf soal no. 10 — kunci jawaban tidak ditemukan
-- Paket 16. Penalaran Matematika.pdf soal no. 12 — kunci jawaban tidak ditemukan
-- Paket 16. Penalaran Matematika.pdf soal no. 14 — kunci jawaban tidak ditemukan
-- Paket 16. Penalaran Matematika.pdf soal no. 16 — kunci jawaban tidak ditemukan
-- Paket 16. Penalaran Matematika.pdf soal no. 18 — kunci jawaban tidak ditemukan
+- Paket 16. Penalaran Matematika.pdf soal no. 10 — pilihan jawaban hanya 4 (butuh 5)
+- Paket 16. Penalaran Matematika.pdf soal no. 12 — pilihan jawaban hanya 0 (butuh 5)
+- Paket 16. Penalaran Matematika.pdf soal no. 21 — pilihan jawaban hanya 0 (butuh 5)
+- Paket 16. Penalaran Matematika.pdf soal no. 3 — kunci jawaban tidak ditemukan
+- Paket 16. Penalaran Matematika.pdf soal no. 5 — kunci jawaban tidak ditemukan
+- Paket 16. Penalaran Matematika.pdf soal no. 7 — kunci jawaban tidak ditemukan
+- Paket 16. Penalaran Matematika.pdf soal no. 11 — kunci jawaban tidak ditemukan
+- Paket 16. Penalaran Matematika.pdf soal no. 13 — kunci jawaban tidak ditemukan
+- Paket 16. Penalaran Matematika.pdf soal no. 15 — kunci jawaban tidak ditemukan
+- Paket 16. Penalaran Matematika.pdf soal no. 17 — kunci jawaban tidak ditemukan
 - Paket 16. Penalaran Matematika.pdf soal no. 19 — kunci jawaban tidak ditemukan
+- Paket 16. Penalaran Matematika.pdf soal no. 20 — kunci jawaban tidak ditemukan
 - Paket 17. Penalaran Matematika.pdf soal no. 171 — kunci jawaban tidak ditemukan
 - Paket 18. Penalaran Matematika.pdf soal no. 0 — kunci jawaban tidak ditemukan
 - Paket 19. Penalaran Matematika.pdf soal no. 0 — kunci jawaban tidak ditemukan
@@ -3689,21 +3602,17 @@
 - Paket 14. Literasi dalam Bahasa Inggris.pdf soal no. 1 — kunci jawaban tidak ditemukan
 - Paket 15. Literasi dalam Bahasa Inggris.pdf soal no. 1 — pilihan jawaban hanya 0 (butuh 5)
 - Paket 15. Literasi dalam Bahasa Inggris.pdf soal no. 2 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 15. Literasi dalam Bahasa Inggris.pdf soal no. 4 — teks soal terlalu pendek
-- Paket 15. Literasi dalam Bahasa Inggris.pdf soal no. 14 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 15. Literasi dalam Bahasa Inggris.pdf soal no. 22 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 15. Literasi dalam Bahasa Inggris.pdf soal no. 23 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 15. Literasi dalam Bahasa Inggris.pdf soal no. 28 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 15. Literasi dalam Bahasa Inggris.pdf soal no. 3 — kunci jawaban tidak ditemukan
-- Paket 16. Literasi dalam Bahasa Inggris.pdf soal no. 1 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 16. Literasi dalam Bahasa Inggris.pdf soal no. 2 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 16. Literasi dalam Bahasa Inggris.pdf soal no. 10 — teks soal terlalu pendek
-- Paket 16. Literasi dalam Bahasa Inggris.pdf soal no. 20 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 16. Literasi dalam Bahasa Inggris.pdf soal no. 23 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 16. Literasi dalam Bahasa Inggris.pdf soal no. 24 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 16. Literasi dalam Bahasa Inggris.pdf soal no. 25 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 16. Literasi dalam Bahasa Inggris.pdf soal no. 26 — pilihan jawaban hanya 0 (butuh 5)
-- Paket 16. Literasi dalam Bahasa Inggris.pdf soal no. 29 — pilihan jawaban hanya 0 (butuh 5)
+- Paket 15. Literasi dalam Bahasa Inggris.pdf soal no. 3 — teks soal terlalu pendek
+- Paket 15. Literasi dalam Bahasa Inggris.pdf soal no. 4 — pilihan jawaban hanya 0 (butuh 5)
+- Paket 15. Literasi dalam Bahasa Inggris.pdf soal no. 6 — teks soal terlalu pendek
+- Paket 15. Literasi dalam Bahasa Inggris.pdf soal no. 16 — pilihan jawaban hanya 0 (butuh 5)
+- Paket 15. Literasi dalam Bahasa Inggris.pdf soal no. 24 — pilihan jawaban hanya 0 (butuh 5)
+- Paket 15. Literasi dalam Bahasa Inggris.pdf soal no. 25 — pilihan jawaban hanya 0 (butuh 5)
+- Paket 15. Literasi dalam Bahasa Inggris.pdf soal no. 26 — pilihan jawaban hanya 0 (butuh 5)
+- Paket 15. Literasi dalam Bahasa Inggris.pdf soal no. 31 — pilihan jawaban hanya 0 (butuh 5)
+- Paket 15. Literasi dalam Bahasa Inggris.pdf soal no. 42 — pilihan jawaban hanya 0 (butuh 5)
+- Paket 15. Literasi dalam Bahasa Inggris.pdf soal no. 43 — pilihan jawaban hanya 0 (butuh 5)
+- Paket 15. Literasi dalam Bahasa Inggris.pdf soal no. 5 — kunci jawaban tidak ditemukan
 - Paket 17. Literasi dalam Bahasa Inggris.pdf soal no. 1 — pilihan jawaban hanya 0 (butuh 5)
 - Paket 17. Literasi dalam Bahasa Inggris.pdf soal no. 2 — pilihan jawaban hanya 0 (butuh 5)
 - Paket 17. Literasi dalam Bahasa Inggris.pdf soal no. 3 — pilihan jawaban hanya 0 (butuh 5)
@@ -3963,33 +3872,24 @@
 - SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 1 — teks soal terlalu pendek / tidak terbaca
 - SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 2 — teks soal terlalu pendek / tidak terbaca
 - SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 3 — teks soal terlalu pendek / tidak terbaca
-- SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 4 — teks soal terlalu pendek / tidak terbaca
-- SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 5 — teks soal terlalu pendek / tidak terbaca
-- SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 6 — teks soal terlalu pendek / tidak terbaca
+- SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 4 — pilihan jawaban hanya 3 (butuh 5)
 - SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 7 — teks soal terlalu pendek / tidak terbaca
 - SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 11 — pilihan jawaban hanya 4 (butuh 5)
 - SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 14 — teks soal terlalu pendek / tidak terbaca
 - SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 15 — teks soal terlalu pendek / tidak terbaca
-- SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 17 — teks soal terlalu pendek / tidak terbaca
+- SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 17 — pilihan jawaban hanya 4 (butuh 5)
 - SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 18 — teks soal terlalu pendek / tidak terbaca
 - SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 19 — teks soal terlalu pendek / tidak terbaca
 - SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 20 — teks soal terlalu pendek / tidak terbaca
-- SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 22 — teks soal terlalu pendek / tidak terbaca
-- SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 23 — teks soal terlalu pendek / tidak terbaca
-- SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 24 — teks soal terlalu pendek / tidak terbaca
-- SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 25 — teks soal terlalu pendek / tidak terbaca
-- SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 26 — teks soal terlalu pendek / tidak terbaca
-- SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 27 — teks soal terlalu pendek / tidak terbaca
+- SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 24 — pilihan jawaban hanya 4 (butuh 5)
+- SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 27 — pilihan jawaban hanya 2 (butuh 5)
 - SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 28 — teks soal terlalu pendek / tidak terbaca
-- SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 29 — teks soal terlalu pendek / tidak terbaca
+- SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 29 — pilihan jawaban hanya 3 (butuh 5)
 - SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 30 — teks soal terlalu pendek / tidak terbaca
-- SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 31 — teks soal terlalu pendek / tidak terbaca
+- SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 31 — pilihan jawaban hanya 4 (butuh 5)
 - SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 32 — teks soal terlalu pendek / tidak terbaca
-- SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 33 — teks soal terlalu pendek / tidak terbaca
-- SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 34 — teks soal terlalu pendek / tidak terbaca
-- SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 35 — teks soal terlalu pendek / tidak terbaca
-- SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 36 — teks soal terlalu pendek / tidak terbaca
-- SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 37 — teks soal terlalu pendek / tidak terbaca
+- SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 5 — kunci jawaban tidak ditemukan
+- SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 6 — kunci jawaban tidak ditemukan
 - SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 8 — kunci jawaban tidak ditemukan
 - SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 9 — kunci jawaban tidak ditemukan
 - SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 10 — kunci jawaban tidak ditemukan
@@ -3997,6 +3897,10 @@
 - SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 13 — kunci jawaban tidak ditemukan
 - SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 16 — kunci jawaban tidak ditemukan
 - SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 21 — kunci jawaban tidak ditemukan
+- SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 22 — kunci jawaban tidak ditemukan
+- SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 23 — kunci jawaban tidak ditemukan
+- SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 25 — kunci jawaban tidak ditemukan
+- SOAL UTBK ASLI PENGETAHUAN KUANTITATIF 2024.pdf soal no. 26 — kunci jawaban tidak ditemukan
 - Penalaran Umum MIPY #14.pdf soal no. 14 — pilihan jawaban hanya 0 (butuh 5)
 - Penalaran Umum MIPY #14.pdf soal no. 30 — soal merujuk tabel/grafik yang tidak terbaca di teks
 - Penalaran Umum MIPY #14.pdf soal no. 1 — kunci jawaban tidak ditemukan
