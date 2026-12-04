@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import {
   pctToUtbk,
   calculateUtbkProfile,
@@ -149,20 +151,21 @@ test("renderRadarChartSvg and renderHeatmapSvg generate valid SVG analytics", ()
   assert.equal((hm.svg.match(/hm-cell/g) || []).length, 84);
 });
 
-test("BEGINNER_TRACKS has complete structured lessons, unique IDs, valid quiz answers, and rich vocab", () => {
+test("BEGINNER_TRACKS has complete 12-chapter structured lessons, unique IDs, valid quiz answers, and Drive refs", () => {
   assert.equal(BEGINNER_TRACKS.length, 3);
   const seenLessonIds = new Set();
   const seenQuestionIds = new Set();
   const seenVocabIds = new Set();
 
   for (const track of BEGINNER_TRACKS) {
-    assert.equal(track.lessons.length, 6, `${track.id} should have 6 lessons`);
-    assert.ok(track.vocab.length >= 24, `${track.id} vocab count`);
+    assert.equal(track.lessons.length, 12, `${track.id} should have 12 lessons`);
+    assert.ok(track.vocab.length >= 4, `${track.id} fallback/inline vocab count`);
     for (const lesson of track.lessons) {
       assert.ok(!seenLessonIds.has(lesson.id), `duplicate lesson ${lesson.id}`);
       seenLessonIds.add(lesson.id);
-      assert.ok(lesson.rules.length >= 3);
+      assert.ok(lesson.rules.length >= 3, `${lesson.id} rules`);
       assert.equal(lesson.quiz.length, 5, `${lesson.id} should have 5 questions`);
+      assert.ok(Array.isArray(lesson.driveRefs) && lesson.driveRefs.length >= 1, `${lesson.id} driveRefs`);
       for (const q of lesson.quiz) {
         assert.ok(!seenQuestionIds.has(q.id), `duplicate question ${q.id}`);
         seenQuestionIds.add(q.id);
@@ -175,17 +178,49 @@ test("BEGINNER_TRACKS has complete structured lessons, unique IDs, valid quiz an
       assert.ok(v.term && v.meaning && v.example);
     }
   }
-  assert.equal(seenQuestionIds.size, 90);
-  assert.equal(seenVocabIds.size, 148);
+  assert.equal(seenLessonIds.size, 36);
+  assert.equal(seenQuestionIds.size, 180);
+  assert.equal(TRACK_BY_ID.id.vocab.length, 90);
+  assert.equal(TRACK_BY_ID.pu.vocab.length, 40);
 });
 
-test("buildVocabQuiz generates valid multiple-choice quizzes for normal and reverse modes", () => {
-  const enNormal = buildVocabQuiz(TRACK_BY_ID.en, { category: "Kata Sambung", count: 10, reverse: false });
+test("Oxford 3000 English vocab bank JSON is complete and powers buildVocabQuiz in normal and reverse modes", () => {
+  const vocabPath = path.resolve("data/vocab-en-3000.json");
+  assert.ok(fs.existsSync(vocabPath), "data/vocab-en-3000.json must exist");
+  const data = JSON.parse(fs.readFileSync(vocabPath, "utf8"));
+  assert.ok(Array.isArray(data.items) && data.items.length >= 2900, `expected >= 2900 vocab items, got ${data.items?.length}`);
+
+  const ids = new Set();
+  const categories = new Set();
+  for (const item of data.items) {
+    assert.ok(!ids.has(item.id), `duplicate Oxford vocab id ${item.id}`);
+    ids.add(item.id);
+    assert.ok(item.term && item.pos && item.level && item.category && item.meaning && item.example && item.translation, `complete fields for ${item.id}`);
+    categories.add(item.category);
+  }
+  assert.ok(categories.has("Kata Sambung"));
+  assert.ok(categories.has("Level A1 (Dasar)"));
+  assert.ok(categories.has("Level B2 (Mahir SNBT)"));
+
+  const enLoadedTrack = { ...TRACK_BY_ID.en, vocab: data.items };
+  const enNormal = buildVocabQuiz(enLoadedTrack, { category: "Kata Sambung", count: 10, reverse: false });
   assert.equal(enNormal.length, 10);
   for (const q of enNormal) {
     assert.equal(q.options.length, 4);
+    assert.equal(new Set(q.options.map(o => o.toLowerCase())).size, 4, "distinct answer options");
     assert.ok(q.answer >= 0 && q.answer < 4);
   }
+
+  const enAllRev = buildVocabQuiz(enLoadedTrack, { category: "ALL", count: 20, reverse: true });
+  assert.equal(enAllRev.length, 20);
+  for (const q of enAllRev) {
+    assert.equal(q.options.length, 4);
+    assert.equal(new Set(q.options.map(o => o.toLowerCase())).size, 4);
+    assert.ok(q.answer >= 0 && q.answer < 4);
+  }
+
+  const idNormal = buildVocabQuiz(TRACK_BY_ID.id, { category: "Kata Baku", count: 10, reverse: false });
+  assert.equal(idNormal.length, 10);
 
   const puRev = buildVocabQuiz(TRACK_BY_ID.pu, { category: "ALL", count: 8, reverse: true });
   assert.equal(puRev.length, 8);

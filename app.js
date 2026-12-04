@@ -89,13 +89,18 @@ let basicsState = {
   subtab: "materi",
   lessonIdx: 0,
   vocabCat: "ALL",
+  vocabAlpha: "ALL",
   vocabQuery: "",
   vocabUnmastered: false,
   vocabMode: "list",
+  vocabPage: 1,
   vfcIdx: 0,
   vfcRevealed: false,
   vfcReverse: false,
 };
+const VOCAB_PAGE_SIZE = 30;
+const VOCAB_LOADED = new Set();
+const VOCAB_PROMISES = new Map();
 let viewer = null;
 let scratchpad = null;
 
@@ -104,6 +109,13 @@ const $$ = (s) => [...document.querySelectorAll(s)];
 
 function escHtml(s) {
   return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function fmtRichText(s) {
+  return escHtml(s)
+    .replace(/\*\*([^*\n]+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/`([^`\n]+?)`/g, "<code>$1</code>")
+    .replace(/\*([^\s*](?:[^*\n]*?[^\s*])?)\*/g, "<em>$1</em>");
 }
 
 function renderMath(el) {
@@ -460,12 +472,40 @@ function openBasicsTrack(trackId, subtab = "materi") {
     basicsState.trackId = trackId;
     basicsState.lessonIdx = 0;
     basicsState.vocabCat = "ALL";
+    basicsState.vocabAlpha = "ALL";
     basicsState.vocabQuery = "";
+    basicsState.vocabPage = 1;
     basicsState.vfcIdx = 0;
     basicsState.vfcRevealed = false;
   }
   basicsState.subtab = subtab;
   switchTab("basics");
+}
+
+async function ensureTrackVocab(track) {
+  if (!track?.vocabFile || VOCAB_LOADED.has(track.id)) return track?.vocab || [];
+  if (VOCAB_PROMISES.has(track.id)) return VOCAB_PROMISES.get(track.id);
+  const promise = (async () => {
+    try {
+      const res = await fetch(track.vocabFile);
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data.items) && data.items.length > 0) {
+          track.vocab = data.items;
+          VOCAB_LOADED.add(track.id);
+          if (activeTab === "basics" && basicsState.trackId === track.id) {
+            renderBasicsTab();
+          }
+        }
+      }
+    } catch { /* gunakan fallback bawaan */ }
+    finally {
+      VOCAB_PROMISES.delete(track.id);
+    }
+    return track.vocab;
+  })();
+  VOCAB_PROMISES.set(track.id, promise);
+  return promise;
 }
 
 /* ---------- 3D Crystal Floating Preview Panel ---------- */
@@ -1033,11 +1073,13 @@ function jumpToCatalogSubtest(code) {
 function getFilteredBasicsVocab(track) {
   const known = getKnownVocab();
   const q = basicsState.vocabQuery.trim().toLowerCase();
+  const alpha = basicsState.vocabAlpha || "ALL";
   return (track?.vocab || []).filter(v => {
     if (basicsState.vocabCat !== "ALL" && v.category !== basicsState.vocabCat) return false;
+    if (alpha !== "ALL" && !String(v.term || "").toUpperCase().startsWith(alpha)) return false;
     if (basicsState.vocabUnmastered && known[v.id]) return false;
     if (q) {
-      const hay = `${v.term} ${v.pos} ${v.meaning} ${v.example} ${v.translation} ${v.category}`.toLowerCase();
+      const hay = `${v.term} ${v.pos} ${v.level || ""} ${v.meaning} ${v.example} ${v.translation} ${v.category}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -1046,6 +1088,9 @@ function getFilteredBasicsVocab(track) {
 
 function renderBasicsTab() {
   const track = TRACK_BY_ID[basicsState.trackId] || BEGINNER_TRACKS[0];
+  if (track.vocabFile && !VOCAB_LOADED.has(track.id)) {
+    ensureTrackVocab(track);
+  }
   const doneMap = getDoneLessons();
   const knownMap = getKnownVocab();
 
@@ -1054,14 +1099,15 @@ function renderBasicsTab() {
   tracksWrap.innerHTML = BEGINNER_TRACKS.map(tr => {
     const doneCnt = tr.lessons.filter(l => doneMap[l.id]).length;
     const knownCnt = tr.vocab.filter(v => knownMap[v.id]).length;
+    const vocabTotal = VOCAB_LOADED.has(tr.id) || !tr.vocabCountHint ? tr.vocab.length : tr.vocabCountHint;
     const on = tr.id === track.id;
     return `<button class="basics-track-card ${on ? "active" : ""}" data-track="${tr.id}" style="--c:${tr.accent}" type="button">
       <div class="row-between">
-        <span class="pill ${on ? "teal" : "muted"}">${tr.code} • PEMULA</span>
-        <span class="pill ok">${doneCnt}/${tr.lessons.length} bab</span>
+        <span class="pill ${on ? "teal" : "muted"}">${tr.code} • ${tr.lessons.length} BAB</span>
+        <span class="pill ok">${doneCnt}/${tr.lessons.length} selesai</span>
       </div>
       <h3>${escHtml(tr.title)}</h3>
-      <p>${tr.vocab.length} ${escHtml(tr.vocabLabel.toLowerCase())} (${knownCnt} hafal) • ${tr.lessons.length * 5} soal bab</p>
+      <p>${vocabTotal.toLocaleString("id-ID")} kartu hafalan (${knownCnt} hafal) • ${tr.lessons.length * 5} soal bab</p>
     </button>`;
   }).join("");
   tracksWrap.querySelectorAll(".basics-track-card").forEach(btn => {
@@ -1070,7 +1116,9 @@ function renderBasicsTab() {
       basicsState.trackId = btn.dataset.track;
       basicsState.lessonIdx = 0;
       basicsState.vocabCat = "ALL";
+      basicsState.vocabAlpha = "ALL";
       basicsState.vocabQuery = "";
+      basicsState.vocabPage = 1;
       basicsState.vfcIdx = 0;
       basicsState.vfcRevealed = false;
       $("#basics-vocab-search").value = "";
@@ -1081,16 +1129,18 @@ function renderBasicsTab() {
   // 2. Hero Jalur Aktif & Progress
   const doneCnt = track.lessons.filter(l => doneMap[l.id]).length;
   const knownCnt = track.vocab.filter(v => knownMap[v.id]).length;
-  const totalItems = track.lessons.length + track.vocab.length;
-  const pct = Math.round(((doneCnt + knownCnt) / Math.max(1, totalItems)) * 100);
-  $("#basics-hero-code").textContent = `${track.code} • KURIKULUM PEMULA TERSTRUKTUR`;
+  const displayVocabTotal = VOCAB_LOADED.has(track.id) || !track.vocabCountHint ? track.vocab.length : track.vocabCountHint;
+  const pct = Math.round(((doneCnt / Math.max(1, track.lessons.length)) * 0.65 + (knownCnt / Math.max(1, displayVocabTotal)) * 0.35) * 100);
+  $("#basics-hero-code").textContent = `${track.code} • KURIKULUM LENGKAP ${track.lessons.length} BAB`;
   $("#basics-hero-title").textContent = track.title;
   $("#basics-hero-sub").textContent = track.subtitle;
-  $("#basics-progress-text").textContent = `${pct}% (${doneCnt}/${track.lessons.length} bab • ${knownCnt}/${track.vocab.length} hafal)`;
+  $("#basics-progress-text").textContent = `${pct}% (${doneCnt}/${track.lessons.length} bab • ${knownCnt}/${displayVocabTotal.toLocaleString("id-ID")} hafal)`;
   $("#basics-progress-bar").style.width = `${pct}%`;
 
   // 3. Sub-Tabs
-  $("#basics-vocab-tab-label").textContent = `${track.vocabLabel} (${track.vocab.length})`;
+  const mTabLbl = $("#basics-materi-tab-label");
+  if (mTabLbl) mTabLbl.textContent = `Peta Materi (${track.lessons.length} Bab)`;
+  $("#basics-vocab-tab-label").textContent = `${track.vocabLabel} (${displayVocabTotal.toLocaleString("id-ID")})`;
   $$("#basics-subtabs .subhub-tab").forEach(btn => {
     const on = btn.dataset.bsub === basicsState.subtab;
     btn.classList.toggle("active", on);
@@ -1139,10 +1189,10 @@ function renderBasicsMateri(track) {
   $("#bl-duration").textContent = lesson.duration;
   $("#bl-done-badge").hidden = !isDone;
   $("#bl-title").textContent = lesson.title;
-  $("#bl-explanation").textContent = lesson.explanation;
+  $("#bl-explanation").innerHTML = fmtRichText(lesson.explanation);
 
   const rulesEl = $("#bl-rules");
-  rulesEl.innerHTML = lesson.rules.map(r => `<li>${escHtml(r)}</li>`).join("");
+  rulesEl.innerHTML = lesson.rules.map(r => `<li>${fmtRichText(r)}</li>`).join("");
 
   const compWrap = $("#bl-comp-wrap");
   const compEl = $("#bl-comparisons");
@@ -1150,15 +1200,34 @@ function renderBasicsMateri(track) {
     compWrap.hidden = false;
     compEl.innerHTML = lesson.comparisons.map(c => `
       <div class="comp-row">
-        <div class="comp-wrong">❌ <strong>Salah:</strong> ${escHtml(c.wrong)}</div>
-        <div class="comp-right">✅ <strong>Benar:</strong> ${escHtml(c.right)}</div>
-        <div class="comp-note">${escHtml(c.note)}</div>
+        <div class="comp-wrong">❌ <strong>Salah:</strong> ${fmtRichText(c.wrong)}</div>
+        <div class="comp-right">✅ <strong>Benar:</strong> ${fmtRichText(c.right)}</div>
+        <div class="comp-note">${fmtRichText(c.note)}</div>
       </div>`).join("");
   } else {
     compWrap.hidden = true;
   }
 
-  $("#bl-tip").textContent = lesson.memoryTip || "";
+  $("#bl-tip").innerHTML = fmtRichText(lesson.memoryTip || "");
+
+  // Tautan PDF Catatan Drive Asli per Bab
+  const driveWrap = $("#bl-drive-refs");
+  if (driveWrap) {
+    if (Array.isArray(lesson.driveRefs) && lesson.driveRefs.length > 0) {
+      driveWrap.hidden = false;
+      driveWrap.innerHTML = `<span class="kicker">CATATAN PDF DRIVE TERKAIT:</span>` +
+        lesson.driveRefs.map(r => `<button class="btn outline sm bl-open-drive" data-fid="${escHtml(r.id)}" data-ftitle="${escHtml(r.title)}" type="button">📄 ${escHtml(r.title)}</button>`).join("");
+      driveWrap.querySelectorAll(".bl-open-drive").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const existing = FILE_BY_ID.get(btn.dataset.fid);
+          openViewer(existing || { id: btn.dataset.fid, title: btn.dataset.ftitle, subtest: track.code, type: "PDF", category: "Catatan Materi" });
+        });
+      });
+    } else {
+      driveWrap.hidden = true;
+    }
+  }
+
   renderMath($("#basics-lesson-reader"));
 
   const markBtn = $("#bl-mark-done");
@@ -1205,19 +1274,43 @@ function renderBasicsVocab(track) {
   const knownMap = getKnownVocab();
   const categories = [...new Set(track.vocab.map(v => v.category))];
   const catsWrap = $("#basics-vocab-cats");
-  catsWrap.innerHTML = `<button class="chip ${basicsState.vocabCat === "ALL" ? "selected" : ""}" data-vcat="ALL" type="button">Semua (${track.vocab.length})</button>` +
+  catsWrap.innerHTML = `<button class="chip ${basicsState.vocabCat === "ALL" ? "selected" : ""}" data-vcat="ALL" type="button">Semua (${track.vocab.length.toLocaleString("id-ID")})</button>` +
     categories.map(cat => {
       const cnt = track.vocab.filter(v => v.category === cat).length;
-      return `<button class="chip ${basicsState.vocabCat === cat ? "selected" : ""}" data-vcat="${escHtml(cat)}" type="button">${escHtml(cat)} (${cnt})</button>`;
+      return `<button class="chip ${basicsState.vocabCat === cat ? "selected" : ""}" data-vcat="${escHtml(cat)}" type="button">${escHtml(cat)} (${cnt.toLocaleString("id-ID")})</button>`;
     }).join("");
   catsWrap.querySelectorAll(".chip").forEach(btn => {
     btn.addEventListener("click", () => {
       basicsState.vocabCat = btn.dataset.vcat;
+      basicsState.vocabPage = 1;
       basicsState.vfcIdx = 0;
       basicsState.vfcRevealed = false;
       renderBasicsVocab(track);
     });
   });
+
+  // Bar Filter Abjad A-Z untuk Bank Besar (3.000 Vocab Inggris)
+  const alphaWrap = $("#basics-vocab-alpha");
+  if (alphaWrap) {
+    if (track.vocab.length > 100) {
+      alphaWrap.hidden = false;
+      const letters = ["ALL", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("")];
+      alphaWrap.innerHTML = letters.map(ch =>
+        `<button class="chip ${basicsState.vocabAlpha === ch ? "selected" : ""}" data-alpha="${ch}" type="button">${ch === "ALL" ? "A–Z" : ch}</button>`
+      ).join("");
+      alphaWrap.querySelectorAll(".chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          basicsState.vocabAlpha = btn.dataset.alpha;
+          basicsState.vocabPage = 1;
+          basicsState.vfcIdx = 0;
+          basicsState.vfcRevealed = false;
+          renderBasicsVocab(track);
+        });
+      });
+    } else {
+      alphaWrap.hidden = true;
+    }
+  }
 
   $("#basics-vocab-heading").textContent = `${track.vocabLabel} — ${track.title}`;
   $("#basics-vocab-unmastered").checked = basicsState.vocabUnmastered;
@@ -1225,13 +1318,16 @@ function renderBasicsVocab(track) {
 
   const filtered = getFilteredBasicsVocab(track);
   const knownTotal = track.vocab.filter(v => knownMap[v.id]).length;
-  $("#basics-vocab-meta").textContent = `Menampilkan ${filtered.length} dari ${track.vocab.length} kartu • ${knownTotal} sudah hafal`;
+  const loadingNote = track.vocabFile && !VOCAB_LOADED.has(track.id) ? " (memuat 3.000 kosakata Oxford…)" : "";
+  $("#basics-vocab-meta").textContent = `Menampilkan ${filtered.length.toLocaleString("id-ID")} dari ${track.vocab.length.toLocaleString("id-ID")} kartu • ${knownTotal.toLocaleString("id-ID")} sudah hafal${loadingNote}`;
 
   const gridEl = $("#basics-vocab-grid");
+  const pagerEl = $("#basics-vocab-pager");
   const vfcStage = $("#basics-vfc-stage");
 
   if (basicsState.vocabMode === "flashcard") {
     gridEl.hidden = true;
+    if (pagerEl) pagerEl.hidden = true;
     vfcStage.hidden = false;
     renderBasicsVocabFlashcard(track, filtered);
   } else {
@@ -1239,14 +1335,21 @@ function renderBasicsVocab(track) {
     vfcStage.hidden = true;
     if (!filtered.length) {
       gridEl.innerHTML = `<p class="muted-sm">Tidak ada item yang cocok dengan pencarian/filter saat ini.</p>`;
+      if (pagerEl) pagerEl.hidden = true;
     } else {
-      gridEl.innerHTML = filtered.map(v => {
+      const totalPages = Math.max(1, Math.ceil(filtered.length / VOCAB_PAGE_SIZE));
+      basicsState.vocabPage = Math.max(1, Math.min(basicsState.vocabPage, totalPages));
+      const start = (basicsState.vocabPage - 1) * VOCAB_PAGE_SIZE;
+      const pageItems = filtered.slice(start, start + VOCAB_PAGE_SIZE);
+
+      gridEl.innerHTML = pageItems.map(v => {
         const isKnown = Boolean(knownMap[v.id]);
         return `<article class="vocab-card ${isKnown ? "known" : ""}">
           <div class="vocab-term-row">
             <div>
               <span class="vocab-term">${escHtml(v.term)}</span>
-              <span class="pill muted" style="margin-left:6px;">${escHtml(v.pos)}</span>
+              <span class="pill muted" style="margin-left:5px;">${escHtml(v.pos)}</span>
+              ${v.level ? `<span class="pill info" style="margin-left:4px;">${escHtml(v.level)}</span>` : ""}
             </div>
             ${track.id === "en" ? `<button class="btn ghost sm vocab-speak-btn" data-text="${escHtml(v.term)}" type="button" title="Dengar pelafalan bahasa Inggris">🔊</button>` : ""}
           </div>
@@ -1271,6 +1374,17 @@ function renderBasicsVocab(track) {
           renderBasicsTab();
         });
       });
+
+      if (pagerEl) {
+        pagerEl.hidden = totalPages <= 1;
+        $("#vocab-page-info").textContent = `Halaman ${basicsState.vocabPage} dari ${totalPages} (${start + 1}–${start + pageItems.length} dari ${filtered.length.toLocaleString("id-ID")})`;
+        const prevBtn = $("#vocab-prev-page");
+        const nextBtn = $("#vocab-next-page");
+        prevBtn.disabled = basicsState.vocabPage <= 1;
+        nextBtn.disabled = basicsState.vocabPage >= totalPages;
+        prevBtn.onclick = () => { if (basicsState.vocabPage > 1) { basicsState.vocabPage--; renderBasicsVocab(track); gridEl.scrollIntoView({ behavior: "smooth", block: "start" }); } };
+        nextBtn.onclick = () => { if (basicsState.vocabPage < totalPages) { basicsState.vocabPage++; renderBasicsVocab(track); gridEl.scrollIntoView({ behavior: "smooth", block: "start" }); } };
+      }
     }
   }
 
@@ -1350,7 +1464,10 @@ function renderBasicsVocabFlashcard(track, list) {
   };
 }
 
-function startBasicsVocabQuiz(track, category = "ALL", count = 10, reverse = false) {
+async function startBasicsVocabQuiz(track, category = "ALL", count = 10, reverse = false) {
+  if (track?.vocabFile && !VOCAB_LOADED.has(track.id)) {
+    await ensureTrackVocab(track);
+  }
   const qs = buildVocabQuiz(track, { category, count, reverse });
   if (!qs.length) {
     alert("Minimal butuh 4 item di kategori ini untuk membuat kuis pilihan ganda.");
@@ -1388,10 +1505,11 @@ function startBasicsTrackQuiz(track, count = 15) {
 
 function renderBasicsQuizPanel(track) {
   const totalLessonQs = track.lessons.reduce((s, l) => s + l.quiz.length, 0);
+  const displayVocabTotal = VOCAB_LOADED.has(track.id) || !track.vocabCountHint ? track.vocab.length : track.vocabCountHint;
   const wrap = $("#basics-quiz-cards");
   wrap.innerHTML = `
     <article class="basics-quiz-card">
-      <span class="pill teal">KUIS MATERI (BAB 1–6)</span>
+      <span class="pill teal">KUIS MATERI (BAB 1–${track.lessons.length})</span>
       <h3>Latihan Campuran Materi Pemula</h3>
       <p>Uji pemahaman aturan kalimat, kata sambung, dan konsep inti dari seluruh ${track.lessons.length} bab ${escHtml(track.title)} dengan pembahasan tutor langsung.</p>
       <div class="row-gap" style="flex-wrap:wrap;margin-top:auto;">
@@ -1402,7 +1520,7 @@ function renderBasicsQuizPanel(track) {
     <article class="basics-quiz-card">
       <span class="pill orange">KUIS HAFALAN ARTI</span>
       <h3>Kuis ${escHtml(track.vocabLabel)}</h3>
-      <p>Soal pilihan ganda acak dari ${track.vocab.length} kartu hafalan — melatih pengenalan cepat makna &amp; contoh pemakaian dalam kalimat.</p>
+      <p>Soal pilihan ganda acak dari ${displayVocabTotal.toLocaleString("id-ID")} kartu hafalan — melatih pengenalan cepat makna &amp; contoh pemakaian dalam kalimat.</p>
       <div class="row-gap" style="flex-wrap:wrap;margin-top:auto;">
         <button class="btn orange sm" id="bq-vocab-10" type="button">10 Soal Cepat</button>
         <button class="btn outline sm" id="bq-vocab-20" type="button">20 Soal Lengkap</button>
@@ -2177,7 +2295,7 @@ function renderQuestion() {
     const ok = mine === q.answer;
     fb.hidden = false;
     fb.className = `tutor-box ${ok ? "ok" : "no"}`;
-    fb.innerHTML = `<strong>${ok ? "Kata Tutor: Tepat sekali!" : `Kata Tutor: Belum tepat — Jawaban benar ${LETTERS[q.answer]}`}</strong><div>${escHtml(q.explanation)}</div>`;
+    fb.innerHTML = `<strong>${ok ? "Kata Tutor: Tepat sekali!" : `Kata Tutor: Belum tepat — Jawaban benar ${LETTERS[q.answer]}`}</strong><div>${fmtRichText(q.explanation)}</div>`;
     renderMath(fb);
   } else {
     fb.hidden = true;
@@ -2396,7 +2514,7 @@ function renderReviewList(questions, answers, timeSpent = []) {
       <p style="white-space:pre-line">${escHtml(q.prompt)}</p>
       <p>Jawabanmu: <strong>${mine == null ? "— (tidak dijawab)" : `${LETTERS[mine]}. ${escHtml(q.options[mine])}`}</strong></p>
       <p>Kunci: <strong>${LETTERS[q.answer]}. ${escHtml(q.options[q.answer])}</strong></p>
-      <div class="exp"><strong>Pembahasan Tutor:</strong> ${escHtml(q.explanation)}</div>
+      <div class="exp"><strong>Pembahasan Tutor:</strong> ${fmtRichText(q.explanation)}</div>
     </article>`;
   }).join("");
   renderMath(reviewEl);
@@ -2702,11 +2820,13 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
   $("#basics-vocab-search")?.addEventListener("input", (e) => {
     basicsState.vocabQuery = e.target.value;
+    basicsState.vocabPage = 1;
     basicsState.vfcIdx = 0;
     renderBasicsVocab(TRACK_BY_ID[basicsState.trackId] || BEGINNER_TRACKS[0]);
   });
   $("#basics-vocab-unmastered")?.addEventListener("change", (e) => {
     basicsState.vocabUnmastered = Boolean(e.target.checked);
+    basicsState.vocabPage = 1;
     basicsState.vfcIdx = 0;
     renderBasicsVocab(TRACK_BY_ID[basicsState.trackId] || BEGINNER_TRACKS[0]);
   });

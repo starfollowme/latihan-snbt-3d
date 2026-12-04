@@ -41,9 +41,21 @@ export function buildVocabQuiz(track, opts = {}) {
 
   const selected = shuffleLocal(pool).slice(0, Math.min(count, pool.length));
   return selected.map((item, idx) => {
-    const sameCat = allItems.filter(v => v.id !== item.id && v.category === item.category);
-    const otherCat = allItems.filter(v => v.id !== item.id && v.category !== item.category);
-    const distractors = shuffleLocal(sameCat.length >= 3 ? sameCat : [...sameCat, ...otherCat]).slice(0, 3);
+    const keyField = reverse ? "term" : "meaning";
+    const normVal = (v) => String(v[keyField] || "").trim().toLowerCase();
+    const answerVal = normVal(item);
+    const sameCat = allItems.filter(v => v.id !== item.id && v.category === item.category && normVal(v) !== answerVal);
+    const otherCat = allItems.filter(v => v.id !== item.id && v.category !== item.category && normVal(v) !== answerVal);
+    const candidates = shuffleLocal(sameCat.length >= 6 ? sameCat : [...sameCat, ...otherCat]);
+    const distractors = [];
+    const usedVals = new Set([answerVal]);
+    for (const c of candidates) {
+      const nv = normVal(c);
+      if (usedVals.has(nv)) continue;
+      usedVals.add(nv);
+      distractors.push(c);
+      if (distractors.length === 3) break;
+    }
 
     const choices = shuffleLocal([item, ...distractors]);
     const answerIdx = choices.findIndex(c => c.id === item.id);

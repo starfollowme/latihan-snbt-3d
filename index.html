@@ -204,8 +204,8 @@
     <div class="basics-banner">
       <div class="basics-banner-copy">
         <span class="pill teal">BARU MULAI DARI NOL?</span>
-        <h3>Kelas Dasar Pemula Terstruktur + Bank Vocab &amp; Kuis</h3>
-        <p class="muted-sm">Belajar bertahap Bab 1–6: aturan kalimat &amp; kata sambung Inggris, EYD &amp; kata baku B. Indo, logika dasar PU + 148 kartu hafalan &amp; kuis tiap bab.</p>
+        <h3>Kelas Dasar Lengkap (12 Bab × 3 Jalur) + 3.000 Vocab &amp; Kalimat</h3>
+        <p class="muted-sm">Kurikulum terstruktur Bab 1–12: Inggris lengkap + 3.000 Vocab Oxford &amp; contoh kalimat, B. Indo (EYD V, Semantik/Majas &amp; Kata Baku), PU (Logika, Kualitas Simpulan, Bahasa Panda &amp; Grafik) + 180 soal kuis.</p>
       </div>
       <div class="basics-banner-btns">
         <button class="btn primary sm" id="home-basics-en" type="button">Inggris Pemula</button>
@@ -491,8 +491,8 @@
 
     <!-- 3 Sub-Tab Kelas Dasar -->
     <div class="subhub-tabs" id="basics-subtabs" role="tablist" aria-label="Bagian Kelas Dasar">
-      <button class="subhub-tab active" data-bsub="materi" role="tab" aria-selected="true" type="button">Peta Materi (6 Bab)</button>
-      <button class="subhub-tab" data-bsub="vocab" role="tab" aria-selected="false" type="button"><span id="basics-vocab-tab-label">Vocab &amp; Kata Sambung</span></button>
+      <button class="subhub-tab active" data-bsub="materi" role="tab" aria-selected="true" type="button"><span id="basics-materi-tab-label">Peta Materi (12 Bab)</span></button>
+      <button class="subhub-tab" data-bsub="vocab" role="tab" aria-selected="false" type="button"><span id="basics-vocab-tab-label">3.000 Vocab &amp; Kalimat</span></button>
       <button class="subhub-tab" data-bsub="quiz" role="tab" aria-selected="false" type="button">Kuis Pemula</button>
     </div>
 
@@ -527,6 +527,8 @@
           <p id="bl-tip"></p>
         </div>
 
+        <div class="lesson-drive-refs" id="bl-drive-refs" hidden></div>
+
         <div class="lesson-nav">
           <button class="btn outline sm" id="bl-prev-lesson" type="button">&larr; Bab Sebelumnya</button>
           <button class="btn primary" id="bl-mark-done" type="button">Tandai Bab Selesai (+25 XP)</button>
@@ -556,6 +558,7 @@
 
         <div class="vocab-toolbar">
           <div class="chips scroll-x" id="basics-vocab-cats"></div>
+          <div class="chips scroll-x alpha-bar" id="basics-vocab-alpha" hidden aria-label="Filter huruf awal A sampai Z"></div>
           <div class="filter-row">
             <label class="search">
               <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -570,6 +573,11 @@
         </div>
 
         <div class="vocab-grid" id="basics-vocab-grid"></div>
+        <div class="vocab-pager" id="basics-vocab-pager" hidden>
+          <button class="btn outline sm" id="vocab-prev-page" type="button">&larr; Sebelumnya</button>
+          <span class="muted-sm" id="vocab-page-info">Hal 1 / 1</span>
+          <button class="btn outline sm" id="vocab-next-page" type="button">Berikutnya &rarr;</button>
+        </div>
 
         <!-- Mode Flashcard Vocab / Hafalan -->
         <div class="flashcard-stage" id="basics-vfc-stage" hidden>

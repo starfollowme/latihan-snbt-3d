@@ -1203,6 +1203,16 @@ body.focus-mode .ljk { height: calc(100vh - 90px); }
 .roadmap-card p { margin: 0; font-size: 0.78rem; color: var(--muted); line-height: 1.45; }
 
 .lesson-reader { display: flex; flex-direction: column; gap: 14px; }
+.lesson-reader code, .tutor-box code, .review-item .exp code {
+  background: var(--teal-soft); color: var(--teal-ink);
+  padding: 1px 6px; border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.88em; font-weight: 700;
+}
+.lesson-tip-box code {
+  background: color-mix(in srgb, var(--warn) 18%, transparent);
+  color: var(--warn-ink);
+}
 .lesson-title { margin: 0 !important; font-size: 1.24rem !important; font-weight: 800; }
 .lesson-explanation { margin: 0; font-size: 0.95rem; line-height: 1.72; color: var(--ink-2); white-space: pre-line; }
 .lesson-box {
@@ -1222,10 +1232,22 @@ body.focus-mode .ljk { height: calc(100vh - 90px); }
   border-left: 4px solid var(--warn); border-radius: 12px; padding: 13px 16px; font-size: 0.9rem; line-height: 1.6;
 }
 .lesson-tip-box p { margin: 4px 0 0; }
+.lesson-drive-refs {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 11px 14px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+}
+.lesson-drive-refs span.kicker { margin-right: 4px; }
 .lesson-nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding-top: 6px; border-top: 1px solid var(--border); }
 .lesson-nav #bl-next-lesson { margin-left: auto; }
 
 .vocab-toolbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+.alpha-bar { gap: 4px; }
+.alpha-bar .chip { flex: 0 0 auto; white-space: nowrap; padding: 4px 10px; font-size: 0.76rem; min-width: 32px; text-align: center; }
+.scroll-x .chip { flex: 0 0 auto; white-space: nowrap; }
+.vocab-pager {
+  display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap;
+  margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border);
+}
 .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
 .vocab-card {
   background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 15px;
