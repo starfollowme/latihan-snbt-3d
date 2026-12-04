@@ -24,7 +24,7 @@ File:
 | `app.js` | Logika kuis, timer, 3D, progres |
 | `questions.json` | Bank soal: 7 subtes × 20 soal |
 
-Three.js dimuat dari CDN (cdnjs). Tanpa internet, peta 3D tidak tampil tetapi latihan tetap berfungsi.
+Three.js dimuat sebagai ES module dari CDN (jsDelivr) lewat importmap + `import()`. Tanpa internet, peta 3D tidak tampil tetapi latihan tetap berfungsi.
 
 ## Sinkronisasi soal dari Drive
 

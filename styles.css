@@ -503,17 +503,34 @@ a { color: var(--teal); }
 
 .scene-stage {
   position: relative;
-  height: 430px;
-  background: radial-gradient(ellipse at 50% 42%, #123146 0%, #091a28 56%, #050d16 100%);
+  height: clamp(360px, 48vw, 520px);
+  min-height: 360px;
+  background:
+    radial-gradient(ellipse at 50% 66%, rgba(20, 197, 212, 0.1) 0%, transparent 38%),
+    radial-gradient(ellipse at 50% 38%, #123146 0%, #091a28 56%, #050d16 100%);
   overflow: hidden;
+  isolation: isolate;
 }
-#scene { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+.scene-stage::before,
+.scene-stage::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  width: min(74vw, 720px); aspect-ratio: 1;
+  border: 1px solid rgba(94, 234, 212, 0.075);
+  border-radius: 50%;
+  transform: translate(-50%, -46%) rotateX(68deg);
+  pointer-events: none;
+}
+.scene-stage::after { width: min(56vw, 540px); border-color: rgba(56, 189, 248, 0.07); }
+#scene { position: relative; z-index: 1; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
 #scene:active { cursor: grabbing; }
 .scene-vignette {
-  position: absolute; inset: 0; pointer-events: none;
-  box-shadow: inset 0 0 70px rgba(3, 10, 18, 0.7);
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(180deg, rgba(4, 13, 22, 0.16), transparent 25%, transparent 72%, rgba(3, 10, 18, 0.38));
+  box-shadow: inset 0 0 90px rgba(3, 10, 18, 0.62);
 }
-#labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+#labels { position: absolute; z-index: 3; inset: 0; pointer-events: none; overflow: hidden; }
 .crystal-label {
   position: absolute;
   transform: translate(-50%, -50%) scale(var(--lscale, 1));
@@ -563,7 +580,7 @@ a { color: var(--teal); }
 .scene-tooltip em { display: block; margin-top: 6px; font-style: normal; font-size: 0.74rem; font-weight: 700; color: #5eead4; }
 
 .scene-dock {
-  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 12;
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 5;
   display: flex; align-items: center; gap: 6px; max-width: calc(100% - 24px);
   overflow-x: auto; padding: 6px 8px;
   background: rgba(9, 20, 31, 0.76);
@@ -888,7 +905,9 @@ body.focus-mode .ljk { height: calc(100vh - 90px); }
   .num-panel { flex: 1 1 auto; width: 100%; position: static; }
   .kbd-hint { display: none; }
   .scroll-x { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
-  .scene-stage { height: 350px; }
+  .scene-stage { height: 390px; min-height: 390px; }
+  .scene-stage::before { width: 92vw; }
+  .scene-stage::after { width: 70vw; }
   .orbit-head { padding: 14px 16px; }
   .scene-tooltip { left: 10px; top: 10px; max-width: calc(100% - 20px); }
 }
