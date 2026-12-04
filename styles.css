@@ -1127,8 +1127,8 @@ body.focus-mode .ljk { height: calc(100vh - 90px); }
 .bottom-nav {
   display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
   background: var(--surface); border-top: 1px solid var(--border);
-  padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
-  grid-template-columns: repeat(4, 1fr); gap: 2px;
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  grid-template-columns: repeat(5, 1fr); gap: 2px;
 }
 .bottom-nav .nav-tab {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
@@ -1137,12 +1137,125 @@ body.focus-mode .ljk { height: calc(100vh - 90px); }
 }
 .bottom-nav .nav-tab.active { color: var(--teal-ink); background: var(--teal-soft); }
 
+/* ================= KELAS DASAR PEMULA ================= */
+.basics-banner {
+  margin-top: 22px;
+  background: linear-gradient(135deg, var(--surface) 0%, var(--teal-soft) 100%);
+  border: 1.5px solid color-mix(in srgb, var(--teal) 38%, var(--border));
+  border-radius: var(--radius-md); padding: 18px 20px;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  box-shadow: var(--shadow-xs);
+}
+.basics-banner-copy { flex: 1 1 360px; min-width: 0; }
+.basics-banner-copy h3 { margin: 6px 0 3px; font-size: 1.06rem; font-weight: 800; }
+.basics-banner-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.subhub-basics-callout {
+  margin-bottom: 14px;
+  background: linear-gradient(135deg, var(--orange-soft) 0%, var(--surface) 100%);
+  border: 1.5px solid color-mix(in srgb, var(--orange) 42%, var(--border));
+  border-radius: var(--radius-md); padding: 14px 18px;
+  display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+}
+.subhub-basics-callout strong { display: block; margin: 5px 0 2px; font-size: 0.96rem; }
+
+.basics-tracks {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px;
+}
+.basics-track-card {
+  text-align: left; background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: var(--radius-md); padding: 16px; display: flex; flex-direction: column; gap: 8px;
+  box-shadow: var(--shadow-xs); transition: all 150ms var(--ease);
+}
+.basics-track-card:hover { border-color: var(--c, var(--teal)); transform: translateY(-2px); }
+.basics-track-card.active {
+  border-color: var(--c, var(--teal));
+  background: color-mix(in srgb, var(--c, var(--teal)) 9%, var(--surface));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--c, var(--teal)) 24%, transparent);
+}
+.basics-track-card h3 { margin: 0; font-size: 1rem; font-weight: 800; }
+.basics-track-card p { margin: 0; font-size: 0.8rem; color: var(--muted); }
+
+.basics-hero {
+  background: var(--hero-grad); color: #fff; border-radius: var(--radius-lg);
+  padding: 20px 24px; margin-bottom: 14px; box-shadow: var(--shadow-md);
+  display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap;
+}
+.basics-hero h3 { margin: 8px 0 4px; font-size: 1.35rem; font-weight: 800; }
+.basics-hero p { margin: 0; color: rgba(255, 255, 255, 0.9); font-size: 0.88rem; max-width: 58ch; }
+.basics-hero-prog { flex: 0 1 280px; width: 100%; display: flex; flex-direction: column; gap: 6px; font-size: 0.84rem; }
+
+.basics-roadmap {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-bottom: 16px;
+}
+.roadmap-card {
+  text-align: left; background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: 14px; padding: 13px 15px; display: flex; flex-direction: column; gap: 6px;
+  transition: all 140ms var(--ease);
+}
+.roadmap-card:hover { border-color: var(--teal); }
+.roadmap-card.active {
+  border-color: var(--teal); background: var(--teal-soft);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--teal) 24%, transparent);
+}
+.roadmap-card.done { border-color: var(--good); }
+.roadmap-card strong { font-size: 0.9rem; line-height: 1.35; }
+.roadmap-card p { margin: 0; font-size: 0.78rem; color: var(--muted); line-height: 1.45; }
+
+.lesson-reader { display: flex; flex-direction: column; gap: 14px; }
+.lesson-title { margin: 0 !important; font-size: 1.24rem !important; font-weight: 800; }
+.lesson-explanation { margin: 0; font-size: 0.95rem; line-height: 1.72; color: var(--ink-2); white-space: pre-line; }
+.lesson-box {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 15px 17px;
+}
+.lesson-rules { margin: 8px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem; line-height: 1.65; color: var(--ink); }
+.comp-list { display: flex; flex-direction: column; gap: 9px; margin-top: 10px; }
+.comp-row {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 11px; padding: 11px 13px;
+  display: flex; flex-direction: column; gap: 5px; font-size: 0.87rem;
+}
+.comp-wrong { color: var(--bad-ink); }
+.comp-right { color: var(--good-ink); font-weight: 700; }
+.comp-note { font-size: 0.8rem; color: var(--muted); }
+.lesson-tip-box {
+  background: var(--warn-soft); color: var(--warn-ink);
+  border-left: 4px solid var(--warn); border-radius: 12px; padding: 13px 16px; font-size: 0.9rem; line-height: 1.6;
+}
+.lesson-tip-box p { margin: 4px 0 0; }
+.lesson-nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding-top: 6px; border-top: 1px solid var(--border); }
+.lesson-nav #bl-next-lesson { margin-left: auto; }
+
+.vocab-toolbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+.vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.vocab-card {
+  background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 15px;
+  display: flex; flex-direction: column; gap: 7px; transition: border-color 140ms var(--ease);
+}
+.vocab-card.known { border-color: var(--good); background: color-mix(in srgb, var(--good-soft) 45%, var(--surface)); }
+.vocab-term-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.vocab-term { font-size: 1.04rem; font-weight: 800; color: var(--ink); }
+.vocab-meaning { margin: 0; font-size: 0.9rem; font-weight: 700; color: var(--teal-ink); }
+.vocab-example { margin: 0; font-size: 0.83rem; color: var(--ink-2); line-height: 1.5; }
+.vocab-trans { margin: 0; font-size: 0.78rem; color: var(--muted); }
+.vocab-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; padding-top: 6px; border-top: 1px solid var(--border); }
+.vfc-front { font-size: 1.4rem !important; text-align: center; padding: 12px 0; }
+
+.basics-quiz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+.basics-quiz-card {
+  background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius-md);
+  padding: 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow-xs);
+}
+.basics-quiz-card h3 { margin: 0; font-size: 1.04rem; font-weight: 800; }
+.basics-quiz-card p { margin: 0; font-size: 0.86rem; color: var(--muted); line-height: 1.55; }
+.basics-quiz-card .btn { margin-top: auto; }
+
 /* ================= RESPONSIVE ================= */
 @media (max-width: 1080px) {
   .quiz-layout.with-scratchpad { flex-wrap: wrap; }
   .quiz-layout.with-scratchpad .scratchpad-panel { flex: 1 1 320px; position: static; }
 }
 @media (max-width: 960px) {
+  .basics-tracks { grid-template-columns: 1fr; }
   .rg-hero { grid-template-columns: 1fr; padding: 22px; }
   .steps-grid { grid-template-columns: 1fr; }
   .subhub-grid { grid-template-columns: 1fr; }
@@ -1172,6 +1285,8 @@ body.focus-mode .ljk { height: calc(100vh - 90px); }
   .scroll-x { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
   .subhub-tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .cheatsheet-grid { grid-template-columns: 1fr; }
+  .vocab-grid { grid-template-columns: 1fr; }
+  .lesson-nav #bl-next-lesson { margin-left: 0; }
   .utbk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .scene-stage { height: 420px; min-height: 420px; }
   .scene-stage::before { width: 92vw; }

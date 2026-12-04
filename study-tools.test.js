@@ -11,6 +11,7 @@ import {
   renderHeatmapSvg,
 } from "./study-tools.js";
 import { sanitizePdfText, detectDiagramRef, classifyTopic } from "./scripts/enrich-questions.mjs";
+import { BEGINNER_TRACKS, TRACK_BY_ID, buildVocabQuiz } from "./data/beginner-curriculum.js";
 import { getMasteryTier } from "./scene-effects.js";
 import { SceneState } from "./scene-state.js";
 
@@ -147,4 +148,48 @@ test("renderRadarChartSvg and renderHeatmapSvg generate valid SVG analytics", ()
   assert.equal(hm.totalPoints, 16);
   assert.equal((hm.svg.match(/hm-cell/g) || []).length, 84);
 });
+
+test("BEGINNER_TRACKS has complete structured lessons, unique IDs, valid quiz answers, and rich vocab", () => {
+  assert.equal(BEGINNER_TRACKS.length, 3);
+  const seenLessonIds = new Set();
+  const seenQuestionIds = new Set();
+  const seenVocabIds = new Set();
+
+  for (const track of BEGINNER_TRACKS) {
+    assert.equal(track.lessons.length, 6, `${track.id} should have 6 lessons`);
+    assert.ok(track.vocab.length >= 24, `${track.id} vocab count`);
+    for (const lesson of track.lessons) {
+      assert.ok(!seenLessonIds.has(lesson.id), `duplicate lesson ${lesson.id}`);
+      seenLessonIds.add(lesson.id);
+      assert.ok(lesson.rules.length >= 3);
+      assert.equal(lesson.quiz.length, 5, `${lesson.id} should have 5 questions`);
+      for (const q of lesson.quiz) {
+        assert.ok(!seenQuestionIds.has(q.id), `duplicate question ${q.id}`);
+        seenQuestionIds.add(q.id);
+        assert.ok(q.answer >= 0 && q.answer < q.options.length, `valid answer for ${q.id}`);
+      }
+    }
+    for (const v of track.vocab) {
+      assert.ok(!seenVocabIds.has(v.id), `duplicate vocab ${v.id}`);
+      seenVocabIds.add(v.id);
+      assert.ok(v.term && v.meaning && v.example);
+    }
+  }
+  assert.equal(seenQuestionIds.size, 90);
+  assert.equal(seenVocabIds.size, 148);
+});
+
+test("buildVocabQuiz generates valid multiple-choice quizzes for normal and reverse modes", () => {
+  const enNormal = buildVocabQuiz(TRACK_BY_ID.en, { category: "Kata Sambung", count: 10, reverse: false });
+  assert.equal(enNormal.length, 10);
+  for (const q of enNormal) {
+    assert.equal(q.options.length, 4);
+    assert.ok(q.answer >= 0 && q.answer < 4);
+  }
+
+  const puRev = buildVocabQuiz(TRACK_BY_ID.pu, { category: "ALL", count: 8, reverse: true });
+  assert.equal(puRev.length, 8);
+  assert.match(puRev[0].prompt, /Istilah \/ pola/);
+});
+
 

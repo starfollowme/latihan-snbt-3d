@@ -1,6 +1,7 @@
 import { createLearningScene } from "./scene-controller.js";
 import { getMasteryTier } from "./scene-effects.js";
 import { CHEATSHEETS } from "./data/cheatsheets.js";
+import { BEGINNER_TRACKS, TRACK_BY_ID, SUBTEST_TO_TRACK, buildVocabQuiz } from "./data/beginner-curriculum.js";
 import {
   SoundFX,
   AmbientAudio,
@@ -83,6 +84,18 @@ let utbkSession = null;
 let lastQuizCfg = null;
 let quiz = null;
 let catalogState = { subtest: "ALL", folder: "ALL", filter: "soal", query: "", limit: 24 };
+let basicsState = {
+  trackId: "en",
+  subtab: "materi",
+  lessonIdx: 0,
+  vocabCat: "ALL",
+  vocabQuery: "",
+  vocabUnmastered: false,
+  vocabMode: "list",
+  vfcIdx: 0,
+  vfcRevealed: false,
+  vfcReverse: false,
+};
 let viewer = null;
 let scratchpad = null;
 
@@ -193,7 +206,7 @@ function countSeenForSubtest(code, list = null) {
 
 function getMistakes() { return readJson("snbt3d-mistakes", {}); }
 function recordMistake(q) {
-  if (!q?.id) return;
+  if (!q?.id || String(q.id).startsWith("vq-")) return;
   const map = getMistakes();
   map[q.id] = { id: q.id, subtest: q.subtest, prompt: String(q.prompt || "").slice(0, 180), at: new Date().toISOString() };
   writeJson("snbt3d-mistakes", map);
@@ -222,6 +235,42 @@ function setFlashcardStatus(code, idx, status) {
   const map = getFlashcardMap();
   map[`${code}:${idx}`] = { status, at: new Date().toISOString() };
   writeJson("snbt3d-flashcards", map);
+}
+
+function getDoneLessons() { return readJson("snbt3d-lessons-done", {}); }
+function markLessonDone(lessonId) {
+  if (!lessonId) return false;
+  const map = getDoneLessons();
+  const isNew = !map[lessonId];
+  map[lessonId] = new Date().toISOString();
+  writeJson("snbt3d-lessons-done", map);
+  return isNew;
+}
+
+function getKnownVocab() { return readJson("snbt3d-vocab-known", {}); }
+function setVocabKnown(vocabId, known) {
+  if (!vocabId) return;
+  const map = getKnownVocab();
+  if (known) map[vocabId] = true;
+  else delete map[vocabId];
+  writeJson("snbt3d-vocab-known", map);
+}
+function toggleVocabKnown(vocabId) {
+  const map = getKnownVocab();
+  const next = !map[vocabId];
+  setVocabKnown(vocabId, next);
+  return next;
+}
+
+function speakText(text, lang = "en-US") {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(String(text || "").replace(/\s*\/\s*/g, ", "));
+    u.lang = lang;
+    u.rate = 0.92;
+    window.speechSynthesis.speak(u);
+  } catch { /* abaikan bila browser tidak mendukung TTS */ }
 }
 
 function getBookmarkedQuestions() { return readJson("snbt3d-qbookmarks", {}); }
@@ -377,7 +426,7 @@ function hideAllViews() {
   $("#toggle-scratchpad")?.classList.remove("bookmarked-active");
   if (viewer && viewer.timerId) clearInterval(viewer.timerId);
   if (viewer) { $("#viewer-iframe").src = "about:blank"; viewer = null; }
-  ["tab-home", "subtest-hub", "tab-quiz-hub", "tab-catalog", "tab-progress", "quiz-view", "result-view", "viewer-view"].forEach(id => {
+  ["tab-home", "tab-basics", "subtest-hub", "tab-quiz-hub", "tab-catalog", "tab-progress", "quiz-view", "result-view", "viewer-view"].forEach(id => {
     const el = $(`#${id}`);
     if (el) el.hidden = true;
   });
@@ -399,10 +448,24 @@ function switchTab(tabName) {
   } else {
     learningScene?.setVisible(false);
   }
+  if (tabName === "basics") renderBasicsTab();
   if (tabName === "quiz-hub") renderQuizHub();
   if (tabName === "catalog") renderCatalog();
   if (tabName === "progress") renderProgressTab();
   window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function openBasicsTrack(trackId, subtab = "materi") {
+  if (TRACK_BY_ID[trackId]) {
+    basicsState.trackId = trackId;
+    basicsState.lessonIdx = 0;
+    basicsState.vocabCat = "ALL";
+    basicsState.vocabQuery = "";
+    basicsState.vfcIdx = 0;
+    basicsState.vfcRevealed = false;
+  }
+  basicsState.subtab = subtab;
+  switchTab("basics");
 }
 
 /* ---------- 3D Crystal Floating Preview Panel ---------- */
@@ -492,6 +555,20 @@ function renderFlashcard(code) {
 }
 
 function renderSubhubMateri(code) {
+  const basicsCallout = $("#subhub-basics-callout");
+  const mappedTrackId = SUBTEST_TO_TRACK[code];
+  if (basicsCallout) {
+    if (mappedTrackId && TRACK_BY_ID[mappedTrackId]) {
+      const tr = TRACK_BY_ID[mappedTrackId];
+      basicsCallout.hidden = false;
+      $("#subhub-basics-title").textContent = `Baru belajar ${code}? Ikuti ${tr.title} dari Nol!`;
+      $("#subhub-basics-desc").textContent = `${tr.lessons.length} bab terstruktur + ${tr.vocab.length} kartu ${tr.vocabLabel.toLowerCase()} + kuis pemula interaktif.`;
+      $("#subhub-open-basics").onclick = () => openBasicsTrack(mappedTrackId, "materi");
+    } else {
+      basicsCallout.hidden = true;
+    }
+  }
+
   const sheets = CHEATSHEETS[code] || [];
   const csWrap = $("#subhub-cheatsheets");
   const fcStage = $("#subhub-flashcard-stage");
@@ -950,6 +1027,399 @@ function jumpToCatalogSubtest(code) {
   catalogState.filter = "soal";
   catalogState.limit = 24;
   switchTab("catalog");
+}
+
+/* ---------- Render Tab 1B: Kelas Dasar Pemula Terstruktur ---------- */
+function getFilteredBasicsVocab(track) {
+  const known = getKnownVocab();
+  const q = basicsState.vocabQuery.trim().toLowerCase();
+  return (track?.vocab || []).filter(v => {
+    if (basicsState.vocabCat !== "ALL" && v.category !== basicsState.vocabCat) return false;
+    if (basicsState.vocabUnmastered && known[v.id]) return false;
+    if (q) {
+      const hay = `${v.term} ${v.pos} ${v.meaning} ${v.example} ${v.translation} ${v.category}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderBasicsTab() {
+  const track = TRACK_BY_ID[basicsState.trackId] || BEGINNER_TRACKS[0];
+  const doneMap = getDoneLessons();
+  const knownMap = getKnownVocab();
+
+  // 1. 3 Track Selector Cards
+  const tracksWrap = $("#basics-track-cards");
+  tracksWrap.innerHTML = BEGINNER_TRACKS.map(tr => {
+    const doneCnt = tr.lessons.filter(l => doneMap[l.id]).length;
+    const knownCnt = tr.vocab.filter(v => knownMap[v.id]).length;
+    const on = tr.id === track.id;
+    return `<button class="basics-track-card ${on ? "active" : ""}" data-track="${tr.id}" style="--c:${tr.accent}" type="button">
+      <div class="row-between">
+        <span class="pill ${on ? "teal" : "muted"}">${tr.code} • PEMULA</span>
+        <span class="pill ok">${doneCnt}/${tr.lessons.length} bab</span>
+      </div>
+      <h3>${escHtml(tr.title)}</h3>
+      <p>${tr.vocab.length} ${escHtml(tr.vocabLabel.toLowerCase())} (${knownCnt} hafal) • ${tr.lessons.length * 5} soal bab</p>
+    </button>`;
+  }).join("");
+  tracksWrap.querySelectorAll(".basics-track-card").forEach(btn => {
+    btn.addEventListener("click", () => {
+      SoundFX.click();
+      basicsState.trackId = btn.dataset.track;
+      basicsState.lessonIdx = 0;
+      basicsState.vocabCat = "ALL";
+      basicsState.vocabQuery = "";
+      basicsState.vfcIdx = 0;
+      basicsState.vfcRevealed = false;
+      $("#basics-vocab-search").value = "";
+      renderBasicsTab();
+    });
+  });
+
+  // 2. Hero Jalur Aktif & Progress
+  const doneCnt = track.lessons.filter(l => doneMap[l.id]).length;
+  const knownCnt = track.vocab.filter(v => knownMap[v.id]).length;
+  const totalItems = track.lessons.length + track.vocab.length;
+  const pct = Math.round(((doneCnt + knownCnt) / Math.max(1, totalItems)) * 100);
+  $("#basics-hero-code").textContent = `${track.code} • KURIKULUM PEMULA TERSTRUKTUR`;
+  $("#basics-hero-title").textContent = track.title;
+  $("#basics-hero-sub").textContent = track.subtitle;
+  $("#basics-progress-text").textContent = `${pct}% (${doneCnt}/${track.lessons.length} bab • ${knownCnt}/${track.vocab.length} hafal)`;
+  $("#basics-progress-bar").style.width = `${pct}%`;
+
+  // 3. Sub-Tabs
+  $("#basics-vocab-tab-label").textContent = `${track.vocabLabel} (${track.vocab.length})`;
+  $$("#basics-subtabs .subhub-tab").forEach(btn => {
+    const on = btn.dataset.bsub === basicsState.subtab;
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-selected", String(on));
+  });
+  ["materi", "vocab", "quiz"].forEach(name => {
+    const p = $(`#basics-panel-${name}`);
+    if (p) p.hidden = name !== basicsState.subtab;
+  });
+
+  if (basicsState.subtab === "materi") renderBasicsMateri(track);
+  else if (basicsState.subtab === "vocab") renderBasicsVocab(track);
+  else renderBasicsQuizPanel(track);
+}
+
+function renderBasicsMateri(track) {
+  const doneMap = getDoneLessons();
+  basicsState.lessonIdx = Math.max(0, Math.min(basicsState.lessonIdx, track.lessons.length - 1));
+  const lesson = track.lessons[basicsState.lessonIdx];
+
+  const grid = $("#basics-lessons-grid");
+  grid.innerHTML = track.lessons.map((l, i) => {
+    const isDone = Boolean(doneMap[l.id]);
+    const isAct = i === basicsState.lessonIdx;
+    return `<button class="roadmap-card ${isAct ? "active" : ""} ${isDone ? "done" : ""}" data-lidx="${i}" type="button">
+      <div class="row-between">
+        <span class="pill ${isDone ? "ok" : isAct ? "teal" : "muted"}">Bab ${l.level}</span>
+        <span class="muted-sm">${isDone ? "Selesai ✓" : escHtml(l.duration)}</span>
+      </div>
+      <strong>${escHtml(l.title)}</strong>
+      <p>${escHtml(l.summary)}</p>
+    </button>`;
+  }).join("");
+  grid.querySelectorAll(".roadmap-card").forEach(b => {
+    b.addEventListener("click", () => {
+      SoundFX.click();
+      basicsState.lessonIdx = Number(b.dataset.lidx);
+      renderBasicsMateri(track);
+      $("#basics-lesson-reader")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  });
+
+  // Render Lesson Reader
+  const isDone = Boolean(doneMap[lesson.id]);
+  $("#bl-level").textContent = `Bab ${lesson.level} dari ${track.lessons.length}`;
+  $("#bl-duration").textContent = lesson.duration;
+  $("#bl-done-badge").hidden = !isDone;
+  $("#bl-title").textContent = lesson.title;
+  $("#bl-explanation").textContent = lesson.explanation;
+
+  const rulesEl = $("#bl-rules");
+  rulesEl.innerHTML = lesson.rules.map(r => `<li>${escHtml(r)}</li>`).join("");
+
+  const compWrap = $("#bl-comp-wrap");
+  const compEl = $("#bl-comparisons");
+  if (lesson.comparisons?.length) {
+    compWrap.hidden = false;
+    compEl.innerHTML = lesson.comparisons.map(c => `
+      <div class="comp-row">
+        <div class="comp-wrong">❌ <strong>Salah:</strong> ${escHtml(c.wrong)}</div>
+        <div class="comp-right">✅ <strong>Benar:</strong> ${escHtml(c.right)}</div>
+        <div class="comp-note">${escHtml(c.note)}</div>
+      </div>`).join("");
+  } else {
+    compWrap.hidden = true;
+  }
+
+  $("#bl-tip").textContent = lesson.memoryTip || "";
+  renderMath($("#basics-lesson-reader"));
+
+  const markBtn = $("#bl-mark-done");
+  markBtn.textContent = isDone ? "Bab Sudah Selesai ✓" : "Tandai Bab Selesai (+25 XP)";
+  markBtn.disabled = isDone;
+  markBtn.onclick = () => {
+    const prevDaily = computeStreak().todayUnits;
+    const isNew = markLessonDone(lesson.id);
+    if (isNew) {
+      addXp(25);
+      addDailyProgress(2);
+      SoundFX.correct(2);
+      if (prevDaily < DAILY_GOAL && computeStreak().todayUnits >= DAILY_GOAL) launchConfetti();
+    }
+    renderBasicsTab();
+  };
+
+  const launchLessonQuiz = () => {
+    quizMode = "study";
+    startQuiz({
+      mode: `Kuis Bab ${lesson.level} ${track.title}`,
+      title: `Kuis Bab ${lesson.level} • ${track.code}`,
+      questions: shuffle(lesson.quiz),
+      minutesPerQuestion: 1.5,
+      key: `BASICS-${track.id}`,
+      lessonId: lesson.id,
+      isBeginnerQuiz: true,
+      beginnerTrackId: track.id,
+      studyMode: true,
+    });
+  };
+  $("#bl-start-quiz").onclick = launchLessonQuiz;
+  $("#bl-start-quiz-top").onclick = launchLessonQuiz;
+  $("#bl-start-quiz").textContent = `Kerjakan Kuis Bab Ini (${lesson.quiz.length} Soal)`;
+  $("#bl-start-quiz-top").textContent = `Kuis Bab Ini (${lesson.quiz.length} Soal)`;
+
+  $("#bl-prev-lesson").disabled = basicsState.lessonIdx === 0;
+  $("#bl-next-lesson").disabled = basicsState.lessonIdx >= track.lessons.length - 1;
+  $("#bl-prev-lesson").onclick = () => { if (basicsState.lessonIdx > 0) { basicsState.lessonIdx--; renderBasicsMateri(track); } };
+  $("#bl-next-lesson").onclick = () => { if (basicsState.lessonIdx < track.lessons.length - 1) { basicsState.lessonIdx++; renderBasicsMateri(track); } };
+}
+
+function renderBasicsVocab(track) {
+  const knownMap = getKnownVocab();
+  const categories = [...new Set(track.vocab.map(v => v.category))];
+  const catsWrap = $("#basics-vocab-cats");
+  catsWrap.innerHTML = `<button class="chip ${basicsState.vocabCat === "ALL" ? "selected" : ""}" data-vcat="ALL" type="button">Semua (${track.vocab.length})</button>` +
+    categories.map(cat => {
+      const cnt = track.vocab.filter(v => v.category === cat).length;
+      return `<button class="chip ${basicsState.vocabCat === cat ? "selected" : ""}" data-vcat="${escHtml(cat)}" type="button">${escHtml(cat)} (${cnt})</button>`;
+    }).join("");
+  catsWrap.querySelectorAll(".chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      basicsState.vocabCat = btn.dataset.vcat;
+      basicsState.vfcIdx = 0;
+      basicsState.vfcRevealed = false;
+      renderBasicsVocab(track);
+    });
+  });
+
+  $("#basics-vocab-heading").textContent = `${track.vocabLabel} — ${track.title}`;
+  $("#basics-vocab-unmastered").checked = basicsState.vocabUnmastered;
+  $$("#basics-vocab-mode .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.vmode === basicsState.vocabMode));
+
+  const filtered = getFilteredBasicsVocab(track);
+  const knownTotal = track.vocab.filter(v => knownMap[v.id]).length;
+  $("#basics-vocab-meta").textContent = `Menampilkan ${filtered.length} dari ${track.vocab.length} kartu • ${knownTotal} sudah hafal`;
+
+  const gridEl = $("#basics-vocab-grid");
+  const vfcStage = $("#basics-vfc-stage");
+
+  if (basicsState.vocabMode === "flashcard") {
+    gridEl.hidden = true;
+    vfcStage.hidden = false;
+    renderBasicsVocabFlashcard(track, filtered);
+  } else {
+    gridEl.hidden = false;
+    vfcStage.hidden = true;
+    if (!filtered.length) {
+      gridEl.innerHTML = `<p class="muted-sm">Tidak ada item yang cocok dengan pencarian/filter saat ini.</p>`;
+    } else {
+      gridEl.innerHTML = filtered.map(v => {
+        const isKnown = Boolean(knownMap[v.id]);
+        return `<article class="vocab-card ${isKnown ? "known" : ""}">
+          <div class="vocab-term-row">
+            <div>
+              <span class="vocab-term">${escHtml(v.term)}</span>
+              <span class="pill muted" style="margin-left:6px;">${escHtml(v.pos)}</span>
+            </div>
+            ${track.id === "en" ? `<button class="btn ghost sm vocab-speak-btn" data-text="${escHtml(v.term)}" type="button" title="Dengar pelafalan bahasa Inggris">🔊</button>` : ""}
+          </div>
+          <p class="vocab-meaning">${escHtml(v.meaning)}</p>
+          <p class="vocab-example"><em>"${escHtml(v.example)}"</em></p>
+          <p class="vocab-trans">${escHtml(v.translation)}</p>
+          <div class="vocab-foot">
+            <span class="pill teal">${escHtml(v.category)}</span>
+            <button class="btn ${isKnown ? "outline" : "primary"} sm vocab-known-btn" data-vid="${escHtml(v.id)}" type="button">${isKnown ? "Hafal ✓" : "Tandai Hafal"}</button>
+          </div>
+        </article>`;
+      }).join("");
+
+      gridEl.querySelectorAll(".vocab-speak-btn").forEach(btn => {
+        btn.addEventListener("click", () => speakText(btn.dataset.text, track.speechLang));
+      });
+      gridEl.querySelectorAll(".vocab-known-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const on = toggleVocabKnown(btn.dataset.vid);
+          if (on) SoundFX.correct(1);
+          else SoundFX.click();
+          renderBasicsTab();
+        });
+      });
+    }
+  }
+
+  $("#basics-vocab-quiz-btn").onclick = () => startBasicsVocabQuiz(track, basicsState.vocabCat, 10, false);
+}
+
+function renderBasicsVocabFlashcard(track, list) {
+  const stage = $("#basics-vfc-stage");
+  if (!list.length) {
+    $("#vfc-progress").textContent = "0 kartu cocok";
+    $("#vfc-front").textContent = "Semua kartu di filter ini sudah hafal atau tidak ditemukan!";
+    $("#vfc-hint").hidden = true;
+    $("#vfc-back").hidden = true;
+    $("#vfc-reveal").hidden = true;
+    $("#vfc-grade-row").hidden = true;
+    return;
+  }
+  const knownMap = getKnownVocab();
+  basicsState.vfcIdx = ((basicsState.vfcIdx % list.length) + list.length) % list.length;
+  const item = list[basicsState.vfcIdx];
+  const knownCnt = list.filter(v => knownMap[v.id]).length;
+
+  $("#vfc-progress").textContent = `Kartu ${basicsState.vfcIdx + 1} / ${list.length}`;
+  $("#vfc-mastered").textContent = `${knownCnt} / ${list.length} Hafal`;
+  $("#vfc-dir-btn").textContent = basicsState.vfcReverse ? "Arah: Tebak Istilah/Inggris" : "Arah: Tebak Arti";
+  $("#vfc-cat").textContent = item.category;
+  $("#vfc-pos").textContent = item.pos;
+
+  const speakBtn = $("#vfc-speak-btn");
+  speakBtn.hidden = track.id !== "en";
+  speakBtn.onclick = () => speakText(`${item.term}. ${item.example}`, track.speechLang);
+
+  $("#vfc-front").textContent = basicsState.vfcReverse ? item.meaning : item.term;
+  $("#vfc-hint").hidden = basicsState.vfcRevealed;
+  const backEl = $("#vfc-back");
+  backEl.hidden = !basicsState.vfcRevealed;
+  backEl.innerHTML = basicsState.vfcReverse
+    ? `<strong>${escHtml(item.term)}</strong> (${escHtml(item.pos)})<br><em>"${escHtml(item.example)}"</em><br><span class="muted-sm">${escHtml(item.translation)}</span>`
+    : `<strong>${escHtml(item.meaning)}</strong><br><em>"${escHtml(item.example)}"</em><br><span class="muted-sm">${escHtml(item.translation)}</span>`;
+
+  $("#vfc-reveal").hidden = basicsState.vfcRevealed;
+  $("#vfc-grade-row").hidden = !basicsState.vfcRevealed;
+
+  $("#vfc-dir-btn").onclick = () => {
+    basicsState.vfcReverse = !basicsState.vfcReverse;
+    basicsState.vfcRevealed = false;
+    renderBasicsVocabFlashcard(track, list);
+  };
+  $("#vfc-reveal").onclick = () => {
+    basicsState.vfcRevealed = true;
+    SoundFX.click();
+    renderBasicsVocabFlashcard(track, list);
+  };
+  $("#vfc-known").onclick = () => {
+    setVocabKnown(item.id, true);
+    SoundFX.correct(2);
+    basicsState.vfcIdx = (basicsState.vfcIdx + 1) % list.length;
+    basicsState.vfcRevealed = false;
+    renderBasicsTab();
+  };
+  $("#vfc-again").onclick = () => {
+    setVocabKnown(item.id, false);
+    SoundFX.click();
+    basicsState.vfcIdx = (basicsState.vfcIdx + 1) % list.length;
+    basicsState.vfcRevealed = false;
+    renderBasicsTab();
+  };
+  $("#vfc-prev").onclick = () => {
+    basicsState.vfcIdx = (basicsState.vfcIdx - 1 + list.length) % list.length;
+    basicsState.vfcRevealed = false;
+    renderBasicsVocabFlashcard(track, list);
+  };
+  $("#vfc-next").onclick = () => {
+    basicsState.vfcIdx = (basicsState.vfcIdx + 1) % list.length;
+    basicsState.vfcRevealed = false;
+    renderBasicsVocabFlashcard(track, list);
+  };
+}
+
+function startBasicsVocabQuiz(track, category = "ALL", count = 10, reverse = false) {
+  const qs = buildVocabQuiz(track, { category, count, reverse });
+  if (!qs.length) {
+    alert("Minimal butuh 4 item di kategori ini untuk membuat kuis pilihan ganda.");
+    return;
+  }
+  quizMode = "study";
+  startQuiz({
+    mode: `Kuis ${track.vocabLabel} — ${track.title}${category !== "ALL" ? ` (${category})` : ""}`,
+    title: `Kuis ${track.vocabLabel}`,
+    questions: qs,
+    minutesPerQuestion: 1,
+    key: `BASICS-${track.id}`,
+    isBeginnerQuiz: true,
+    beginnerTrackId: track.id,
+    studyMode: true,
+  });
+}
+
+function startBasicsTrackQuiz(track, count = 15) {
+  const allQs = shuffle(track.lessons.flatMap(l => l.quiz));
+  const picked = allQs.slice(0, Math.min(count, allQs.length));
+  if (!picked.length) return;
+  quizMode = "study";
+  startQuiz({
+    mode: `Kuis Kurikulum ${track.title} (${picked.length} soal)`,
+    title: `Kuis ${track.title}`,
+    questions: picked,
+    minutesPerQuestion: 1.5,
+    key: `BASICS-${track.id}`,
+    isBeginnerQuiz: true,
+    beginnerTrackId: track.id,
+    studyMode: true,
+  });
+}
+
+function renderBasicsQuizPanel(track) {
+  const totalLessonQs = track.lessons.reduce((s, l) => s + l.quiz.length, 0);
+  const wrap = $("#basics-quiz-cards");
+  wrap.innerHTML = `
+    <article class="basics-quiz-card">
+      <span class="pill teal">KUIS MATERI (BAB 1–6)</span>
+      <h3>Latihan Campuran Materi Pemula</h3>
+      <p>Uji pemahaman aturan kalimat, kata sambung, dan konsep inti dari seluruh ${track.lessons.length} bab ${escHtml(track.title)} dengan pembahasan tutor langsung.</p>
+      <div class="row-gap" style="flex-wrap:wrap;margin-top:auto;">
+        <button class="btn primary sm" id="bq-materi-15" type="button">15 Soal Campuran</button>
+        <button class="btn outline sm" id="bq-materi-all" type="button">Semua (${totalLessonQs} Soal)</button>
+      </div>
+    </article>
+    <article class="basics-quiz-card">
+      <span class="pill orange">KUIS HAFALAN ARTI</span>
+      <h3>Kuis ${escHtml(track.vocabLabel)}</h3>
+      <p>Soal pilihan ganda acak dari ${track.vocab.length} kartu hafalan — melatih pengenalan cepat makna &amp; contoh pemakaian dalam kalimat.</p>
+      <div class="row-gap" style="flex-wrap:wrap;margin-top:auto;">
+        <button class="btn orange sm" id="bq-vocab-10" type="button">10 Soal Cepat</button>
+        <button class="btn outline sm" id="bq-vocab-20" type="button">20 Soal Lengkap</button>
+      </div>
+    </article>
+    <article class="basics-quiz-card">
+      <span class="pill ok">KUIS HAFALAN AKTIF (REVERSE)</span>
+      <h3>Tebak Istilah / Kata dari Arti</h3>
+      <p>Dibalik! Kamu diberi arti atau aturan Indonesianya, lalu pilih kata Inggris / kata baku / pola logika yang paling tepat.</p>
+      <button class="btn primary sm" id="bq-vocab-rev" type="button">Mulai 10 Soal Tebak Balik</button>
+    </article>
+  `;
+  $("#bq-materi-15").onclick = () => startBasicsTrackQuiz(track, 15);
+  $("#bq-materi-all").onclick = () => startBasicsTrackQuiz(track, totalLessonQs);
+  $("#bq-vocab-10").onclick = () => startBasicsVocabQuiz(track, "ALL", 10, false);
+  $("#bq-vocab-20").onclick = () => startBasicsVocabQuiz(track, "ALL", 20, false);
+  $("#bq-vocab-rev").onclick = () => startBasicsVocabQuiz(track, "ALL", 10, true);
 }
 
 /* ---------- Render Tab 2: Tryout & Kuis ---------- */
@@ -1411,7 +1881,8 @@ async function startSpecificQuestionDrill(idList, code = null, label = "Latihan 
     alert(`Gagal memuat soal: ${e.message}`);
     return;
   }
-  const picked = loaded.filter(q => idSet.has(q.id));
+  const beginnerQs = BEGINNER_TRACKS.flatMap(t => t.lessons.flatMap(l => l.quiz));
+  const picked = [...loaded, ...beginnerQs].filter(q => idSet.has(q.id));
   if (!picked.length) {
     alert("Soal tidak ditemukan di bank soal saat ini.");
     return;
@@ -1877,6 +2348,9 @@ function finishQuiz(timeUp = false) {
   if (BANK.subtests.some(s => s.code === quiz.key) || quiz.key === "TRYOUT") {
     saveBest(quiz.key, pct);
   }
+  if (quiz.lessonId && pct >= 60) {
+    markLessonDone(quiz.lessonId);
+  }
   saveAttempt({ mode: quiz.mode, score, total, pct });
   addDailyProgress(Math.max(1, answeredQuestions.length));
   addXp(earnedXp);
@@ -2204,8 +2678,38 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
   $("#hero-start-sprint")?.addEventListener("click", () => startSprint("MIX"));
   $("#hero-open-catalog").addEventListener("click", () => switchTab("catalog"));
+  $("#home-basics-en")?.addEventListener("click", () => openBasicsTrack("en", "materi"));
+  $("#home-basics-id")?.addEventListener("click", () => openBasicsTrack("id", "materi"));
+  $("#home-basics-pu")?.addEventListener("click", () => openBasicsTrack("pu", "materi"));
   $("#go-quiz-hub").addEventListener("click", () => switchTab("quiz-hub"));
   $("#subhub-back").addEventListener("click", () => switchTab("home"));
+
+  // Kelas Dasar Pemula controls
+  $("#basics-subtabs")?.addEventListener("click", (e) => {
+    const btn = e.target.closest(".subhub-tab");
+    if (!btn) return;
+    SoundFX.click();
+    basicsState.subtab = btn.dataset.bsub;
+    renderBasicsTab();
+  });
+  $("#basics-vocab-mode")?.addEventListener("click", (e) => {
+    const btn = e.target.closest(".seg-btn");
+    if (!btn) return;
+    SoundFX.click();
+    basicsState.vocabMode = btn.dataset.vmode;
+    basicsState.vfcRevealed = false;
+    renderBasicsVocab(TRACK_BY_ID[basicsState.trackId] || BEGINNER_TRACKS[0]);
+  });
+  $("#basics-vocab-search")?.addEventListener("input", (e) => {
+    basicsState.vocabQuery = e.target.value;
+    basicsState.vfcIdx = 0;
+    renderBasicsVocab(TRACK_BY_ID[basicsState.trackId] || BEGINNER_TRACKS[0]);
+  });
+  $("#basics-vocab-unmastered")?.addEventListener("change", (e) => {
+    basicsState.vocabUnmastered = Boolean(e.target.checked);
+    basicsState.vfcIdx = 0;
+    renderBasicsVocab(TRACK_BY_ID[basicsState.trackId] || BEGINNER_TRACKS[0]);
+  });
 
   // Backup Export / Import
   $("#btn-export-backup")?.addEventListener("click", () => {
@@ -2309,6 +2813,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   $("#quit-quiz").addEventListener("click", exitWorkspace);
   $("#retry-quiz").addEventListener("click", () => {
     if (lastQuizCfg?.isUtbkBlock) startBlockedUtbk(tryoutBlockPreset);
+    else if (lastQuizCfg?.isBeginnerQuiz) startQuiz({ ...lastQuizCfg, questions: shuffle(lastQuizCfg.questions) });
     else if (lastQuizCfg?.isSprint) startSprint(lastQuizCfg.key === "SPRINT" ? "MIX" : lastQuizCfg.key);
     else if (lastQuizCfg && BANK.subtests.some(s => s.code === lastQuizCfg.key)) startDrill(lastQuizCfg.key);
     else startTryout();

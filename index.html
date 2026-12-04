@@ -46,6 +46,10 @@
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
         <span>Belajar</span>
       </button>
+      <button class="nav-tab" data-tab="basics" role="tab" aria-selected="false" type="button">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span>Kelas Dasar</span>
+      </button>
       <button class="nav-tab" data-tab="quiz-hub" role="tab" aria-selected="false" type="button">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v6a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v2a3 3 0 0 0 3 3"/><path d="M17 6h3v2a3 3 0 0 1-3 3"/></svg>
         <span>Tryout &amp; Kuis</span>
@@ -196,6 +200,20 @@
       </article>
     </div>
 
+    <!-- Akses Cepat Kelas Dasar Pemula -->
+    <div class="basics-banner">
+      <div class="basics-banner-copy">
+        <span class="pill teal">BARU MULAI DARI NOL?</span>
+        <h3>Kelas Dasar Pemula Terstruktur + Bank Vocab &amp; Kuis</h3>
+        <p class="muted-sm">Belajar bertahap Bab 1–6: aturan kalimat &amp; kata sambung Inggris, EYD &amp; kata baku B. Indo, logika dasar PU + 148 kartu hafalan &amp; kuis tiap bab.</p>
+      </div>
+      <div class="basics-banner-btns">
+        <button class="btn primary sm" id="home-basics-en" type="button">Inggris Pemula</button>
+        <button class="btn outline sm" id="home-basics-id" type="button">B. Indo Pemula</button>
+        <button class="btn outline sm" id="home-basics-pu" type="button">PU Pemula</button>
+      </div>
+    </div>
+
     <!-- Peta Orbit 3D Interaktif -->
     <div class="orbit-section">
       <div class="orbit-head">
@@ -297,6 +315,15 @@
 
     <!-- Subtab 1: Materi & Rumus Cepat -->
     <div id="subhub-panel-materi" class="subhub-panel">
+      <div class="subhub-basics-callout" id="subhub-basics-callout" hidden>
+        <div>
+          <span class="pill orange">JALUR PEMULA TERSTRUKTUR</span>
+          <strong id="subhub-basics-title">Ingin belajar dari dasar dulu?</strong>
+          <p class="muted-sm" id="subhub-basics-desc">Tersedia 6 bab terstruktur, kartu hafalan vocab/pola, dan kuis pemula.</p>
+        </div>
+        <button class="btn orange sm" id="subhub-open-basics" type="button">Buka Kelas Dasar &rarr;</button>
+      </div>
+
       <div class="rg-card">
         <div class="row-between" style="margin-bottom:12px;">
           <div>
@@ -434,6 +461,153 @@
         </div>
         <div class="mistake-list" id="subhub-mistake-list"></div>
       </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 1B: KELAS DASAR PEMULA TERSTRUKTUR ================= -->
+  <section id="tab-basics" class="tab-panel" hidden>
+    <div class="section-head first">
+      <div>
+        <h2>Kelas Dasar Pemula SNBT</h2>
+        <p class="section-sub">Kurikulum bertahap dari nol untuk Bahasa Inggris, Bahasa Indonesia, dan Penalaran Umum — lengkap dengan vocab, kata sambung, aturan kalimat, flashcard &amp; kuis.</p>
+      </div>
+    </div>
+
+    <!-- 3 Kartu Jalur Pemula -->
+    <div class="basics-tracks" id="basics-track-cards"></div>
+
+    <!-- Banner Jalur Aktif -->
+    <div class="basics-hero" id="basics-hero">
+      <div>
+        <span class="pill white-pill" id="basics-hero-code">LBE • KURIKULUM PEMULA</span>
+        <h3 id="basics-hero-title">Bahasa Inggris Pemula</h3>
+        <p id="basics-hero-sub"></p>
+      </div>
+      <div class="basics-hero-prog">
+        <div class="row-between"><span>Progres Kurikulum</span><strong id="basics-progress-text">0%</strong></div>
+        <div class="bar light-track"><div class="bar-fill white-fill" id="basics-progress-bar" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <!-- 3 Sub-Tab Kelas Dasar -->
+    <div class="subhub-tabs" id="basics-subtabs" role="tablist" aria-label="Bagian Kelas Dasar">
+      <button class="subhub-tab active" data-bsub="materi" role="tab" aria-selected="true" type="button">Peta Materi (6 Bab)</button>
+      <button class="subhub-tab" data-bsub="vocab" role="tab" aria-selected="false" type="button"><span id="basics-vocab-tab-label">Vocab &amp; Kata Sambung</span></button>
+      <button class="subhub-tab" data-bsub="quiz" role="tab" aria-selected="false" type="button">Kuis Pemula</button>
+    </div>
+
+    <!-- Sub-Panel 1: Peta Materi 6 Bab + Reader -->
+    <div id="basics-panel-materi" class="subhub-panel">
+      <div class="basics-roadmap" id="basics-lessons-grid"></div>
+
+      <article class="rg-card lesson-reader" id="basics-lesson-reader">
+        <div class="row-between" style="margin-bottom:10px;">
+          <div class="row-gap" style="flex-wrap:wrap;">
+            <span class="pill teal" id="bl-level">Bab 1</span>
+            <span class="pill muted" id="bl-duration">8 menit</span>
+            <span class="pill ok" id="bl-done-badge" hidden>Sudah Selesai &check;</span>
+          </div>
+          <button class="btn orange sm" id="bl-start-quiz-top" type="button">Kuis Bab Ini (5 Soal)</button>
+        </div>
+        <h3 class="lesson-title" id="bl-title">Judul Bab</h3>
+        <p class="lesson-explanation" id="bl-explanation"></p>
+
+        <div class="lesson-box">
+          <span class="kicker">ATURAN INTI &amp; POLA PENGGUNAAN</span>
+          <ul class="lesson-rules" id="bl-rules"></ul>
+        </div>
+
+        <div class="lesson-box" id="bl-comp-wrap">
+          <span class="kicker">PERBANDINGAN: SALAH vs BENAR</span>
+          <div class="comp-list" id="bl-comparisons"></div>
+        </div>
+
+        <div class="lesson-tip-box">
+          <strong>Trik Hafal Cepat:</strong>
+          <p id="bl-tip"></p>
+        </div>
+
+        <div class="lesson-nav">
+          <button class="btn outline sm" id="bl-prev-lesson" type="button">&larr; Bab Sebelumnya</button>
+          <button class="btn primary" id="bl-mark-done" type="button">Tandai Bab Selesai (+25 XP)</button>
+          <button class="btn orange" id="bl-start-quiz" type="button">Kerjakan Kuis Bab Ini (5 Soal)</button>
+          <button class="btn outline sm" id="bl-next-lesson" type="button">Bab Berikutnya &rarr;</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- Sub-Panel 2: Bank Vocab / Kata Baku / Pola Hafalan + Audio + Flashcard -->
+    <div id="basics-panel-vocab" class="subhub-panel" hidden>
+      <div class="rg-card">
+        <div class="row-between" style="margin-bottom:12px;">
+          <div>
+            <span class="pill teal">BANK HAFALAN TERSTRUKTUR</span>
+            <h3 style="margin:6px 0 2px;" id="basics-vocab-heading">Vocab &amp; Kata Sambung Wajib Hafal</h3>
+            <p class="muted-sm" id="basics-vocab-meta"></p>
+          </div>
+          <div class="row-gap" style="flex-wrap:wrap;">
+            <div class="segmented sm" id="basics-vocab-mode" role="group" aria-label="Mode tampilan hafalan">
+              <button class="seg-btn active" data-vmode="list" type="button">Daftar</button>
+              <button class="seg-btn" data-vmode="flashcard" type="button">Flashcard</button>
+            </div>
+            <button class="btn orange sm" id="basics-vocab-quiz-btn" type="button">Kuis Hafalan (10 Soal)</button>
+          </div>
+        </div>
+
+        <div class="vocab-toolbar">
+          <div class="chips scroll-x" id="basics-vocab-cats"></div>
+          <div class="filter-row">
+            <label class="search">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <span class="sr-only">Cari vocab atau pola</span>
+              <input type="search" id="basics-vocab-search" placeholder="Cari kata, arti, atau contoh kalimat...">
+            </label>
+            <label class="unseen-toggle" style="flex:0 0 auto;padding:7px 12px;">
+              <input type="checkbox" id="basics-vocab-unmastered">
+              <span>Belum hafal saja</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="vocab-grid" id="basics-vocab-grid"></div>
+
+        <!-- Mode Flashcard Vocab / Hafalan -->
+        <div class="flashcard-stage" id="basics-vfc-stage" hidden>
+          <div class="row-between">
+            <div class="row-gap">
+              <span class="muted-sm" id="vfc-progress">Kartu 1 / 20</span>
+              <button class="btn ghost sm" id="vfc-dir-btn" type="button">Arah: Tebak Arti</button>
+            </div>
+            <span class="pill ok" id="vfc-mastered">0 Hafal</span>
+          </div>
+          <div class="flashcard-card" id="vfc-card">
+            <div class="row-between">
+              <div class="row-gap">
+                <span class="pill teal" id="vfc-cat">Kategori</span>
+                <span class="pill muted" id="vfc-pos">pos</span>
+              </div>
+              <button class="btn ghost sm" id="vfc-speak-btn" type="button" title="Dengar pelafalan">🔊 Dengar</button>
+            </div>
+            <h4 class="vfc-front" id="vfc-front">However</h4>
+            <p class="fc-hint" id="vfc-hint">Sebutkan arti atau penggunaannya dulu, lalu klik "Lihat Jawaban".</p>
+            <div class="fc-body" id="vfc-back" hidden></div>
+          </div>
+          <div class="fc-controls">
+            <button class="btn outline sm" id="vfc-prev" type="button">&larr; Sebelumnya</button>
+            <button class="btn primary" id="vfc-reveal" type="button">Lihat Jawaban</button>
+            <div class="row-gap" id="vfc-grade-row" hidden>
+              <button class="btn outline sm" id="vfc-again" type="button">Ulangi Lagi</button>
+              <button class="btn orange sm" id="vfc-known" type="button">Sudah Hafal &check;</button>
+            </div>
+            <button class="btn outline sm" id="vfc-next" type="button">Berikutnya &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub-Panel 3: Kuis Campuran Jalur Pemula -->
+    <div id="basics-panel-quiz" class="subhub-panel" hidden>
+      <div class="basics-quiz-grid" id="basics-quiz-cards"></div>
     </div>
   </section>
 
@@ -799,6 +973,10 @@
   <button class="nav-tab active" data-tab="home" type="button">
     <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
     <span>Belajar</span>
+  </button>
+  <button class="nav-tab" data-tab="basics" type="button">
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+    <span>Dasar</span>
   </button>
   <button class="nav-tab" data-tab="quiz-hub" type="button">
     <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v6a5 5 0 0 1-10 0V4z"/></svg>
