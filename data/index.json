@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-03T01:12:37.515Z",
-  "totalQuestions": 228,
+  "updatedAt": "2026-12-04T01:33:00.296Z",
+  "totalQuestions": 4337,
   "driveQuestionCount": 88,
   "subtests": [
     {
@@ -11,7 +11,7 @@
       "blurb": "Logika, pola, dan penarikan kesimpulan dari informasi.",
       "color": "#a78bfa",
       "minutesPerQuestion": 1.2,
-      "questionCount": 80,
+      "questionCount": 822,
       "driveQuestionCount": 60,
       "file": "data/PU.json"
     },
@@ -22,7 +22,7 @@
       "blurb": "Makna kata, padanan, dan pemahaman wacana umum.",
       "color": "#2dd4bf",
       "minutesPerQuestion": 1,
-      "questionCount": 20,
+      "questionCount": 327,
       "driveQuestionCount": 0,
       "file": "data/PPU.json"
     },
@@ -33,7 +33,7 @@
       "blurb": "Ejaan, kalimat efektif, dan kepaduan paragraf.",
       "color": "#fb7185",
       "minutesPerQuestion": 1,
-      "questionCount": 20,
+      "questionCount": 379,
       "driveQuestionCount": 0,
       "file": "data/PBM.json"
     },
@@ -44,7 +44,7 @@
       "blurb": "Memahami, menganalisis, dan mengevaluasi teks Indonesia.",
       "color": "#a3e635",
       "minutesPerQuestion": 1.5,
-      "questionCount": 20,
+      "questionCount": 1158,
       "driveQuestionCount": 0,
       "file": "data/LBI.json"
     },
@@ -55,7 +55,7 @@
       "blurb": "Reading comprehension and vocabulary in English texts.",
       "color": "#38bdf8",
       "minutesPerQuestion": 1.5,
-      "questionCount": 20,
+      "questionCount": 481,
       "driveQuestionCount": 0,
       "file": "data/LBE.json"
     },
@@ -66,7 +66,7 @@
       "blurb": "Aritmetika, aljabar dasar, dan kecukupan data.",
       "color": "#fb923c",
       "minutesPerQuestion": 1.5,
-      "questionCount": 48,
+      "questionCount": 739,
       "driveQuestionCount": 28,
       "file": "data/PK.json"
     },
@@ -77,7 +77,7 @@
       "blurb": "Soal cerita dan penalaran matematis terapan.",
       "color": "#f472b6",
       "minutesPerQuestion": 2,
-      "questionCount": 20,
+      "questionCount": 431,
       "driveQuestionCount": 0,
       "file": "data/PM.json"
     }
