@@ -1,5 +1,5 @@
 /* Latihan SNBT 3D — static version.
-   Data: questions.json (140 soal orisinal: 20 per subtes, dengan kunci + pembahasan).
+   Data: questions.json (4.375 soal: 140 orisinal + 4.235 dari Drive, dengan kunci terverifikasi).
    Progress disimpan di localStorage perangkat ini. */
 const DRIVE = {
   ROOT: "https://drive.google.com/drive/folders/1zzAkjKvvCm5YTdSCNC5H_pefV_eiTED8",

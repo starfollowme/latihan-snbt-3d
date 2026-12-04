@@ -4,7 +4,7 @@ Web latihan SNBT interaktif dengan peta 3D: tujuh kristal subtes (PU, PPU, PBM, 
 
 ## Isi
 
-- **140 soal latihan orisinal** — 20 soal per subtes, masing-masing dengan kunci jawaban dan pembahasan. Soal di web ini dibuat khusus untuk web ini; bukan soal resmi SNPMB dan bukan isi file PDF di Drive.
+- **4.375 soal latihan** — 140 soal orisinal + 4.235 soal dari bank soal Drive, masing-masing dengan 5 opsi dan kunci jawaban terverifikasi. Soal orisinal dibuat khusus untuk web ini; bukan soal resmi SNPMB.
 - **Pilihan jumlah soal** — latihan per subtes: 5 / 10 / 15 / 20 / semua soal (diacak tiap sesi).
 - **Tryout Campuran** — 7 / 14 / 21 / 28 / 35 soal dari ketujuh subtes sekaligus, lengkap dengan timer hitung mundur.
 - **Navigasi nomor soal**, layar skor akhir, dan pembahasan per soal (kunci, jawabanmu, penjelasan).
@@ -22,7 +22,7 @@ File:
 | `index.html` | Struktur halaman |
 | `styles.css` | Tampilan |
 | `app.js` | Logika kuis, timer, 3D, progres |
-| `questions.json` | Bank soal: 7 subtes × 20 soal |
+| `questions.json` | Bank soal: 4.375 soal, 7 subtes (PU 816, PPU 329, PBM 380, LBI 1.179, LBE 504, PK 717, PM 450) |
 
 Three.js dimuat dari CDN (cdnjs). Tanpa internet, peta 3D tidak tampil tetapi latihan tetap berfungsi.
 
