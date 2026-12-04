@@ -1,0 +1,9 @@
+.env
+.env.*
+node_modules/
+scripts/
+.github/
+*.test.js
+data/.*.json
+questions.json
+*.traineddata
