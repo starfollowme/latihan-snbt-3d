@@ -19,6 +19,7 @@ export async function createLearningScene({
   stage,
   subtests,
   openSubtest,
+  onInspect = null,
   getScores = () => ({}),
   getPackageCounts = () => ({}),
   importThree = () => import("three"),
@@ -49,12 +50,29 @@ export async function createLearningScene({
   const labelBox = documentRef.querySelector("#labels");
   const dock = documentRef.querySelector("#scene-dock");
   const tooltip = documentRef.querySelector("#scene-tooltip");
+  const handleSelect = code => {
+    if (typeof onInspect === "function") {
+      if (state.selectedCode === code) {
+        openSubtest?.(code);
+        return;
+      }
+      const targetCrystal = assembly.crystals.find(c => c.code === code);
+      state.focusNode(code, targetCrystal?.angle);
+      if (autoSpinButton) {
+        autoSpinButton.classList.remove("active");
+        autoSpinButton.setAttribute("aria-pressed", "false");
+      }
+      onInspect(code);
+      return;
+    }
+    openSubtest?.(code);
+  };
   const hud = new SceneHud({
     document: documentRef,
     labelBox,
     dock,
     tooltip,
-    onSelect: code => openSubtest?.(code),
+    onSelect: handleSelect,
     onHover: code => state.setHovered(code),
     scores: getScores,
     packageCounts: getPackageCounts,
@@ -67,7 +85,7 @@ export async function createLearningScene({
     raycaster,
     hitMeshes: assembly.hitMeshes,
     state,
-    onSelect: code => openSubtest?.(code),
+    onSelect: handleSelect,
     onHover: code => hud.setHovered(code),
     onPointer: pointer => state.setPointer(pointer.x, pointer.y),
   });
@@ -92,6 +110,7 @@ export async function createLearningScene({
   listen(reset, "click", () => {
     state.reset();
     hud.setHovered(null);
+    if (typeof onInspect === "function") onInspect(null);
     if (autoSpinButton) {
       autoSpinButton.classList.add("active");
       autoSpinButton.setAttribute("aria-pressed", "true");
@@ -134,9 +153,12 @@ export async function createLearningScene({
     camera.position.y += (targetY - camera.position.y) * 0.08;
     camera.position.z += (pose.distance - camera.position.z) * 0.1;
     camera.lookAt(0, SCENE_CONFIG.camera.targetY, 0);
-    updateCoreEffects(assembly.core, assembly.stars, time, reducedMotion);
-    updateCrystalEffects(assembly.crystals, time, state.hoveredCode, reducedMotion);
-    projectCrystalLabels({ crystals: assembly.crystals, labels: [...hud.labels].map(([code, el]) => ({ code, el })), camera, width: canvas.clientWidth, height: canvas.clientHeight, hoveredCode: state.hoveredCode });
+    const scores = getScores() || {};
+    const scoreVals = subtests.map(s => scores[s.code]).filter(v => Number.isFinite(v));
+    const overallMastery = scoreVals.length ? scoreVals.reduce((a, b) => a + b, 0) / subtests.length : 0;
+    updateCoreEffects(assembly.core, assembly.stars, time, reducedMotion, overallMastery);
+    updateCrystalEffects(assembly.crystals, time, state.hoveredCode, reducedMotion, { scores, selectedCode: state.selectedCode });
+    projectCrystalLabels({ crystals: assembly.crystals, labels: [...hud.labels].map(([code, el]) => ({ code, el })), camera, width: canvas.clientWidth, height: canvas.clientHeight, hoveredCode: state.hoveredCode || state.selectedCode });
     renderer.render(scene, camera);
   };
   const lifecycle = new SceneLifecycle({
@@ -162,6 +184,15 @@ export async function createLearningScene({
     refreshProgress() { hud.refreshProgress(); },
     setVisible(visible) { state.setVisible(visible); lifecycle.reconcile(); },
     focusSubtest(code) { hud.focusCode(code); },
+    selectSubtest(code) { handleSelect(code); },
+    clearSelection() {
+      state.clearFocus();
+      if (autoSpinButton) {
+        autoSpinButton.classList.add("active");
+        autoSpinButton.setAttribute("aria-pressed", "true");
+      }
+      if (typeof onInspect === "function") onInspect(null);
+    },
     renderFrame,
     dispose() {
       if (disposed) return;

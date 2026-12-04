@@ -1,11 +1,22 @@
 import { createLearningScene } from "./scene-controller.js";
+import { getMasteryTier } from "./scene-effects.js";
+import { CHEATSHEETS } from "./data/cheatsheets.js";
+import {
+  SoundFX,
+  AmbientAudio,
+  ScratchpadController,
+  pctToUtbk,
+  calculateUtbkProfile,
+  buildBackupPayload,
+  restoreBackupPayload,
+} from "./study-tools.js";
 
 /* RuangSNBT — Ruang Belajar UTBK-SNBT bergaya Ruangguru
-   - Target PTN Impian, XP & Streak Harian, 3 Langkah Jalur Belajar
-   - Ruang Subtes 1-Pintu (Kuis Interaktif + Modul PDF/PPTX per subtes)
-   - Lazy-load per subtes (data/index.json -> data/<SUBTEST>.json) + KaTeX LaTeX
-   - Mode Belajar (Pembahasan Tutor Instan) & Mode Ujian + Keyboard Shortcuts
-   - Viewer PDF/PPTX + LJK + 1-Klik Switcher Soal <-> Pembahasan + Mode Fokus */
+   - Target PTN Impian + Countdown H-UTBK, XP Combo & Streak Harian, 3 Langkah Jalur Belajar
+   - Galaksi 3D: Evolusi Kristal 4-Tier, Camera Fly-To & Panel Preview Melayang
+   - Ruang Subtes 4-Tab: Materi & Rumus (KaTeX + Drive), Latihan Unseen/Sprint, Modul PDF, Bank Salah
+   - Workspace Kuis: Papan Coret-coretan Digital, Bookmark & Catatan Pribadi, SoundFX & Ambient Audio
+   - Rapor: Estimasi Skor UTBK (200-1000), Soal Tersimpan/Salah, Backup & Restore JSON */
 
 const DRIVE = {
   ROOT: "https://drive.google.com/drive/folders/1zzAkjKvvCm5YTdSCNC5H_pefV_eiTED8",
@@ -33,15 +44,26 @@ const LETTERS = ["A", "B", "C", "D", "E"];
 const DRILL_COUNTS = [5, 10, 15, 20];
 const TRYOUT_COUNTS = [7, 14, 21, 28, 35];
 const DAILY_GOAL = 10;
+const DEFAULT_UTBK_DATE = "2027-04-28";
+const TIER_META = [
+  { label: "Belum Diuji", cls: "muted" },
+  { label: "Pemula", cls: "teal" },
+  { label: "Berkembang", cls: "info" },
+  { label: "Mastered ★", cls: "ok" },
+];
 
 let BANK = null;
 let SUBTEST_CACHE = new Map();
 let CATALOG = null;
+let MATERIALS = null;
 let FILE_BY_ID = new Map();
 
 let activeTab = "home";
 let returnTab = "home";
 let currentSubhubCode = null;
+let currentSubhubTab = "materi";
+let subhubPkgFilter = "all";
+let unseenOnly = false;
 let quizMode = "study";
 let chosenCount = {};
 let tryoutCount = 14;
@@ -49,6 +71,7 @@ let lastQuizCfg = null;
 let quiz = null;
 let catalogState = { subtest: "ALL", folder: "ALL", filter: "soal", query: "", limit: 24 };
 let viewer = null;
+let scratchpad = null;
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -130,6 +153,114 @@ function setLastActivity(item) { writeJson("snbt3d-last", { ...item, at: new Dat
 function getTargetPtn() { return readJson("snbt3d-target", { ptn: "", jurusan: "" }); }
 function saveTargetPtn(ptn, jurusan) { writeJson("snbt3d-target", { ptn: ptn.trim(), jurusan: jurusan.trim() }); }
 
+function getUtbkDate() { return readJson("snbt3d-utbk-date", DEFAULT_UTBK_DATE) || DEFAULT_UTBK_DATE; }
+function saveUtbkDate(dateStr) { writeJson("snbt3d-utbk-date", dateStr || DEFAULT_UTBK_DATE); }
+
+function getSeenMap() {
+  const raw = readJson("snbt3d-seen", {});
+  if (Array.isArray(raw)) {
+    const map = {};
+    for (const id of raw) map[id] = "ALL";
+    return map;
+  }
+  return raw && typeof raw === "object" ? raw : {};
+}
+function markSeenQuestions(questions) {
+  const map = getSeenMap();
+  for (const q of questions) {
+    if (q?.id) map[q.id] = q.subtest || "ALL";
+  }
+  writeJson("snbt3d-seen", map);
+}
+function countSeenForSubtest(code, list = null) {
+  const map = getSeenMap();
+  if (Array.isArray(list)) return list.filter(q => Boolean(map[q.id])).length;
+  return Object.values(map).filter(sub => sub === code).length;
+}
+
+function getMistakes() { return readJson("snbt3d-mistakes", {}); }
+function recordMistake(q) {
+  if (!q?.id) return;
+  const map = getMistakes();
+  map[q.id] = { id: q.id, subtest: q.subtest, prompt: String(q.prompt || "").slice(0, 180), at: new Date().toISOString() };
+  writeJson("snbt3d-mistakes", map);
+}
+function removeMistake(qId) {
+  const map = getMistakes();
+  if (!map[qId]) return;
+  delete map[qId];
+  writeJson("snbt3d-mistakes", map);
+}
+function getMistakesForSubtest(code) {
+  return Object.values(getMistakes())
+    .filter(m => !code || m.subtest === code)
+    .sort((a, b) => String(b.at || "").localeCompare(String(a.at || "")));
+}
+
+function getBookmarkedQuestions() { return readJson("snbt3d-qbookmarks", {}); }
+function isQuestionBookmarked(qId) { return Boolean(getBookmarkedQuestions()[qId]); }
+function toggleBookmarkQuestion(q) {
+  if (!q?.id) return false;
+  const map = getBookmarkedQuestions();
+  if (map[q.id]) {
+    delete map[q.id];
+    writeJson("snbt3d-qbookmarks", map);
+    return false;
+  }
+  map[q.id] = { id: q.id, subtest: q.subtest, prompt: String(q.prompt || "").slice(0, 180), at: new Date().toISOString() };
+  writeJson("snbt3d-qbookmarks", map);
+  return true;
+}
+
+function getQuestionNotes() { return readJson("snbt3d-qnotes", {}); }
+function getQuestionNote(qId) { return getQuestionNotes()[qId] || ""; }
+function saveQuestionNote(qId, text) {
+  if (!qId) return;
+  const map = getQuestionNotes();
+  const clean = String(text || "").trim();
+  if (clean) map[qId] = clean;
+  else delete map[qId];
+  writeJson("snbt3d-qnotes", map);
+}
+
+function getMaterialsForSubtest(code) {
+  const files = MATERIALS?.files || [];
+  if (!code || code === "ALL") return files;
+  const exact = files.filter(f => f.subtest === code);
+  const mathRelated = (code === "PK" || code === "PM")
+    ? files.filter(f => f.subtest === "ALL" && /matematika|kuantitatif|bilangan|aljabar|geometri/i.test(`${f.folder || ""} ${f.title}`))
+    : [];
+  const ebooks = files.filter(f => f.subtest === "ALL" && f.category === "E-Book SNBT");
+  const seen = new Set();
+  const out = [];
+  for (const item of [...exact, ...mathRelated, ...ebooks]) {
+    if (seen.has(item.id)) continue;
+    seen.add(item.id);
+    out.push(item);
+  }
+  return out;
+}
+
+function syncSfxUI() {
+  const btn = $("#sfx-toggle");
+  if (!btn) return;
+  const muted = SoundFX.isMuted();
+  btn.classList.toggle("muted", muted);
+  btn.setAttribute("aria-pressed", String(!muted));
+  btn.title = muted ? "Efek suara mati (klik untuk nyalakan)" : "Efek suara aktif (klik untuk matikan)";
+}
+
+function syncAmbientUI() {
+  const mode = AmbientAudio.getMode();
+  const label = mode === "rain" ? "Suara: Hujan" : mode === "brown" ? "Suara: Fokus" : "Suara: Mati";
+  ["#quiz-ambient-btn", "#viewer-ambient-btn"].forEach(sel => {
+    const el = $(sel);
+    if (!el) return;
+    el.textContent = label;
+    el.classList.toggle("ambient-on", mode !== "off");
+  });
+}
+
 function getXp() { return Number(readJson("snbt3d-xp", 0)) || 0; }
 function addXp(amount) {
   const next = getXp() + amount;
@@ -208,9 +339,15 @@ function initTheme() {
 /* ---------- Navigation & Workspaces ---------- */
 function hideAllViews() {
   learningScene?.setVisible(false);
+  learningScene?.clearSelection?.();
+  showScenePreview(null);
   document.body.classList.remove("focus-mode");
   if (quiz && quiz.timerId) clearInterval(quiz.timerId);
   quiz = null;
+  const sp = $("#scratchpad-panel");
+  if (sp) sp.hidden = true;
+  $("#quiz-layout")?.classList.remove("with-scratchpad");
+  $("#toggle-scratchpad")?.classList.remove("bookmarked-active");
   if (viewer && viewer.timerId) clearInterval(viewer.timerId);
   if (viewer) { $("#viewer-iframe").src = "about:blank"; viewer = null; }
   ["tab-home", "subtest-hub", "tab-quiz-hub", "tab-catalog", "tab-progress", "quiz-view", "result-view", "viewer-view"].forEach(id => {
@@ -241,13 +378,229 @@ function switchTab(tabName) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-/* ---------- Ruang Subtes 1-Pintu (ala Ruangbelajar) ---------- */
-function openSubtestHub(code) {
+/* ---------- 3D Crystal Floating Preview Panel ---------- */
+function showScenePreview(code) {
+  const panel = $("#scene-preview-panel");
+  if (!panel) return;
+  if (!code) {
+    panel.hidden = true;
+    return;
+  }
+  const st = BANK?.subtests?.find(s => s.code === code);
+  if (!st) {
+    panel.hidden = true;
+    return;
+  }
+  SoundFX.click();
+  const scores = bestScores();
+  const rawScore = scores[code];
+  const score = rawScore ?? 0;
+  const tierIdx = getMasteryTier(rawScore);
+  const tier = TIER_META[tierIdx] || TIER_META[0];
+  const seenCnt = countSeenForSubtest(code, SUBTEST_CACHE.get(code) || null);
+  const unseenCnt = Math.max(0, st.questionCount - seenCnt);
+  const mistakeCnt = getMistakesForSubtest(code).length;
+  const pkgCnt = CATALOG?.counts?.[code] || 0;
+  const matCnt = getMaterialsForSubtest(code).length;
+
+  panel.style.setProperty("--preview-color", st.color);
+  $("#preview-code").textContent = st.code;
+  const tierEl = $("#preview-tier");
+  tierEl.textContent = tier.label;
+  tierEl.className = `pill ${tier.cls}`;
+  $("#preview-name").textContent = st.name;
+  $("#preview-blurb").textContent = st.blurb;
+  $("#preview-score").textContent = rawScore != null ? `${score}% (UTBK ~${pctToUtbk(score, code)})` : "Belum diuji";
+  $("#preview-bar").style.width = `${score}%`;
+  $("#preview-stats").textContent =
+    `${unseenCnt} soal baru • ${mistakeCnt} bank salah • ${matCnt} catatan & e-book • ${pkgCnt} modul PDF`;
+
+  $("#preview-btn-quiz").onclick = () => { quizMode = "study"; startDrill(code, 5); };
+  $("#preview-btn-hub").onclick = () => openSubtestHub(code, "latihan");
+  $("#preview-btn-pdf").onclick = () => openSubtestHub(code, "materi");
+  panel.hidden = false;
+}
+
+/* ---------- Ruang Subtes 4-Tab (Materi, Latihan, Modul, Bank Salah) ---------- */
+function switchSubhubTab(tabName) {
+  currentSubhubTab = tabName;
+  $$("#subhub-tabs .subhub-tab").forEach(btn => {
+    const on = btn.dataset.subtab === tabName;
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-selected", String(on));
+  });
+  ["materi", "latihan", "modul", "salah"].forEach(name => {
+    const panel = $(`#subhub-panel-${name}`);
+    if (panel) panel.hidden = name !== tabName;
+  });
+}
+
+function renderSubhubMateri(code) {
+  const sheets = CHEATSHEETS[code] || [];
+  const csWrap = $("#subhub-cheatsheets");
+  if (!sheets.length) {
+    csWrap.innerHTML = `<p class="muted-sm">Ringkasan rumus untuk subtes ini akan segera ditambahkan.</p>`;
+  } else {
+    csWrap.innerHTML = sheets.map(s => `
+      <article class="cheatsheet-card">
+        <div class="cheatsheet-head">
+          <h4>${escHtml(s.title)}</h4>
+          <span class="pill teal">${escHtml(s.tag)}</span>
+        </div>
+        <p class="cheatsheet-body">${escHtml(s.body)}</p>
+      </article>`).join("");
+    renderMath(csWrap);
+  }
+
+  const mats = getMaterialsForSubtest(code);
+  $("#subhub-materials-meta").textContent = `${mats.length} catatan materi & e-book tersedia dari Google Drive`;
+  const listEl = $("#subhub-materials-list");
+  if (!mats.length) {
+    listEl.innerHTML = `<p class="muted-sm">Belum ada catatan materi Drive terindeks untuk subtes ini.</p>`;
+  } else {
+    listEl.innerHTML = mats.slice(0, 12).map(m => `
+      <div class="subhub-pkg-item">
+        <div class="subhub-pkg-info">
+          <strong>${escHtml(m.title)}</strong>
+          <span>${escHtml(m.category)} • ${escHtml(m.type)}${m.folder ? ` • ${escHtml(m.folder)}` : ""}</span>
+        </div>
+        <button class="btn primary sm subhub-open-mat" data-id="${escHtml(m.id)}" type="button">Baca</button>
+      </div>`).join("");
+    listEl.querySelectorAll(".subhub-open-mat").forEach(b => b.addEventListener("click", () => {
+      const f = FILE_BY_ID.get(b.dataset.id);
+      if (f) openViewer(f);
+    }));
+  }
+
+  $("#subhub-go-latihan").onclick = () => switchSubhubTab("latihan");
+  $("#subhub-see-all-materials").onclick = () => {
+    catalogState.subtest = code;
+    catalogState.folder = "ALL";
+    catalogState.filter = "materials";
+    catalogState.limit = 24;
+    switchTab("catalog");
+  };
+}
+
+function renderSubhubLatihan(st, loadedList = null) {
+  const code = st.code;
+  const totalQ = loadedList ? loadedList.length : st.questionCount;
+  const seenCnt = countSeenForSubtest(code, loadedList);
+  const unseenCnt = Math.max(0, totalQ - seenCnt);
+  const effectiveTotal = unseenOnly ? unseenCnt : totalQ;
+
+  const driveNote = st.driveQuestionCount ? ` (${st.driveQuestionCount} hasil parse AI Drive)` : "";
+  $("#subhub-quiz-meta").textContent = `${totalQ} soal interaktif${driveNote}`;
+  $("#subhub-unseen-only").checked = unseenOnly;
+  $("#subhub-unseen-info").textContent = `(${unseenCnt} belum dijawab dari ${totalQ} soal)`;
+
+  $$("#subhub-mode-toggle .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === quizMode));
+  const count = chosenCount[code] ?? 10;
+  const chips = $("#subhub-count-chips");
+  const poolBase = Math.max(1, effectiveTotal);
+  chips.innerHTML = getDrillCountsFor(poolBase).map(n =>
+    `<button class="chip ${count === n ? "selected" : ""}" data-n="${n}" type="button">${n} soal</button>`
+  ).join("") + `<button class="chip ${count === "all" ? "selected" : ""}" data-n="all" type="button">Semua (${effectiveTotal})</button>`;
+  chips.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+    chosenCount[code] = b.dataset.n === "all" ? "all" : Number(b.dataset.n);
+    renderSubhubLatihan(st, SUBTEST_CACHE.get(code) || loadedList);
+  }));
+
+  const startBtn = $("#subhub-start-quiz");
+  if (unseenOnly && unseenCnt === 0) {
+    startBtn.disabled = true;
+    startBtn.textContent = "Semua soal di subtes ini sudah pernah dijawab!";
+  } else {
+    startBtn.disabled = false;
+    const actualN = count === "all" ? effectiveTotal : Math.min(count, effectiveTotal);
+    startBtn.textContent = `Mulai ${actualN} Soal (${quizMode === "study" ? "Mode Belajar" : "Mode Ujian"})`;
+  }
+}
+
+function renderSubhubModul(code) {
+  const allPkgs = (CATALOG?.files || [])
+    .filter(f => f.subtest === code && !f.isPembahasan)
+    .sort((a, b) => Number(Boolean(b.pairId)) - Number(Boolean(a.pairId)));
+
+  const filtered = allPkgs.filter(f => {
+    const hay = `${f.title} ${f.folder || ""}`.toLowerCase();
+    if (subhubPkgFilter === "paired") return Boolean(f.pairId);
+    if (subhubPkgFilter === "prosus") return hay.includes("prosus") || hay.includes("inten");
+    if (subhubPkgFilter === "ruangguru") return hay.includes("ruang guru") || hay.includes("ruangguru");
+    if (subhubPkgFilter === "go") return /\bgo\b|ganesha/i.test(hay);
+    return true;
+  });
+
+  const pairedCnt = allPkgs.filter(f => f.pairId).length;
+  $("#subhub-pkg-meta").textContent = `${filtered.length} modul cocok (total ${allPkgs.length} • ${pairedCnt} dilengkapi Pembahasan 1-klik)`;
+  $$("#subhub-pkg-filters .chip").forEach(b => b.classList.toggle("selected", b.dataset.mfilter === subhubPkgFilter));
+
+  const listEl = $("#subhub-pkg-list");
+  if (!filtered.length) {
+    listEl.innerHTML = `<p class="muted-sm">Tidak ada modul untuk filter sumber ini. Coba pilih "Semua".</p>`;
+  } else {
+    listEl.innerHTML = filtered.slice(0, 12).map(f => `
+      <div class="subhub-pkg-item">
+        <div class="subhub-pkg-info">
+          <strong>${escHtml(f.title)}</strong>
+          <span>${escHtml(f.type)}${f.pairId ? " • + Pembahasan 1-klik" : ""}${f.folder ? ` • ${escHtml(f.folder)}` : ""}</span>
+        </div>
+        <button class="btn primary sm subhub-open-pkg" data-id="${escHtml(f.id)}" type="button">Kerjakan</button>
+      </div>`).join("");
+    listEl.querySelectorAll(".subhub-open-pkg").forEach(b => b.addEventListener("click", () => {
+      const f = FILE_BY_ID.get(b.dataset.id);
+      if (f) openViewer(f);
+    }));
+  }
+}
+
+function renderSubhubSalah(code) {
+  const list = getMistakesForSubtest(code);
+  const badge = $("#subhub-mistake-badge");
+  if (badge) badge.textContent = String(list.length);
+
+  const retryBtn = $("#subhub-retry-mistakes");
+  retryBtn.hidden = list.length === 0;
+  retryBtn.textContent = `Ulangi ${list.length} Soal Salah`;
+  retryBtn.onclick = () => startMistakeDrill(code);
+
+  const wrap = $("#subhub-mistake-list");
+  if (!list.length) {
+    $("#subhub-mistake-meta").textContent = "Mantap! Tidak ada tunggakan soal salah di subtes ini.";
+    wrap.innerHTML = `<p class="muted-sm">Setiap soal yang dijawab salah saat kuis akan otomatis masuk sini dan terhapus saat kamu berhasil menjawabnya dengan benar.</p>`;
+    return;
+  }
+
+  $("#subhub-mistake-meta").textContent = `${list.length} soal menunggu untuk ditaklukkan kembali.`;
+  wrap.innerHTML = list.slice(0, 20).map(m => `
+    <div class="mistake-item">
+      <div class="mistake-body">
+        <span class="pill no">${escHtml(m.subtest)}</span>
+        <span class="muted-sm" style="margin-left:6px;">${m.at ? new Date(m.at).toLocaleDateString("id-ID") : ""}</span>
+        <p>${escHtml(m.prompt)}${m.prompt.length >= 175 ? "…" : ""}</p>
+      </div>
+      <div class="mistake-actions">
+        <button class="btn primary sm mistake-practice-one" data-id="${escHtml(m.id)}" type="button">Ulangi</button>
+        <button class="btn ghost sm mistake-remove" data-id="${escHtml(m.id)}" type="button">Hapus</button>
+      </div>
+    </div>`).join("");
+
+  wrap.querySelectorAll(".mistake-practice-one").forEach(btn => btn.addEventListener("click", () => {
+    startSpecificQuestionDrill([btn.dataset.id], code, `Ulangi Soal Salah ${code}`);
+  }));
+  wrap.querySelectorAll(".mistake-remove").forEach(btn => btn.addEventListener("click", () => {
+    removeMistake(btn.dataset.id);
+    renderSubhubSalah(code);
+  }));
+}
+
+function openSubtestHub(code, initialTab = "materi") {
   const st = BANK.subtests.find(s => s.code === code);
   if (!st) return;
   hideAllViews();
   activeTab = "subhub";
   currentSubhubCode = code;
+  subhubPkgFilter = "all";
   learningScene?.setVisible(false);
   $("#subtest-hub").hidden = false;
   $$(".nav-tab").forEach(btn => {
@@ -260,71 +613,75 @@ function openSubtestHub(code) {
   $("#subhub-code").textContent = st.code;
   $("#subhub-name").textContent = st.name;
   $("#subhub-blurb").textContent = st.blurb;
-  $("#subhub-score").textContent = bestScores()[code] != null ? `${best}%` : "Belum diuji";
+  $("#subhub-score").textContent = bestScores()[code] != null ? `${best}% (UTBK ~${pctToUtbk(best, code)})` : "Belum diuji";
   $("#subhub-bar").style.width = `${best}%`;
 
-  const driveNote = st.driveQuestionCount ? ` (${st.driveQuestionCount} hasil parse AI Drive)` : "";
-  $("#subhub-quiz-meta").textContent = `${st.questionCount} soal interaktif${driveNote}`;
+  switchSubhubTab(initialTab);
+  renderSubhubMateri(code);
+  renderSubhubLatihan(st, SUBTEST_CACHE.get(code) || null);
+  renderSubhubModul(code);
+  renderSubhubSalah(code);
 
-  const renderSubhubControls = () => {
-    $$("#subhub-mode-toggle .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === quizMode));
-    const count = chosenCount[code] ?? 10;
-    const chips = $("#subhub-count-chips");
-    chips.innerHTML = getDrillCountsFor(st.questionCount).map(n =>
-      `<button class="chip ${count === n ? "selected" : ""}" data-n="${n}" type="button">${n} soal</button>`
-    ).join("") + `<button class="chip ${count === "all" ? "selected" : ""}" data-n="all" type="button">Semua (${st.questionCount})</button>`;
-    chips.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
-      chosenCount[code] = b.dataset.n === "all" ? "all" : Number(b.dataset.n);
-      renderSubhubControls();
-    }));
-    const actualN = count === "all" ? st.questionCount : Math.min(count, st.questionCount);
-    $("#subhub-start-quiz").textContent = `Mulai ${actualN} Soal (${quizMode === "study" ? "Mode Belajar" : "Mode Ujian"})`;
+  // Lazy-load di background supaya hitung unseen akurat
+  if (!SUBTEST_CACHE.has(code)) {
+    loadSubtestQuestions(code).then(list => {
+      if (currentSubhubCode === code && !$("#subtest-hub").hidden) {
+        renderSubhubLatihan(st, list);
+      }
+    }).catch(() => {});
+  }
+
+  $("#subhub-tabs").onclick = (e) => {
+    const btn = e.target.closest(".subhub-tab");
+    if (!btn) return;
+    SoundFX.click();
+    switchSubhubTab(btn.dataset.subtab);
   };
-  renderSubhubControls();
-
   $("#subhub-mode-toggle").onclick = (e) => {
     const btn = e.target.closest(".seg-btn");
     if (!btn) return;
     quizMode = btn.dataset.mode;
-    renderSubhubControls();
+    renderSubhubLatihan(st, SUBTEST_CACHE.get(code) || null);
   };
-  $("#subhub-start-quiz").onclick = () => startDrill(code);
+  $("#subhub-unseen-only").onchange = (e) => {
+    unseenOnly = Boolean(e.target.checked);
+    renderSubhubLatihan(st, SUBTEST_CACHE.get(code) || null);
+  };
+  $("#subhub-start-quiz").onclick = () => startDrill(code, null, { unseenOnly });
+  $("#subhub-start-sprint").onclick = () => startSprint(code);
   $("#subhub-see-all-pkg").onclick = () => jumpToCatalogSubtest(code);
+  $("#subhub-pkg-filters").onclick = (e) => {
+    const btn = e.target.closest(".chip");
+    if (!btn) return;
+    subhubPkgFilter = btn.dataset.mfilter;
+    renderSubhubModul(code);
+  };
 
-  // Paket Modul Pilihan untuk subtes ini (prioritaskan yang punya Pembahasan 1-klik)
-  const pkgs = (CATALOG?.files || [])
-    .filter(f => f.subtest === code && !f.isPembahasan)
-    .sort((a, b) => Number(Boolean(b.pairId)) - Number(Boolean(a.pairId)));
-  const pairedCnt = pkgs.filter(f => f.pairId).length;
-  $("#subhub-pkg-meta").textContent = `${pkgs.length} modul tersedia • ${pairedCnt} dilengkapi Pembahasan 1-klik`;
-
-  const listEl = $("#subhub-pkg-list");
-  if (pkgs.length === 0) {
-    listEl.innerHTML = `<p class="muted-sm">Belum ada modul Drive untuk subtes ini.</p>`;
-  } else {
-    listEl.innerHTML = pkgs.slice(0, 6).map(f => `
-      <div class="subhub-pkg-item">
-        <div class="subhub-pkg-info">
-          <strong>${escHtml(f.title)}</strong>
-          <span>${escHtml(f.type)}${f.pairId ? " • + Pembahasan 1-klik" : ""}</span>
-        </div>
-        <button class="btn primary sm subhub-open-pkg" data-id="${escHtml(f.id)}" type="button">Kerjakan</button>
-      </div>`).join("");
-    listEl.querySelectorAll(".subhub-open-pkg").forEach(b => b.addEventListener("click", () => {
-      const f = FILE_BY_ID.get(b.dataset.id);
-      if (f) openViewer(f);
-    }));
-  }
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-/* ---------- Target PTN ---------- */
+/* ---------- Target PTN & Countdown H-UTBK ---------- */
 function renderTargetPtn() {
   const { ptn, jurusan } = getTargetPtn();
   const label = ptn || jurusan
     ? `Target: ${[jurusan, ptn].filter(Boolean).join(" — ")}`
     : "Target: Atur PTN & Jurusan Impianmu";
   $("#target-ptn-text").textContent = label;
+  renderUtbkCountdown();
+}
+
+function renderUtbkCountdown() {
+  const el = $("#utbk-countdown-text");
+  if (!el) return;
+  const targetStr = getUtbkDate();
+  const [y, m, d] = targetStr.split("-").map(Number);
+  const target = new Date(y, (m || 1) - 1, d || 1);
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const diffDays = Math.round((target - today) / 86400000);
+  if (diffDays > 0) el.textContent = `H-${diffDays} Menuju UTBK`;
+  else if (diffDays === 0) el.textContent = "Hari-H UTBK! Semangat!";
+  else el.textContent = `UTBK ${Math.abs(diffDays)} hari lalu`;
 }
 
 /* ---------- Smart Recommendation ---------- */
@@ -450,6 +807,7 @@ function initCard3DTilt(container) {
 function jumpToCatalogSubtest(code) {
   catalogState.subtest = code;
   catalogState.folder = "ALL";
+  catalogState.filter = "soal";
   catalogState.limit = 24;
   switchTab("catalog");
 }
@@ -564,27 +922,41 @@ function renderCatalog() {
   });
 
   populateFolderSelect();
+  $$("#catalog-type-chips .chip").forEach(b => b.classList.toggle("selected", b.dataset.filter === catalogState.filter));
 
   const favSet = new Set(getFavorites());
   const doneMap = getDonePackages();
   const q = catalogState.query.trim().toLowerCase();
 
-  const filtered = CATALOG.files.filter(f => {
-    if (catalogState.subtest !== "ALL" && f.subtest !== catalogState.subtest) return false;
-    if (catalogState.folder !== "ALL" && f.folder !== catalogState.folder) return false;
-    if (catalogState.filter === "soal" && f.isPembahasan) return false;
-    if (catalogState.filter === "paired" && (f.isPembahasan || !f.pairId)) return false;
-    if (catalogState.filter === "fav" && !favSet.has(f.id)) return false;
-    if (catalogState.filter === "todo" && (f.isPembahasan || doneMap[f.id])) return false;
-    if (catalogState.filter === "pembahasan" && !f.isPembahasan) return false;
-    if (catalogState.filter === "PDF" && f.type !== "PDF") return false;
-    if (catalogState.filter === "PPTX" && f.type !== "PPTX" && f.type !== "PPT" && f.type !== "SLIDES") return false;
-    if (q && !f.title.toLowerCase().includes(q) && !(f.folder || "").toLowerCase().includes(q)) return false;
-    return true;
-  });
+  let filtered;
+  if (catalogState.filter === "materials") {
+    const matList = catalogState.subtest === "ALL"
+      ? (MATERIALS?.files || [])
+      : getMaterialsForSubtest(catalogState.subtest);
+    filtered = matList.filter(f => {
+      if (q && !f.title.toLowerCase().includes(q) && !(f.folder || "").toLowerCase().includes(q)) return false;
+      return true;
+    });
+  } else {
+    filtered = CATALOG.files.filter(f => {
+      if (catalogState.subtest !== "ALL" && f.subtest !== catalogState.subtest) return false;
+      if (catalogState.folder !== "ALL" && f.folder !== catalogState.folder) return false;
+      if (catalogState.filter === "soal" && f.isPembahasan) return false;
+      if (catalogState.filter === "paired" && (f.isPembahasan || !f.pairId)) return false;
+      if (catalogState.filter === "fav" && !favSet.has(f.id)) return false;
+      if (catalogState.filter === "todo" && (f.isPembahasan || doneMap[f.id])) return false;
+      if (catalogState.filter === "pembahasan" && !f.isPembahasan) return false;
+      if (catalogState.filter === "PDF" && f.type !== "PDF") return false;
+      if (catalogState.filter === "PPTX" && f.type !== "PPTX" && f.type !== "PPT" && f.type !== "SLIDES") return false;
+      if (q && !f.title.toLowerCase().includes(q) && !(f.folder || "").toLowerCase().includes(q)) return false;
+      return true;
+    });
+  }
 
   const shown = filtered.slice(0, catalogState.limit);
-  metaEl.textContent = `Menampilkan ${shown.length} dari ${filtered.length} modul (total ${CATALOG.totalFiles} file • ${CATALOG.pairedCount || 0} terhubung Pembahasan 1-klik).`;
+  metaEl.textContent = catalogState.filter === "materials"
+    ? `Menampilkan ${shown.length} dari ${filtered.length} catatan materi & e-book SNBT (total ${MATERIALS?.totalFiles || 0} file Drive).`
+    : `Menampilkan ${shown.length} dari ${filtered.length} modul (total ${CATALOG.totalFiles} file • ${CATALOG.pairedCount || 0} terhubung Pembahasan 1-klik).`;
 
   if (shown.length === 0) {
     grid.innerHTML = `<p class="section-sub">Tidak ada modul yang cocok. Coba pilih filter "Semua File" atau hapus pencarian.</p>`;
@@ -602,6 +974,7 @@ function renderCatalog() {
         <div class="pkg-badges">
           <span class="pill teal">${escHtml(f.subtest)}</span>
           <span class="pill ${typeClass}">${escHtml(f.type)}</span>
+          ${f.category ? `<span class="pill info">${escHtml(f.category)}</span>` : ""}
           ${!f.isPembahasan && f.pairId ? `<span class="pill ok">+ Pembahasan</span>` : ""}
           ${f.isPembahasan ? `<span class="pill info">Pembahasan</span>` : ""}
           ${done ? `<span class="pill ok">Selesai${done.pct != null ? ` ${done.pct}%` : ""}</span>` : ""}
@@ -647,17 +1020,77 @@ function renderProgressTab() {
     <div class="kpi"><span>Rata-rata Skor</span><strong>${attempts.length ? `${avg}%` : "—"}</strong></div>
   `;
 
+  // Estimasi Skor UTBK (Skala 200-1000)
   const best = bestScores();
+  const utbk = calculateUtbkProfile(BANK.subtests, best);
+  $("#utbk-score-card").innerHTML = `
+    <div class="utbk-top">
+      <div>
+        <span class="kicker">ESTIMASI SKOR UTBK-SNBT</span>
+        <div class="utbk-score-wrap">
+          <span class="utbk-score-big">${utbk.testedCount ? utbk.averageUtbk : "—"}</span>
+          <span class="utbk-score-scale">/ 1000 (${utbk.testedCount}/${utbk.totalCount} subtes diuji)</span>
+          <span class="pill ${utbk.averageUtbk >= 720 ? "ok" : utbk.averageUtbk >= 620 ? "teal" : "orange"}">${escHtml(utbk.tier)}</span>
+        </div>
+        <p class="utbk-advice">${escHtml(utbk.advice)}</p>
+      </div>
+    </div>
+    <div class="utbk-grid">
+      ${utbk.breakdown.map(b => `
+        <div class="utbk-cell ${b.tested ? "" : "untested"}">
+          <span>${escHtml(b.code)}</span>
+          <strong>${b.tested ? b.utbk : "—"}</strong>
+        </div>`).join("")}
+    </div>
+  `;
+
   $("#mastery-list").innerHTML = BANK.subtests.map(st => {
     const val = best[st.code] ?? 0;
     return `<div class="mastery-row">
       <div class="mastery-head">
         <strong>${st.code} &mdash; ${escHtml(st.name)}</strong>
-        <span>${best[st.code] != null ? `${val}%` : "Belum diuji"}</span>
+        <span>${best[st.code] != null ? `${val}% (~${pctToUtbk(val, st.code)})` : "Belum diuji"}</span>
       </div>
       <div class="bar thin"><div class="bar-fill" style="width:${val}%"></div></div>
     </div>`;
   }).join("");
+
+  // Soal Tersimpan & Bank Salah
+  const allMistakes = getMistakesForSubtest(null);
+  const savedList = Object.values(getBookmarkedQuestions())
+    .sort((a, b) => String(b.at || "").localeCompare(String(a.at || "")));
+  const notesMap = getQuestionNotes();
+
+  const drillMistBtn = $("#btn-drill-mistakes");
+  drillMistBtn.hidden = allMistakes.length === 0;
+  drillMistBtn.textContent = `Latih Salah (${allMistakes.length})`;
+  drillMistBtn.onclick = () => startMistakeDrill(null);
+
+  const drillSavedBtn = $("#btn-drill-saved");
+  drillSavedBtn.hidden = savedList.length === 0;
+  drillSavedBtn.textContent = `Latih Tersimpan (${savedList.length})`;
+  drillSavedBtn.onclick = () => startSpecificQuestionDrill(savedList.map(s => s.id), null, "Latihan Soal Tersimpan");
+
+  const savedBox = $("#saved-questions-list");
+  if (!savedList.length && !allMistakes.length) {
+    savedBox.innerHTML = `<p class="section-sub">Belum ada soal tersimpan atau salah. Klik <strong>Simpan</strong> saat kuis untuk menandai soal penting.</p>`;
+  } else if (!savedList.length) {
+    savedBox.innerHTML = `<p class="section-sub">Ada <strong>${allMistakes.length} soal</strong> di Bank Salah. Klik tombol <em>Latih Salah</em> di atas untuk menaklukkannya kembali!</p>`;
+  } else {
+    savedBox.innerHTML = savedList.slice(0, 8).map(s => {
+      const note = notesMap[s.id];
+      return `<div class="fav-item">
+        <div style="min-width:0;">
+          <div class="fav-item-title"><span class="pill teal" style="margin-right:6px;">${escHtml(s.subtest)}</span>${escHtml(s.prompt.slice(0, 90))}${s.prompt.length > 90 ? "…" : ""}</div>
+          ${note ? `<div class="fav-item-sub">Catatan: ${escHtml(note.slice(0, 100))}</div>` : ""}
+        </div>
+        <button class="btn primary sm open-saved-q" data-id="${escHtml(s.id)}" data-sub="${escHtml(s.subtest)}" type="button">Buka</button>
+      </div>`;
+    }).join("");
+    savedBox.querySelectorAll(".open-saved-q").forEach(b => b.addEventListener("click", () => {
+      startSpecificQuestionDrill([b.dataset.id], b.dataset.sub, `Soal Tersimpan ${b.dataset.sub}`);
+    }));
+  }
 
   const favs = getFavorites().map(id => FILE_BY_ID.get(id)).filter(Boolean);
   const favBox = $("#favorites-list");
@@ -702,6 +1135,7 @@ function initScene() {
     stage,
     subtests: BANK.subtests,
     openSubtest: openSubtestHub,
+    onInspect: showScenePreview,
     getScores: bestScores,
     getPackageCounts: () => CATALOG?.counts || {},
   }).then(instance => {
@@ -716,8 +1150,8 @@ function initScene() {
 }
 
 
-/* ---------- Kuis Interaktif ---------- */
-async function startDrill(code, overrideCount = null) {
+/* ---------- Kuis Interaktif, Sprint 5 Menit & Bank Salah ---------- */
+async function startDrill(code, overrideCount = null, opts = {}) {
   const st = BANK.subtests.find(s => s.code === code);
   if (!st) return;
   let list = [];
@@ -725,16 +1159,94 @@ async function startDrill(code, overrideCount = null) {
   catch (e) { alert(`Gagal memuat bank soal ${code}: ${e.message}`); return; }
   if (!list.length) { alert(`Belum ada soal di subtes ${code}.`); return; }
 
+  let candidates = list;
+  if (opts.unseenOnly) {
+    const seen = getSeenMap();
+    candidates = list.filter(q => !seen[q.id]);
+    if (!candidates.length) {
+      alert(`Semua soal di ${code} sudah pernah dijawab! Nonaktifkan filter 'Belum Pernah Dijawab' untuk mengulang.`);
+      return;
+    }
+  }
+
   const want = overrideCount ?? (chosenCount[code] ?? 10);
-  const pool = shuffle(list);
+  const pool = shuffle(candidates);
   const n = want === "all" ? pool.length : Math.min(want, pool.length);
   startQuiz({
-    mode: `Latihan ${st.code} — ${st.name}`,
+    mode: `Latihan ${st.code} — ${st.name}${opts.unseenOnly ? " (Soal Baru)" : ""}`,
     title: `Latihan ${st.code}`,
     questions: pool.slice(0, n),
     minutesPerQuestion: st.minutesPerQuestion,
     key: code,
     studyMode: quizMode === "study",
+  });
+}
+
+async function startSprint(code = "MIX") {
+  let pool = [];
+  try {
+    if (code === "MIX") {
+      const allLists = await Promise.all(BANK.subtests.map(st => loadSubtestQuestions(st.code)));
+      allLists.forEach(list => pool.push(...shuffle(list).slice(0, 6)));
+    } else {
+      pool = await loadSubtestQuestions(code);
+    }
+  } catch (e) {
+    alert(`Gagal memuat soal Sprint: ${e.message}`);
+    return;
+  }
+  const seen = getSeenMap();
+  const unseen = shuffle(pool.filter(q => !seen[q.id]));
+  const rest = shuffle(pool.filter(q => seen[q.id]));
+  const picked = [...unseen, ...rest].slice(0, 25);
+  if (!picked.length) return;
+
+  startQuiz({
+    mode: `Sprint 5 Menit ${code === "MIX" ? "Campuran" : code}`,
+    title: `⚡ Sprint ${code === "MIX" ? "Campuran" : code}`,
+    questions: picked,
+    minutesPerQuestion: 0.2,
+    countdownSeconds: 300,
+    isSprint: true,
+    key: code === "MIX" ? "SPRINT" : code,
+    studyMode: true,
+  });
+}
+
+async function startMistakeDrill(code = null) {
+  const list = getMistakesForSubtest(code);
+  if (!list.length) {
+    alert("Belum ada soal di Bank Salah.");
+    return;
+  }
+  await startSpecificQuestionDrill(list.map(m => m.id), code, code ? `Bank Salah ${code}` : "Bank Salah Semua Subtes");
+}
+
+async function startSpecificQuestionDrill(idList, code = null, label = "Latihan Khusus") {
+  const idSet = new Set(idList);
+  const subtestsToLoad = code
+    ? [code]
+    : BANK.subtests.map(s => s.code);
+  let loaded = [];
+  try {
+    const results = await Promise.all(subtestsToLoad.map(c => loadSubtestQuestions(c)));
+    loaded = results.flat();
+  } catch (e) {
+    alert(`Gagal memuat soal: ${e.message}`);
+    return;
+  }
+  const picked = loaded.filter(q => idSet.has(q.id));
+  if (!picked.length) {
+    alert("Soal tidak ditemukan di bank soal saat ini.");
+    return;
+  }
+  startQuiz({
+    mode: `${label} (${picked.length} soal)`,
+    title: label,
+    questions: picked,
+    minutesPerQuestion: 1.5,
+    key: code || "REVIEW",
+    studyMode: true,
   });
 }
 
@@ -767,15 +1279,21 @@ function startQuiz(cfg) {
     ...cfg,
     answers: new Array(cfg.questions.length).fill(null),
     flags: new Array(cfg.questions.length).fill(false),
+    graded: new Array(cfg.questions.length).fill(false),
     index: 0,
-    totalSeconds: Math.round(cfg.questions.length * cfg.minutesPerQuestion * 60),
+    combo: 0,
+    maxCombo: 0,
+    bonusXp: 0,
+    totalSeconds: cfg.countdownSeconds ?? Math.round(cfg.questions.length * cfg.minutesPerQuestion * 60),
     elapsed: 0,
     timerId: null,
   };
 
   $("#quiz-view").hidden = false;
   $("#quiz-title").textContent = cfg.title;
-  $("#quiz-mode-badge").textContent = cfg.studyMode ? "Mode Belajar" : "Mode Ujian";
+  $("#quiz-mode-badge").textContent = cfg.isSprint ? "⚡ Sprint 5 Menit" : (cfg.studyMode ? "Mode Belajar" : "Mode Ujian");
+  $("#quiz-combo-pill").hidden = true;
+  syncAmbientUI();
   renderQuestion();
   startQuizTimer();
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -784,7 +1302,7 @@ function startQuiz(cfg) {
 function startQuizTimer() {
   const el = $("#quiz-timer");
   el.classList.remove("low");
-  if (quiz.studyMode) {
+  if (quiz.studyMode && !quiz.isSprint) {
     el.textContent = "00:00";
     quiz.timerId = setInterval(() => {
       if (!quiz) return;
@@ -805,8 +1323,47 @@ function startQuizTimer() {
 
 function selectQuizOption(optIdx) {
   if (!quiz) return;
-  quiz.answers[quiz.index] = optIdx;
+  const idx = quiz.index;
+  const q = quiz.questions[idx];
+  quiz.answers[idx] = optIdx;
+  if (quiz.studyMode) {
+    if (!quiz.graded[idx]) {
+      quiz.graded[idx] = true;
+      if (optIdx === q.answer) {
+        quiz.combo++;
+        quiz.maxCombo = Math.max(quiz.maxCombo, quiz.combo);
+        const mult = Math.min(3, 1 + Math.floor((quiz.combo - 1) / 2));
+        if (mult > 1) quiz.bonusXp += (mult - 1) * 5;
+        SoundFX.correct(quiz.combo);
+      } else {
+        quiz.combo = 0;
+        SoundFX.wrong();
+      }
+    }
+  } else {
+    SoundFX.click();
+  }
   renderQuestion();
+}
+
+function toggleQuizBookmark() {
+  if (!quiz) return;
+  const q = quiz.questions[quiz.index];
+  toggleBookmarkQuestion(q);
+  SoundFX.click();
+  renderQuestion();
+}
+
+function toggleScratchpad() {
+  const panel = $("#scratchpad-panel");
+  if (!panel) return;
+  const willOpen = panel.hidden;
+  panel.hidden = !willOpen;
+  $("#quiz-layout")?.classList.toggle("with-scratchpad", willOpen);
+  $("#toggle-scratchpad")?.classList.toggle("bookmarked-active", willOpen);
+  if (willOpen && scratchpad) {
+    requestAnimationFrame(() => scratchpad.resize());
+  }
 }
 
 function toggleQuizFlag() {
@@ -855,6 +1412,25 @@ function renderQuestion() {
   const flagBtn = $("#flag-q");
   flagBtn.classList.toggle("flagged-active", quiz.flags[quiz.index]);
   flagBtn.textContent = quiz.flags[quiz.index] ? "Ditandai Ragu (R)" : "Tandai Ragu (R)";
+
+  const bmBtn = $("#bookmark-q");
+  const isBm = isQuestionBookmarked(q.id);
+  bmBtn.classList.toggle("bookmarked-active", isBm);
+  bmBtn.textContent = isBm ? "Tersimpan ★" : "Simpan";
+
+  const comboPill = $("#quiz-combo-pill");
+  if (quiz.studyMode && quiz.combo >= 2) {
+    const mult = Math.min(3, 1 + Math.floor((quiz.combo - 1) / 2));
+    comboPill.hidden = false;
+    comboPill.textContent = `Combo ${quiz.combo}x (${mult}x XP)`;
+  } else {
+    comboPill.hidden = true;
+  }
+
+  const noteInput = $("#q-note-input");
+  const existingNote = getQuestionNote(q.id);
+  noteInput.value = existingNote;
+  $("#q-note-badge").hidden = !existingNote;
 
   const optBox = $("#q-options");
   optBox.innerHTML = "";
@@ -907,26 +1483,49 @@ function renderQuestion() {
 function finishQuiz(timeUp = false) {
   if (!quiz) return;
   clearInterval(quiz.timerId);
-  const total = quiz.questions.length;
+  const answeredQuestions = [];
   let score = 0;
-  quiz.questions.forEach((q, i) => { if (quiz.answers[i] === q.answer) score++; });
+  quiz.questions.forEach((q, i) => {
+    const mine = quiz.answers[i];
+    if (mine != null) {
+      answeredQuestions.push(q);
+      if (mine === q.answer) {
+        score++;
+        removeMistake(q.id);
+      } else {
+        recordMistake(q);
+      }
+    }
+  });
+  markSeenQuestions(answeredQuestions);
+
+  const total = quiz.isSprint ? Math.max(1, answeredQuestions.length) : quiz.questions.length;
   const pct = Math.round((score / total) * 100);
-  const earnedXp = total * 10 + score * 5;
-  saveBest(quiz.key, pct);
+  const earnedXp = answeredQuestions.length * 10 + score * 5 + (quiz.bonusXp || 0);
+  if (BANK.subtests.some(s => s.code === quiz.key) || quiz.key === "TRYOUT") {
+    saveBest(quiz.key, pct);
+  }
   saveAttempt({ mode: quiz.mode, score, total, pct });
-  addDailyProgress(total);
+  addDailyProgress(Math.max(1, answeredQuestions.length));
   addXp(earnedXp);
+  SoundFX.complete();
 
   $("#quiz-view").hidden = true;
+  $("#scratchpad-panel").hidden = true;
+  $("#quiz-layout")?.classList.remove("with-scratchpad");
   $("#result-view").hidden = false;
-  $("#result-xp-badge").textContent = `+${earnedXp} XP Didapat!`;
+
+  const comboTxt = quiz.maxCombo >= 2 ? ` • Max Combo ${quiz.maxCombo}x` : "";
+  $("#result-xp-badge").textContent = `+${earnedXp} XP Didapat!${comboTxt}`;
+  const utbkKey = BANK.subtests.some(s => s.code === quiz.key) ? quiz.key : "PU";
+  $("#result-utbk-badge").textContent = `Estimasi UTBK: ${pctToUtbk(pct, utbkKey)}`;
   $("#result-title").textContent = (timeUp ? "Waktu Habis — " : "") + quiz.mode;
   $("#result-score").textContent = `${score} / ${total} benar (${pct}%)`;
   $("#result-detail").textContent = pct >= 80
     ? "Keren banget! Kamu makin siap menembus PTN impianmu."
     : pct >= 60
-      ? "Bagus! Pelajari pembahasan tutor di bawah untuk menembus 80%+."
-      : "Nggak apa-apa, baca pembahasan tutor di bawah pelan-pelan lalu coba lagi ya!";
+      ? "Bagus! Pelajari pembahasan tutor di bawah — soal yang salah otomatis masuk Bank Salah."
+      : "Nggak apa-apa, semua soal salah otomatis masuk Bank Salah agar bisa kamu ulangi sampai paham!";
 
   const reviewEl = $("#review-list");
   reviewEl.innerHTML = quiz.questions.map((q, i) => {
@@ -997,11 +1596,13 @@ function openViewer(file) {
   $("#ljk-count-select").value = String(viewer.count);
   $("#ljk-key-input").value = saved?.keyText || "";
   $("#ljk-grade-result").textContent = "";
-  $("#viewer-body").classList.remove("ljk-hidden");
-  $("#viewer-toggle-ljk").textContent = "Sembunyikan LJK";
+  const isMaterialDoc = Boolean(soalFile.category);
+  $("#viewer-body").classList.toggle("ljk-hidden", isMaterialDoc);
+  $("#viewer-toggle-ljk").textContent = isMaterialDoc ? "Tampilkan LJK" : "Sembunyikan LJK";
   $("#viewer-focus-btn").textContent = "Fokus";
   $("#viewer-pair-switch").hidden = !pairFile;
   $("#viewer-fav-btn").classList.toggle("active", getFavorites().includes(soalFile.id));
+  syncAmbientUI();
 
   loadViewerSide(activeSide);
   updateViewerTimerUI();
@@ -1134,15 +1735,23 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight" && quiz.index < quiz.questions.length - 1) { quiz.index++; renderQuestion(); }
   else if (e.key === "ArrowLeft" && quiz.index > 0) { quiz.index--; renderQuestion(); }
   else if (k === "R") toggleQuizFlag();
+  else if (k === "B") toggleQuizBookmark();
+  else if (k === "C") toggleScratchpad();
 });
 
 /* ---------- Bootstrap ---------- */
 document.addEventListener("DOMContentLoaded", async () => {
   initTheme();
+  syncSfxUI();
+  syncAmbientUI();
+  if ($("#scratchpad-canvas")) {
+    scratchpad = new ScratchpadController($("#scratchpad-canvas"));
+  }
   try {
-    const [idxRes, cRes] = await Promise.all([
+    const [idxRes, cRes, mRes] = await Promise.all([
       fetch("data/index.json").catch(() => null),
       fetch("catalog.json").catch(() => null),
+      fetch("data/materials.json").catch(() => null),
     ]);
     if (idxRes && idxRes.ok) {
       const idx = await idxRes.json();
@@ -1156,6 +1765,12 @@ document.addEventListener("DOMContentLoaded", async () => {
       CATALOG = await cRes.json();
       FILE_BY_ID = new Map((CATALOG.files || []).map(f => [f.id, f]));
     }
+    if (mRes && mRes.ok) {
+      MATERIALS = await mRes.json();
+      for (const f of MATERIALS.files || []) {
+        if (!FILE_BY_ID.has(f.id)) FILE_BY_ID.set(f.id, f);
+      }
+    }
   } catch (e) {
     document.body.innerHTML = "<p style='padding:40px'>Gagal memuat bank soal. Buka situs ini lewat server lokal atau GitHub Pages.</p>";
     return;
@@ -1167,22 +1782,34 @@ document.addEventListener("DOMContentLoaded", async () => {
   $("#stat-paired").textContent = CATALOG ? (CATALOG.pairedCount || 0).toLocaleString("id-ID") : "0";
   $("#nav-catalog-count").textContent = CATALOG ? String(CATALOG.totalFiles) : "0";
 
-  // Navbar
+  // Navbar & SoundFX
   $("#brand-home").addEventListener("click", () => switchTab("home"));
   $$(".nav-tab").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+  $("#sfx-toggle")?.addEventListener("click", () => {
+    SoundFX.toggle();
+    syncSfxUI();
+  });
 
-  // Target PTN editor
+  // 3D Preview Panel close
+  $("#preview-close")?.addEventListener("click", () => {
+    learningScene?.clearSelection();
+  });
+
+  // Target PTN & Tanggal UTBK editor
   const openTargetEditor = () => {
     const cur = getTargetPtn();
     $("#input-ptn").value = cur.ptn || "";
     $("#input-jurusan").value = cur.jurusan || "";
+    $("#input-utbk-date").value = getUtbkDate();
     $("#target-editor").hidden = false;
     $("#input-ptn").focus();
   };
   $("#target-ptn-btn").addEventListener("click", openTargetEditor);
   $("#target-ptn-btn").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openTargetEditor(); } });
+  $("#utbk-countdown")?.addEventListener("click", openTargetEditor);
   $("#save-target-ptn").addEventListener("click", () => {
     saveTargetPtn($("#input-ptn").value, $("#input-jurusan").value);
+    saveUtbkDate($("#input-utbk-date").value);
     $("#target-editor").hidden = true;
     renderTargetPtn();
   });
@@ -1194,9 +1821,45 @@ document.addEventListener("DOMContentLoaded", async () => {
     quizMode = "study";
     startDrill(rec.subtest.code, 5);
   });
+  $("#hero-start-sprint")?.addEventListener("click", () => startSprint("MIX"));
   $("#hero-open-catalog").addEventListener("click", () => switchTab("catalog"));
   $("#go-quiz-hub").addEventListener("click", () => switchTab("quiz-hub"));
   $("#subhub-back").addEventListener("click", () => switchTab("home"));
+
+  // Backup Export / Import
+  $("#btn-export-backup")?.addEventListener("click", () => {
+    const payload = buildBackupPayload();
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `ruangsnbt-backup-${todayKey()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    $("#backup-status").textContent = `Backup berhasil diunduh (${Object.keys(payload.entries).length} item tersimpan).`;
+  });
+  $("#btn-import-backup")?.addEventListener("click", () => $("#input-import-backup")?.click());
+  $("#input-import-backup")?.addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const parsed = JSON.parse(text);
+      const count = restoreBackupPayload(parsed);
+      const savedTheme = readJson("snbt3d-theme", "light");
+      applyTheme(savedTheme === "dark" ? "dark" : "light");
+      SoundFX.setMuted(Boolean(readJson("snbt3d-sfx-muted", false)));
+      syncSfxUI();
+      updateTopStatsUI();
+      renderProgressTab();
+      $("#backup-status").textContent = `Restore berhasil! ${count} data progres dipulihkan.`;
+      SoundFX.complete();
+    } catch (err) {
+      $("#backup-status").textContent = `Gagal import: ${err.message}`;
+    } finally {
+      e.target.value = "";
+    }
+  });
 
   // Tryout & Quiz Hub
   $("#quiz-mode-toggle").addEventListener("click", (e) => {
@@ -1221,7 +1884,33 @@ document.addEventListener("DOMContentLoaded", async () => {
   $("#catalog-more").addEventListener("click", () => { catalogState.limit += 24; renderCatalog(); });
 
   // Quiz controls
+  $("#bookmark-q")?.addEventListener("click", toggleQuizBookmark);
   $("#flag-q").addEventListener("click", toggleQuizFlag);
+  $("#q-note-input")?.addEventListener("input", (e) => {
+    if (!quiz) return;
+    const q = quiz.questions[quiz.index];
+    saveQuestionNote(q.id, e.target.value);
+    $("#q-note-badge").hidden = !e.target.value.trim();
+  });
+  $("#toggle-scratchpad")?.addEventListener("click", toggleScratchpad);
+  $("#sp-close")?.addEventListener("click", toggleScratchpad);
+  $$(".sp-color").forEach(btn => btn.addEventListener("click", () => {
+    if (!scratchpad) return;
+    scratchpad.setColor(btn.dataset.color);
+    $$(".sp-color").forEach(b => b.classList.toggle("active", b === btn));
+    $("#sp-eraser")?.classList.remove("active");
+  }));
+  $("#sp-eraser")?.addEventListener("click", () => {
+    if (!scratchpad) return;
+    const on = !scratchpad.eraser;
+    scratchpad.setEraser(on);
+    $("#sp-eraser").classList.toggle("active", on);
+  });
+  $("#sp-undo")?.addEventListener("click", () => scratchpad?.undo());
+  $("#sp-clear")?.addEventListener("click", () => scratchpad?.clear());
+  $("#quiz-ambient-btn")?.addEventListener("click", () => { AmbientAudio.cycle(); syncAmbientUI(); });
+  $("#viewer-ambient-btn")?.addEventListener("click", () => { AmbientAudio.cycle(); syncAmbientUI(); });
+
   $("#prev-q").addEventListener("click", () => { if (quiz && quiz.index > 0) { quiz.index--; renderQuestion(); } });
   $("#next-q").addEventListener("click", () => {
     if (!quiz) return;
@@ -1231,7 +1920,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   $("#finish-quiz").addEventListener("click", () => finishQuiz());
   $("#quit-quiz").addEventListener("click", exitWorkspace);
   $("#retry-quiz").addEventListener("click", () => {
-    if (lastQuizCfg && lastQuizCfg.key !== "TRYOUT") startDrill(lastQuizCfg.key);
+    if (lastQuizCfg?.isSprint) startSprint(lastQuizCfg.key === "SPRINT" ? "MIX" : lastQuizCfg.key);
+    else if (lastQuizCfg && BANK.subtests.some(s => s.code === lastQuizCfg.key)) startDrill(lastQuizCfg.key);
     else startTryout();
   });
   $("#back-home").addEventListener("click", () => switchTab("home"));

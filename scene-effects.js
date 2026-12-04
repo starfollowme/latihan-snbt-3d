@@ -1,23 +1,46 @@
 import { getFrameMotion, getHoverScale, getOrbitPosition, labelDepthOpacity, labelDepthScale, projectNdcToPixels } from "./scene-logic.js";
 
-export function updateCrystalEffects(crystals, time, hoveredCode, reducedMotion = false) {
+export function getMasteryTier(score) {
+  if (!Number.isFinite(score)) return 0;
+  if (score >= 80) return 3; // Mastered
+  if (score >= 60) return 2; // Berkembang
+  if (score > 0) return 1;   // Pemula
+  return 0;
+}
+
+export function updateCrystalEffects(crystals, time, hoveredCode, reducedMotion = false, options = {}) {
+  const scores = options?.scores || null;
+  const selectedCode = options?.selectedCode || null;
+  const activeCode = hoveredCode || selectedCode;
   for (let index = 0; index < crystals.length; index++) {
     const crystal = crystals[index];
-    const hovered = crystal.code === hoveredCode;
-    const targetScale = getHoverScale(hovered, Boolean(hoveredCode));
+    const hovered = crystal.code === hoveredCode || crystal.code === selectedCode;
+    const rawScore = scores ? scores[crystal.code] : undefined;
+    const tier = getMasteryTier(rawScore);
+    const masteryBonus = tier === 3 ? 0.08 : tier === 2 ? 0.03 : 0;
+    const targetScale = getHoverScale(hovered, Boolean(activeCode)) + masteryBonus;
     crystal.scale += (targetScale - crystal.scale) * 0.14;
     crystal.root.scale.setScalar(crystal.scale);
-    crystal.outerMaterial.emissiveIntensity = hovered ? 0.72 : 0.24;
-    crystal.haloMaterial.opacity = hovered ? 0.72 : 0.24;
-    crystal.tetherMaterial.opacity = hovered ? 0.62 : hoveredCode ? 0.045 : 0.12;
+
+    const baseEmissive = tier === 3 ? 0.65 : tier === 2 ? 0.42 : tier === 1 ? 0.28 : 0.15;
+    const baseHalo = tier === 3 ? 0.66 : tier === 2 ? 0.40 : tier === 1 ? 0.25 : 0.14;
+    const baseTether = tier === 3 ? 0.36 : tier === 2 ? 0.20 : tier === 1 ? 0.14 : 0.08;
+
+    crystal.outerMaterial.emissiveIntensity = hovered ? 0.88 : baseEmissive;
+    crystal.haloMaterial.opacity = hovered ? 0.85 : baseHalo;
+    crystal.tetherMaterial.opacity = hovered ? 0.78 : activeCode ? 0.05 : baseTether;
+    if (crystal.innerGem?.material?.color?.setHex) {
+      crystal.innerGem.material.color.setHex(tier === 3 ? 0xfbbf24 : 0xffffff);
+    }
+
     const motion = getFrameMotion({ time, index, hovered, reducedMotion });
     if (reducedMotion) continue;
     const floatY = getOrbitPosition({ y: crystal.baseY }, time, index);
     crystal.root.position.y = floatY;
-    crystal.outerMesh.rotation.y = motion.rotation;
+    crystal.outerMesh.rotation.y = motion.rotation * (tier === 3 ? 1.25 : 1);
     crystal.outerMesh.rotation.x = Math.sin(time * 0.5 + index) * 0.25;
-    crystal.innerGem.rotation.y = -time * 1.1;
-    crystal.halo.rotation.z = time * motion.haloSpeed;
+    crystal.innerGem.rotation.y = -time * (tier === 3 ? 1.8 : 1.1);
+    crystal.halo.rotation.z = time * motion.haloSpeed * (tier === 3 ? 1.4 : 1);
     crystal.satellite.position.set(
       Math.cos(motion.satelliteAngle) * 0.98,
       Math.sin(motion.satelliteAngle) * 0.28,
@@ -29,17 +52,21 @@ export function updateCrystalEffects(crystals, time, hoveredCode, reducedMotion 
   }
 }
 
-export function updateCoreEffects(core, stars, time, reducedMotion = false) {
+export function updateCoreEffects(core, stars, time, reducedMotion = false, overallMastery = 0) {
+  const boost = Math.max(0, Math.min(1, (Number(overallMastery) || 0) / 100));
+  if (core.core?.material) {
+    core.core.material.emissiveIntensity = 0.75 + boost * 0.85;
+  }
   if (reducedMotion) {
     stars.material.uniforms.uTime.value = 0;
     return;
   }
-  core.core.rotation.y = time * 0.55;
+  core.core.rotation.y = time * (0.55 + boost * 0.35);
   core.core.rotation.x = time * 0.25;
   core.lines.rotation.y = -time * 0.22;
-  core.auraMaterial.opacity = 0.075 + Math.sin(time * 1.5) * 0.025;
-  core.ringOne.rotation.z = time * 0.45;
-  core.ringTwo.rotation.z = -time * 0.32;
+  core.auraMaterial.opacity = 0.08 + boost * 0.1 + Math.sin(time * 1.5) * 0.03;
+  core.ringOne.rotation.z = time * (0.45 + boost * 0.35);
+  core.ringTwo.rotation.z = -time * (0.32 + boost * 0.25);
   stars.points.rotation.y = time * 0.018;
   stars.material.uniforms.uTime.value = time;
 }
