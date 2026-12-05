@@ -46,6 +46,7 @@ import {
   renderRadarChartSvg,
   renderHeatmapSvg,
   launchConfetti,
+  computeStudentRank,
 } from "./study-tools.js";
 
 /* RuangSNBT — Ruang Belajar UTBK-SNBT bergaya Ruangguru
@@ -406,11 +407,34 @@ function syncAmbientUI() {
   });
 }
 
+/* ---------- Floating Toast Notifications ---------- */
+function showToast(message, variant = "info", duration = 2600) {
+  const stack = $("#toast-stack");
+  if (!stack || !message) return;
+  while (stack.children.length >= 3) stack.firstElementChild?.remove();
+  const el = document.createElement("div");
+  el.className = `toast-item ${variant}`;
+  el.textContent = message;
+  stack.appendChild(el);
+  setTimeout(() => {
+    el.classList.add("leaving");
+    setTimeout(() => el.remove(), 200);
+  }, duration);
+}
+
 function getXp() { return Number(readJson("snbt3d-xp", 0)) || 0; }
-function addXp(amount) {
+function addXp(amount, label = "") {
+  const prevRank = computeStudentRank(getXp());
   const next = getXp() + amount;
   writeJson("snbt3d-xp", next);
+  const newRank = computeStudentRank(next);
   updateTopStatsUI();
+  if (newRank.level > prevRank.level) {
+    launchConfetti();
+    showToast(`🎉 Naik Level! ${newRank.icon} Lv.${newRank.level} ${newRank.title}`, "levelup", 3800);
+  } else if (amount > 0) {
+    showToast(label ? `+${amount} XP • ${label}` : `+${amount} XP didapat!`, "xp", 2200);
+  }
   return next;
 }
 
@@ -437,8 +461,22 @@ function computeStreak() {
 }
 function updateTopStatsUI() {
   const { streak } = computeStreak();
+  const xp = getXp();
+  const rank = computeStudentRank(xp);
   $("#streak-count").textContent = String(streak);
-  $("#xp-count").textContent = getXp().toLocaleString("id-ID");
+  $("#xp-count").textContent = xp.toLocaleString("id-ID");
+  const heroRank = $("#hero-rank-text");
+  if (heroRank) heroRank.textContent = `${rank.icon} Lv.${rank.level} ${rank.title}`;
+  const profRankTitle = $("#prof-rank-title");
+  const profRankNext = $("#prof-rank-next");
+  const profRankBar = $("#prof-rank-bar");
+  if (profRankTitle) profRankTitle.textContent = `${rank.icon} Lv.${rank.level} ${rank.title}`;
+  if (profRankNext) {
+    profRankNext.textContent = rank.isMax
+      ? "Level Tertinggi Tercapai!"
+      : `${rank.remainingXp.toLocaleString("id-ID")} XP lagi ke ${rank.nextTitle}`;
+  }
+  if (profRankBar) profRankBar.style.width = `${rank.pct}%`;
 }
 
 /* ---------- Lazy-Load Bank Soal ---------- */
@@ -486,7 +524,8 @@ function hideAllViews() {
   learningScene?.setVisible(false);
   learningScene?.clearSelection?.();
   showScenePreview(null);
-  document.body.classList.remove("focus-mode");
+  document.body.classList.remove("focus-mode", "in-workspace");
+  $("#num-panel")?.classList.remove("mobile-sheet-open");
   if (quiz && quiz.timerId) clearInterval(quiz.timerId);
   quiz = null;
   const sp = $("#scratchpad-panel");
@@ -1510,6 +1549,17 @@ function renderBasicsVocabFlashcard(track, list) {
     : `<strong>${fmtRichText(item.meaning)}</strong><br><em>"${fmtRichText(item.example)}"</em><br><span class="muted-sm">${vfcTip}</span>`;
   renderMath(stage);
 
+  const vfcCard = $("#vfc-card");
+  if (vfcCard) {
+    vfcCard.classList.toggle("is-flipped", basicsState.vfcRevealed);
+    vfcCard.style.transform = "";
+    vfcCard.classList.remove("is-dragging", "swipe-like", "swipe-again");
+    const likeStamp = $("#vfc-stamp-like");
+    const againStamp = $("#vfc-stamp-again");
+    if (likeStamp) likeStamp.style.opacity = "0";
+    if (againStamp) againStamp.style.opacity = "0";
+  }
+
   $("#vfc-reveal").hidden = basicsState.vfcRevealed;
   $("#vfc-grade-row").hidden = !basicsState.vfcRevealed;
 
@@ -1521,11 +1571,18 @@ function renderBasicsVocabFlashcard(track, list) {
   $("#vfc-reveal").onclick = () => {
     basicsState.vfcRevealed = true;
     SoundFX.click();
+    if (vfcCard) {
+      vfcCard.classList.remove("flip-anim");
+      void vfcCard.offsetWidth;
+      vfcCard.classList.add("flip-anim");
+    }
     renderBasicsVocabFlashcard(track, list);
   };
   $("#vfc-known").onclick = () => {
+    const wasKnown = Boolean(getKnownVocab()[item.id]);
     setVocabKnown(item.id, true);
     SoundFX.correct(2);
+    if (!wasKnown) addXp(5, "Kartu Hafal");
     basicsState.vfcIdx = (basicsState.vfcIdx + 1) % list.length;
     basicsState.vfcRevealed = false;
     renderBasicsTab();
@@ -2182,6 +2239,7 @@ function startQuiz(cfg) {
   lastQuizCfg = cfg;
   setLastActivity({ type: "quiz", subtest: cfg.key, title: cfg.mode });
   hideAllViews();
+  document.body.classList.add("in-workspace");
 
   if (!cfg.isUtbkBlock) utbkSession = null;
 
@@ -2267,8 +2325,9 @@ function selectQuizOption(optIdx) {
 function toggleQuizBookmark() {
   if (!quiz) return;
   const q = quiz.questions[quiz.index];
-  toggleBookmarkQuestion(q);
+  const saved = toggleBookmarkQuestion(q);
   SoundFX.click();
+  showToast(saved ? "⭐ Soal disimpan ke Bookmark" : "Soal dihapus dari Bookmark", saved ? "ok" : "info", 1900);
   renderQuestion();
 }
 
@@ -2395,7 +2454,11 @@ function renderQuestion() {
       (quiz.flags[i] ? " flagged" : quiz.answers[i] != null ? " answered" : "") +
       (i === quiz.index ? " current" : "");
     b.textContent = i + 1;
-    b.addEventListener("click", () => { quiz.index = i; renderQuestion(); });
+    b.addEventListener("click", () => {
+      quiz.index = i;
+      $("#num-panel")?.classList.remove("mobile-sheet-open");
+      renderQuestion();
+    });
     grid.appendChild(b);
   });
 
@@ -2413,6 +2476,14 @@ function renderQuestion() {
     $("#next-q").textContent = isLastQ ? "Selesai →" : "Berikutnya →";
     $("#finish-quiz").textContent = "Selesai & Lihat Skor";
   }
+
+  // Sync sticky mobile quiz bar
+  const mqPrev = $("#mq-prev");
+  const mqNext = $("#mq-next");
+  const mqNum = $("#mq-num-btn");
+  if (mqPrev) mqPrev.disabled = quiz.index === 0;
+  if (mqNext) mqNext.textContent = isLastQ ? "Selesai ✓" : "Lanjut →";
+  if (mqNum) mqNum.textContent = `Nomor ${quiz.index + 1}/${quiz.questions.length} ▴`;
 }
 
 function renderTimeTrapBox(questions, answers, timeSpent) {
@@ -2621,6 +2692,7 @@ function saveLjkState() {
 function openViewer(file) {
   returnTab = activeTab;
   hideAllViews();
+  document.body.classList.add("in-workspace");
 
   const paired = file.pairId ? FILE_BY_ID.get(file.pairId) : null;
   let soalFile = file;
@@ -2842,10 +2914,15 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   const totalQ = BANK.totalQuestions ?? (BANK.questions || []).length;
-  $("#stat-total").textContent = totalQ.toLocaleString("id-ID");
-  $("#stat-catalog").textContent = CATALOG ? CATALOG.totalFiles.toLocaleString("id-ID") : "0";
-  $("#stat-paired").textContent = CATALOG ? (CATALOG.pairedCount || 0).toLocaleString("id-ID") : "0";
-  $("#nav-catalog-count").textContent = CATALOG ? String(CATALOG.totalFiles) : "0";
+  const statTotal = $("#stat-total");
+  const statCatalog = $("#stat-catalog");
+  const statPaired = $("#stat-paired");
+  const navCat = $("#nav-catalog-count");
+  statTotal.textContent = totalQ.toLocaleString("id-ID");
+  statCatalog.textContent = CATALOG ? CATALOG.totalFiles.toLocaleString("id-ID") : "0";
+  statPaired.textContent = CATALOG ? (CATALOG.pairedCount || 0).toLocaleString("id-ID") : "0";
+  navCat.textContent = CATALOG ? String(CATALOG.totalFiles) : "0";
+  [statTotal, statCatalog, statPaired, navCat].forEach(el => el?.classList.remove("skel-num"));
 
   // Navbar & SoundFX
   $("#brand-home").addEventListener("click", () => switchTab("home"));
@@ -2877,6 +2954,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     saveUtbkDate($("#input-utbk-date").value);
     $("#target-editor").hidden = true;
     renderTargetPtn();
+    showToast("✅ Target PTN & jadwal UTBK tersimpan!", "ok");
   });
   $("#cancel-target-ptn").addEventListener("click", () => { $("#target-editor").hidden = true; });
 
@@ -2887,7 +2965,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     startDrill(rec.subtest.code, 5);
   });
   $("#hero-start-sprint")?.addEventListener("click", () => startSprint("MIX"));
-  $("#hero-open-catalog").addEventListener("click", () => switchTab("catalog"));
+  $("#hero-open-search")?.addEventListener("click", () => openQuickSearch());
+  $("#hero-rank-pill")?.addEventListener("click", () => { SoundFX.click(); openAuthModal("auto"); });
+  bindQuickSearchEvents();
+  bindFlashcardGestures();
   $("#home-basics-en")?.addEventListener("click", () => openBasicsTrack("en", "materi"));
   $("#home-basics-id")?.addEventListener("click", () => openBasicsTrack("id", "materi"));
   $("#home-basics-pu")?.addEventListener("click", () => openBasicsTrack("pu", "materi"));
@@ -3020,6 +3101,15 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (!quiz) return;
     if (quiz.index < quiz.questions.length - 1) { quiz.index++; renderQuestion(); }
     else finishQuiz();
+  });
+  $("#mq-prev")?.addEventListener("click", () => $("#prev-q")?.click());
+  $("#mq-next")?.addEventListener("click", () => $("#next-q")?.click());
+  $("#mq-num-btn")?.addEventListener("click", () => {
+    SoundFX.click();
+    $("#num-panel")?.classList.toggle("mobile-sheet-open");
+  });
+  $("#mq-num-close")?.addEventListener("click", () => {
+    $("#num-panel")?.classList.remove("mobile-sheet-open");
   });
   $("#finish-quiz").addEventListener("click", () => finishQuiz());
   $("#quit-quiz").addEventListener("click", exitWorkspace);
@@ -3157,22 +3247,21 @@ function updateAuthUI() {
   const navBtn = $("#auth-nav-btn");
   const navAv = $("#auth-nav-avatar");
   const navLbl = $("#auth-nav-label");
-  const heroChip = $("#hero-auth-text");
   const heroGreet = $("#hero-greeting");
 
   if (user) {
     navBtn?.classList.add("logged-in");
     renderAvatarElement(navAv, user, "auth-nav-photo");
     if (navLbl) navLbl.textContent = `@${user.username}`;
-    if (heroChip) heroChip.textContent = `${user.avatar} @${user.username} • Profil & Cloud`;
     if (heroGreet) heroGreet.textContent = `Halo, ${user.displayName}! Siap belajar hari ini?`;
   } else {
     navBtn?.classList.remove("logged-in");
     if (navAv) navAv.textContent = "🔒";
     if (navLbl) navLbl.textContent = "Masuk";
-    if (heroChip) heroChip.textContent = "🔒 Masuk / Daftar Akun";
     if (heroGreet) heroGreet.textContent = "Halo, Pejuang PTN! Masuk dulu untuk mulai belajar.";
   }
+  updateTopStatsUI();
+  updateCloudStatusBadge();
 }
 
 function refreshAfterAuthChange() {
@@ -3243,6 +3332,23 @@ function setAuthFormMode(mode) {
 }
 
 function updateCloudStatusBadge(state = getCloudSyncState()) {
+  const navDot = $("#nav-sync-dot");
+  const user = getActiveUser();
+  if (navDot) {
+    navDot.hidden = !user;
+    if (user) {
+      const dotCls = state.uid && state.status === "synced"
+        ? "synced"
+        : state.status === "syncing"
+          ? "syncing"
+          : (state.status === "offline" || state.status === "error") ? "offline" : "";
+      navDot.className = `nav-sync-dot ${dotCls}`.trim();
+      navDot.title = dotCls === "synced"
+        ? "Tersinkron ke Firebase Cloud"
+        : dotCls === "syncing" ? "Menyinkronkan ke Firebase…" : "Mode lokal / offline";
+    }
+  }
+
   const badge = $("#prof-cloud-badge");
   const timeEl = $("#prof-cloud-time");
   if (!badge || !timeEl) return;
@@ -3340,6 +3446,9 @@ function openAuthModal(mode = "auto") {
   const showProfile = mode === "auto" && Boolean(user);
 
   modal.classList.toggle("locked", isLocked);
+  $("#auth-dialog")?.classList.toggle("split-mode", isLocked);
+  const showcase = $("#auth-showcase");
+  if (showcase) showcase.hidden = !isLocked;
   document.body.classList.toggle("auth-gate-locked", isLocked);
   const closeBtn = $("#auth-close-btn");
   if (closeBtn) closeBtn.hidden = isLocked;
@@ -3376,7 +3485,6 @@ function closeAuthModal(markSeen = true) {
 
 function bindAuthModalEvents() {
   $("#auth-nav-btn")?.addEventListener("click", () => { SoundFX.click(); openAuthModal("auto"); });
-  $("#hero-auth-chip")?.addEventListener("click", () => { SoundFX.click(); openAuthModal("auto"); });
   $("#auth-close-btn")?.addEventListener("click", () => closeAuthModal(true));
   $("#auth-cancel-switch-btn")?.addEventListener("click", () => { SoundFX.click(); closeAuthModal(true); });
   $("#auth-modal")?.addEventListener("click", (e) => {
@@ -3606,7 +3714,10 @@ function bindAuthModalEvents() {
         streak,
         progress: collectUserProgressEntries(user.username),
       });
-      if (res.ok) SoundFX.correct(2);
+      if (res.ok) {
+        SoundFX.correct(2);
+        showToast("☁️ Progres tersinkron ke Firebase Cloud!", "ok");
+      }
       updateCloudStatusBadge();
     } finally {
       btn.disabled = false;
@@ -3696,5 +3807,301 @@ function bindAuthModalEvents() {
     logoutToGuest();
     refreshAfterAuthChange();
     openAuthModal("login");
+  });
+}
+
+/* ---------- 3D Flip + Touch Swipe Gestures untuk Flashcard Vocab ---------- */
+function bindFlashcardGestures() {
+  const card = $("#vfc-card");
+  if (!card || card.dataset.swipeBound === "1") return;
+  card.dataset.swipeBound = "1";
+
+  let startX = 0;
+  let startY = 0;
+  let dx = 0;
+  let dragging = false;
+  let moved = false;
+
+  card.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("button, a, input")) return;
+    startX = e.clientX;
+    startY = e.clientY;
+    dx = 0;
+    moved = false;
+    dragging = true;
+    card.classList.add("is-dragging");
+  });
+
+  card.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const curDx = e.clientX - startX;
+    const curDy = e.clientY - startY;
+    if (!moved && Math.abs(curDy) > Math.abs(curDx) && Math.abs(curDy) > 12) {
+      dragging = false;
+      card.classList.remove("is-dragging");
+      card.style.transform = "";
+      return;
+    }
+    if (Math.abs(curDx) > 8) moved = true;
+    dx = curDx;
+    card.style.transform = `translateX(${dx}px) rotate(${(dx * 0.045).toFixed(2)}deg)`;
+    const ratio = Math.min(1, Math.abs(dx) / 85);
+    const likeStamp = $("#vfc-stamp-like");
+    const againStamp = $("#vfc-stamp-again");
+    if (dx > 16) {
+      card.classList.add("swipe-like");
+      card.classList.remove("swipe-again");
+      if (likeStamp) likeStamp.style.opacity = String(ratio);
+      if (againStamp) againStamp.style.opacity = "0";
+    } else if (dx < -16) {
+      card.classList.add("swipe-again");
+      card.classList.remove("swipe-like");
+      if (againStamp) againStamp.style.opacity = String(ratio);
+      if (likeStamp) likeStamp.style.opacity = "0";
+    } else {
+      card.classList.remove("swipe-like", "swipe-again");
+      if (likeStamp) likeStamp.style.opacity = "0";
+      if (againStamp) againStamp.style.opacity = "0";
+    }
+  });
+
+  const finishDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    card.classList.remove("is-dragging", "swipe-like", "swipe-again");
+    const likeStamp = $("#vfc-stamp-like");
+    const againStamp = $("#vfc-stamp-again");
+    if (likeStamp) likeStamp.style.opacity = "0";
+    if (againStamp) againStamp.style.opacity = "0";
+
+    if (dx > 75) {
+      card.style.transform = "";
+      $("#vfc-known")?.click();
+      return;
+    }
+    if (dx < -75) {
+      card.style.transform = "";
+      $("#vfc-again")?.click();
+      return;
+    }
+    card.style.transform = "";
+    if (!moved && !basicsState.vfcRevealed) {
+      $("#vfc-reveal")?.click();
+    }
+  };
+
+  card.addEventListener("pointerup", finishDrag);
+  card.addEventListener("pointercancel", finishDrag);
+  card.addEventListener("keydown", (e) => {
+    if (e.key === " " || e.key === "Enter") {
+      e.preventDefault();
+      if (!basicsState.vfcRevealed) $("#vfc-reveal")?.click();
+      else $("#vfc-known")?.click();
+    }
+  });
+}
+
+/* ---------- Pencarian Cepat Global (Ctrl+K / /) ---------- */
+let qsearchItems = [];
+let qsearchActiveIdx = 0;
+
+function openQuickSearch() {
+  if (!getActiveUser()) return;
+  const modal = $("#qsearch-modal");
+  if (!modal) return;
+  modal.hidden = false;
+  const inp = $("#qsearch-input");
+  if (inp) {
+    inp.value = "";
+    inp.focus();
+  }
+  qsearchActiveIdx = 0;
+  // Pastikan bank vocab ter-load di latar belakang agar pencarian 4.589 kartu langsung lengkap
+  BEGINNER_TRACKS.forEach(t => ensureTrackVocab(t));
+  renderQuickSearchResults("");
+}
+
+function closeQuickSearch() {
+  const modal = $("#qsearch-modal");
+  if (modal) modal.hidden = true;
+}
+
+function renderQuickSearchResults(rawQuery) {
+  const box = $("#qsearch-results");
+  const cntEl = $("#qsearch-count");
+  if (!box) return;
+  const q = String(rawQuery || "").trim().toLowerCase();
+  const hits = [];
+
+  if (!q) {
+    hits.push(
+      { ic: "🇬🇧", title: "Kelas Dasar Bahasa Inggris (12 Bab + Oxford 3000)", sub: "Buka materi pemula & 2.997 kosakata", badge: "Kelas Dasar", run: () => openBasicsTrack("en", "materi") },
+      { ic: "🇮🇩", title: "Kelas Dasar Bahasa Indonesia (1.010 Kata Baku KBBI V)", sub: "Ejaan PUEBI, kata baku A–Z, serapan & majas", badge: "Kelas Dasar", run: () => openBasicsTrack("id", "vocab") },
+      { ic: "🧠", title: "Kelas Dasar Penalaran Umum (12 Bab + 231 Pola Logika)", sub: "Silogisme, deduktif, induktif & deret angka", badge: "Kelas Dasar", run: () => openBasicsTrack("pu", "materi") },
+      { ic: "🏆", title: "Tryout Campuran & Blok 7 Subtes Resmi UTBK", sub: "Simulasi timer hitung mundur & estimasi skor", badge: "Tryout", run: () => switchTab("quiz-hub") },
+      { ic: "📄", title: "Bank Modul 1.498 PDF & PPTX Google Drive", sub: "Kerjakan soal asli berdampingan dengan LJK", badge: "Modul", run: () => switchTab("catalog") },
+    );
+  } else {
+    // 1. Cari di 36 Bab Kelas Dasar
+    for (const track of BEGINNER_TRACKS) {
+      track.lessons.forEach((les, idx) => {
+        if (hits.length >= 16) return;
+        const hay = `${les.title} ${les.summary} ${track.title}`.toLowerCase();
+        if (hay.includes(q)) {
+          hits.push({
+            ic: "📘",
+            title: `Bab ${les.num ?? (idx + 1)}: ${les.title}`,
+            sub: `${track.code || track.title} • ${les.summary}`,
+            badge: "Bab Dasar",
+            run: () => {
+              basicsState.trackId = track.id;
+              basicsState.subtab = "materi";
+              basicsState.lessonIdx = idx;
+              switchTab("basics");
+            },
+          });
+        }
+      });
+    }
+
+    // 2. Cari di 4.589 Kartu Vocab / Kata Baku / Pola PU
+    let vocabHits = 0;
+    for (const track of BEGINNER_TRACKS) {
+      for (const v of track.vocab || []) {
+        if (vocabHits >= 6 || hits.length >= 16) break;
+        const hay = `${v.term} ${v.meaning} ${v.category}`.toLowerCase();
+        if (hay.includes(q)) {
+          vocabHits++;
+          hits.push({
+            ic: "🗂️",
+            title: `${v.term} — ${v.meaning}`,
+            sub: `${track.code || track.title} • ${v.category}`,
+            badge: "Kartu",
+            run: () => {
+              basicsState.trackId = track.id;
+              basicsState.subtab = "vocab";
+              basicsState.vocabQuery = v.term;
+              basicsState.vocabMode = "list";
+              basicsState.vocabPage = 1;
+              switchTab("basics");
+              const inp = $("#basics-vocab-search");
+              if (inp) inp.value = v.term;
+            },
+          });
+        }
+      }
+    }
+
+    // 3. Cari di Rumus Cepat / Cheat Sheet 7 Subtes
+    for (const [code, items] of Object.entries(CHEATSHEETS || {})) {
+      for (const cs of items || []) {
+        if (hits.length >= 16) break;
+        const hay = `${cs.title} ${cs.formula || ""} ${cs.tip || ""} ${code}`.toLowerCase();
+        if (hay.includes(q)) {
+          hits.push({
+            ic: "⚡",
+            title: `${code}: ${cs.title}`,
+            sub: cs.tip || cs.formula || "Rumus cepat & konsep inti",
+            badge: "Rumus",
+            run: () => openSubtestHub(code, "materi"),
+          });
+        }
+      }
+    }
+
+    // 4. Cari di 1.498 Modul Drive
+    let modHits = 0;
+    for (const f of CATALOG?.files || []) {
+      if (modHits >= 5 || hits.length >= 18) break;
+      const hay = `${f.title} ${f.folder || ""} ${f.subtest || ""}`.toLowerCase();
+      if (hay.includes(q)) {
+        modHits++;
+        hits.push({
+          ic: "📄",
+          title: f.title,
+          sub: `${f.subtest} • ${f.folder || "Google Drive"}`,
+          badge: f.ext || "PDF",
+          run: () => openViewer(f),
+        });
+      }
+    }
+  }
+
+  qsearchItems = hits;
+  qsearchActiveIdx = 0;
+  if (cntEl) cntEl.textContent = q ? `${hits.length} hasil ditemukan` : "Pintasan cepat RuangSNBT";
+
+  if (!hits.length) {
+    box.innerHTML = `<div class="qsearch-empty">Tidak ada hasil untuk "<strong>${escHtml(rawQuery)}</strong>". Coba kata lain seperti <em>however</em>, <em>apotek</em>, <em>silogisme</em>, atau <em>tryout</em>.</div>`;
+    return;
+  }
+
+  box.innerHTML = hits.map((it, i) => `
+    <button class="qsearch-item ${i === 0 ? "active" : ""}" data-qidx="${i}" type="button">
+      <span class="qsearch-ic" aria-hidden="true">${it.ic}</span>
+      <span class="qsearch-copy">
+        <strong>${escHtml(it.title)}</strong>
+        <small>${escHtml(it.sub)}</small>
+      </span>
+      <span class="pill muted">${escHtml(it.badge)}</span>
+    </button>
+  `).join("");
+
+  box.querySelectorAll(".qsearch-item").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.qidx);
+      const item = qsearchItems[idx];
+      closeQuickSearch();
+      SoundFX.click();
+      item?.run?.();
+    });
+  });
+}
+
+function bindQuickSearchEvents() {
+  $("#qsearch-nav-btn")?.addEventListener("click", () => { SoundFX.click(); openQuickSearch(); });
+  $("#qsearch-close")?.addEventListener("click", closeQuickSearch);
+  $("#qsearch-modal")?.addEventListener("click", (e) => {
+    if (e.target === $("#qsearch-modal")) closeQuickSearch();
+  });
+  $("#qsearch-input")?.addEventListener("input", (e) => renderQuickSearchResults(e.target.value));
+  $("#qsearch-input")?.addEventListener("keydown", (e) => {
+    if (!qsearchItems.length) return;
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      qsearchActiveIdx = (qsearchActiveIdx + 1) % qsearchItems.length;
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      qsearchActiveIdx = (qsearchActiveIdx - 1 + qsearchItems.length) % qsearchItems.length;
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      const item = qsearchItems[qsearchActiveIdx];
+      closeQuickSearch();
+      SoundFX.click();
+      item?.run?.();
+      return;
+    } else return;
+    $$("#qsearch-results .qsearch-item").forEach((el, i) => el.classList.toggle("active", i === qsearchActiveIdx));
+    $$("#qsearch-results .qsearch-item")[qsearchActiveIdx]?.scrollIntoView({ block: "nearest" });
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if ($("#qsearch-modal")?.hidden) openQuickSearch();
+      else closeQuickSearch();
+      return;
+    }
+    if (e.key === "Escape" && !$("#qsearch-modal")?.hidden) {
+      closeQuickSearch();
+      return;
+    }
+    if (e.key === "/" && $("#qsearch-modal")?.hidden && !quiz && getActiveUser()) {
+      const tag = document.activeElement?.tagName;
+      if (tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
+        e.preventDefault();
+        openQuickSearch();
+      }
+    }
   });
 }

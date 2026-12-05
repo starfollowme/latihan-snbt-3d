@@ -580,3 +580,52 @@ export function launchConfetti() {
   }
   requestAnimationFrame(frame);
 }
+
+/* ---------- 11. Student XP Rank / Level Progression ---------- */
+export const STUDENT_RANKS = [
+  { level: 1, minXp: 0, icon: "🌱", title: "Perintis SNBT" },
+  { level: 2, minXp: 100, icon: "🥉", title: "Pejuang Perunggu" },
+  { level: 3, minXp: 300, icon: "🥈", title: "Pejuang Perak" },
+  { level: 4, minXp: 700, icon: "🥇", title: "Pejuang Emas" },
+  { level: 5, minXp: 1500, icon: "💎", title: "Pejuang Berlian" },
+  { level: 6, minXp: 3000, icon: "🏆", title: "Master UTBK" },
+];
+
+export function computeStudentRank(rawXp = 0) {
+  const xp = Math.max(0, Math.floor(Number(rawXp) || 0));
+  let idx = 0;
+  for (let i = STUDENT_RANKS.length - 1; i >= 0; i--) {
+    if (xp >= STUDENT_RANKS[i].minXp) {
+      idx = i;
+      break;
+    }
+  }
+  const cur = STUDENT_RANKS[idx];
+  const next = STUDENT_RANKS[idx + 1] || null;
+  if (!next) {
+    return {
+      level: cur.level,
+      icon: cur.icon,
+      title: cur.title,
+      xp,
+      nextXp: null,
+      nextTitle: null,
+      remainingXp: 0,
+      pct: 100,
+      isMax: true,
+    };
+  }
+  const span = Math.max(1, next.minXp - cur.minXp);
+  const progress = Math.max(0, xp - cur.minXp);
+  return {
+    level: cur.level,
+    icon: cur.icon,
+    title: cur.title,
+    xp,
+    nextXp: next.minXp,
+    nextTitle: next.title,
+    remainingXp: Math.max(0, next.minXp - xp),
+    pct: Math.min(100, Math.round((progress / span) * 100)),
+    isMax: false,
+  };
+}

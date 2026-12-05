@@ -11,6 +11,7 @@ import {
   analyzeTimeTraps,
   renderRadarChartSvg,
   renderHeatmapSvg,
+  computeStudentRank,
 } from "./study-tools.js";
 import { sanitizePdfText, detectDiagramRef, classifyTopic } from "./scripts/enrich-questions.mjs";
 import { BEGINNER_TRACKS, TRACK_BY_ID, buildVocabQuiz } from "./data/beginner-curriculum.js";
@@ -237,6 +238,27 @@ test("Oxford 3000 English, 1.000 Bahasa Indonesia, and 200+ PU JSON banks are co
   const puRev = buildVocabQuiz(puLoadedTrack, { category: "ALL", count: 12, reverse: true });
   assert.equal(puRev.length, 12);
   assert.match(puRev[0].prompt, /Istilah \/ pola/);
+});
+
+test("computeStudentRank calculates levels, progress percentage, and max tier accurately", () => {
+  const r0 = computeStudentRank(0);
+  assert.equal(r0.level, 1);
+  assert.equal(r0.pct, 0);
+  assert.equal(r0.remainingXp, 100);
+  assert.equal(r0.isMax, false);
+
+  const r1 = computeStudentRank(150);
+  assert.equal(r1.level, 2);
+  assert.equal(r1.title, "Pejuang Perunggu");
+  assert.equal(r1.pct, 25);
+  assert.equal(r1.remainingXp, 150);
+
+  const rMax = computeStudentRank(4200);
+  assert.equal(rMax.level, 6);
+  assert.equal(rMax.title, "Master UTBK");
+  assert.equal(rMax.pct, 100);
+  assert.equal(rMax.isMax, true);
+  assert.equal(rMax.remainingXp, 0);
 });
 
 

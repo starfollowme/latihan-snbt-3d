@@ -57,7 +57,7 @@
       <button class="nav-tab" data-tab="catalog" role="tab" aria-selected="false" type="button">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M8 7h6"/></svg>
         <span>Bank Modul</span>
-        <span class="nav-badge" id="nav-catalog-count">0</span>
+        <span class="nav-badge skel-num" id="nav-catalog-count">&nbsp;</span>
       </button>
       <button class="nav-tab" data-tab="progress" role="tab" aria-selected="false" type="button">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>
@@ -74,6 +74,9 @@
         <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.8 2.3a.75.75 0 0 0-1.15.22c-1.08 1.98-1.9 3.65-2.06 5.45-.58-.55-.94-1.3-.99-2.2a.75.75 0 0 0-1.3-.47C5.4 7.42 4.5 9.8 4.5 12.25 4.5 16.53 7.86 20 12 20s7.5-3.47 7.5-7.75c0-3.77-2.22-7.14-6.7-9.95Z"/></svg>
         <strong id="streak-count">0</strong>
       </div>
+      <button class="icon-btn" id="qsearch-nav-btn" type="button" aria-label="Pencarian cepat (Ctrl+K)" title="Cari cepat materi, vocab &amp; modul (Ctrl+K)">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
       <button class="icon-btn" id="sfx-toggle" type="button" aria-label="Suara efek kuis" title="Aktifkan atau matikan efek suara">
         <svg class="ic ic-vol-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
         <svg class="ic ic-vol-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
@@ -82,8 +85,11 @@
         <svg class="ic ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         <svg class="ic ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
-      <button class="auth-nav-btn" id="auth-nav-btn" type="button" title="Masuk, daftar username, atau kelola profil &amp; Kode Sync">
-        <span class="auth-nav-avatar" id="auth-nav-avatar" aria-hidden="true">👤</span>
+      <button class="auth-nav-btn" id="auth-nav-btn" type="button" title="Kelola profil, level &amp; sinkronisasi Firebase Cloud">
+        <span class="auth-nav-avatar-wrap">
+          <span class="auth-nav-avatar" id="auth-nav-avatar" aria-hidden="true">👤</span>
+          <i class="nav-sync-dot" id="nav-sync-dot" hidden aria-hidden="true"></i>
+        </span>
         <span class="auth-nav-label" id="auth-nav-label">Masuk</span>
       </button>
     </div>
@@ -106,12 +112,12 @@
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
             <span id="utbk-countdown-text">H-— Menuju UTBK</span>
           </button>
-          <button class="hero-auth-chip" id="hero-auth-chip" type="button" title="Masuk dengan Google atau buka profil &amp; Cloud Sync">
-            <span id="hero-auth-text">🔒 Masuk / Daftar Akun</span>
+          <button class="hero-rank-chip" id="hero-rank-pill" type="button" title="Lihat detail level, XP &amp; profil akun">
+            <span id="hero-rank-text">🌱 Lv.1 Perintis SNBT</span>
           </button>
         </div>
         <h1 class="rg-hero-title" id="hero-greeting">Halo, Pejuang PTN! Siap belajar hari ini?</h1>
-        <p class="rg-hero-sub">Pilih subtes di bawah untuk latihan dengan pembahasan tutor instan, catatan materi &amp; rumus cepat, atau 1.498 paket PDF/PPTX lengkap dengan LJK.</p>
+        <p class="rg-hero-sub">Latihan terarah dengan pembahasan tutor instan, 4.589 kartu hafalan pemula, dan 1.498 modul PDF/PPTX siap pakai.</p>
         <div class="rg-hero-cta">
           <button class="btn orange lg" id="hero-start-smart" type="button">
             <svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>
@@ -121,7 +127,10 @@
             <svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
             Sprint 5 Menit
           </button>
-          <button class="btn glass lg" id="hero-open-catalog" type="button">Bank Modul &amp; Materi</button>
+          <button class="btn glass lg hero-qsearch-btn" id="hero-open-search" type="button" title="Cari cepat materi, vocab, atau modul (Ctrl+K)">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            Cari Cepat
+          </button>
         </div>
       </div>
 
@@ -135,9 +144,9 @@
         <div class="bar"><div class="bar-fill" id="mission-bar" style="width:0%"></div></div>
         <p class="muted-sm" id="mission-desc">1 soal kuis = 1 poin (+10 XP), 1 modul PDF selesai = 5 poin (+50 XP).</p>
         <div class="hero-mini-stats">
-          <div><strong id="stat-total">0</strong><span>Soal Kuis</span></div>
-          <div><strong id="stat-catalog">0</strong><span>Modul Drive</span></div>
-          <div><strong id="stat-paired">0</strong><span>+ Pembahasan</span></div>
+          <div><strong class="skel-num" id="stat-total">&nbsp;</strong><span>Soal Kuis</span></div>
+          <div><strong class="skel-num" id="stat-catalog">&nbsp;</strong><span>Modul Drive</span></div>
+          <div><strong class="skel-num" id="stat-paired">&nbsp;</strong><span>+ Pembahasan</span></div>
         </div>
       </div>
     </div>
@@ -595,7 +604,9 @@
             </div>
             <span class="pill ok" id="vfc-mastered">0 Hafal</span>
           </div>
-          <div class="flashcard-card" id="vfc-card">
+          <div class="flashcard-card vfc-swipeable" id="vfc-card" tabindex="0" role="region" aria-label="Kartu hafalan interaktif">
+            <span class="vfc-swipe-stamp like" id="vfc-stamp-like" aria-hidden="true">HAFAL ✓</span>
+            <span class="vfc-swipe-stamp again" id="vfc-stamp-again" aria-hidden="true">ULANGI ↺</span>
             <div class="row-between">
               <div class="row-gap">
                 <span class="pill teal" id="vfc-cat">Kategori</span>
@@ -604,7 +615,7 @@
               <button class="btn ghost sm" id="vfc-speak-btn" type="button" title="Dengar pelafalan">🔊 Dengar</button>
             </div>
             <h4 class="vfc-front" id="vfc-front">However</h4>
-            <p class="fc-hint" id="vfc-hint">Sebutkan arti atau penggunaannya dulu, lalu klik "Lihat Jawaban".</p>
+            <p class="fc-hint" id="vfc-hint">Ketuk kartu untuk balik &amp; lihat arti • Geser kanan = Hafal, kiri = Ulangi.</p>
             <div class="fc-body" id="vfc-back" hidden></div>
           </div>
           <div class="fc-controls">
@@ -857,8 +868,11 @@
         <canvas id="scratchpad-canvas" aria-label="Kanvas coret-coretan hitung"></canvas>
       </aside>
 
-      <aside class="num-panel">
-        <p class="num-title">Navigasi Nomor</p>
+      <aside class="num-panel" id="num-panel">
+        <div class="num-panel-head">
+          <p class="num-title" style="margin:0;">Navigasi Nomor</p>
+          <button class="icon-btn sm num-sheet-close" id="mq-num-close" type="button" aria-label="Tutup navigasi nomor">&times;</button>
+        </div>
         <div class="num-grid" id="num-grid"></div>
         <div class="legend">
           <span><i class="dot answered"></i>Dijawab</span>
@@ -866,6 +880,13 @@
         </div>
         <p class="kbd-hint">Pintasan: <kbd>A</kbd>–<kbd>E</kbd> pilih, <kbd>&larr;</kbd> <kbd>&rarr;</kbd> pindah, <kbd>R</kbd> ragu, <kbd>B</kbd> simpan, <kbd>C</kbd> coret</p>
       </aside>
+    </div>
+
+    <!-- Sticky Bottom Bar Kuis Khusus Mobile -->
+    <div class="quiz-mobile-bar" id="quiz-mobile-bar" aria-label="Navigasi cepat kuis">
+      <button class="btn outline sm" id="mq-prev" type="button">&larr; Prev</button>
+      <button class="btn ghost sm mq-num-btn" id="mq-num-btn" type="button">Nomor 1/5 &#9652;</button>
+      <button class="btn primary sm" id="mq-next" type="button">Lanjut &rarr;</button>
     </div>
   </section>
 
@@ -1008,11 +1029,50 @@
   </button>
 </nav>
 
-<!-- ============ MODAL AKUN: LOGIN / DAFTAR USERNAME / PROFIL & SYNC ============ -->
+<!-- ============ MODAL AKUN: SPLIT-SCREEN LOGIN GATE / PROFIL & CLOUD SYNC ============ -->
 <div class="auth-backdrop" id="auth-modal" hidden>
-  <div class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-dialog-title">
+  <div class="auth-dialog" id="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-dialog-title">
     <button class="icon-btn sm auth-close" id="auth-close-btn" type="button" aria-label="Tutup jendela akun">&times;</button>
 
+    <div class="auth-split">
+      <!-- PANEL KIRI (Tampil saat Auth Gate Terkunci): Showcase RuangSNBT -->
+      <aside class="auth-showcase" id="auth-showcase">
+        <div class="auth-brand-row">
+          <span class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-4 10 4-10 4-10-4z"/><path d="M6 9v6c0 1.7 2.7 3 6 3s6-1.3 6-3V9"/><path d="M22 7v6"/></svg>
+          </span>
+          <span class="auth-brand-text">ruang<strong>snbt</strong></span>
+          <span class="auth-cloud-pill">CLOUD SYNC</span>
+        </div>
+        <h2 class="auth-showcase-title">Belajar UTBK-SNBT Lebih Terarah, Dari Nol Sampai Siap Tempur.</h2>
+        <p class="auth-showcase-sub">Satu ruang belajar gratis yang lengkap, ramah pemula, dan otomatis menyimpan seluruh progresmu di Firebase Cloud.</p>
+        <div class="auth-highlights">
+          <div class="auth-hi-item">
+            <span class="auth-hi-ic">🎯</span>
+            <div><strong>4.337+ Soal &amp; Pembahasan</strong><small>7 subtes SNBT, Tryout blok resmi, rumus KaTeX</small></div>
+          </div>
+          <div class="auth-hi-item">
+            <span class="auth-hi-ic">📚</span>
+            <div><strong>4.589 Kartu Hafalan Pemula</strong><small>Oxford 3000 Inggris, 1.010 Kata Baku KBBI V &amp; 231 Pola PU</small></div>
+          </div>
+          <div class="auth-hi-item">
+            <span class="auth-hi-ic">📄</span>
+            <div><strong>1.498 Modul Drive + LJK</strong><small>PDF/PPTX langsung buka berdampingan dengan LJK &amp; timer</small></div>
+          </div>
+          <div class="auth-hi-item">
+            <span class="auth-hi-ic">☁️</span>
+            <div><strong>Sinkron HP &harr; Laptop</strong><small>Login 1-klik Google, XP &amp; streak selalu aman di cloud</small></div>
+          </div>
+        </div>
+        <div class="auth-mobile-strip" aria-hidden="true">
+          <span>🎯 4.337 Soal</span>
+          <span>📚 4.589 Kartu</span>
+          <span>📄 1.498 Modul</span>
+        </div>
+      </aside>
+
+      <!-- PANEL KANAN: FORM MASUK / PROFIL -->
+      <div class="auth-main-col">
     <!-- STATE A: MASUK GOOGLE / DAFTAR USERNAME / KODE SYNC -->
     <div id="auth-form-view">
       <button class="btn ghost sm" id="auth-back-to-prof" type="button" hidden style="margin-bottom:8px;">&larr; Kembali ke Profil</button>
@@ -1116,6 +1176,14 @@
         </div>
       </div>
 
+      <div class="prof-rank-card" id="prof-rank-card">
+        <div class="row-between" style="gap:8px;">
+          <strong id="prof-rank-title">🌱 Lv.1 Perintis SNBT</strong>
+          <span class="muted-sm" id="prof-rank-next">100 XP lagi ke Lv.2</span>
+        </div>
+        <div class="bar thin" style="margin-top:7px;"><div class="bar-fill" id="prof-rank-bar" style="width:0%"></div></div>
+      </div>
+
       <div class="prof-kpis">
         <div class="prof-kpi"><span>Total XP</span><strong id="prof-xp">0</strong></div>
         <div class="prof-kpi"><span>Bab Dasar</span><strong id="prof-lessons">0/36</strong></div>
@@ -1172,8 +1240,30 @@
         <button class="btn ghost sm" id="prof-logout-btn" type="button">Keluar Akun</button>
       </div>
     </div>
+      </div>
+    </div>
   </div>
 </div>
+
+<!-- ============ MODAL PENCARIAN CEPAT GLOBAL (Ctrl+K) ============ -->
+<div class="qsearch-backdrop" id="qsearch-modal" hidden>
+  <div class="qsearch-dialog" role="dialog" aria-modal="true" aria-label="Pencarian cepat RuangSNBT">
+    <div class="qsearch-head">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="qsearch-input" placeholder="Cari bab pemula, vocab Oxford/KBBI, rumus cepat, atau modul PDF…" autocomplete="off">
+      <kbd class="qsearch-esc">ESC</kbd>
+      <button class="icon-btn sm" id="qsearch-close" type="button" aria-label="Tutup pencarian">&times;</button>
+    </div>
+    <div class="qsearch-results" id="qsearch-results"></div>
+    <div class="qsearch-foot">
+      <span>Pintasan: <kbd>Ctrl</kbd>+<kbd>K</kbd> atau <kbd>/</kbd> untuk buka pencarian</span>
+      <span id="qsearch-count">Siap mencari</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TOAST NOTIFICATION STACK ============ -->
+<div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
 
 <script type="module" src="app.js"></script>
 </body>
