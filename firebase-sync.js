@@ -28,6 +28,25 @@ export function emailToUsername(email) {
   return s.endsWith(suffix) ? s.slice(0, -suffix.length) : s.split("@")[0];
 }
 
+export function deriveUsernameFromGoogle(email, uid = "") {
+  const localPart = String(email || "").trim().toLowerCase().split("@")[0] || "";
+  const cleaned = localPart
+    .replace(/[^a-z0-9_.]+/g, "_")
+    .replace(/^[^a-z0-9]+/, "")
+    .replace(/_+/g, "_")
+    .slice(0, 20);
+  if (cleaned.length >= 3 && cleaned !== "tamu" && cleaned !== "guest" && /^[a-z0-9][a-z0-9_.]*$/.test(cleaned)) {
+    return cleaned;
+  }
+  const uidTail = String(uid || "user").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 12).padEnd(4, "0");
+  return `g_${uidTail}`;
+}
+
+function detectAuthProvider(fbUser) {
+  const providers = Array.isArray(fbUser?.providerData) ? fbUser.providerData : [];
+  return providers.some((p) => p?.providerId === "google.com") ? "google" : "password";
+}
+
 export function mapFirebaseError(err) {
   const code = String(err?.code || "");
   if (code === "auth/email-already-in-use") return "Username sudah terdaftar di Cloud Firebase. Silakan masuk lewat tab Masuk.";
@@ -38,6 +57,11 @@ export function mapFirebaseError(err) {
   if (code === "auth/too-many-requests") return "Terlalu banyak percobaan login. Tunggu sebentar lalu coba lagi.";
   if (code === "auth/network-request-failed") return "Koneksi internet sedang tidak stabil. Coba lagi saat online.";
   if (code === "auth/requires-recent-login") return "Untuk ganti PIN/Password, silakan keluar lalu masuk kembali dulu.";
+  if (code === "auth/popup-closed-by-user") return "Jendela login Google ditutup sebelum selesai. Klik tombol Google lagi untuk masuk.";
+  if (code === "auth/cancelled-popup-request") return "Permintaan login Google dibatalkan. Silakan klik tombol Google sekali lagi.";
+  if (code === "auth/popup-blocked") return "Pop-up diblokir browser. Mengalihkan ke halaman login Google…";
+  if (code === "auth/unauthorized-domain") return "Domain ini belum diotorisasi di Firebase Authentication (Authorized Domains).";
+  if (code === "auth/account-exists-with-different-credential") return "Akun ini sudah terdaftar dengan metode login lain.";
   if (code === "permission-denied") return "Akses Firestore ditolak oleh aturan keamanan. Pastikan sudah login.";
   return err?.message ? `Firebase: ${err.message}` : "Gagal terhubung ke Firebase Cloud.";
 }
@@ -147,45 +171,142 @@ export async function initFirebaseSdk() {
   return sdkPromise;
 }
 
+async function ensureCloudUserDoc(fb, fbUser, seed = {}) {
+  const ref = fb.fsMod.doc(fb.db, "users", fbUser.uid);
+  const snap = await fb.fsMod.getDoc(ref);
+  if (snap.exists()) {
+    return { cloudDoc: snap.data(), existsInCloud: true, created: false };
+  }
+  const provider = detectAuthProvider(fbUser);
+  const derivedUsername = provider === "google"
+    ? deriveUsernameFromGoogle(fbUser.email, fbUser.uid)
+    : emailToUsername(fbUser.email);
+  const displayName = String(seed.displayName || fbUser.displayName || derivedUsername).trim().slice(0, 32) || derivedUsername;
+  const payload = buildFirestoreUserDoc({
+    uid: fbUser.uid,
+    username: derivedUsername,
+    displayName,
+    avatar: seed.avatar || "🎓",
+    xp: seed.xp || 0,
+    streak: seed.streak || 0,
+    progress: seed.progress || {},
+    serverTimestampFn: fb.fsMod.serverTimestamp,
+    isCreate: true,
+  });
+  await fb.fsMod.setDoc(ref, payload);
+  return { cloudDoc: payload, existsInCloud: true, created: true };
+}
+
 export async function subscribeCloudAuth(onUserSession) {
   const fb = await initFirebaseSdk();
-  if (!fb) return () => {};
+  if (!fb) {
+    if (typeof onUserSession === "function") onUserSession(null, { offline: true });
+    return () => {};
+  }
+  // Tangkap hasil redirect Google bila browser mobile sempat fallback ke signInWithRedirect
+  try {
+    await fb.authMod.getRedirectResult(fb.auth);
+  } catch (err) {
+    emitStatus({ status: "error", lastError: mapFirebaseError(err) });
+  }
   return fb.authMod.onAuthStateChanged(fb.auth, async (fbUser) => {
     if (!fbUser) {
       emitStatus({ uid: null, status: "idle" });
-      if (typeof onUserSession === "function") onUserSession(null);
+      if (typeof onUserSession === "function") onUserSession(null, { offline: false });
       return;
     }
+    const provider = detectAuthProvider(fbUser);
+    const fallbackUsername = provider === "google"
+      ? deriveUsernameFromGoogle(fbUser.email, fbUser.uid)
+      : emailToUsername(fbUser.email);
     emitStatus({ uid: fbUser.uid, status: "syncing" });
     try {
-      const ref = fb.fsMod.doc(fb.db, "users", fbUser.uid);
-      const snap = await fb.fsMod.getDoc(ref);
-      const cloudDoc = snap.exists() ? snap.data() : null;
+      const { cloudDoc, existsInCloud } = await ensureCloudUserDoc(fb, fbUser);
       emitStatus({ online: true, status: "synced", lastSyncedAt: new Date().toISOString(), lastError: "" });
       if (typeof onUserSession === "function") {
         onUserSession({
           uid: fbUser.uid,
-          username: cloudDoc?.username || emailToUsername(fbUser.email),
-          displayName: cloudDoc?.displayName || emailToUsername(fbUser.email),
+          username: cloudDoc?.username || fallbackUsername,
+          displayName: cloudDoc?.displayName || fbUser.displayName || fallbackUsername,
           avatar: cloudDoc?.avatar || "🎓",
+          email: fbUser.email || "",
+          photoURL: fbUser.photoURL || "",
+          provider,
           progress: cloudDoc?.progress || null,
-          existsInCloud: Boolean(cloudDoc),
-        });
+          existsInCloud,
+        }, { offline: false });
       }
     } catch (err) {
       emitStatus({ status: "error", lastError: mapFirebaseError(err) });
       if (typeof onUserSession === "function") {
         onUserSession({
           uid: fbUser.uid,
-          username: emailToUsername(fbUser.email),
-          displayName: emailToUsername(fbUser.email),
+          username: fallbackUsername,
+          displayName: fbUser.displayName || fallbackUsername,
           avatar: "🎓",
+          email: fbUser.email || "",
+          photoURL: fbUser.photoURL || "",
+          provider,
           progress: null,
           existsInCloud: false,
-        });
+        }, { offline: false });
       }
     }
   });
+}
+
+export async function cloudSignInWithGoogle({ seedXp = 0, seedStreak = 0, seedProgress = {} } = {}) {
+  const fb = await initFirebaseSdk();
+  if (!fb) return { ok: false, offline: true, error: "Koneksi ke Firebase sedang offline. Periksa internet lalu coba lagi." };
+  try {
+    emitStatus({ status: "syncing", lastError: "" });
+    const provider = new fb.authMod.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+    let cred;
+    try {
+      cred = await fb.authMod.signInWithPopup(fb.auth, provider);
+    } catch (popupErr) {
+      const code = String(popupErr?.code || "");
+      if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
+        emitStatus({ status: "syncing", lastError: "" });
+        await fb.authMod.signInWithRedirect(fb.auth, provider);
+        return { ok: true, redirecting: true };
+      }
+      throw popupErr;
+    }
+
+    const fbUser = cred.user;
+    const { cloudDoc, created } = await ensureCloudUserDoc(fb, fbUser, {
+      displayName: fbUser.displayName || "",
+      avatar: "🎓",
+      xp: seedXp,
+      streak: seedStreak,
+      progress: seedProgress,
+    });
+    const username = cloudDoc?.username || deriveUsernameFromGoogle(fbUser.email, fbUser.uid);
+    const displayName = cloudDoc?.displayName || fbUser.displayName || username;
+    const avatar = cloudDoc?.avatar || "🎓";
+    emitStatus({ uid: fbUser.uid, online: true, status: "synced", lastSyncedAt: new Date().toISOString(), lastError: "" });
+    return {
+      ok: true,
+      isNewUser: created,
+      user: {
+        uid: fbUser.uid,
+        username,
+        displayName,
+        avatar,
+        email: fbUser.email || "",
+        photoURL: fbUser.photoURL || "",
+        provider: "google",
+      },
+      progress: cloudDoc?.progress || null,
+      existsInCloud: true,
+    };
+  } catch (err) {
+    const msg = mapFirebaseError(err);
+    emitStatus({ status: "error", lastError: msg });
+    return { ok: false, code: err?.code, error: msg };
+  }
 }
 
 export async function cloudRegister({ username, displayName, password, avatar, xp, streak, progress }) {

@@ -6,7 +6,16 @@
   "auth": {
     "providers": {
       "emailPassword": true,
-      "anonymous": false
+      "anonymous": false,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "RuangSNBT",
+        "supportEmail": "irhammuhamad124@gmail.com",
+        "authorizedRedirectUris": [
+          "https://ruangsnbt-app.firebaseapp.com/__/auth/handler",
+          "https://ruangsnbt-eta.vercel.app",
+          "http://localhost:4173"
+        ]
+      }
     }
   }
 }

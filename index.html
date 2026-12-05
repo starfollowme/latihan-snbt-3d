@@ -106,8 +106,8 @@
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
             <span id="utbk-countdown-text">H-— Menuju UTBK</span>
           </button>
-          <button class="hero-auth-chip" id="hero-auth-chip" type="button" title="Masuk dengan username atau buka profil &amp; Kode Sync">
-            <span id="hero-auth-text">👤 Mode Tamu • Buat @username</span>
+          <button class="hero-auth-chip" id="hero-auth-chip" type="button" title="Masuk dengan Google atau buka profil &amp; Cloud Sync">
+            <span id="hero-auth-text">🔒 Masuk / Daftar Akun</span>
           </button>
         </div>
         <h1 class="rg-hero-title" id="hero-greeting">Halo, Pejuang PTN! Siap belajar hari ini?</h1>
@@ -1013,12 +1013,24 @@
   <div class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-dialog-title">
     <button class="icon-btn sm auth-close" id="auth-close-btn" type="button" aria-label="Tutup jendela akun">&times;</button>
 
-    <!-- STATE A: MASUK / DAFTAR / KODE SYNC -->
+    <!-- STATE A: MASUK GOOGLE / DAFTAR USERNAME / KODE SYNC -->
     <div id="auth-form-view">
       <button class="btn ghost sm" id="auth-back-to-prof" type="button" hidden style="margin-bottom:8px;">&larr; Kembali ke Profil</button>
       <span class="pill teal">AKUN CLOUD FIREBASE</span>
-      <h2 id="auth-dialog-title" class="auth-title">Masuk atau Buat @username</h2>
-      <p class="auth-sub">Cukup buat <strong>@username + password</strong> — XP, streak, 4.589 kartu hafalan, dan progres belajarmu otomatis tersimpan di <strong>Firebase Cloud</strong> (sinkron otomatis HP &harr; Laptop!).</p>
+      <h2 id="auth-dialog-title" class="auth-title">Masuk atau Daftar RuangSNBT</h2>
+      <p class="auth-sub">Login 1-klik pakai <strong>Google</strong> atau daftar dengan <strong>@username + password</strong>. XP, 4.589 kartu hafalan, dan skor tryout otomatis sinkron di <strong>Firebase Cloud</strong>.</p>
+
+      <button class="btn-google full" id="auth-google-btn" type="button">
+        <svg class="google-ic" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.54-5.17 3.54-8.87z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.1A12 12 0 0 0 12 24z"/>
+          <path fill="#FBBC05" d="M5.28 14.29A7.22 7.22 0 0 1 4.9 12c0-.79.14-1.57.38-2.29V6.61H1.29a12 12 0 0 0 0 10.78l3.99-3.1z"/>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.61l3.99 3.1c.95-2.85 3.6-4.96 6.72-4.96z"/>
+        </svg>
+        <span id="auth-google-label">Lanjutkan dengan Google</span>
+      </button>
+
+      <div class="auth-divider"><span>atau masuk / daftar pakai @username</span></div>
 
       <div class="seg auth-tabs" id="auth-mode-tabs">
         <button class="seg-btn active" data-amode="login" type="button">Masuk</button>
@@ -1086,7 +1098,8 @@
       <p class="auth-feedback" id="auth-feedback" hidden role="alert"></p>
 
       <div class="auth-foot">
-        <button class="btn ghost full" id="auth-guest-btn" type="button">Lanjut sebagai Tamu &rarr;</button>
+        <p class="auth-gate-note" id="auth-gate-note">🔒 Wajib masuk atau daftar akun dulu untuk mulai belajar (mode tamu dinonaktifkan agar progresmu aman di Firebase Cloud).</p>
+        <button class="btn ghost full" id="auth-cancel-switch-btn" type="button" hidden>Batal &amp; Kembali</button>
       </div>
     </div>
 
@@ -1096,7 +1109,10 @@
         <div class="prof-avatar-lg" id="prof-avatar">🎓</div>
         <div style="min-width:0;flex:1;">
           <h2 id="prof-name" class="auth-title" style="margin:0;">Nama</h2>
-          <p id="prof-handle" class="muted-sm">@username</p>
+          <div class="prof-handle-row">
+            <p id="prof-handle" class="muted-sm" style="margin:0;">@username</p>
+            <span class="pill info" id="prof-provider-badge" hidden>Google</span>
+          </div>
         </div>
       </div>
 
@@ -1135,14 +1151,17 @@
             <span>Avatar</span>
             <div class="avatar-grid" id="prof-edit-avatars"></div>
           </div>
-          <label class="auth-field">
-            <span>Password Lama (isi jika ingin ganti)</span>
-            <input type="password" id="prof-cur-pin" placeholder="kosongkan jika tidak ganti">
-          </label>
-          <label class="auth-field">
-            <span>Password Baru (min. 6 karakter)</span>
-            <input type="password" id="prof-new-pin" placeholder="minimal 6 karakter">
-          </label>
+          <div id="prof-pw-fields" style="display:flex;flex-direction:column;gap:11px;">
+            <label class="auth-field">
+              <span>Password Lama (isi jika ingin ganti)</span>
+              <input type="password" id="prof-cur-pin" placeholder="kosongkan jika tidak ganti">
+            </label>
+            <label class="auth-field">
+              <span>Password Baru (min. 6 karakter)</span>
+              <input type="password" id="prof-new-pin" placeholder="minimal 6 karakter">
+            </label>
+          </div>
+          <p class="muted-sm" id="prof-google-pw-note" hidden style="margin:0;">Akun ini login menggunakan <strong>Google</strong> (pengaturan kata sandi dikelola langsung oleh Google).</p>
           <button class="btn primary sm" id="prof-save-btn" type="submit">Simpan Perubahan</button>
           <p class="muted-sm" id="prof-edit-msg"></p>
         </form>
@@ -1150,7 +1169,7 @@
 
       <div class="prof-actions">
         <button class="btn outline sm" id="prof-switch-btn" type="button">Ganti / Tambah Akun</button>
-        <button class="btn ghost sm" id="prof-logout-btn" type="button">Keluar (Mode Tamu)</button>
+        <button class="btn ghost sm" id="prof-logout-btn" type="button">Keluar Akun</button>
       </div>
     </div>
   </div>

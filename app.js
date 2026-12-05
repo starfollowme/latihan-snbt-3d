@@ -26,6 +26,7 @@ import {
   getCloudSyncState,
   onCloudSyncStatus,
   subscribeCloudAuth,
+  cloudSignInWithGoogle,
   cloudRegister,
   cloudLogin,
   cloudPushProgress,
@@ -2801,6 +2802,13 @@ document.addEventListener("DOMContentLoaded", async () => {
   initTheme();
   syncSfxUI();
   syncAmbientUI();
+  // Kunci Auth Gate seketika (0ms) sebelum data JSON selesai dimuat bila belum login
+  bindAuthModalEvents();
+  updateAuthUI();
+  if (!getActiveUser()) {
+    openAuthModal("login");
+  }
+  initCloudAuthSync();
   if ($("#scratchpad-canvas")) {
     scratchpad = new ScratchpadController($("#scratchpad-canvas"));
   }
@@ -3097,15 +3105,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     exitWorkspace();
   });
 
-  bindAuthModalEvents();
-  initCloudAuthSync();
   updateAuthUI();
   renderDashboard();
   initScene();
 
-  // Tampilkan modal sambutan ringan 1x bagi pengunjung baru (bisa langsung pilih Lanjut sebagai Tamu)
-  if (!getActiveUser() && !isAuthPromptSeen()) {
-    openAuthModal("register");
+  // Pastikan Auth Gate tetap terkunci bila belum ada sesi aktif
+  if (!getActiveUser()) {
+    openAuthModal("login");
   }
 
   // Daftarkan PWA Service Worker agar 4.337 soal + Cheat Sheet bisa offline
@@ -3128,6 +3134,24 @@ function showAuthFeedback(msg, isError = true) {
   el.textContent = msg;
 }
 
+function renderAvatarElement(el, user, imgClass) {
+  if (!el) return;
+  el.textContent = "";
+  const url = String(user?.photoURL || "").trim();
+  const hasPhoto = user?.provider === "google" && /^https:\/\//i.test(url) && user?.avatar === AVATARS[0];
+  if (hasPhoto) {
+    const img = document.createElement("img");
+    img.src = url;
+    img.alt = user.displayName || user.username || "Avatar";
+    img.className = imgClass;
+    img.referrerPolicy = "no-referrer";
+    img.onerror = () => { el.textContent = user.avatar || AVATARS[0]; };
+    el.appendChild(img);
+    return;
+  }
+  el.textContent = user?.avatar || AVATARS[0];
+}
+
 function updateAuthUI() {
   const user = getActiveUser();
   const navBtn = $("#auth-nav-btn");
@@ -3138,16 +3162,16 @@ function updateAuthUI() {
 
   if (user) {
     navBtn?.classList.add("logged-in");
-    if (navAv) navAv.textContent = user.avatar;
+    renderAvatarElement(navAv, user, "auth-nav-photo");
     if (navLbl) navLbl.textContent = `@${user.username}`;
-    if (heroChip) heroChip.textContent = `${user.avatar} @${user.username} • Profil & Sync`;
+    if (heroChip) heroChip.textContent = `${user.avatar} @${user.username} • Profil & Cloud`;
     if (heroGreet) heroGreet.textContent = `Halo, ${user.displayName}! Siap belajar hari ini?`;
   } else {
     navBtn?.classList.remove("logged-in");
-    if (navAv) navAv.textContent = "👤";
+    if (navAv) navAv.textContent = "🔒";
     if (navLbl) navLbl.textContent = "Masuk";
-    if (heroChip) heroChip.textContent = "👤 Mode Tamu • Buat @username";
-    if (heroGreet) heroGreet.textContent = "Halo, Pejuang PTN! Siap belajar hari ini?";
+    if (heroChip) heroChip.textContent = "🔒 Masuk / Daftar Akun";
+    if (heroGreet) heroGreet.textContent = "Halo, Pejuang PTN! Masuk dulu untuk mulai belajar.";
   }
 }
 
@@ -3155,6 +3179,7 @@ function refreshAfterAuthChange() {
   updateAuthUI();
   updateTopStatsUI();
   if (quiz || viewer) exitWorkspace();
+  if (!BANK) return;
   renderDashboard();
   if (activeTab === "basics") renderBasicsTab();
   if (activeTab === "quiz-hub") renderQuizHub();
@@ -3247,16 +3272,25 @@ function updateCloudStatusBadge(state = getCloudSyncState()) {
 
 function initCloudAuthSync() {
   onCloudSyncStatus((st) => updateCloudStatusBadge(st));
-  subscribeCloudAuth((session) => {
-    if (!session) return;
+  subscribeCloudAuth((session, meta = {}) => {
+    if (!session) {
+      if (!getActiveUser() && !meta?.offline) {
+        openAuthModal("login");
+      }
+      return;
+    }
     upsertCloudSessionAccount({
       username: session.username,
       displayName: session.displayName,
       avatar: session.avatar,
+      provider: session.provider || "password",
+      email: session.email || "",
+      photoURL: session.photoURL || "",
     });
     if (session.progress) {
       applyUserProgressEntries(session.username, session.progress);
     }
+    closeAuthModal(true);
     refreshAfterAuthChange();
     if (!session.existsInCloud) scheduleCloudPush(true);
   });
@@ -3265,9 +3299,22 @@ function initCloudAuthSync() {
 function renderProfileModalView() {
   const user = getActiveUser();
   if (!user) return;
-  $("#prof-avatar").textContent = user.avatar;
+  renderAvatarElement($("#prof-avatar"), user, "prof-avatar-img");
   $("#prof-name").textContent = user.displayName;
-  $("#prof-handle").textContent = `@${user.username}`;
+  $("#prof-handle").textContent = user.email && user.provider === "google"
+    ? `@${user.username} • ${user.email}`
+    : `@${user.username}`;
+  const provBadge = $("#prof-provider-badge");
+  if (provBadge) {
+    const isGoogle = user.provider === "google";
+    provBadge.hidden = !isGoogle;
+    provBadge.textContent = isGoogle ? "Google" : "";
+  }
+  const pwFields = $("#prof-pw-fields");
+  const googlePwNote = $("#prof-google-pw-note");
+  if (pwFields) pwFields.hidden = user.provider === "google";
+  if (googlePwNote) googlePwNote.hidden = user.provider !== "google";
+
   $("#prof-xp").textContent = `${getXp().toLocaleString("id-ID")} XP`;
   const doneLessons = Object.keys(getDoneLessons()).length;
   const knownVocab = Object.keys(getKnownVocab()).length;
@@ -3289,7 +3336,13 @@ function openAuthModal(mode = "auto") {
   const modal = $("#auth-modal");
   if (!modal) return;
   const user = getActiveUser();
+  const isLocked = !user;
   const showProfile = mode === "auto" && Boolean(user);
+
+  modal.classList.toggle("locked", isLocked);
+  document.body.classList.toggle("auth-gate-locked", isLocked);
+  const closeBtn = $("#auth-close-btn");
+  if (closeBtn) closeBtn.hidden = isLocked;
 
   $("#auth-form-view").hidden = showProfile;
   $("#auth-profile-view").hidden = !showProfile;
@@ -3298,20 +3351,26 @@ function openAuthModal(mode = "auto") {
     renderProfileModalView();
   } else {
     const backBtn = $("#auth-back-to-prof");
-    if (backBtn) backBtn.hidden = !user;
-    const guestBtn = $("#auth-guest-btn");
-    if (guestBtn) guestBtn.textContent = user ? "Tutup" : "Lanjut sebagai Tamu →";
-    const defaultMode = mode === "auto"
-      ? (listAccounts().length > 0 ? "login" : "register")
-      : mode;
+    if (backBtn) backBtn.hidden = isLocked;
+    const cancelBtn = $("#auth-cancel-switch-btn");
+    if (cancelBtn) cancelBtn.hidden = isLocked;
+    const gateNote = $("#auth-gate-note");
+    if (gateNote) gateNote.hidden = !isLocked;
+    const defaultMode = mode === "auto" ? "login" : mode;
     setAuthFormMode(defaultMode);
   }
   modal.hidden = false;
 }
 
 function closeAuthModal(markSeen = true) {
+  // Jangan pernah izinkan menutup modal bila belum login (mode tamu dinonaktifkan)
+  if (!getActiveUser()) return;
   const modal = $("#auth-modal");
-  if (modal) modal.hidden = true;
+  if (modal) {
+    modal.hidden = true;
+    modal.classList.remove("locked");
+  }
+  document.body.classList.remove("auth-gate-locked");
   if (markSeen) markAuthPromptSeen();
 }
 
@@ -3319,12 +3378,53 @@ function bindAuthModalEvents() {
   $("#auth-nav-btn")?.addEventListener("click", () => { SoundFX.click(); openAuthModal("auto"); });
   $("#hero-auth-chip")?.addEventListener("click", () => { SoundFX.click(); openAuthModal("auto"); });
   $("#auth-close-btn")?.addEventListener("click", () => closeAuthModal(true));
-  $("#auth-guest-btn")?.addEventListener("click", () => { SoundFX.click(); closeAuthModal(true); });
+  $("#auth-cancel-switch-btn")?.addEventListener("click", () => { SoundFX.click(); closeAuthModal(true); });
   $("#auth-modal")?.addEventListener("click", (e) => {
-    if (e.target === $("#auth-modal")) closeAuthModal(true);
+    if (e.target === $("#auth-modal") && getActiveUser()) closeAuthModal(true);
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !$("#auth-modal")?.hidden) closeAuthModal(true);
+    if (e.key === "Escape" && !$("#auth-modal")?.hidden && getActiveUser()) closeAuthModal(true);
+  });
+
+  // 1-Klik Login / Daftar dengan Google (Firebase Auth)
+  $("#auth-google-btn")?.addEventListener("click", async () => {
+    SoundFX.click();
+    const btn = $("#auth-google-btn");
+    const lbl = $("#auth-google-label");
+    btn.disabled = true;
+    if (lbl) lbl.textContent = "Menghubungkan ke Google…";
+    showAuthFeedback("");
+
+    try {
+      const res = await cloudSignInWithGoogle();
+      if (res.redirecting) {
+        if (lbl) lbl.textContent = "Mengalihkan ke Google…";
+        return;
+      }
+      if (res.ok && res.user) {
+        upsertCloudSessionAccount({
+          username: res.user.username,
+          displayName: res.user.displayName,
+          avatar: res.user.avatar,
+          provider: "google",
+          email: res.user.email,
+          photoURL: res.user.photoURL,
+        });
+        if (res.progress) {
+          applyUserProgressEntries(res.user.username, res.progress);
+        }
+        SoundFX.complete();
+        if (res.isNewUser) launchConfetti();
+        closeAuthModal(true);
+        refreshAfterAuthChange();
+        return;
+      }
+      showAuthFeedback(res.error || "Gagal masuk dengan Google.", true);
+      SoundFX.wrong?.();
+    } finally {
+      btn.disabled = false;
+      if (lbl) lbl.textContent = "Lanjutkan dengan Google";
+    }
   });
 
   $("#auth-mode-tabs")?.addEventListener("click", (e) => {
@@ -3594,7 +3694,7 @@ function bindAuthModalEvents() {
     scheduleCloudPush(true);
     await cloudLogout();
     logoutToGuest();
-    closeAuthModal(true);
     refreshAfterAuthChange();
+    openAuthModal("login");
   });
 }

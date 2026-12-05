@@ -149,6 +149,10 @@ export function getActiveUser() {
     username: acc.username,
     displayName: acc.displayName || acc.username,
     avatar: acc.avatar || AVATARS[0],
+    provider: acc.provider || "password",
+    email: acc.email || "",
+    photoURL: acc.photoURL || "",
+    cloud: Boolean(acc.cloud),
     createdAt: acc.createdAt,
     lastLoginAt: acc.lastLoginAt,
   };
@@ -403,7 +407,16 @@ export function applyUserProgressEntries(username, cloudProgress = {}, { preferC
   return applied;
 }
 
-export function upsertCloudSessionAccount({ username, displayName = "", avatar = AVATARS[0], pin = "", migrateGuest = false }) {
+export function upsertCloudSessionAccount({
+  username,
+  displayName = "",
+  avatar = AVATARS[0],
+  pin = "",
+  provider = "password",
+  email = "",
+  photoURL = "",
+  migrateGuest = false,
+}) {
   const uCheck = normalizeUsername(username);
   if (!uCheck.ok) return { ok: false, error: uCheck.error };
   const accounts = getAccountsMap();
@@ -415,6 +428,9 @@ export function upsertCloudSessionAccount({ username, displayName = "", avatar =
     username: uCheck.username,
     displayName: String(displayName || prev?.displayName || uCheck.username).trim().slice(0, 32),
     avatar: AVATARS.includes(avatar) ? avatar : (prev?.avatar || AVATARS[0]),
+    provider: provider || prev?.provider || "password",
+    email: String(email || prev?.email || "").trim().slice(0, 120),
+    photoURL: String(photoURL || prev?.photoURL || "").trim().slice(0, 500),
     salt,
     hash,
     cloud: true,

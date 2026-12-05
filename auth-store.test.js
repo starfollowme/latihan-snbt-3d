@@ -23,6 +23,7 @@ import {
   FIREBASE_CONFIG,
   usernameToFirebaseEmail,
   emailToUsername,
+  deriveUsernameFromGoogle,
   mapFirebaseError,
   buildProgressPayload,
   buildFirestoreUserDoc,
@@ -184,4 +185,40 @@ test("firebase-sync helpers build rules-compliant Firestore user docs and merge 
   });
   assert.equal(localStorage.getItem("snbt3d-u:irham_2027:xp"), "350");
   assert.deepEqual(JSON.parse(localStorage.getItem("snbt3d-u:irham_2027:lessons-done")), { "en-1": "t1", "pu-1": "t2" });
+});
+
+test("Google Sign-In username derivation and session metadata always satisfy Firestore rules", () => {
+  const cases = [
+    ["irhammuhamad124@gmail.com", "UID_ABC123456"],
+    ["A+B-C!@gmail.com", "UID_SHORT999"],
+    ["ab@gmail.com", "UID_SHORT999"],
+    ["guest@gmail.com", "UID_GUEST777"],
+    ["tamu@gmail.com", "UID_TAMU777"],
+    ["super.long.email.address.over.twenty@gmail.com", "UID_LONG"],
+    ["", "XYZ987654321"],
+  ];
+  for (const [email, uid] of cases) {
+    const uname = deriveUsernameFromGoogle(email, uid);
+    assert.ok(uname.length >= 3 && uname.length <= 20, `invalid length for ${email} -> ${uname}`);
+    assert.match(uname, /^[a-z0-9][a-z0-9_.]*$/, `invalid regex for ${email} -> ${uname}`);
+    assert.notEqual(uname, "guest");
+    assert.notEqual(uname, "tamu");
+  }
+  assert.equal(deriveUsernameFromGoogle("irhammuhamad124@gmail.com", "u1"), "irhammuhamad124");
+  assert.match(mapFirebaseError({ code: "auth/popup-closed-by-user" }), /login Google ditutup/i);
+  assert.match(mapFirebaseError({ code: "auth/unauthorized-domain" }), /Authorized Domains/);
+
+  installMockStorage({});
+  const res = upsertCloudSessionAccount({
+    username: "irhammuhamad124",
+    displayName: "Irham Muhamad",
+    avatar: "🎓",
+    provider: "google",
+    email: "irhammuhamad124@gmail.com",
+    photoURL: "https://lh3.googleusercontent.com/a/photo",
+  });
+  assert.equal(res.ok, true);
+  assert.equal(res.user.provider, "google");
+  assert.equal(res.user.email, "irhammuhamad124@gmail.com");
+  assert.equal(res.user.photoURL, "https://lh3.googleusercontent.com/a/photo");
 });
