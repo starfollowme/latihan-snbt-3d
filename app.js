@@ -3,6 +3,21 @@ import { getMasteryTier } from "./scene-effects.js";
 import { CHEATSHEETS } from "./data/cheatsheets.js";
 import { BEGINNER_TRACKS, TRACK_BY_ID, SUBTEST_TO_TRACK, buildVocabQuiz } from "./data/beginner-curriculum.js";
 import {
+  AVATARS,
+  scopeStorageKey,
+  getActiveUser,
+  listAccounts,
+  hasGuestProgress,
+  isAuthPromptSeen,
+  markAuthPromptSeen,
+  registerAccount,
+  loginAccount,
+  logoutToGuest,
+  updateProfile,
+  exportAccountSyncCode,
+  importAccountSyncCode,
+} from "./auth-store.js";
+import {
   SoundFX,
   AmbientAudio,
   ScratchpadController,
@@ -153,12 +168,12 @@ function todayKey() {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
-/* ---------- Storage Helpers ---------- */
+/* ---------- Storage Helpers (Terisolasi per @username Aktif) ---------- */
 function readJson(key, fallback) {
-  try { return JSON.parse(localStorage.getItem(key) || "null") ?? fallback; } catch { return fallback; }
+  try { return JSON.parse(localStorage.getItem(scopeStorageKey(key)) || "null") ?? fallback; } catch { return fallback; }
 }
 function writeJson(key, val) {
-  try { localStorage.setItem(key, JSON.stringify(val)); } catch { /* abaikan */ }
+  try { localStorage.setItem(scopeStorageKey(key), JSON.stringify(val)); } catch { /* abaikan */ }
 }
 
 function bestScores() { return readJson("snbt3d-best", {}); }
@@ -2861,6 +2876,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   // Backup Export / Import
+  $("#btn-open-auth-from-rapor")?.addEventListener("click", () => openAuthModal("auto"));
   $("#btn-export-backup")?.addEventListener("click", () => {
     const payload = buildBackupPayload();
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
@@ -2884,8 +2900,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       applyTheme(savedTheme === "dark" ? "dark" : "light");
       SoundFX.setMuted(Boolean(readJson("snbt3d-sfx-muted", false)));
       syncSfxUI();
-      updateTopStatsUI();
-      renderProgressTab();
+      refreshAfterAuthChange();
       $("#backup-status").textContent = `Restore berhasil! ${count} data progres dipulihkan.`;
       SoundFX.complete();
     } catch (err) {
@@ -3042,11 +3057,310 @@ document.addEventListener("DOMContentLoaded", async () => {
     exitWorkspace();
   });
 
+  bindAuthModalEvents();
+  updateAuthUI();
   renderDashboard();
   initScene();
+
+  // Tampilkan modal sambutan ringan 1x bagi pengunjung baru (bisa langsung pilih Lanjut sebagai Tamu)
+  if (!getActiveUser() && !isAuthPromptSeen()) {
+    openAuthModal("register");
+  }
 
   // Daftarkan PWA Service Worker agar 4.337 soal + Cheat Sheet bisa offline
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   }
 });
+
+/* ---------- Akun Lokal (@username + PIN), Multi-Akun & Kode Sync ---------- */
+let authModalMode = "login";
+let authRegAvatar = AVATARS[0];
+let authEditAvatar = AVATARS[0];
+
+function showAuthFeedback(msg, isError = true) {
+  const el = $("#auth-feedback");
+  if (!el) return;
+  if (!msg) { el.hidden = true; el.textContent = ""; return; }
+  el.hidden = false;
+  el.className = `auth-feedback ${isError ? "err" : "ok"}`;
+  el.textContent = msg;
+}
+
+function updateAuthUI() {
+  const user = getActiveUser();
+  const navBtn = $("#auth-nav-btn");
+  const navAv = $("#auth-nav-avatar");
+  const navLbl = $("#auth-nav-label");
+  const heroChip = $("#hero-auth-text");
+  const heroGreet = $("#hero-greeting");
+
+  if (user) {
+    navBtn?.classList.add("logged-in");
+    if (navAv) navAv.textContent = user.avatar;
+    if (navLbl) navLbl.textContent = `@${user.username}`;
+    if (heroChip) heroChip.textContent = `${user.avatar} @${user.username} • Profil & Sync`;
+    if (heroGreet) heroGreet.textContent = `Halo, ${user.displayName}! Siap belajar hari ini?`;
+  } else {
+    navBtn?.classList.remove("logged-in");
+    if (navAv) navAv.textContent = "👤";
+    if (navLbl) navLbl.textContent = "Masuk";
+    if (heroChip) heroChip.textContent = "👤 Mode Tamu • Buat @username";
+    if (heroGreet) heroGreet.textContent = "Halo, Pejuang PTN! Siap belajar hari ini?";
+  }
+}
+
+function refreshAfterAuthChange() {
+  updateAuthUI();
+  updateTopStatsUI();
+  if (quiz || viewer) exitWorkspace();
+  renderDashboard();
+  if (activeTab === "basics") renderBasicsTab();
+  if (activeTab === "quiz-hub") renderQuizHub();
+  if (activeTab === "catalog") renderCatalog();
+  if (activeTab === "progress") renderProgressTab();
+  if (currentSubhubCode) openSubtestHub(currentSubhubCode);
+  window.__refreshSceneLabels?.();
+}
+
+function renderAvatarPicker(containerSel, selected, onPick) {
+  const box = $(containerSel);
+  if (!box) return;
+  box.innerHTML = AVATARS.map(av =>
+    `<button class="avatar-opt ${av === selected ? "selected" : ""}" data-av="${av}" type="button" aria-label="Pilih avatar ${av}">${av}</button>`
+  ).join("");
+  box.querySelectorAll(".avatar-opt").forEach(btn => {
+    btn.addEventListener("click", () => {
+      SoundFX.click();
+      onPick(btn.dataset.av);
+      renderAvatarPicker(containerSel, btn.dataset.av, onPick);
+    });
+  });
+}
+
+function renderSavedAccountsPicker() {
+  const list = listAccounts();
+  const wrap = $("#auth-saved-wrap");
+  const box = $("#auth-saved-list");
+  if (!wrap || !box) return;
+  if (!list.length) {
+    wrap.hidden = true;
+    return;
+  }
+  wrap.hidden = false;
+  box.innerHTML = list.map(a =>
+    `<button class="auth-saved-chip" data-uname="${escHtml(a.username)}" type="button">${escHtml(a.avatar)} @${escHtml(a.username)} <small>${a.stats.xp.toLocaleString("id-ID")} XP</small></button>`
+  ).join("");
+  box.querySelectorAll(".auth-saved-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      SoundFX.click();
+      $("#auth-login-user").value = btn.dataset.uname;
+      $("#auth-login-pin").focus();
+      showAuthFeedback("");
+    });
+  });
+}
+
+function setAuthFormMode(mode) {
+  authModalMode = mode;
+  showAuthFeedback("");
+  $$("#auth-mode-tabs .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.amode === mode));
+  $("#auth-panel-login").hidden = mode !== "login";
+  $("#auth-panel-register").hidden = mode !== "register";
+  $("#auth-panel-sync").hidden = mode !== "sync";
+  if (mode === "login") renderSavedAccountsPicker();
+  if (mode === "register") {
+    renderAvatarPicker("#auth-reg-avatars", authRegAvatar, (av) => { authRegAvatar = av; });
+    const migWrap = $("#auth-reg-migrate-wrap");
+    if (migWrap) migWrap.hidden = Boolean(getActiveUser()) || !hasGuestProgress();
+  }
+}
+
+function renderProfileModalView() {
+  const user = getActiveUser();
+  if (!user) return;
+  $("#prof-avatar").textContent = user.avatar;
+  $("#prof-name").textContent = user.displayName;
+  $("#prof-handle").textContent = `@${user.username}`;
+  $("#prof-xp").textContent = `${getXp().toLocaleString("id-ID")} XP`;
+  const doneLessons = Object.keys(getDoneLessons()).length;
+  const knownVocab = Object.keys(getKnownVocab()).length;
+  $("#prof-lessons").textContent = `${doneLessons}/36`;
+  $("#prof-vocab").textContent = knownVocab.toLocaleString("id-ID");
+
+  $("#prof-edit-name").value = user.displayName;
+  $("#prof-cur-pin").value = "";
+  $("#prof-new-pin").value = "";
+  $("#prof-edit-msg").textContent = "";
+  $("#prof-sync-msg").textContent = "";
+  $("#prof-sync-output").hidden = true;
+  authEditAvatar = user.avatar;
+  renderAvatarPicker("#prof-edit-avatars", authEditAvatar, (av) => { authEditAvatar = av; });
+}
+
+function openAuthModal(mode = "auto") {
+  const modal = $("#auth-modal");
+  if (!modal) return;
+  const user = getActiveUser();
+  const showProfile = mode === "auto" && Boolean(user);
+
+  $("#auth-form-view").hidden = showProfile;
+  $("#auth-profile-view").hidden = !showProfile;
+
+  if (showProfile) {
+    renderProfileModalView();
+  } else {
+    const backBtn = $("#auth-back-to-prof");
+    if (backBtn) backBtn.hidden = !user;
+    const guestBtn = $("#auth-guest-btn");
+    if (guestBtn) guestBtn.textContent = user ? "Tutup" : "Lanjut sebagai Tamu →";
+    const defaultMode = mode === "auto"
+      ? (listAccounts().length > 0 ? "login" : "register")
+      : mode;
+    setAuthFormMode(defaultMode);
+  }
+  modal.hidden = false;
+}
+
+function closeAuthModal(markSeen = true) {
+  const modal = $("#auth-modal");
+  if (modal) modal.hidden = true;
+  if (markSeen) markAuthPromptSeen();
+}
+
+function bindAuthModalEvents() {
+  $("#auth-nav-btn")?.addEventListener("click", () => { SoundFX.click(); openAuthModal("auto"); });
+  $("#hero-auth-chip")?.addEventListener("click", () => { SoundFX.click(); openAuthModal("auto"); });
+  $("#auth-close-btn")?.addEventListener("click", () => closeAuthModal(true));
+  $("#auth-guest-btn")?.addEventListener("click", () => { SoundFX.click(); closeAuthModal(true); });
+  $("#auth-modal")?.addEventListener("click", (e) => {
+    if (e.target === $("#auth-modal")) closeAuthModal(true);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !$("#auth-modal")?.hidden) closeAuthModal(true);
+  });
+
+  $("#auth-mode-tabs")?.addEventListener("click", (e) => {
+    const btn = e.target.closest(".seg-btn");
+    if (!btn) return;
+    SoundFX.click();
+    setAuthFormMode(btn.dataset.amode);
+  });
+
+  $("#auth-back-to-prof")?.addEventListener("click", () => {
+    SoundFX.click();
+    openAuthModal("auto");
+  });
+
+  // Login Form
+  $("#auth-login-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const res = loginAccount({
+      username: $("#auth-login-user").value,
+      pin: $("#auth-login-pin").value,
+    });
+    if (!res.ok) {
+      showAuthFeedback(res.error, true);
+      SoundFX.wrong?.();
+      return;
+    }
+    $("#auth-login-pin").value = "";
+    SoundFX.complete();
+    closeAuthModal(true);
+    refreshAfterAuthChange();
+  });
+
+  // Register Form
+  $("#auth-reg-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const shouldMigrate = !getActiveUser() && Boolean($("#auth-reg-migrate")?.checked);
+    const res = registerAccount({
+      username: $("#auth-reg-user").value,
+      displayName: $("#auth-reg-name").value,
+      pin: $("#auth-reg-pin").value,
+      avatar: authRegAvatar,
+      migrateGuest: shouldMigrate,
+    });
+    if (!res.ok) {
+      showAuthFeedback(res.error, true);
+      SoundFX.wrong?.();
+      return;
+    }
+    $("#auth-reg-user").value = "";
+    $("#auth-reg-name").value = "";
+    $("#auth-reg-pin").value = "";
+    SoundFX.complete();
+    launchConfetti();
+    closeAuthModal(true);
+    refreshAfterAuthChange();
+  });
+
+  // Sync Code Import Form
+  $("#auth-sync-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const res = importAccountSyncCode($("#auth-sync-in-input").value);
+    if (!res.ok) {
+      showAuthFeedback(res.error, true);
+      SoundFX.wrong?.();
+      return;
+    }
+    $("#auth-sync-in-input").value = "";
+    SoundFX.complete();
+    launchConfetti();
+    closeAuthModal(true);
+    refreshAfterAuthChange();
+  });
+
+  // Profile Edit Form
+  $("#prof-edit-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const res = updateProfile({
+      displayName: $("#prof-edit-name").value,
+      avatar: authEditAvatar,
+      currentPin: $("#prof-cur-pin").value,
+      newPin: $("#prof-new-pin").value,
+    });
+    const msgEl = $("#prof-edit-msg");
+    if (!res.ok) {
+      msgEl.textContent = `❌ ${res.error}`;
+      return;
+    }
+    msgEl.textContent = "✅ Profil berhasil diperbarui!";
+    SoundFX.correct(2);
+    renderProfileModalView();
+    updateAuthUI();
+  });
+
+  // Profile Copy Sync Code
+  $("#prof-copy-sync")?.addEventListener("click", async () => {
+    const res = exportAccountSyncCode();
+    const msgEl = $("#prof-sync-msg");
+    const outEl = $("#prof-sync-output");
+    if (!res.ok) {
+      msgEl.textContent = `❌ ${res.error}`;
+      return;
+    }
+    outEl.hidden = false;
+    outEl.value = res.code;
+    outEl.select();
+    try {
+      await navigator.clipboard.writeText(res.code);
+      msgEl.textContent = `✅ Kode Sync berhasil disalin (${res.keyCount} data progres)! Tempel di perangkat lain untuk login instan.`;
+    } catch {
+      msgEl.textContent = `Kode Sync siap (${res.keyCount} data progres) — salin teks di kotak atas.`;
+    }
+    SoundFX.correct(1);
+  });
+
+  // Switch / Add Account & Logout
+  $("#prof-switch-btn")?.addEventListener("click", () => {
+    SoundFX.click();
+    openAuthModal(listAccounts().length > 1 ? "login" : "register");
+  });
+  $("#prof-logout-btn")?.addEventListener("click", () => {
+    SoundFX.click();
+    logoutToGuest();
+    closeAuthModal(true);
+    refreshAfterAuthChange();
+  });
+}
