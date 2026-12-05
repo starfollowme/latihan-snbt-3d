@@ -7,3 +7,7 @@ scripts/
 data/.*.json
 questions.json
 *.traineddata
+firebase.json
+.firebaserc
+firestore.rules
+firestore.indexes.json

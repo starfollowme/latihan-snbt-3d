@@ -4,6 +4,8 @@ import { CHEATSHEETS } from "./data/cheatsheets.js";
 import { BEGINNER_TRACKS, TRACK_BY_ID, SUBTEST_TO_TRACK, buildVocabQuiz } from "./data/beginner-curriculum.js";
 import {
   AVATARS,
+  normalizeUsername,
+  validatePin,
   scopeStorageKey,
   getActiveUser,
   listAccounts,
@@ -14,9 +16,22 @@ import {
   loginAccount,
   logoutToGuest,
   updateProfile,
+  collectUserProgressEntries,
+  applyUserProgressEntries,
+  upsertCloudSessionAccount,
   exportAccountSyncCode,
   importAccountSyncCode,
 } from "./auth-store.js";
+import {
+  getCloudSyncState,
+  onCloudSyncStatus,
+  subscribeCloudAuth,
+  cloudRegister,
+  cloudLogin,
+  cloudPushProgress,
+  cloudUpdateProfile,
+  cloudLogout,
+} from "./firebase-sync.js";
 import {
   SoundFX,
   AmbientAudio,
@@ -168,12 +183,37 @@ function todayKey() {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
-/* ---------- Storage Helpers (Terisolasi per @username Aktif) ---------- */
+/* ---------- Storage Helpers (Terisolasi per @username + Auto Cloud Sync Firebase) ---------- */
+let cloudPushTimer = null;
 function readJson(key, fallback) {
   try { return JSON.parse(localStorage.getItem(scopeStorageKey(key)) || "null") ?? fallback; } catch { return fallback; }
 }
 function writeJson(key, val) {
-  try { localStorage.setItem(scopeStorageKey(key), JSON.stringify(val)); } catch { /* abaikan */ }
+  const scoped = scopeStorageKey(key);
+  try { localStorage.setItem(scoped, JSON.stringify(val)); } catch { /* abaikan */ }
+  if (scoped.startsWith("snbt3d-u:")) scheduleCloudPush();
+}
+
+function scheduleCloudPush(immediate = false) {
+  const user = getActiveUser();
+  if (!user) return;
+  if (cloudPushTimer) clearTimeout(cloudPushTimer);
+  const run = () => {
+    cloudPushTimer = null;
+    const cur = getActiveUser();
+    if (!cur) return;
+    const { streak } = computeStreak();
+    cloudPushProgress({
+      username: cur.username,
+      displayName: cur.displayName,
+      avatar: cur.avatar,
+      xp: getXp(),
+      streak,
+      progress: collectUserProgressEntries(cur.username),
+    });
+  };
+  if (immediate) run();
+  else cloudPushTimer = setTimeout(run, 1200);
 }
 
 function bestScores() { return readJson("snbt3d-best", {}); }
@@ -3058,6 +3098,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   bindAuthModalEvents();
+  initCloudAuthSync();
   updateAuthUI();
   renderDashboard();
   initScene();
@@ -3176,6 +3217,51 @@ function setAuthFormMode(mode) {
   }
 }
 
+function updateCloudStatusBadge(state = getCloudSyncState()) {
+  const badge = $("#prof-cloud-badge");
+  const timeEl = $("#prof-cloud-time");
+  if (!badge || !timeEl) return;
+  if (state.uid && state.status === "synced") {
+    badge.className = "pill ok";
+    badge.textContent = "☁️ Tersinkron Firebase";
+    const t = state.lastSyncedAt ? new Date(state.lastSyncedAt).toLocaleTimeString("id-ID") : "baru saja";
+    timeEl.textContent = `Terakhir tersinkron ke Cloud Firestore pukul ${t}. Login di HP atau Laptop dengan @username yang sama langsung membawa semua progresmu!`;
+  } else if (state.status === "syncing") {
+    badge.className = "pill teal";
+    badge.textContent = "☁️ Menyinkronkan…";
+    timeEl.textContent = "Sedang menyinkronkan data ke Firebase Cloud Firestore…";
+  } else if (state.status === "error") {
+    badge.className = "pill orange";
+    badge.textContent = "⚠️ Mode Lokal (Sync Tertunda)";
+    timeEl.textContent = state.lastError || "Progres tetap aman di perangkat ini dan akan disinkronkan saat online.";
+  } else if (state.status === "offline") {
+    badge.className = "pill muted";
+    badge.textContent = "📶 Mode Offline";
+    timeEl.textContent = "Progres tersimpan lokal di perangkat. Sinkronisasi cloud berlanjut saat online.";
+  } else {
+    badge.className = "pill info";
+    badge.textContent = "💾 Akun Lokal";
+    timeEl.textContent = "Akun ini berjalan lokal. Keluar lalu daftar/masuk ulang saat online untuk menghubungkan ke Firebase Cloud.";
+  }
+}
+
+function initCloudAuthSync() {
+  onCloudSyncStatus((st) => updateCloudStatusBadge(st));
+  subscribeCloudAuth((session) => {
+    if (!session) return;
+    upsertCloudSessionAccount({
+      username: session.username,
+      displayName: session.displayName,
+      avatar: session.avatar,
+    });
+    if (session.progress) {
+      applyUserProgressEntries(session.username, session.progress);
+    }
+    refreshAfterAuthChange();
+    if (!session.existsInCloud) scheduleCloudPush(true);
+  });
+}
+
 function renderProfileModalView() {
   const user = getActiveUser();
   if (!user) return;
@@ -3196,6 +3282,7 @@ function renderProfileModalView() {
   $("#prof-sync-output").hidden = true;
   authEditAvatar = user.avatar;
   renderAvatarPicker("#prof-edit-avatars", authEditAvatar, (av) => { authEditAvatar = av; });
+  updateCloudStatusBadge();
 }
 
 function openAuthModal(mode = "auto") {
@@ -3252,50 +3339,141 @@ function bindAuthModalEvents() {
     openAuthModal("auto");
   });
 
-  // Login Form
-  $("#auth-login-form")?.addEventListener("submit", (e) => {
+  // Login Form (Firebase Auth + Cloud Firestore, fallback lokal saat offline)
+  $("#auth-login-form")?.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const res = loginAccount({
-      username: $("#auth-login-user").value,
-      pin: $("#auth-login-pin").value,
-    });
-    if (!res.ok) {
-      showAuthFeedback(res.error, true);
+    const uCheck = normalizeUsername($("#auth-login-user").value);
+    if (!uCheck.ok) { showAuthFeedback(uCheck.error, true); return; }
+    const pCheck = validatePin($("#auth-login-pin").value);
+    if (!pCheck.ok) { showAuthFeedback(pCheck.error, true); return; }
+
+    const btn = $("#auth-login-submit");
+    btn.disabled = true;
+    btn.textContent = "Masuk ke Firebase…";
+    showAuthFeedback("");
+
+    try {
+      const cloudRes = await cloudLogin({ username: uCheck.username, password: pCheck.pin });
+      if (cloudRes.ok) {
+        upsertCloudSessionAccount({
+          username: cloudRes.user.username,
+          displayName: cloudRes.user.displayName,
+          avatar: cloudRes.user.avatar,
+          pin: pCheck.pin,
+        });
+        if (cloudRes.progress) {
+          applyUserProgressEntries(cloudRes.user.username, cloudRes.progress);
+        }
+        $("#auth-login-pin").value = "";
+        SoundFX.complete();
+        closeAuthModal(true);
+        refreshAfterAuthChange();
+        if (!cloudRes.existsInCloud) scheduleCloudPush(true);
+        return;
+      }
+      // Jika perangkat offline, coba login lokal dari cache perangkat
+      if (cloudRes.offline) {
+        const localRes = loginAccount({ username: uCheck.username, pin: pCheck.pin });
+        if (localRes.ok) {
+          $("#auth-login-pin").value = "";
+          SoundFX.complete();
+          closeAuthModal(true);
+          refreshAfterAuthChange();
+          return;
+        }
+      }
+      showAuthFeedback(cloudRes.error || "Gagal masuk.", true);
       SoundFX.wrong?.();
-      return;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Masuk Sekarang";
     }
-    $("#auth-login-pin").value = "";
-    SoundFX.complete();
-    closeAuthModal(true);
-    refreshAfterAuthChange();
   });
 
-  // Register Form
-  $("#auth-reg-form")?.addEventListener("submit", (e) => {
+  // Register Form (Buat akun Firebase Auth + simpan awal ke Cloud Firestore)
+  $("#auth-reg-form")?.addEventListener("submit", async (e) => {
     e.preventDefault();
+    const uCheck = normalizeUsername($("#auth-reg-user").value);
+    if (!uCheck.ok) { showAuthFeedback(uCheck.error, true); return; }
+    const pCheck = validatePin($("#auth-reg-pin").value);
+    if (!pCheck.ok) { showAuthFeedback(pCheck.error, true); return; }
+
     const shouldMigrate = !getActiveUser() && Boolean($("#auth-reg-migrate")?.checked);
-    const res = registerAccount({
-      username: $("#auth-reg-user").value,
-      displayName: $("#auth-reg-name").value,
-      pin: $("#auth-reg-pin").value,
-      avatar: authRegAvatar,
-      migrateGuest: shouldMigrate,
-    });
-    if (!res.ok) {
-      showAuthFeedback(res.error, true);
+    const displayName = String($("#auth-reg-name").value || "").trim().slice(0, 32) || uCheck.username;
+    const btn = $("#auth-reg-submit");
+    btn.disabled = true;
+    btn.textContent = "Mendaftarkan ke Firebase…";
+    showAuthFeedback("");
+
+    try {
+      // Siapkan progres migrasi tamu bila dicentang
+      const guestSeed = {};
+      if (shouldMigrate) {
+        const tmpKeys = ["xp", "best", "attempts", "daily", "target", "utbk-date", "favs", "done-pkgs", "seen", "mistakes", "qbookmarks", "qnotes", "flashcards", "lessons-done", "vocab-known", "last"];
+        for (const k of tmpKeys) {
+          const raw = localStorage.getItem(`snbt3d-${k}`);
+          if (raw != null) guestSeed[k] = raw;
+        }
+      }
+      const seedXp = Number(JSON.parse(guestSeed.xp || "0")) || 0;
+      const seedStreak = shouldMigrate ? computeStreak().streak : 0;
+
+      const cloudRes = await cloudRegister({
+        username: uCheck.username,
+        displayName,
+        password: pCheck.pin,
+        avatar: authRegAvatar,
+        xp: seedXp,
+        streak: seedStreak,
+        progress: guestSeed,
+      });
+
+      if (cloudRes.ok) {
+        upsertCloudSessionAccount({
+          username: uCheck.username,
+          displayName,
+          avatar: authRegAvatar,
+          pin: pCheck.pin,
+          migrateGuest: shouldMigrate,
+        });
+        $("#auth-reg-user").value = "";
+        $("#auth-reg-name").value = "";
+        $("#auth-reg-pin").value = "";
+        SoundFX.complete();
+        launchConfetti();
+        closeAuthModal(true);
+        refreshAfterAuthChange();
+        return;
+      }
+
+      if (cloudRes.offline) {
+        const localRes = registerAccount({
+          username: uCheck.username,
+          displayName,
+          pin: pCheck.pin,
+          avatar: authRegAvatar,
+          migrateGuest: shouldMigrate,
+        });
+        if (localRes.ok) {
+          $("#auth-reg-user").value = "";
+          $("#auth-reg-name").value = "";
+          $("#auth-reg-pin").value = "";
+          SoundFX.complete();
+          launchConfetti();
+          closeAuthModal(true);
+          refreshAfterAuthChange();
+          return;
+        }
+      }
+      showAuthFeedback(cloudRes.error || "Gagal membuat akun.", true);
       SoundFX.wrong?.();
-      return;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Buat Akun & Mulai Belajar";
     }
-    $("#auth-reg-user").value = "";
-    $("#auth-reg-name").value = "";
-    $("#auth-reg-pin").value = "";
-    SoundFX.complete();
-    launchConfetti();
-    closeAuthModal(true);
-    refreshAfterAuthChange();
   });
 
-  // Sync Code Import Form
+  // Sync Code Import Form (Cadangan Offline)
   $("#auth-sync-form")?.addEventListener("submit", (e) => {
     e.preventDefault();
     const res = importAccountSyncCode($("#auth-sync-in-input").value);
@@ -3311,27 +3489,81 @@ function bindAuthModalEvents() {
     refreshAfterAuthChange();
   });
 
-  // Profile Edit Form
-  $("#prof-edit-form")?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const res = updateProfile({
-      displayName: $("#prof-edit-name").value,
-      avatar: authEditAvatar,
-      currentPin: $("#prof-cur-pin").value,
-      newPin: $("#prof-new-pin").value,
-    });
-    const msgEl = $("#prof-edit-msg");
-    if (!res.ok) {
-      msgEl.textContent = `❌ ${res.error}`;
-      return;
+  // Manual Cloud Sync button
+  $("#prof-sync-now-btn")?.addEventListener("click", async () => {
+    const user = getActiveUser();
+    if (!user) return;
+    const btn = $("#prof-sync-now-btn");
+    btn.disabled = true;
+    btn.textContent = "Menyinkronkan…";
+    try {
+      const { streak } = computeStreak();
+      const res = await cloudPushProgress({
+        username: user.username,
+        displayName: user.displayName,
+        avatar: user.avatar,
+        xp: getXp(),
+        streak,
+        progress: collectUserProgressEntries(user.username),
+      });
+      if (res.ok) SoundFX.correct(2);
+      updateCloudStatusBadge();
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Sinkronkan Sekarang";
     }
-    msgEl.textContent = "✅ Profil berhasil diperbarui!";
-    SoundFX.correct(2);
-    renderProfileModalView();
-    updateAuthUI();
   });
 
-  // Profile Copy Sync Code
+  // Profile Edit Form (Sync ke lokal + Cloud Firestore + ubah password Firebase Auth)
+  $("#prof-edit-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const curUser = getActiveUser();
+    if (!curUser) return;
+    const displayName = $("#prof-edit-name").value;
+    const currentPin = $("#prof-cur-pin").value;
+    const newPin = $("#prof-new-pin").value;
+    const msgEl = $("#prof-edit-msg");
+
+    if (newPin && newPin.trim()) {
+      const pCheck = validatePin(newPin);
+      if (!pCheck.ok) { msgEl.textContent = `❌ ${pCheck.error}`; return; }
+    }
+
+    const btn = $("#prof-save-btn");
+    btn.disabled = true;
+    btn.textContent = "Menyimpan…";
+    try {
+      const { streak } = computeStreak();
+      const cloudRes = await cloudUpdateProfile({
+        username: curUser.username,
+        displayName,
+        avatar: authEditAvatar,
+        xp: getXp(),
+        streak,
+        progress: collectUserProgressEntries(curUser.username),
+        currentPin,
+        newPin,
+      });
+      if (!cloudRes.ok && !cloudRes.skipped) {
+        msgEl.textContent = `❌ ${cloudRes.error}`;
+        return;
+      }
+      const localRes = updateProfile({ displayName, avatar: authEditAvatar, currentPin, newPin });
+      if (!localRes.ok && !cloudRes.ok) {
+        msgEl.textContent = `❌ ${localRes.error}`;
+        return;
+      }
+      msgEl.textContent = "✅ Profil berhasil diperbarui & disinkronkan ke Firebase!";
+      SoundFX.correct(2);
+      renderProfileModalView();
+      updateAuthUI();
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Simpan Perubahan";
+    }
+  });
+
+  // Profile Copy Sync Code (Cadangan Offline)
   $("#prof-copy-sync")?.addEventListener("click", async () => {
     const res = exportAccountSyncCode();
     const msgEl = $("#prof-sync-msg");
@@ -3345,7 +3577,7 @@ function bindAuthModalEvents() {
     outEl.select();
     try {
       await navigator.clipboard.writeText(res.code);
-      msgEl.textContent = `✅ Kode Sync berhasil disalin (${res.keyCount} data progres)! Tempel di perangkat lain untuk login instan.`;
+      msgEl.textContent = `✅ Kode Sync berhasil disalin (${res.keyCount} data progres)!`;
     } catch {
       msgEl.textContent = `Kode Sync siap (${res.keyCount} data progres) — salin teks di kotak atas.`;
     }
@@ -3357,8 +3589,10 @@ function bindAuthModalEvents() {
     SoundFX.click();
     openAuthModal(listAccounts().length > 1 ? "login" : "register");
   });
-  $("#prof-logout-btn")?.addEventListener("click", () => {
+  $("#prof-logout-btn")?.addEventListener("click", async () => {
     SoundFX.click();
+    scheduleCloudPush(true);
+    await cloudLogout();
     logoutToGuest();
     closeAuthModal(true);
     refreshAfterAuthChange();

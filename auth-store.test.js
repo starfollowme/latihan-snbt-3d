@@ -14,9 +14,19 @@ import {
   loginAccount,
   logoutToGuest,
   updateProfile,
+  applyUserProgressEntries,
+  upsertCloudSessionAccount,
   exportAccountSyncCode,
   importAccountSyncCode,
 } from "./auth-store.js";
+import {
+  FIREBASE_CONFIG,
+  usernameToFirebaseEmail,
+  emailToUsername,
+  mapFirebaseError,
+  buildProgressPayload,
+  buildFirestoreUserDoc,
+} from "./firebase-sync.js";
 
 function installMockStorage(initial = {}) {
   const store = new Map(Object.entries(initial));
@@ -31,20 +41,20 @@ function installMockStorage(initial = {}) {
   return store;
 }
 
-test("normalizeUsername and validatePin enforce clean handles and safe PINs", () => {
+test("normalizeUsername and validatePin enforce clean handles and 6+ char Firebase-safe PINs", () => {
   assert.deepEqual(normalizeUsername("  @Irham_99 "), { ok: true, username: "irham_99" });
   assert.equal(normalizeUsername("ab").ok, false);
   assert.equal(normalizeUsername("tamu").ok, false);
   assert.equal(normalizeUsername("nama pakai spasi").ok, false);
 
-  assert.deepEqual(validatePin("1234"), { ok: true, pin: "1234" });
-  assert.equal(validatePin("123").ok, false);
+  assert.deepEqual(validatePin("123456"), { ok: true, pin: "123456" });
+  assert.equal(validatePin("12345").ok, false);
 });
 
 test("hashSecret produces deterministic salted SHA-256 digests", () => {
-  const h1 = hashSecret("2027", "salt-a");
-  const h2 = hashSecret("2027", "salt-a");
-  const h3 = hashSecret("2027", "salt-b");
+  const h1 = hashSecret("snbt2027", "salt-a");
+  const h2 = hashSecret("snbt2027", "salt-a");
+  const h3 = hashSecret("snbt2027", "salt-b");
   assert.equal(h1.length, 64);
   assert.equal(h1, h2);
   assert.notEqual(h1, h3);
@@ -58,7 +68,7 @@ test("registerAccount migrates guest progress and isolates multi-account namespa
   });
   assert.equal(hasGuestProgress(), true);
 
-  const reg1 = registerAccount({ username: "@Irham", displayName: "Irham", pin: "4321", avatar: "🚀", migrateGuest: true });
+  const reg1 = registerAccount({ username: "@Irham", displayName: "Irham", pin: "snbt2027", avatar: "🚀", migrateGuest: true });
   assert.equal(reg1.ok, true);
   assert.equal(reg1.user.username, "irham");
   assert.equal(reg1.user.avatar, "🚀");
@@ -67,37 +77,33 @@ test("registerAccount migrates guest progress and isolates multi-account namespa
   assert.equal(scopeStorageKey("snbt3d-xp"), "snbt3d-u:irham:xp");
   assert.equal(scopeStorageKey("snbt3d-theme"), "snbt3d-theme");
 
-  // Duplicate username rejected
-  assert.equal(registerAccount({ username: "irham", pin: "9999" }).ok, false);
+  assert.equal(registerAccount({ username: "irham", pin: "999999" }).ok, false);
 
-  // Register second account without migrating guest progress
-  const reg2 = registerAccount({ username: "siti", displayName: "Siti", pin: "5678", avatar: "🦉", migrateGuest: false });
+  const reg2 = registerAccount({ username: "siti", displayName: "Siti", pin: "567890", avatar: "🦉", migrateGuest: false });
   assert.equal(reg2.ok, true);
   assert.equal(getActiveUsername(), "siti");
   assert.equal(store.get("snbt3d-u:siti:xp"), undefined);
   assert.equal(listAccounts().length, 2);
 
-  // Wrong PIN fails, correct PIN switches back cleanly
-  assert.equal(loginAccount({ username: "irham", pin: "0000" }).ok, false);
-  const log1 = loginAccount({ username: "irham", pin: "4321" });
+  assert.equal(loginAccount({ username: "irham", pin: "000000" }).ok, false);
+  const log1 = loginAccount({ username: "irham", pin: "snbt2027" });
   assert.equal(log1.ok, true);
   assert.equal(getActiveUser().displayName, "Irham");
 
-  // Profile update + PIN change
-  assert.equal(updateProfile({ displayName: "Irham SNBT", avatar: AVATARS[0], currentPin: "wrong", newPin: "8888" }).ok, false);
-  const upd = updateProfile({ displayName: "Irham SNBT", avatar: "🎯", currentPin: "4321", newPin: "8888" });
+  assert.equal(updateProfile({ displayName: "Irham SNBT", avatar: AVATARS[0], currentPin: "wrong1", newPin: "888888" }).ok, false);
+  const upd = updateProfile({ displayName: "Irham SNBT", avatar: "🎯", currentPin: "snbt2027", newPin: "888888" });
   assert.equal(upd.ok, true);
   assert.equal(upd.user.displayName, "Irham SNBT");
   assert.equal(upd.user.avatar, "🎯");
 
   logoutToGuest();
   assert.equal(getActiveUsername(), null);
-  assert.equal(loginAccount({ username: "irham", pin: "8888" }).ok, true);
+  assert.equal(loginAccount({ username: "irham", pin: "888888" }).ok, true);
 });
 
 test("exportAccountSyncCode and importAccountSyncCode transfer profile + progress to a fresh device", () => {
   installMockStorage({});
-  registerAccount({ username: "nadia", displayName: "Nadia", pin: "2468", avatar: "🌟", migrateGuest: false });
+  registerAccount({ username: "nadia", displayName: "Nadia", pin: "246810", avatar: "🌟", migrateGuest: false });
   localStorage.setItem(scopeStorageKey("snbt3d-xp"), "740");
   localStorage.setItem(scopeStorageKey("snbt3d-vocab-known"), JSON.stringify({ "ox-a1-book": true }));
 
@@ -106,7 +112,6 @@ test("exportAccountSyncCode and importAccountSyncCode transfer profile + progres
   assert.match(exp.code, /^RSNBT1:/);
   assert.equal(exp.keyCount, 2);
 
-  // Simulate brand new phone with empty localStorage
   installMockStorage({});
   assert.equal(getActiveUsername(), null);
 
@@ -118,7 +123,65 @@ test("exportAccountSyncCode and importAccountSyncCode transfer profile + progres
   assert.equal(imp.restoredKeys, 2);
   assert.equal(localStorage.getItem("snbt3d-u:nadia:xp"), "740");
 
-  // User can log out and log back in with original PIN on the new device!
   logoutToGuest();
-  assert.equal(loginAccount({ username: "nadia", pin: "2468" }).ok, true);
+  assert.equal(loginAccount({ username: "nadia", pin: "246810" }).ok, true);
+});
+
+test("firebase-sync helpers build rules-compliant Firestore user docs and merge cloud progress safely", () => {
+  assert.equal(FIREBASE_CONFIG.projectId, "ruangsnbt-app");
+  assert.equal(usernameToFirebaseEmail("@Irham_2027"), "irham_2027@ruangsnbt.app");
+  assert.equal(emailToUsername("irham_2027@ruangsnbt.app"), "irham_2027");
+  assert.match(mapFirebaseError({ code: "auth/weak-password" }), /minimal 6 karakter/);
+
+  // Build > 100 keys and confirm capped <= 95 (strictly inside firestore.rules <= 100 limit)
+  const huge = { xp: "500" };
+  for (let i = 0; i < 120; i++) huge[`ljk-${i}`] = "{}";
+  const capped = buildProgressPayload(huge);
+  assert.equal(Object.keys(capped).length, 95);
+  assert.equal(capped.xp, "500");
+
+  const fakeTs = () => "SERVER_TS";
+  const createDoc = buildFirestoreUserDoc({
+    uid: "uid123",
+    username: "irham_2027",
+    displayName: "Irham",
+    avatar: "🚀",
+    xp: 250.9,
+    streak: -3,
+    progress: { xp: "250" },
+    serverTimestampFn: fakeTs,
+    isCreate: true,
+  });
+  assert.deepEqual(Object.keys(createDoc).sort(), ["avatar", "createdAt", "displayName", "progress", "streak", "uid", "updatedAt", "username", "xp"]);
+  assert.equal(createDoc.xp, 250);
+  assert.equal(createDoc.streak, 0);
+  assert.equal(createDoc.createdAt, "SERVER_TS");
+
+  const updDoc = buildFirestoreUserDoc({
+    uid: "uid123",
+    username: "irham_2027",
+    displayName: "Irham",
+    avatar: "🚀",
+    xp: 300,
+    streak: 4,
+    progress: { xp: "300" },
+    serverTimestampFn: fakeTs,
+    isCreate: false,
+  });
+  assert.equal(updDoc.uid, undefined);
+  assert.equal(updDoc.username, undefined);
+  assert.equal(updDoc.createdAt, undefined);
+  assert.equal(updDoc.updatedAt, "SERVER_TS");
+
+  // Smart merge preserves higher XP and combines mastered lessons/vocab from both devices
+  installMockStorage({});
+  upsertCloudSessionAccount({ username: "irham_2027", displayName: "Irham", avatar: "🚀" });
+  localStorage.setItem("snbt3d-u:irham_2027:xp", "120");
+  localStorage.setItem("snbt3d-u:irham_2027:lessons-done", JSON.stringify({ "en-1": "t1" }));
+  applyUserProgressEntries("irham_2027", {
+    xp: "350",
+    "lessons-done": JSON.stringify({ "pu-1": "t2" }),
+  });
+  assert.equal(localStorage.getItem("snbt3d-u:irham_2027:xp"), "350");
+  assert.deepEqual(JSON.parse(localStorage.getItem("snbt3d-u:irham_2027:lessons-done")), { "en-1": "t1", "pu-1": "t2" });
 });

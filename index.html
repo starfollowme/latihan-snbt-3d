@@ -1016,9 +1016,9 @@
     <!-- STATE A: MASUK / DAFTAR / KODE SYNC -->
     <div id="auth-form-view">
       <button class="btn ghost sm" id="auth-back-to-prof" type="button" hidden style="margin-bottom:8px;">&larr; Kembali ke Profil</button>
-      <span class="pill teal">AKUN RUANGSNBT</span>
+      <span class="pill teal">AKUN CLOUD FIREBASE</span>
       <h2 id="auth-dialog-title" class="auth-title">Masuk atau Buat @username</h2>
-      <p class="auth-sub">Simpan XP, streak harian, 4.589 kartu hafalan, dan progres belajarmu terpisah per akun — langsung jalan offline &amp; bisa dipindah HP &harr; Laptop lewat Kode Sync.</p>
+      <p class="auth-sub">Cukup buat <strong>@username + password</strong> — XP, streak, 4.589 kartu hafalan, dan progres belajarmu otomatis tersimpan di <strong>Firebase Cloud</strong> (sinkron otomatis HP &harr; Laptop!).</p>
 
       <div class="seg auth-tabs" id="auth-mode-tabs">
         <button class="seg-btn active" data-amode="login" type="button">Masuk</button>
@@ -1038,8 +1038,8 @@
             <input type="text" id="auth-login-user" placeholder="contoh: irham_2027" autocomplete="username" required>
           </label>
           <label class="auth-field">
-            <span>PIN / Password</span>
-            <input type="password" id="auth-login-pin" placeholder="minimal 4 karakter" autocomplete="current-password" required>
+            <span>Password / PIN (min. 6 karakter)</span>
+            <input type="password" id="auth-login-pin" placeholder="minimal 6 karakter" autocomplete="current-password" required>
           </label>
           <button class="btn primary full" id="auth-login-submit" type="submit">Masuk Sekarang</button>
         </form>
@@ -1057,8 +1057,8 @@
             <input type="text" id="auth-reg-name" placeholder="contoh: Irham" maxlength="32">
           </label>
           <label class="auth-field">
-            <span>Buat PIN / Password (min. 4 karakter)</span>
-            <input type="password" id="auth-reg-pin" placeholder="contoh: 2027 atau sandi pilihanmu" autocomplete="new-password" required>
+            <span>Buat Password / PIN (min. 6 karakter)</span>
+            <input type="password" id="auth-reg-pin" placeholder="contoh: snbt2027 atau 6 angka" autocomplete="new-password" required>
           </label>
           <div class="auth-field">
             <span>Pilih Avatar</span>
@@ -1106,18 +1106,26 @@
         <div class="prof-kpi"><span>Kartu Hafal</span><strong id="prof-vocab">0</strong></div>
       </div>
 
-      <div class="sync-box">
-        <span class="kicker">PINDAH PERANGKAT (HP &harr; LAPTOP)</span>
-        <p class="muted-sm" style="margin:4px 0 8px;">Salin Kode Sync lalu tempel di perangkat lain pada menu <strong>Masuk &rarr; Kode Sync</strong> untuk memindahkan akun &amp; seluruh progresmu.</p>
-        <div class="row-gap" style="flex-wrap:wrap;">
-          <button class="btn primary sm" id="prof-copy-sync" type="button">Salin Kode Sync</button>
+      <div class="sync-box cloud-sync-card">
+        <div class="row-between" style="gap:8px;flex-wrap:wrap;">
+          <span class="pill ok" id="prof-cloud-badge">☁️ Firebase Cloud Aktif</span>
+          <button class="btn outline sm" id="prof-sync-now-btn" type="button">Sinkronkan Sekarang</button>
         </div>
-        <textarea id="prof-sync-output" rows="2" readonly hidden style="margin-top:8px;"></textarea>
-        <p class="muted-sm" id="prof-sync-msg" style="margin-top:6px;"></p>
+        <p class="muted-sm" id="prof-cloud-time" style="margin:6px 0 0;">Progres otomatis tersimpan ke Cloud Firestore dan langsung sinkron saat kamu login di HP atau Laptop lain.</p>
       </div>
 
       <details class="prof-edit-box">
-        <summary>Edit Nama, Avatar, atau Ganti PIN</summary>
+        <summary>Kode Sync Manual / Cadangan Offline</summary>
+        <p class="muted-sm" style="margin:8px 0;">Opsional: gunakan jika ingin memindahkan data tanpa internet.</p>
+        <div class="row-gap" style="flex-wrap:wrap;">
+          <button class="btn primary sm" id="prof-copy-sync" type="button">Salin Kode Sync</button>
+        </div>
+        <textarea id="prof-sync-output" rows="2" readonly hidden style="margin-top:8px;width:100%;font-family:monospace;font-size:.72rem;"></textarea>
+        <p class="muted-sm" id="prof-sync-msg" style="margin-top:6px;"></p>
+      </details>
+
+      <details class="prof-edit-box">
+        <summary>Edit Nama, Avatar, atau Ganti Password</summary>
         <form id="prof-edit-form" class="auth-form" style="margin-top:10px;">
           <label class="auth-field">
             <span>Nama Panggilan</span>
@@ -1128,12 +1136,12 @@
             <div class="avatar-grid" id="prof-edit-avatars"></div>
           </div>
           <label class="auth-field">
-            <span>PIN Lama (isi jika ingin ganti PIN)</span>
-            <input type="password" id="prof-cur-pin" placeholder="kosongkan jika tidak ganti PIN">
+            <span>Password Lama (isi jika ingin ganti)</span>
+            <input type="password" id="prof-cur-pin" placeholder="kosongkan jika tidak ganti">
           </label>
           <label class="auth-field">
-            <span>PIN Baru</span>
-            <input type="password" id="prof-new-pin" placeholder="minimal 4 karakter">
+            <span>Password Baru (min. 6 karakter)</span>
+            <input type="password" id="prof-new-pin" placeholder="minimal 6 karakter">
           </label>
           <button class="btn primary sm" id="prof-save-btn" type="submit">Simpan Perubahan</button>
           <p class="muted-sm" id="prof-edit-msg"></p>

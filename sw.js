@@ -2,13 +2,14 @@
    Strategi Network-First + Cache Fallback untuk app shell & 4.337 soal lokal.
    Abaikan Google Drive iframe & permintaan lintas origin selain CDN statis. */
 
-const CACHE_NAME = "ruangsnbt-v6";
+const CACHE_NAME = "ruangsnbt-v7";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
   "./auth-store.js",
+  "./firebase-sync.js",
   "./study-tools.js",
   "./manifest.json",
   "./icon.svg",

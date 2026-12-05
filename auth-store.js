@@ -127,8 +127,8 @@ export function normalizeUsername(raw) {
 
 export function validatePin(raw) {
   const s = String(raw || "").trim();
-  if (s.length < 4) return { ok: false, error: "PIN / Password minimal 4 karakter." };
-  if (s.length > 48) return { ok: false, error: "PIN / Password maksimal 48 karakter." };
+  if (s.length < 6) return { ok: false, error: "Password / PIN minimal 6 karakter (standar keamanan Firebase)." };
+  if (s.length > 48) return { ok: false, error: "Password / PIN maksimal 48 karakter." };
   return { ok: true, pin: s };
 }
 
@@ -338,6 +338,103 @@ function fromBase64Utf8(b64) {
   const bytes = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
   return new TextDecoder().decode(bytes);
+}
+
+export function collectUserProgressEntries(username = getActiveUsername()) {
+  if (!username) return {};
+  const nsPrefix = `${USER_NS_PREFIX}${username}:`;
+  const data = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith(nsPrefix)) {
+      data[k.slice(nsPrefix.length)] = localStorage.getItem(k);
+    }
+  }
+  return data;
+}
+
+export function applyUserProgressEntries(username, cloudProgress = {}, { preferCloud = false } = {}) {
+  if (!username || !cloudProgress || typeof cloudProgress !== "object") return 0;
+  const nsPrefix = `${USER_NS_PREFIX}${username}:`;
+  let applied = 0;
+
+  const parseSafe = (s, fb) => { try { return JSON.parse(s); } catch { return fb; } };
+
+  for (const [suffix, rawCloud] of Object.entries(cloudProgress)) {
+    if (typeof suffix !== "string" || typeof rawCloud !== "string") continue;
+    const fullKey = nsPrefix + suffix;
+    const rawLocal = localStorage.getItem(fullKey);
+    if (rawLocal == null || preferCloud) {
+      try { localStorage.setItem(fullKey, rawCloud); applied++; } catch {}
+      continue;
+    }
+
+    // Smart merge agar progres offline tidak hilang saat sinkron antar HP <-> Laptop
+    let mergedRaw = rawCloud;
+    if (suffix === "xp") {
+      const a = Number(parseSafe(rawLocal, 0)) || 0;
+      const b = Number(parseSafe(rawCloud, 0)) || 0;
+      mergedRaw = JSON.stringify(Math.max(a, b));
+    } else if (suffix === "best") {
+      const a = parseSafe(rawLocal, {}) || {};
+      const b = parseSafe(rawCloud, {}) || {};
+      const m = { ...b };
+      for (const [k, v] of Object.entries(a)) m[k] = m[k] == null ? v : Math.max(Number(m[k]) || 0, Number(v) || 0);
+      mergedRaw = JSON.stringify(m);
+    } else if (suffix === "daily") {
+      const a = parseSafe(rawLocal, {}) || {};
+      const b = parseSafe(rawCloud, {}) || {};
+      const m = { ...b };
+      for (const [k, v] of Object.entries(a)) m[k] = Math.max(Number(m[k]) || 0, Number(v) || 0);
+      mergedRaw = JSON.stringify(m);
+    } else if (["lessons-done", "vocab-known", "seen", "done-pkgs", "qbookmarks", "qnotes", "flashcards"].includes(suffix)) {
+      const a = parseSafe(rawLocal, {});
+      const b = parseSafe(rawCloud, {});
+      if (a && b && typeof a === "object" && typeof b === "object" && !Array.isArray(a) && !Array.isArray(b)) {
+        mergedRaw = JSON.stringify({ ...a, ...b });
+      }
+    } else if (suffix === "favs") {
+      const a = parseSafe(rawLocal, []);
+      const b = parseSafe(rawCloud, []);
+      if (Array.isArray(a) && Array.isArray(b)) mergedRaw = JSON.stringify([...new Set([...b, ...a])]);
+    }
+    try { localStorage.setItem(fullKey, mergedRaw); applied++; } catch {}
+  }
+  return applied;
+}
+
+export function upsertCloudSessionAccount({ username, displayName = "", avatar = AVATARS[0], pin = "", migrateGuest = false }) {
+  const uCheck = normalizeUsername(username);
+  if (!uCheck.ok) return { ok: false, error: uCheck.error };
+  const accounts = getAccountsMap();
+  const prev = accounts[uCheck.username];
+  const now = new Date().toISOString();
+  const salt = prev?.salt || makeSalt();
+  const hash = pin ? hashSecret(String(pin).trim(), salt) : (prev?.hash || "");
+  accounts[uCheck.username] = {
+    username: uCheck.username,
+    displayName: String(displayName || prev?.displayName || uCheck.username).trim().slice(0, 32),
+    avatar: AVATARS.includes(avatar) ? avatar : (prev?.avatar || AVATARS[0]),
+    salt,
+    hash,
+    cloud: true,
+    createdAt: prev?.createdAt || now,
+    lastLoginAt: now,
+  };
+  saveAccountsMap(accounts);
+
+  if (migrateGuest) {
+    const guestEntries = collectGuestProgressKeys();
+    for (const [k, rawVal] of Object.entries(guestEntries)) {
+      const targetKey = scopeStorageKey(k, uCheck.username);
+      if (localStorage.getItem(targetKey) == null) {
+        try { localStorage.setItem(targetKey, rawVal); } catch {}
+      }
+    }
+  }
+  writeRaw(SESSION_KEY, { username: uCheck.username });
+  markAuthPromptSeen();
+  return { ok: true, user: getActiveUser() };
 }
 
 export function exportAccountSyncCode(username = getActiveUsername()) {
