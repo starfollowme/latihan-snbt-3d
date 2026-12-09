@@ -139,6 +139,7 @@ let basicsState = {
   vocabLevel: "ALL",
   vocabQuery: "",
   vocabUnmastered: false,
+  vocabSrsDue: false,
   vocabMode: "list",
   vocabPage: 1,
   vfcIdx: 0,
@@ -637,6 +638,7 @@ function openBasicsTrack(trackId, subtab = "materi") {
     basicsState.vocabAlpha = "ALL";
     basicsState.vocabLevel = "ALL";
     basicsState.vocabQuery = "";
+    basicsState.vocabSrsDue = false;
     basicsState.vocabPage = 1;
     basicsState.vfcIdx = 0;
     basicsState.vfcRevealed = false;
@@ -1265,14 +1267,21 @@ function jumpToCatalogSubtest(code) {
 /* ---------- Render Tab 1B: Kelas Dasar Pemula Terstruktur ---------- */
 function getFilteredBasicsVocab(track) {
   const known = getKnownVocab();
+  const srs = basicsState.vocabSrsDue ? getSrsMap() : null;
+  const nowMs = Date.now();
   const q = basicsState.vocabQuery.trim().toLowerCase();
   const alpha = basicsState.vocabAlpha || "ALL";
   const lvl = basicsState.vocabLevel || "ALL";
+  const isLevelTrack = track.id === "pu" || track.id === "math";
   return (track?.vocab || []).filter(v => {
     if (basicsState.vocabCat !== "ALL" && v.category !== basicsState.vocabCat) return false;
-    if (track.id !== "pu" && alpha !== "ALL" && !String(v.term || "").toUpperCase().startsWith(alpha)) return false;
-    if (track.id === "pu" && lvl !== "ALL" && v.level !== lvl) return false;
+    if (!isLevelTrack && alpha !== "ALL" && !String(v.term || "").toUpperCase().startsWith(alpha)) return false;
+    if (isLevelTrack && lvl !== "ALL" && v.level !== lvl) return false;
     if (basicsState.vocabUnmastered && known[v.id]) return false;
+    if (basicsState.vocabSrsDue) {
+      const entry = srs?.[v.id];
+      if (!entry || (Number(entry.dueAt) || 0) > nowMs) return false;
+    }
     if (q) {
       const hay = `${v.term} ${v.pos} ${v.level || ""} ${v.meaning} ${v.example} ${v.translation} ${v.category}`.toLowerCase();
       if (!hay.includes(q)) return false;
@@ -1486,10 +1495,10 @@ function renderBasicsVocab(track) {
     });
   });
 
-  // Bar Filter Sekunder: Abjad A-Z (Inggris & B. Indo) atau Level Pemula->SNBT (PU)
+  // Bar Filter Sekunder: Abjad A-Z (Inggris & B. Indo) atau Level Pemula->SNBT (PU & Matematika)
   const alphaWrap = $("#basics-vocab-alpha");
   if (alphaWrap) {
-    if (track.id === "pu") {
+    if (track.id === "pu" || track.id === "math") {
       const levels = ["ALL", "Pemula", "Menengah", "SNBT"];
       alphaWrap.hidden = false;
       alphaWrap.innerHTML = levels.map(lv => {
@@ -1528,6 +1537,8 @@ function renderBasicsVocab(track) {
 
   $("#basics-vocab-heading").textContent = `${track.vocabLabel} — ${track.title}`;
   $("#basics-vocab-unmastered").checked = basicsState.vocabUnmastered;
+  const srsDueCb = $("#basics-vocab-srs-due");
+  if (srsDueCb) srsDueCb.checked = basicsState.vocabSrsDue;
   $$("#basics-vocab-mode .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.vmode === basicsState.vocabMode));
 
   const filtered = getFilteredBasicsVocab(track);
@@ -3122,6 +3133,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   $("#home-basics-en")?.addEventListener("click", () => openBasicsTrack("en", "materi"));
   $("#home-basics-id")?.addEventListener("click", () => openBasicsTrack("id", "materi"));
   $("#home-basics-pu")?.addEventListener("click", () => openBasicsTrack("pu", "materi"));
+  $("#home-basics-math")?.addEventListener("click", () => openBasicsTrack("math", "materi"));
   $("#go-quiz-hub").addEventListener("click", () => switchTab("quiz-hub"));
   $("#subhub-back").addEventListener("click", () => switchTab("home"));
 
@@ -3151,6 +3163,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     basicsState.vocabUnmastered = Boolean(e.target.checked);
     basicsState.vocabPage = 1;
     basicsState.vfcIdx = 0;
+    renderBasicsVocab(TRACK_BY_ID[basicsState.trackId] || BEGINNER_TRACKS[0]);
+  });
+  $("#basics-vocab-srs-due")?.addEventListener("change", (e) => {
+    basicsState.vocabSrsDue = Boolean(e.target.checked);
+    basicsState.vocabPage = 1;
+    basicsState.vfcIdx = 0;
+    basicsState.vfcRevealed = false;
     renderBasicsVocab(TRACK_BY_ID[basicsState.trackId] || BEGINNER_TRACKS[0]);
   });
 
@@ -3573,8 +3592,9 @@ function renderProfileModalView() {
 
   $("#prof-xp").textContent = `${getXp().toLocaleString("id-ID")} XP`;
   const doneLessons = Object.keys(getDoneLessons()).length;
+  const totalLessons = BEGINNER_TRACKS.reduce((sum, t) => sum + (t.lessons?.length || 0), 0);
   const knownVocab = Object.keys(getKnownVocab()).length;
-  $("#prof-lessons").textContent = `${doneLessons}/36`;
+  $("#prof-lessons").textContent = `${doneLessons}/${totalLessons}`;
   $("#prof-vocab").textContent = knownVocab.toLocaleString("id-ID");
 
   $("#prof-edit-name").value = user.displayName;
@@ -4093,6 +4113,7 @@ function renderQuickSearchResults(rawQuery) {
       { ic: "🇬🇧", title: "Kelas Dasar Bahasa Inggris (12 Bab + Oxford 3000)", sub: "Buka materi pemula & 2.997 kosakata", badge: "Kelas Dasar", run: () => openBasicsTrack("en", "materi") },
       { ic: "🇮🇩", title: "Kelas Dasar Bahasa Indonesia (1.010 Kata Baku KBBI V)", sub: "Ejaan PUEBI, kata baku A–Z, serapan & majas", badge: "Kelas Dasar", run: () => openBasicsTrack("id", "vocab") },
       { ic: "🧠", title: "Kelas Dasar Penalaran Umum (12 Bab + 231 Pola Logika)", sub: "Silogisme, deduktif, induktif & deret angka", badge: "Kelas Dasar", run: () => openBasicsTrack("pu", "materi") },
+      { ic: "🧮", title: "Kelas Dasar Matematika Pemula PK & PM (12 Bab + 210 Rumus)", sub: "Pecahan, persen, aljabar, eksponen, kuadrat, peluang & PM", badge: "Kelas Dasar", run: () => openBasicsTrack("math", "materi") },
       { ic: "🏆", title: "Tryout Campuran & Blok 7 Subtes Resmi UTBK", sub: "Simulasi timer hitung mundur & estimasi skor", badge: "Tryout", run: () => switchTab("quiz-hub") },
       { ic: "📄", title: "Bank Modul 1.498 PDF & PPTX Google Drive", sub: "Kerjakan soal asli berdampingan dengan LJK", badge: "Modul", run: () => switchTab("catalog") },
     );
@@ -4334,12 +4355,14 @@ function renderSrsReviewBanner() {
         const firstId = [...dueIds][0];
         if (firstId.startsWith("id-") || firstId.startsWith("kb-")) pickTrack = "id";
         else if (firstId.startsWith("pu-")) pickTrack = "pu";
+        else if (firstId.startsWith("math-")) pickTrack = "math";
         else pickTrack = "en";
       }
       basicsState.trackId = pickTrack;
       basicsState.subtab = "vocab";
       basicsState.vocabMode = "flashcard";
       basicsState.vocabUnmastered = false;
+      basicsState.vocabSrsDue = dueIds.size > 0;
       basicsState.vfcIdx = 0;
       basicsState.vfcRevealed = false;
       switchTab("basics");
@@ -4608,3 +4631,30 @@ function initPomodoroWidget() {
 
   updatePomodoroUI();
 }
+
+/* ---------- PWA Install Prompt ("Pasang Aplikasi") ---------- */
+let deferredPwaPrompt = null;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredPwaPrompt = e;
+  const btn = $("#prof-install-pwa-btn");
+  if (btn) btn.hidden = false;
+});
+window.addEventListener("appinstalled", () => {
+  deferredPwaPrompt = null;
+  const btn = $("#prof-install-pwa-btn");
+  if (btn) btn.hidden = true;
+  showToast("📲 RuangSNBT berhasil dipasang di perangkatmu!", "ok", 3000);
+});
+document.addEventListener("DOMContentLoaded", () => {
+  $("#prof-install-pwa-btn")?.addEventListener("click", async () => {
+    if (!deferredPwaPrompt) return;
+    SoundFX.click();
+    deferredPwaPrompt.prompt();
+    const { outcome } = await deferredPwaPrompt.userChoice;
+    deferredPwaPrompt = null;
+    const btn = $("#prof-install-pwa-btn");
+    if (btn) btn.hidden = true;
+    if (outcome === "accepted") showToast("📲 Memasang RuangSNBT…", "ok");
+  });
+});

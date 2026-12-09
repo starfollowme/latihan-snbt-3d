@@ -1163,7 +1163,7 @@ body.focus-mode .ljk { height: calc(100vh - 90px); }
 .subhub-basics-callout strong { display: block; margin: 5px 0 2px; font-size: 0.96rem; }
 
 .basics-tracks {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px;
 }
 .basics-track-card {
   text-align: left; background: var(--surface); border: 1.5px solid var(--border);

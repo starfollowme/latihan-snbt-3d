@@ -1,0 +1,2107 @@
+{
+  "version": 1,
+  "track": "math",
+  "total": 210,
+  "items": [
+    {
+      "id": "math-001",
+      "category": "Bilangan & Pecahan",
+      "level": "Pemula",
+      "pos": "urutan operasi",
+      "term": "KABATAKU",
+      "meaning": "Urutan hitung: Kurung → Pangkat → Kali/Bagi → Tambah/Kurang",
+      "example": "$2 + 3 \\times 4 = 2 + 12 = 14$",
+      "translation": "Jangan pernah menjumlah dulu sebelum mengali!"
+    },
+    {
+      "id": "math-002",
+      "category": "Bilangan & Pecahan",
+      "level": "Pemula",
+      "pos": "tanda bilangan",
+      "term": "$(-) \\times (-) = (+)$",
+      "meaning": "Perkalian atau pembagian dua bilangan bertanda sama hasilnya POSITIF",
+      "example": "$(-6) \\times (-4) = +24$",
+      "translation": "Tanda sama = positif, tanda beda = negatif."
+    },
+    {
+      "id": "math-003",
+      "category": "Bilangan & Pecahan",
+      "level": "Pemula",
+      "pos": "pengurangan",
+      "term": "$a - (-b) = a + b$",
+      "meaning": "Mengurangi bilangan negatif sama dengan menambahkan lawannya",
+      "example": "$10 - (-7) = 10 + 7 = 17$",
+      "translation": "Dua tanda minus berdekatan melebur jadi plus."
+    },
+    {
+      "id": "math-004",
+      "category": "Bilangan & Pecahan",
+      "level": "Pemula",
+      "pos": "pecahan istimewa",
+      "term": "$\\frac{1}{2} = 0{,}5 = 50\\%$",
+      "meaning": "Nilai desimal dan persen dari setengah",
+      "example": "$50\\%$ dari $84 = 42$",
+      "translation": "Bagi 2 langsung."
+    },
+    {
+      "id": "math-005",
+      "category": "Bilangan & Pecahan",
+      "level": "Pemula",
+      "pos": "pecahan istimewa",
+      "term": "$\\frac{1}{4} = 0{,}25 = 25\\%$",
+      "meaning": "Nilai desimal dan persen dari seperempat",
+      "example": "$25\\%$ dari $64 = 16$",
+      "translation": "Bagi 4 langsung."
+    },
+    {
+      "id": "math-006",
+      "category": "Bilangan & Pecahan",
+      "level": "Pemula",
+      "pos": "pecahan istimewa",
+      "term": "$\\frac{3}{4} = 0{,}75 = 75\\%$",
+      "meaning": "Tiga perempat dalam bentuk desimal & persen",
+      "example": "$75\\%$ dari $40 = 30$",
+      "translation": "Bagi 4 lalu kali 3."
+    },
+    {
+      "id": "math-007",
+      "category": "Bilangan & Pecahan",
+      "level": "Pemula",
+      "pos": "pecahan istimewa",
+      "term": "$\\frac{1}{5} = 0{,}2 = 20\\%$",
+      "meaning": "Seperlima dalam desimal dan persen",
+      "example": "$20\\%$ dari $150 = 30$",
+      "translation": "Bagi 5 langsung."
+    },
+    {
+      "id": "math-008",
+      "category": "Bilangan & Pecahan",
+      "level": "Pemula",
+      "pos": "pecahan istimewa",
+      "term": "$\\frac{1}{8} = 0{,}125 = 12{,}5\\%$",
+      "meaning": "Seperdelapan — sering jadi jebakan hitung cepat PK",
+      "example": "$0{,}125 \\times 32 = \\frac{1}{8}\\times 32 = 4$",
+      "translation": "Hafalkan kelipatannya: $\\frac{3}{8}=0{,}375$, $\\frac{5}{8}=0{,}625$, $\\frac{7}{8}=0{,}875$."
+    },
+    {
+      "id": "math-009",
+      "category": "Bilangan & Pecahan",
+      "level": "Pemula",
+      "pos": "pecahan istimewa",
+      "term": "$\\frac{3}{8} = 0{,}375 = 37{,}5\\%$",
+      "meaning": "Tiga perdelapan dalam desimal & persen",
+      "example": "$0{,}375 \\times 24 = 3 \\times 3 = 9$",
+      "translation": "Ubah desimal ke $\\frac{3}{8}$ biar langsung dicoret!"
+    },
+    {
+      "id": "math-010",
+      "category": "Bilangan & Pecahan",
+      "level": "Pemula",
+      "pos": "pecahan istimewa",
+      "term": "$\\frac{5}{8} = 0{,}625 = 62{,}5\\%$",
+      "meaning": "Lima perdelapan dalam desimal & persen",
+      "example": "$0{,}625 \\times 16 = 5 \\times 2 = 10$",
+      "translation": "Ubah ke pecahan menghindari perkalian bersusun."
+    },
+    {
+      "id": "math-011",
+      "category": "Bilangan & Pecahan",
+      "level": "Pemula",
+      "pos": "pecahan istimewa",
+      "term": "$\\frac{7}{8} = 0{,}875 = 87{,}5\\%$",
+      "meaning": "Tujuh perdelapan dalam desimal & persen",
+      "example": "$0{,}875 \\times 40 = 7 \\times 5 = 35$",
+      "translation": "Atau hitung $1 - \\frac{1}{8}$."
+    },
+    {
+      "id": "math-012",
+      "category": "Bilangan & Pecahan",
+      "level": "Pemula",
+      "pos": "pecahan istimewa",
+      "term": "$\\frac{1}{3} \\approx 0{,}333 = 33{,}3\\%$",
+      "meaning": "Sepertiga dalam desimal berulang",
+      "example": "$33{,}3\\%$ dari $90 = 30$",
+      "translation": "Langsung bagi 3."
+    },
+    {
+      "id": "math-013",
+      "category": "Bilangan & Pecahan",
+      "level": "Pemula",
+      "pos": "pecahan istimewa",
+      "term": "$\\frac{2}{3} \\approx 0{,}667 = 66{,}7\\%$",
+      "meaning": "Dua pertiga dalam desimal berulang",
+      "example": "$66{,}7\\%$ dari $45 = 30$",
+      "translation": "Bagi 3 lalu kali 2."
+    },
+    {
+      "id": "math-014",
+      "category": "Bilangan & Pecahan",
+      "level": "Pemula",
+      "pos": "pecahan istimewa",
+      "term": "$\\frac{1}{6} \\approx 0{,}167 = 16{,}7\\%$",
+      "meaning": "Seperenam dalam desimal & persen",
+      "example": "$16{,}67\\%$ dari $42 = 7$",
+      "translation": "Sangat sering dipakai di soal PK hitung cepat!"
+    },
+    {
+      "id": "math-015",
+      "category": "Bilangan & Pecahan",
+      "level": "Pemula",
+      "pos": "pecahan istimewa",
+      "term": "$\\frac{1}{9} \\approx 0{,}111 = 11{,}1\\%$",
+      "meaning": "Sepersembilan — pola digit kembar $0{,}111\\dots$",
+      "example": "$0{,}444\\dots = \\frac{4}{9}$",
+      "translation": "Angka berulang $0{,}aaaa\\dots$ selalu bernilai $\\frac{a}{9}$!"
+    },
+    {
+      "id": "math-016",
+      "category": "Bilangan & Pecahan",
+      "level": "Pemula",
+      "pos": "pecahan",
+      "term": "$\\frac{a}{b} + \\frac{c}{d} = \\frac{ad+bc}{bd}$",
+      "meaning": "Penjumlahan pecahan dengan menyamakan penyebut",
+      "example": "$\\frac{2}{3} + \\frac{1}{4} = \\frac{8+3}{12} = \\frac{11}{12}$",
+      "translation": "Kali silang pembilang, kalikan penyebut."
+    },
+    {
+      "id": "math-017",
+      "category": "Bilangan & Pecahan",
+      "level": "Pemula",
+      "pos": "pecahan",
+      "term": "$\\frac{a}{b} \\div \\frac{c}{d} = \\frac{a}{b} \\times \\frac{d}{c}$",
+      "meaning": "Pembagian pecahan = kalikan dengan kebalikannya",
+      "example": "$\\frac{3}{5} \\div \\frac{9}{10} = \\frac{3}{5} \\times \\frac{10}{9} = \\frac{2}{3}$",
+      "translation": "Coret silang dulu sebelum mengali!"
+    },
+    {
+      "id": "math-018",
+      "category": "Bilangan & Pecahan",
+      "level": "Pemula",
+      "pos": "bilangan prima",
+      "term": "Bilangan Prima < 30",
+      "meaning": "2, 3, 5, 7, 11, 13, 17, 19, 23, 29",
+      "example": "2 adalah satu-satunya bilangan prima GENAP",
+      "translation": "Ingat: 1 BUKAN bilangan prima!"
+    },
+    {
+      "id": "math-019",
+      "category": "Bilangan & Pecahan",
+      "level": "Pemula",
+      "pos": "keterbagian",
+      "term": "Ciri Habis Dibagi 3",
+      "meaning": "Jumlah seluruh digitnya habis dibagi 3",
+      "example": "$258 \\to 2+5+8=15$ (habis dibagi 3)",
+      "translation": "Super cepat untuk cek faktor di PK."
+    },
+    {
+      "id": "math-020",
+      "category": "Bilangan & Pecahan",
+      "level": "Pemula",
+      "pos": "keterbagian",
+      "term": "Ciri Habis Dibagi 4",
+      "meaning": "Dua digit terakhirnya habis dibagi 4",
+      "example": "$1.724 \\to 24$ habis dibagi 4",
+      "translation": "Cukup lihat 2 angka paling belakang."
+    },
+    {
+      "id": "math-021",
+      "category": "Bilangan & Pecahan",
+      "level": "Pemula",
+      "pos": "keterbagian",
+      "term": "Ciri Habis Dibagi 9",
+      "meaning": "Jumlah seluruh digitnya habis dibagi 9",
+      "example": "$738 \\to 7+3+8=18$ (habis dibagi 9)",
+      "translation": "Mirip aturan bagi 3, tapi jumlah digit kelipatan 9."
+    },
+    {
+      "id": "math-022",
+      "category": "Bilangan & Pecahan",
+      "level": "Pemula",
+      "pos": "keterbagian",
+      "term": "Ciri Habis Dibagi 6",
+      "meaning": "Genap (habis dibagi 2) DAN jumlah digit habis dibagi 3",
+      "example": "$432$ genap dan $4+3+2=9$ $\\Rightarrow$ habis dibagi 6",
+      "translation": "Syarat ganda: 2 dan 3 harus terpenuhi sekaligus."
+    },
+    {
+      "id": "math-023",
+      "category": "Bilangan & Pecahan",
+      "level": "Pemula",
+      "pos": "keterbagian",
+      "term": "Ciri Habis Dibagi 8",
+      "meaning": "Tiga digit terakhirnya habis dibagi 8",
+      "example": "$5.128 \\to 128 \\div 8 = 16$ (habis)",
+      "translation": "Cukup periksa 3 digit belakang."
+    },
+    {
+      "id": "math-024",
+      "category": "Bilangan & Pecahan",
+      "level": "Menengah",
+      "pos": "keterbagian",
+      "term": "Ciri Habis Dibagi 11",
+      "meaning": "Selisih jumlah digit posisi ganjil dan genap adalah 0 atau kelipatan 11",
+      "example": "$2.728 \\to (2+2)-(7+8) = -11$ (habis dibagi 11)",
+      "translation": "Jumlahkan selang-seling lalu kurangkan."
+    },
+    {
+      "id": "math-025",
+      "category": "Bilangan & Pecahan",
+      "level": "Pemula",
+      "pos": "FPB & KPK",
+      "term": "$\\text{FPB}(a,b) \\times \\text{KPK}(a,b) = a \\times b$",
+      "meaning": "Hasil kali FPB dan KPK dua bilangan sama dengan hasil kali keduanya",
+      "example": "$a=12, b=18 \\Rightarrow 6 \\times 36 = 216 = 12 \\times 18$",
+      "translation": "Sangat berguna saat soal mencari salah satu bilangan."
+    },
+    {
+      "id": "math-026",
+      "category": "Bilangan & Pecahan",
+      "level": "Pemula",
+      "pos": "paritas",
+      "term": "Genap + Genap = Genap",
+      "meaning": "Operasi paritas: $G+G=G$, $J+J=G$, $G+J=J$",
+      "example": "$17 + 23 = 40$ (ganjil + ganjil = genap)",
+      "translation": "Trik cepat eliminasi opsi jawaban di PK!"
+    },
+    {
+      "id": "math-027",
+      "category": "Bilangan & Pecahan",
+      "level": "Pemula",
+      "pos": "paritas",
+      "term": "Ganjil × Ganjil = Ganjil",
+      "meaning": "Perkalian bernilai ganjil HANYA jika semua faktornya ganjil",
+      "example": "$7 \\times 9 = 63$; $7 \\times 8 = 56$ (genap)",
+      "translation": "Ada 1 saja angka genap di perkalian $\\Rightarrow$ hasil pasti genap."
+    },
+    {
+      "id": "math-028",
+      "category": "Bilangan & Pecahan",
+      "level": "Pemula",
+      "pos": "hitung cepat",
+      "term": "Trik Kali 5",
+      "meaning": "Kalikan 10 lalu bagi 2 (atau bagi 2 lalu kali 10)",
+      "example": "$48 \\times 5 = 24 \\times 10 = 240$",
+      "translation": "Jauh lebih cepat daripada bersusun."
+    },
+    {
+      "id": "math-029",
+      "category": "Bilangan & Pecahan",
+      "level": "Pemula",
+      "pos": "hitung cepat",
+      "term": "Trik Kali 25",
+      "meaning": "Bagi 4 lalu kalikan 100",
+      "example": "$36 \\times 25 = 9 \\times 100 = 900$",
+      "translation": "Karena $25 = \\frac{100}{4}$."
+    },
+    {
+      "id": "math-030",
+      "category": "Bilangan & Pecahan",
+      "level": "Pemula",
+      "pos": "hitung cepat",
+      "term": "Trik Kali 125",
+      "meaning": "Bagi 8 lalu kalikan 1.000",
+      "example": "$24 \\times 125 = 3 \\times 1.000 = 3.000$",
+      "translation": "Karena $125 = \\frac{1000}{8}$."
+    },
+    {
+      "id": "math-031",
+      "category": "Bilangan & Pecahan",
+      "level": "Pemula",
+      "pos": "hitung cepat",
+      "term": "Kuadrat Berakhiran 5",
+      "meaning": "$(n5)^2 = n(n+1)$ diikuti $25$",
+      "example": "$35^2 \\to 3\\times 4 = 12 \\Rightarrow 1.225$; $75^2 = 5.625$",
+      "translation": "Hanya 2 detik untuk kuadrat 15, 25, 35, ..., 95!"
+    },
+    {
+      "id": "math-032",
+      "category": "Bilangan & Pecahan",
+      "level": "Pemula",
+      "pos": "hitung cepat",
+      "term": "Trik Kali 11 (2 Digit)",
+      "meaning": "Sisipkan jumlah kedua digit di tengah: $ab \\times 11 = a(a+b)b$",
+      "example": "$34 \\times 11 = 3(3+4)4 = 374$",
+      "translation": "Jika $a+b \\ge 10$, simpan puluhannya ke digit depan."
+    },
+    {
+      "id": "math-033",
+      "category": "Bilangan & Pecahan",
+      "level": "Menengah",
+      "pos": "teori bilangan",
+      "term": "Banyak Faktor Positif",
+      "meaning": "Jika $N = p^a q^b$, banyak faktornya $= (a+1)(b+1)$",
+      "example": "$72 = 2^3 \\times 3^2 \\Rightarrow (3+1)(2+1) = 12$ faktor",
+      "translation": "Faktorkan ke prima dulu, tambah 1 tiap pangkat, lalu kalikan."
+    },
+    {
+      "id": "math-034",
+      "category": "Bilangan & Pecahan",
+      "level": "Menengah",
+      "pos": "teori bilangan",
+      "term": "Sisa Pembagian (Modulo)",
+      "meaning": "Sisa dari $a+b$ atau $a\\cdot b$ cukup dihitung dari sisanya masing-masing",
+      "example": "Sisa $23 \\times 17$ dibagi 5 = sisa $3 \\times 2 = 6 \\to 1$",
+      "translation": "Tidak perlu mengalikan angka besar!"
+    },
+    {
+      "id": "math-035",
+      "category": "Bilangan & Pecahan",
+      "level": "Menengah",
+      "pos": "desimal berulang",
+      "term": "$0{,}abab\\dots = \\frac{ab}{99}$",
+      "meaning": "Mengubah desimal berulang 2 digit menjadi pecahan",
+      "example": "$0{,}272727\\dots = \\frac{27}{99} = \\frac{3}{11}$",
+      "translation": "1 digit per 9, 2 digit per 99, 3 digit per 999."
+    },
+    {
+      "id": "math-036",
+      "category": "Bilangan & Pecahan",
+      "level": "SNBT",
+      "pos": "bilangan",
+      "term": "Digit Satuan Pangkat",
+      "meaning": "Digit satuan $a^n$ selalu berulang tiap siklus 4 (cek sisa $n \\div 4$)",
+      "example": "Satuan $3^{2027}$: $2027 \\bmod 4 = 3 \\Rightarrow 3^3 = 27 \\to 7$",
+      "translation": "Jika sisa 0, pakai pangkat 4!"
+    },
+    {
+      "id": "math-037",
+      "category": "Bilangan & Pecahan",
+      "level": "Pemula",
+      "pos": "pecahan",
+      "term": "Membandingkan Pecahan",
+      "meaning": "$\\frac{a}{b} > \\frac{c}{d} \\iff ad > bc$ (untuk penyebut positif)",
+      "example": "Bandingkan $\\frac{5}{7}$ vs $\\frac{7}{10}$: $50 > 49 \\Rightarrow \\frac{5}{7}$ lebih besar",
+      "translation": "Kali silang dari bawah ke atas!"
+    },
+    {
+      "id": "math-038",
+      "category": "Bilangan & Pecahan",
+      "level": "Pemula",
+      "pos": "pembagian",
+      "term": "Sifat Distributif",
+      "meaning": "$a(b+c) = ab + ac$ dan $a(b-c) = ab - ac$",
+      "example": "$29 \\times 74 + 29 \\times 26 = 29 \\times 100 = 2.900$",
+      "translation": "Tarik faktor yang sama keluar kurung dulu."
+    },
+    {
+      "id": "math-039",
+      "category": "Persen & Perbandingan",
+      "level": "Pemula",
+      "pos": "trik persen",
+      "term": "$a\\%$ dari $b = b\\%$ dari $a$",
+      "meaning": "Persen boleh ditukar posisinya untuk mempermudah hitungan",
+      "example": "$16\\%$ dari $25 = 25\\%$ dari $16 = 4$",
+      "translation": "Trik super cepat di soal PK & PM."
+    },
+    {
+      "id": "math-040",
+      "category": "Persen & Perbandingan",
+      "level": "Pemula",
+      "pos": "persen",
+      "term": "Kenaikan $p\\%$",
+      "meaning": "Nilai baru $= (100\\% + p\\%) \\times \\text{Awal}$",
+      "example": "Rp80.000 naik $15\\% = 1{,}15 \\times 80.000 = \\text{Rp}92.000$",
+      "translation": "Langsung kalikan faktor $(1 + p/100)$."
+    },
+    {
+      "id": "math-041",
+      "category": "Persen & Perbandingan",
+      "level": "Pemula",
+      "pos": "persen",
+      "term": "Penurunan $p\\%$",
+      "meaning": "Nilai baru $= (100\\% - p\\%) \\times \\text{Awal}$",
+      "example": "Rp120.000 diskon $25\\% = 0{,}75 \\times 120.000 = \\text{Rp}90.000$",
+      "translation": "Fokus ke persen yang DIBAYAR, bukan diskonnya."
+    },
+    {
+      "id": "math-042",
+      "category": "Persen & Perbandingan",
+      "level": "Pemula",
+      "pos": "persen",
+      "term": "Persen Perubahan",
+      "meaning": "$\\Delta\\% = \\frac{\\text{Baru} - \\text{Awal}}{\\text{Awal}} \\times 100\\%$",
+      "example": "Dari 80 ke 100: $\\frac{20}{80} \\times 100\\% = 25\\%$",
+      "translation": "Penyebut SELALU nilai awal/mula-mula!"
+    },
+    {
+      "id": "math-043",
+      "category": "Persen & Perbandingan",
+      "level": "Menengah",
+      "pos": "jebakan persen",
+      "term": "Diskon Bertingkat $d_1 + d_2$",
+      "meaning": "Total diskon $= d_1 + d_2 - \\frac{d_1 d_2}{100}$",
+      "example": "Diskon $50\\% + 20\\% = 70\\% - 10\\% = 60\\%$",
+      "translation": "Bayar $= (1-d_1)(1-d_2) \\times \\text{Harga}$."
+    },
+    {
+      "id": "math-044",
+      "category": "Persen & Perbandingan",
+      "level": "Menengah",
+      "pos": "jebakan persen",
+      "term": "Naik $p\\%$ lalu Turun $p\\%$",
+      "meaning": "Hasil akhir SELALU turun sebesar $\\frac{p^2}{100}\\%$",
+      "example": "Naik $20\\%$ lalu turun $20\\%$ $\\Rightarrow$ turun $4\\%$",
+      "translation": "Tidak pernah kembali ke harga semula!"
+    },
+    {
+      "id": "math-045",
+      "category": "Persen & Perbandingan",
+      "level": "Pemula",
+      "pos": "aritmetika sosial",
+      "term": "Harga Beli dari Untung",
+      "meaning": "$\\text{HB} = \\frac{100}{100 + \\%U} \\times \\text{HJ}$",
+      "example": "Jual Rp240rb (untung $20\\%$) $\\Rightarrow \\text{HB} = \\frac{100}{120}\\times 240\\text{rb} = \\text{Rp}200\\text{rb}$",
+      "translation": "Jangan mengurangi $20\\%$ dari harga jual!"
+    },
+    {
+      "id": "math-046",
+      "category": "Persen & Perbandingan",
+      "level": "Pemula",
+      "pos": "aritmetika sosial",
+      "term": "Harga Beli dari Rugi",
+      "meaning": "$\\text{HB} = \\frac{100}{100 - \\%R} \\times \\text{HJ}$",
+      "example": "Jual Rp160rb (rugi $20\\%$) $\\Rightarrow \\text{HB} = \\frac{100}{80}\\times 160\\text{rb} = \\text{Rp}200\\text{rb}$",
+      "translation": "Harga jual saat rugi $20\\%$ adalah $80\\%$ dari beli."
+    },
+    {
+      "id": "math-047",
+      "category": "Persen & Perbandingan",
+      "level": "Pemula",
+      "pos": "aritmetika sosial",
+      "term": "Bruto, Neto & Tara",
+      "meaning": "$\\text{Bruto} = \\text{Neto} + \\text{Tara}$ (Tara = berat kemasan)",
+      "example": "Bruto 50 kg, tara $2\\%$ (1 kg) $\\Rightarrow$ Neto $= 49$ kg",
+      "translation": "Neto = isi bersih yang benar-benar dibeli."
+    },
+    {
+      "id": "math-048",
+      "category": "Persen & Perbandingan",
+      "level": "Pemula",
+      "pos": "aritmetika sosial",
+      "term": "Bunga Tunggal",
+      "meaning": "$B = M \\times \\frac{p}{100} \\times \\frac{n}{12}$ ($n$ dalam bulan)",
+      "example": "Modal Rp6jt, bunga $8\\%$/thn selama 9 bln $= \\text{Rp}360.000$",
+      "translation": "Cek apakah soal menanyakan BUNGA saja atau TOTAL tabungan ($M+B$)."
+    },
+    {
+      "id": "math-049",
+      "category": "Persen & Perbandingan",
+      "level": "Menengah",
+      "pos": "aritmetika sosial",
+      "term": "Bunga Majemuk",
+      "meaning": "$M_n = M_0 (1 + i)^n$",
+      "example": "Rp1jt bunga $10\\%$/thn 2 tahun $= 1\\text{jt}(1{,}1)^2 = \\text{Rp}1{,}21\\text{jt}$",
+      "translation": "Bunga ikut berbunga di periode berikutnya."
+    },
+    {
+      "id": "math-050",
+      "category": "Persen & Perbandingan",
+      "level": "Pemula",
+      "pos": "perbandingan",
+      "term": "Perbandingan Senilai",
+      "meaning": "$\\frac{a_1}{b_1} = \\frac{a_2}{b_2}$ (searah: makin banyak $\\to$ makin besar)",
+      "example": "3 buku Rp18rb $\\Rightarrow$ 5 buku $= \\frac{5}{3}\\times 18\\text{rb} = \\text{Rp}30\\text{rb}$",
+      "translation": "Kalikan SILANG."
+    },
+    {
+      "id": "math-051",
+      "category": "Persen & Perbandingan",
+      "level": "Pemula",
+      "pos": "perbandingan",
+      "term": "Perbandingan Berbalik Nilai",
+      "meaning": "$a_1 \\cdot b_1 = a_2 \\cdot b_2$ (berlawanan: makin banyak $\\to$ makin kecil)",
+      "example": "12 pekerja 10 hari $\\Rightarrow$ 15 pekerja $= \\frac{120}{15} = 8$ hari",
+      "translation": "Kalikan LURUS!"
+    },
+    {
+      "id": "math-052",
+      "category": "Persen & Perbandingan",
+      "level": "Pemula",
+      "pos": "perbandingan",
+      "term": "Jumlah & Selisih Rasio",
+      "meaning": "$A = \\frac{r_A}{r_A + r_B}\\times \\text{Jumlah}$; $A = \\frac{r_A}{|r_A - r_B|}\\times \\text{Selisih}$",
+      "example": "$A:B = 3:5$, selisih 12 $\\Rightarrow A = \\frac{3}{2}\\times 12 = 18$",
+      "translation": "Taruh yang ditanya di ATAS, yang diketahui di BAWAH."
+    },
+    {
+      "id": "math-053",
+      "category": "Persen & Perbandingan",
+      "level": "Pemula",
+      "pos": "perbandingan",
+      "term": "Rasio Bertingkat $A:B:C$",
+      "meaning": "Samakan angka variabel penghubung ($B$) pakai KPK",
+      "example": "$A:B=2:3$, $B:C=4:5 \\Rightarrow A:B:C=8:12:15$",
+      "translation": "Bikin pola huruf N terbalik (kali 2×4, 3×4, 3×5)."
+    },
+    {
+      "id": "math-054",
+      "category": "Persen & Perbandingan",
+      "level": "Pemula",
+      "pos": "kerja bersama",
+      "term": "Kerja Bersama 2 Orang",
+      "meaning": "$t_{\\text{gab}} = \\frac{t_A \\cdot t_B}{t_A + t_B}$",
+      "example": "A = 6 jam, B = 3 jam $\\Rightarrow t = \\frac{18}{9} = 2$ jam",
+      "translation": "Ingat: KALI bagi TAMBAH."
+    },
+    {
+      "id": "math-055",
+      "category": "Persen & Perbandingan",
+      "level": "Menengah",
+      "pos": "kerja bersama",
+      "term": "Kerja Bersama 3 Orang",
+      "meaning": "$\\frac{1}{t_{\\text{gab}}} = \\frac{1}{t_A} + \\frac{1}{t_B} + \\frac{1}{t_C}$",
+      "example": "A=2, B=3, C=6 jam $\\Rightarrow \\frac{1}{t} = \\frac{3+2+1}{6} = 1 \\Rightarrow t = 1$ jam",
+      "translation": "Anggap seluruh pekerjaan bernilai KPK dari waktunya!"
+    },
+    {
+      "id": "math-056",
+      "category": "Persen & Perbandingan",
+      "level": "Menengah",
+      "pos": "proyek",
+      "term": "Proyek Terhenti Sementara",
+      "meaning": "$P_{\\text{baru}} = \\frac{P_{\\text{awal}} \\times \\text{Sisa hari normal}}{\\text{Sisa hari efektif}}$",
+      "example": "12 orang, 20 hr; kerja 5 hr lalu libur 3 hr $\\Rightarrow P = \\frac{12\\times 15}{12} = 15$ (+3)",
+      "translation": "Selalu cek: ditanya TOTAL pekerja atau TAMBAHAN pekerja!"
+    },
+    {
+      "id": "math-057",
+      "category": "Persen & Perbandingan",
+      "level": "Pemula",
+      "pos": "kecepatan",
+      "term": "Segitiga JKW",
+      "meaning": "$s = v \\cdot t$, $v = \\frac{s}{t}$, $t = \\frac{s}{v}$",
+      "example": "Jarak 180 km ditempuh 3 jam $\\Rightarrow v = 60$ km/jam",
+      "translation": "Pastikan satuan cocok (km/jam dengan jam, bukan menit!)."
+    },
+    {
+      "id": "math-058",
+      "category": "Persen & Perbandingan",
+      "level": "Pemula",
+      "pos": "kecepatan",
+      "term": "Waktu Berpapasan",
+      "meaning": "$t = \\frac{\\text{Jarak total}}{v_1 + v_2}$ (berangkat bersamaan)",
+      "example": "Jarak 240 km, $v_1=50, v_2=70 \\Rightarrow t = 2$ jam",
+      "translation": "Saling mendekat = kecepatan DIJUMLAH."
+    },
+    {
+      "id": "math-059",
+      "category": "Persen & Perbandingan",
+      "level": "Menengah",
+      "pos": "kecepatan",
+      "term": "Waktu Menyusul",
+      "meaning": "$t = \\frac{\\Delta s}{v_{\\text{cepat}} - v_{\\text{lambat}}}$",
+      "example": "Selisih jarak 30 km, $v_1=60, v_2=75 \\Rightarrow t = 2$ jam",
+      "translation": "Kejar-kejaran = kecepatan DIKURANGI."
+    },
+    {
+      "id": "math-060",
+      "category": "Persen & Perbandingan",
+      "level": "Menengah",
+      "pos": "kecepatan",
+      "term": "Kecepatan Rata-rata Pulang-Pergi",
+      "meaning": "$v_{\\text{rata}} = \\frac{2 v_1 v_2}{v_1 + v_2}$ (untuk jarak pergi = pulang)",
+      "example": "Pergi 40 km/j, pulang 60 km/j $\\Rightarrow v_{\\text{rata}} = 48$ km/j",
+      "translation": "Bukan $(40+60)/2 = 50$!"
+    },
+    {
+      "id": "math-061",
+      "category": "Persen & Perbandingan",
+      "level": "Pemula",
+      "pos": "skala",
+      "term": "Skala Peta",
+      "meaning": "$\\text{Skala} = \\frac{\\text{Jarak Peta}}{\\text{Jarak Sebenarnya}}$ (1 km = 100.000 cm)",
+      "example": "Skala $1:200.000$, peta 5 cm $\\Rightarrow 10$ km",
+      "translation": "Hilangkan 5 nol untuk ubah cm ke km."
+    },
+    {
+      "id": "math-062",
+      "category": "Persen & Perbandingan",
+      "level": "Menengah",
+      "pos": "skala",
+      "term": "Skala Luas Peta",
+      "meaning": "$\\text{Luas Asli} = \\text{Luas Peta} \\times (\\text{Skala})^2$",
+      "example": "Skala $1:100$, luas denah $4\\text{ cm}^2 \\Rightarrow 4\\text{ m}^2$",
+      "translation": "Untuk luas, faktor skala WAJIB dikuadratkan!"
+    },
+    {
+      "id": "math-063",
+      "category": "Persen & Perbandingan",
+      "level": "Pemula",
+      "pos": "satuan",
+      "term": "Konversi Waktu",
+      "meaning": "1 jam = 60 menit = 3.600 detik; 15 mnt = 0,25 jam",
+      "example": "2 jam 15 menit $= 2{,}25$ jam $= \\frac{9}{4}$ jam",
+      "translation": "Jangan tulis 2 jam 15 menit sebagai 2,15 jam!"
+    },
+    {
+      "id": "math-064",
+      "category": "Persen & Perbandingan",
+      "level": "Pemula",
+      "pos": "satuan",
+      "term": "Konversi Volume Liter",
+      "meaning": "$1\\text{ liter} = 1\\text{ dm}^3 = 1.000\\text{ cm}^3 = 1.000\\text{ ml}$",
+      "example": "Bak $1\\text{ m}^3 = 1.000\\text{ liter}$",
+      "translation": "Hafalkan $1\\text{ m}^3 = 1.000\\text{ L}$ untuk soal debit PM."
+    },
+    {
+      "id": "math-065",
+      "category": "Persen & Perbandingan",
+      "level": "Pemula",
+      "pos": "debit",
+      "term": "Rumus Debit Air",
+      "meaning": "$Q = \\frac{V}{t}$ ($V$ = volume, $t$ = waktu)",
+      "example": "Debit 12 L/menit selama 5 menit mengisi 60 L",
+      "translation": "Identik dengan rumus kecepatan $v = s/t$."
+    },
+    {
+      "id": "math-066",
+      "category": "Persen & Perbandingan",
+      "level": "Menengah",
+      "pos": "campuran",
+      "term": "Kadar Larutan (Alligasi)",
+      "meaning": "$c_{\\text{gab}} = \\frac{V_1 c_1 + V_2 c_2}{V_1 + V_2}$",
+      "example": "2 L ($10\\%$) + 3 L ($20\\%$) $= \\frac{20+60}{5} = 16\\%$",
+      "translation": "Identik dengan rumus rata-rata gabungan!"
+    },
+    {
+      "id": "math-067",
+      "category": "Persen & Perbandingan",
+      "level": "Menengah",
+      "pos": "usia",
+      "term": "Masalah Perbandingan Usia",
+      "meaning": "Selisih usia dua orang SELALU TETAP sepanjang waktu",
+      "example": "Selisih 6 thn, 5 thn lagi tetap selisih 6 thn",
+      "translation": "Gunakan selisih tetap untuk hindari aljabar panjang."
+    },
+    {
+      "id": "math-068",
+      "category": "Persen & Perbandingan",
+      "level": "Menengah",
+      "pos": "pajak",
+      "term": "Harga Termasuk PPN",
+      "meaning": "$\\text{Total} = (1 + \\%\\text{PPN}) \\times \\text{Harga Dasar}$",
+      "example": "Rp100.000 + PPN $11\\% = \\text{Rp}111.000$",
+      "translation": "Kalau harga sudah termasuk PPN, bagi $(1 + \\%\\text{PPN})$."
+    },
+    {
+      "id": "math-069",
+      "category": "Persen & Perbandingan",
+      "level": "Pemula",
+      "pos": "konversi",
+      "term": "km/jam ke m/detik",
+      "meaning": "Bagi $3{,}6$ (atau kali $\\frac{5}{18}$)",
+      "example": "$72\\text{ km/jam} = 72 \\times \\frac{5}{18} = 20\\text{ m/detik}$",
+      "translation": "Sebaliknya m/detik ke km/jam cukup kali $3{,}6$."
+    },
+    {
+      "id": "math-070",
+      "category": "Persen & Perbandingan",
+      "level": "SNBT",
+      "pos": "persen",
+      "term": "Kembali ke Harga Awal",
+      "meaning": "Setelah naik $25\\%$ ($\\frac{1}{4}$), agar balik normal harus turun $20\\%$ ($\\frac{1}{5}$)",
+      "example": "$100 \\to 125$; turun $\\frac{25}{125} = 20\\%$",
+      "translation": "Pola pecahan: naik $\\frac{1}{n} \\leftrightarrow$ turun $\\frac{1}{n+1}$!"
+    },
+    {
+      "id": "math-071",
+      "category": "Persen & Perbandingan",
+      "level": "SNBT",
+      "pos": "perbandingan",
+      "term": "Perbandingan 3 Besaran",
+      "meaning": "$\\frac{O_1}{P_1 \\cdot t_1} = \\frac{O_2}{P_2 \\cdot t_2}$ ($O$ = output/hasil, $P$ = pekerja)",
+      "example": "4 mesin 3 jam hasilkan 24 unit $\\Rightarrow$ 6 mesin 5 jam hasilkan 60 unit",
+      "translation": "Output di ATAS, pekerja × waktu di BAWAH!"
+    },
+    {
+      "id": "math-072",
+      "category": "Persen & Perbandingan",
+      "level": "Pemula",
+      "pos": "persen",
+      "term": "Mencari Persen Bagian",
+      "meaning": "$\\text{Persen} = \\frac{\\text{Bagian}}{\\text{Total}} \\times 100\\%$",
+      "example": "18 dari 40 siswa = $\\frac{18}{40} \\times 100\\% = 45\\%$",
+      "translation": "Sederhanakan pecahan dulu biar mudah dikali 100."
+    },
+    {
+      "id": "math-073",
+      "category": "Aljabar & Eksponen",
+      "level": "Pemula",
+      "pos": "identitas",
+      "term": "$a^2 - b^2 = (a+b)(a-b)$",
+      "meaning": "Selisih kuadrat = (jumlah) × (selisih)",
+      "example": "$2027^2 - 2025^2 = 4052 \\times 2 = 8.104$",
+      "translation": "Identitas #1 paling sering muncul di PK!"
+    },
+    {
+      "id": "math-074",
+      "category": "Aljabar & Eksponen",
+      "level": "Pemula",
+      "pos": "identitas",
+      "term": "$(a+b)^2 = a^2 + 2ab + b^2$",
+      "meaning": "Kuadrat jumlah dua suku",
+      "example": "$(x+5)^2 = x^2 + 10x + 25$",
+      "translation": "Jangan lupa suku tengah $+2ab$."
+    },
+    {
+      "id": "math-075",
+      "category": "Aljabar & Eksponen",
+      "level": "Pemula",
+      "pos": "identitas",
+      "term": "$(a-b)^2 = a^2 - 2ab + b^2$",
+      "meaning": "Kuadrat selisih dua suku",
+      "example": "$(x-4)^2 = x^2 - 8x + 16$",
+      "translation": "Suku ujung $+b^2$ selalu positif."
+    },
+    {
+      "id": "math-076",
+      "category": "Aljabar & Eksponen",
+      "level": "Menengah",
+      "pos": "identitas",
+      "term": "$a^2 + b^2 = (a+b)^2 - 2ab$",
+      "meaning": "Mengubah jumlah kuadrat ke bentuk jumlah & kali",
+      "example": "$a+b=9, ab=14 \\Rightarrow a^2+b^2 = 81 - 28 = 53$",
+      "translation": "Wajib hafal untuk soal aljabar & Vieta."
+    },
+    {
+      "id": "math-077",
+      "category": "Aljabar & Eksponen",
+      "level": "Menengah",
+      "pos": "identitas",
+      "term": "$(a-b)^2 = (a+b)^2 - 4ab$",
+      "meaning": "Menghubungkan kuadrat selisih dengan kuadrat jumlah",
+      "example": "$a+b=10, ab=21 \\Rightarrow (a-b)^2 = 100 - 84 = 16$",
+      "translation": "Langsung dapat $|a-b| = 4$ tanpa cari $a$ & $b$!"
+    },
+    {
+      "id": "math-078",
+      "category": "Aljabar & Eksponen",
+      "level": "SNBT",
+      "pos": "identitas",
+      "term": "$a^3 + b^3 = (a+b)(a^2 - ab + b^2)$",
+      "meaning": "Pemfaktoran jumlah pangkat tiga",
+      "example": "$a^3+b^3 = (a+b)^3 - 3ab(a+b)$",
+      "translation": "Perhatikan tanda di kurung kedua selalu berlawanan."
+    },
+    {
+      "id": "math-079",
+      "category": "Aljabar & Eksponen",
+      "level": "SNBT",
+      "pos": "identitas",
+      "term": "$a^3 - b^3 = (a-b)(a^2 + ab + b^2)$",
+      "meaning": "Pemfaktoran selisih pangkat tiga",
+      "example": "$x^3 - 8 = (x-2)(x^2 + 2x + 4)$",
+      "translation": "Berguna saat menyederhanakan pecahan aljabar."
+    },
+    {
+      "id": "math-080",
+      "category": "Aljabar & Eksponen",
+      "level": "Menengah",
+      "pos": "resiprokal",
+      "term": "$x + \\frac{1}{x} = k \\Rightarrow x^2 + \\frac{1}{x^2} = k^2 - 2$",
+      "meaning": "Pola kuadrat resiprokal",
+      "example": "$x+\\frac{1}{x}=5 \\Rightarrow x^2+\\frac{1}{x^2} = 25 - 2 = 23$",
+      "translation": "Karena $2\\cdot x\\cdot\\frac{1}{x} = 2$."
+    },
+    {
+      "id": "math-081",
+      "category": "Aljabar & Eksponen",
+      "level": "Menengah",
+      "pos": "resiprokal",
+      "term": "$x - \\frac{1}{x} = k \\Rightarrow x^2 + \\frac{1}{x^2} = k^2 + 2$",
+      "meaning": "Pola selisih resiprokal",
+      "example": "$x-\\frac{1}{x}=4 \\Rightarrow x^2+\\frac{1}{x^2} = 16 + 2 = 18$",
+      "translation": "Tanda berubah jadi $+2$."
+    },
+    {
+      "id": "math-082",
+      "category": "Aljabar & Eksponen",
+      "level": "Pemula",
+      "pos": "pemfaktoran",
+      "term": "$x^2 + bx + c = (x+p)(x+q)$",
+      "meaning": "Cari dua angka $p, q$ yang dijumlah $= b$ dan dikali $= c$",
+      "example": "$x^2 - 5x + 6 = (x-2)(x-3)$",
+      "translation": "Cek dulu apakah tanda $c$ positif (tanda sama) atau negatif (beda)."
+    },
+    {
+      "id": "math-083",
+      "category": "Aljabar & Eksponen",
+      "level": "Pemula",
+      "pos": "eksponen",
+      "term": "$a^m \\cdot a^n = a^{m+n}$",
+      "meaning": "Perkalian eksponen basis sama: pangkat DIJUMLAH",
+      "example": "$2^3 \\cdot 2^5 = 2^8 = 256$",
+      "translation": "Hanya berlaku untuk perkalian, bukan penjumlahan!"
+    },
+    {
+      "id": "math-084",
+      "category": "Aljabar & Eksponen",
+      "level": "Pemula",
+      "pos": "eksponen",
+      "term": "$\\frac{a^m}{a^n} = a^{m-n}$",
+      "meaning": "Pembagian eksponen basis sama: pangkat DIKURANGI",
+      "example": "$\\frac{5^7}{5^4} = 5^3 = 125$",
+      "translation": "Ubah angka seperti 4, 8, 9, 27 ke basis prima dulu."
+    },
+    {
+      "id": "math-085",
+      "category": "Aljabar & Eksponen",
+      "level": "Pemula",
+      "pos": "eksponen",
+      "term": "$(a^m)^n = a^{m \\cdot n}$",
+      "meaning": "Pangkat dipangkatkan lagi: pangkat DIKALI",
+      "example": "$(2^3)^4 = 2^{12}$",
+      "translation": "Bedakan dengan $2^{3^2} = 2^9$!"
+    },
+    {
+      "id": "math-086",
+      "category": "Aljabar & Eksponen",
+      "level": "Pemula",
+      "pos": "eksponen",
+      "term": "$a^0 = 1$ ($a \\neq 0$)",
+      "meaning": "Setiap bilangan bukan nol berpangkat 0 hasilnya 1",
+      "example": "$2027^0 + 5^0 = 1 + 1 = 2$",
+      "translation": "Sering muncul sebagai pengecoh di soal dasar."
+    },
+    {
+      "id": "math-087",
+      "category": "Aljabar & Eksponen",
+      "level": "Pemula",
+      "pos": "eksponen",
+      "term": "$a^{-n} = \\frac{1}{a^n}$",
+      "meaning": "Pangkat negatif berarti kebalikan (bukan bilangan negatif!)",
+      "example": "$2^{-3} = \\frac{1}{8}$ dan $(\\frac{2}{3})^{-2} = \\frac{9}{4}$",
+      "translation": "Tanda minus di pangkat = balik atas-bawah."
+    },
+    {
+      "id": "math-088",
+      "category": "Aljabar & Eksponen",
+      "level": "Pemula",
+      "pos": "eksponen",
+      "term": "$a^{m/n} = \\sqrt[n]{a^m}$",
+      "meaning": "Pangkat pecahan adalah bentuk akar",
+      "example": "$27^{2/3} = (3^3)^{2/3} = 3^2 = 9$",
+      "translation": "Ubah bilangan pokok menjadi pangkat penyebut $n$."
+    },
+    {
+      "id": "math-089",
+      "category": "Aljabar & Eksponen",
+      "level": "Pemula",
+      "pos": "eksponen",
+      "term": "$2^n$ Wajib Hafal ($n=1..10$)",
+      "meaning": "2, 4, 8, 16, 32, 64, 128, 256, 512, 1024",
+      "example": "$64 = 2^6$, $512 = 2^9$",
+      "translation": "Hafalan ini menghemat banyak waktu di PK."
+    },
+    {
+      "id": "math-090",
+      "category": "Aljabar & Eksponen",
+      "level": "Pemula",
+      "pos": "eksponen",
+      "term": "$3^n$ & $5^n$ Wajib Hafal",
+      "meaning": "$3^1..3^5$: 3, 9, 27, 81, 243; $5^1..5^4$: 5, 25, 125, 625",
+      "example": "$243 = 3^5$, $625 = 5^4$",
+      "translation": "Langsung kenali angka pangkat tanpa pohon faktor."
+    },
+    {
+      "id": "math-091",
+      "category": "Aljabar & Eksponen",
+      "level": "Pemula",
+      "pos": "bentuk akar",
+      "term": "$\\sqrt{a\\cdot b} = \\sqrt{a}\\cdot\\sqrt{b}$",
+      "meaning": "Menyederhanakan akar dengan menarik kuadrat sempurna",
+      "example": "$\\sqrt{72} = \\sqrt{36 \\times 2} = 6\\sqrt{2}$",
+      "translation": "Cari pembagi kuadrat terbesar (4, 9, 16, 25, 36, 49)."
+    },
+    {
+      "id": "math-092",
+      "category": "Aljabar & Eksponen",
+      "level": "Menengah",
+      "pos": "bentuk akar",
+      "term": "Rasionalisasi $\\frac{k}{\\sqrt{a}+\\sqrt{b}}$",
+      "meaning": "Kalikan pembilang & penyebut dengan sekawan $(\\sqrt{a}-\\sqrt{b})$",
+      "example": "$\\frac{2}{\\sqrt{5}-\\sqrt{3}} = \\frac{2(\\sqrt{5}+\\sqrt{3})}{5-3} = \\sqrt{5}+\\sqrt{3}$",
+      "translation": "Penyebut langsung menjadi $a - b$."
+    },
+    {
+      "id": "math-093",
+      "category": "Aljabar & Eksponen",
+      "level": "SNBT",
+      "pos": "bentuk akar",
+      "term": "$\\sqrt{(a+b) \\pm 2\\sqrt{ab}} = \\sqrt{a} \\pm \\sqrt{b}$",
+      "meaning": "Akar ganda dengan syarat $a \\ge b$ dan ada angka 2 di depan akar dalam",
+      "example": "$\\sqrt{7 + 2\\sqrt{12}} = \\sqrt{4} + \\sqrt{3} = 2 + \\sqrt{3}$",
+      "translation": "Cari dua bilangan yang dijumlah $=7$ dan dikali $=12$."
+    },
+    {
+      "id": "math-094",
+      "category": "Aljabar & Eksponen",
+      "level": "Pemula",
+      "pos": "logaritma",
+      "term": "$^a\\log b = c \\iff a^c = b$",
+      "meaning": "Definisi dasar logaritma ($a>0, a\\neq 1, b>0$)",
+      "example": "$^2\\log 32 = 5$ karena $2^5 = 32$",
+      "translation": "Baca: 'a pangkat berapa biar jadi b?'"
+    },
+    {
+      "id": "math-095",
+      "category": "Aljabar & Eksponen",
+      "level": "Pemula",
+      "pos": "logaritma",
+      "term": "$^a\\log(xy) = {}^a\\log x + {}^a\\log y$",
+      "meaning": "Perkalian di dalam log = penjumlahan log basis sama",
+      "example": "$^2\\log 4 + {}^2\\log 8 = {}^2\\log 32 = 5$",
+      "translation": "Gabungkan dulu saat basisnya sama."
+    },
+    {
+      "id": "math-096",
+      "category": "Aljabar & Eksponen",
+      "level": "Pemula",
+      "pos": "logaritma",
+      "term": "$^a\\log\\frac{x}{y} = {}^a\\log x - {}^a\\log y$",
+      "meaning": "Pembagian di dalam log = pengurangan log basis sama",
+      "example": "$^3\\log 54 - {}^3\\log 2 = {}^3\\log 27 = 3$",
+      "translation": "Kurang di luar = bagi di dalam."
+    },
+    {
+      "id": "math-097",
+      "category": "Aljabar & Eksponen",
+      "level": "Menengah",
+      "pos": "logaritma",
+      "term": "$^{a^m}\\log b^n = \\frac{n}{m}\\cdot{}^a\\log b$",
+      "meaning": "Pangkat numerus ke atas, pangkat basis ke bawah",
+      "example": "$^4\\log 8 = {}^{2^2}\\log 2^3 = \\frac{3}{2}$",
+      "translation": "Rumus penyelamat untuk basis non-prima!"
+    },
+    {
+      "id": "math-098",
+      "category": "Aljabar & Eksponen",
+      "level": "Menengah",
+      "pos": "logaritma",
+      "term": "$^a\\log b \\cdot {}^b\\log c = {}^a\\log c$",
+      "meaning": "Aturan rantai (domino) perkalian logaritma",
+      "example": "$^2\\log 5 \\cdot {}^5\\log 8 = {}^2\\log 8 = 3$",
+      "translation": "Coret huruf yang bersebelahan sama."
+    },
+    {
+      "id": "math-099",
+      "category": "Aljabar & Eksponen",
+      "level": "Menengah",
+      "pos": "logaritma",
+      "term": "$^a\\log b = \\frac{1}{{}^b\\log a}$",
+      "meaning": "Membalik basis dan numerus menjadi pecahan terbalik",
+      "example": "$^8\\log 2 = \\frac{1}{{}^2\\log 8} = \\frac{1}{3}$",
+      "translation": "Sangat berguna saat basisnya lebih besar dari numerus."
+    },
+    {
+      "id": "math-100",
+      "category": "Aljabar & Eksponen",
+      "level": "Menengah",
+      "pos": "deret",
+      "term": "$U_n = a + (n-1)b$",
+      "meaning": "Suku ke-$n$ barisan aritmetika (selisih tetap $b$)",
+      "example": "$a=5, b=3 \\Rightarrow U_{10} = 5 + 27 = 32$",
+      "translation": "Lompatan selalu $(n-1)$ kali beda."
+    },
+    {
+      "id": "math-101",
+      "category": "Aljabar & Eksponen",
+      "level": "Menengah",
+      "pos": "deret",
+      "term": "$b = \\frac{U_p - U_q}{p - q}$",
+      "meaning": "Rumus cepat beda aritmetika dari 2 suku sembarang",
+      "example": "$U_3=11, U_8=26 \\Rightarrow b = \\frac{15}{5} = 3$",
+      "translation": "Persis rumus gradien garis!"
+    },
+    {
+      "id": "math-102",
+      "category": "Aljabar & Eksponen",
+      "level": "Menengah",
+      "pos": "deret",
+      "term": "$S_n = \\frac{n}{2}(a + U_n)$",
+      "meaning": "Jumlah $n$ suku pertama deret aritmetika",
+      "example": "$1+2+\\dots+100 = \\frac{100}{2}(1+100) = 5.050$",
+      "translation": "Atau $S_n = n \\times \\text{suku tengah}$."
+    },
+    {
+      "id": "math-103",
+      "category": "Aljabar & Eksponen",
+      "level": "Menengah",
+      "pos": "deret",
+      "term": "$U_n = a \\cdot r^{n-1}$",
+      "meaning": "Suku ke-$n$ barisan geometri (rasio tetap $r$)",
+      "example": "$a=3, r=2 \\Rightarrow U_6 = 3 \\times 32 = 96$",
+      "translation": "Cek rasio lewat $r = U_2 / U_1$."
+    },
+    {
+      "id": "math-104",
+      "category": "Aljabar & Eksponen",
+      "level": "Menengah",
+      "pos": "deret",
+      "term": "$S_\\infty = \\frac{a}{1-r}$ ($|r|<1$)",
+      "meaning": "Jumlah deret geometri tak hingga konvergen",
+      "example": "$12 + 6 + 3 + \\dots = \\frac{12}{1-0{,}5} = 24$",
+      "translation": "Hafal kata kunci 'AIR'."
+    },
+    {
+      "id": "math-105",
+      "category": "Aljabar & Eksponen",
+      "level": "SNBT",
+      "pos": "deret",
+      "term": "Lintasan Bola Memantul",
+      "meaning": "$L = h \\times \\frac{q+p}{q-p}$ (bila pantulan $r = \\frac{p}{q}$)",
+      "example": "Jatuh dari 10 m, pantul $\\frac{3}{5} \\Rightarrow L = 10 \\times \\frac{8}{2} = 40$ m",
+      "translation": "Hanya berlaku jika bola dijatuhkan dari atas (bukan dilempar dari bawah)."
+    },
+    {
+      "id": "math-106",
+      "category": "Aljabar & Eksponen",
+      "level": "Pemula",
+      "pos": "pertidaksamaan",
+      "term": "Kali/Bagi Bilangan Negatif",
+      "meaning": "Tanda pertidaksamaan WAJIB dibalik ($< \\leftrightarrow >$)",
+      "example": "$-3x < 12 \\Rightarrow x > -4$",
+      "translation": "Kesalahan paling umum pemula di pertidaksamaan!"
+    },
+    {
+      "id": "math-107",
+      "category": "Aljabar & Eksponen",
+      "level": "Menengah",
+      "pos": "nilai mutlak",
+      "term": "$|x| \\le a \\iff -a \\le x \\le a$",
+      "meaning": "Pertidaksamaan nilai mutlak 'kurang dari' membentuk interval terapit",
+      "example": "$|x-2| \\le 5 \\Rightarrow -3 \\le x \\le 7$",
+      "translation": "Kurang dari = DIAPIT; Lebih dari = TERPISAH (atau)."
+    },
+    {
+      "id": "math-108",
+      "category": "Aljabar & Eksponen",
+      "level": "Menengah",
+      "pos": "SPLDV",
+      "term": "Trik Jumlah/Kurang Langsung",
+      "meaning": "Cek apakah penjumlahan/pengurangan 2 persamaan langsung menghasilkan target",
+      "example": "$3x+2y=11$ dan $2x+3y=14 \\Rightarrow 5(x+y)=25 \\Rightarrow x+y=5$",
+      "translation": "Hemat 30–60 detik di PK!"
+    },
+    {
+      "id": "math-109",
+      "category": "Fungsi, Garis & Kuadrat",
+      "level": "Pemula",
+      "pos": "gradien",
+      "term": "$m = \\frac{y_2 - y_1}{x_2 - x_1}$",
+      "meaning": "Gradien garis lurus melalui dua titik",
+      "example": "Lewat $(1,2)$ dan $(4,11) \\Rightarrow m = \\frac{9}{3} = 3$",
+      "translation": "Naik ke kanan $\\Rightarrow m>0$; turun $\\Rightarrow m<0$."
+    },
+    {
+      "id": "math-110",
+      "category": "Fungsi, Garis & Kuadrat",
+      "level": "Pemula",
+      "pos": "gradien",
+      "term": "Gradien $ax + by = c$",
+      "meaning": "Rumus cepat gradien dari bentuk implisit: $m = -\\frac{a}{b}$",
+      "example": "$3x - 6y = 12 \\Rightarrow m = -\\frac{3}{-6} = \\frac{1}{2}$",
+      "translation": "Selalu pastikan $x$ dan $y$ di ruas yang sama!"
+    },
+    {
+      "id": "math-111",
+      "category": "Fungsi, Garis & Kuadrat",
+      "level": "Pemula",
+      "pos": "garis",
+      "term": "Dua Garis Sejajar ($\\parallel$)",
+      "meaning": "Gradiennya SAMA: $m_1 = m_2$",
+      "example": "Sejajar $y=4x-1$ pasti berbentuk $y=4x+c$",
+      "translation": "Tinggal substitusi titik untuk mencari $c$."
+    },
+    {
+      "id": "math-112",
+      "category": "Fungsi, Garis & Kuadrat",
+      "level": "Pemula",
+      "pos": "garis",
+      "term": "Dua Garis Tegak Lurus ($\\perp$)",
+      "meaning": "Hasil kali gradiennya $-1$: $m_1 \\cdot m_2 = -1$",
+      "example": "$m_1 = \\frac{3}{4} \\Rightarrow m_2 = -\\frac{4}{3}$",
+      "translation": "Balik pecahan & ubah tanda!"
+    },
+    {
+      "id": "math-113",
+      "category": "Fungsi, Garis & Kuadrat",
+      "level": "Pemula",
+      "pos": "garis",
+      "term": "Persamaan Garis $(x_1,y_1)$",
+      "meaning": "$y - y_1 = m(x - x_1)$",
+      "example": "Lewat $(2,5)$ dengan $m=3 \\Rightarrow y = 3x - 1$",
+      "translation": "Rumus serbaguna untuk semua soal persamaan garis."
+    },
+    {
+      "id": "math-114",
+      "category": "Fungsi, Garis & Kuadrat",
+      "level": "Menengah",
+      "pos": "garis",
+      "term": "Garis Potong Sumbu $(a,0)$ & $(0,b)$",
+      "meaning": "$bx + ay = ab$ (koefisien dibalik!)",
+      "example": "Potong $(3,0)$ dan $(0,4) \\Rightarrow 4x + 3y = 12$",
+      "translation": "Tempelkan angka di sumbu-$y$ ke $x$, angka di sumbu-$x$ ke $y$!"
+    },
+    {
+      "id": "math-115",
+      "category": "Fungsi, Garis & Kuadrat",
+      "level": "Pemula",
+      "pos": "koordinat",
+      "term": "Jarak Dua Titik",
+      "meaning": "$d = \\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2}$",
+      "example": "Jarak $(1,2)$ ke $(4,6) = \\sqrt{3^2+4^2} = 5$",
+      "translation": "Gunakan Triple Pythagoras dari $\\Delta x$ dan $\\Delta y$!"
+    },
+    {
+      "id": "math-116",
+      "category": "Fungsi, Garis & Kuadrat",
+      "level": "Pemula",
+      "pos": "koordinat",
+      "term": "Titik Tengah Segmen",
+      "meaning": "$M = \\left(\\frac{x_1+x_2}{2}, \\frac{y_1+y_2}{2}\\right)$",
+      "example": "Tengah $(2,4)$ dan $(8,10)$ adalah $(5,7)$",
+      "translation": "Cukup rata-ratakan $x$ dan rata-ratakan $y$."
+    },
+    {
+      "id": "math-117",
+      "category": "Fungsi, Garis & Kuadrat",
+      "level": "Menengah",
+      "pos": "koordinat",
+      "term": "Jarak Titik ke Garis",
+      "meaning": "$d = \\frac{|ax_1 + by_1 + c|}{\\sqrt{a^2 + b^2}}$",
+      "example": "Jarak $(0,0)$ ke $3x+4y-10=0$ adalah $\\frac{10}{5} = 2$",
+      "translation": "Pastikan garis sudah dalam bentuk $ax+by+c=0$."
+    },
+    {
+      "id": "math-118",
+      "category": "Fungsi, Garis & Kuadrat",
+      "level": "Pemula",
+      "pos": "fungsi",
+      "term": "Fungsi Komposisi $(f \\circ g)(x)$",
+      "meaning": "$(f \\circ g)(x) = f(g(x))$ — kerjakan dari KANAN ke KIRI",
+      "example": "$f(x)=2x, g(x)=x+3 \\Rightarrow (f\\circ g)(4) = f(7) = 14$",
+      "translation": "Untuk nilai angka, JANGAN cari rumus umumnya dulu — langsung masukkan angkanya!"
+    },
+    {
+      "id": "math-119",
+      "category": "Fungsi, Garis & Kuadrat",
+      "level": "Pemula",
+      "pos": "fungsi",
+      "term": "Invers Fungsi Linear",
+      "meaning": "$f(x) = ax + b \\Rightarrow f^{-1}(x) = \\frac{x - b}{a}$",
+      "example": "$f(x)=3x-5 \\Rightarrow f^{-1}(x) = \\frac{x+5}{3}$",
+      "translation": "Untuk $f^{-1}(k)$, cukup pecahkan $f(x)=k$!"
+    },
+    {
+      "id": "math-120",
+      "category": "Fungsi, Garis & Kuadrat",
+      "level": "Menengah",
+      "pos": "fungsi",
+      "term": "Invers Fungsi Pecahan",
+      "meaning": "$f(x)=\\frac{ax+b}{cx+d} \\Rightarrow f^{-1}(x) = \\frac{-dx+b}{cx-a}$",
+      "example": "$f(x)=\\frac{2x+1}{x-3} \\Rightarrow f^{-1}(x) = \\frac{3x+1}{x-2}$",
+      "translation": "Tukar posisi $a$ dan $d$, lalu ganti tanda keduanya!"
+    },
+    {
+      "id": "math-121",
+      "category": "Fungsi, Garis & Kuadrat",
+      "level": "Menengah",
+      "pos": "fungsi",
+      "term": "Sifat Invers Komposisi",
+      "meaning": "$(f \\circ g)^{-1}(x) = (g^{-1} \\circ f^{-1})(x)$",
+      "example": "Urutan fungsi DIBALIK saat di-invers-kan",
+      "translation": "Seperti memakai kaus kaki lalu sepatu: melepasnya dari sepatu dulu."
+    },
+    {
+      "id": "math-122",
+      "category": "Fungsi, Garis & Kuadrat",
+      "level": "Pemula",
+      "pos": "fungsi",
+      "term": "Domain Pecahan & Akar",
+      "meaning": "Penyebut $\\neq 0$; di dalam akar genap $\\ge 0$",
+      "example": "Domain $\\sqrt{x-3}$ adalah $x \\ge 3$",
+      "translation": "Di dalam logaritma harus strictly $> 0$."
+    },
+    {
+      "id": "math-123",
+      "category": "Fungsi, Garis & Kuadrat",
+      "level": "Pemula",
+      "pos": "kuadrat",
+      "term": "Rumus Vieta: $x_1 + x_2$",
+      "meaning": "Jumlah akar $ax^2+bx+c=0$ adalah $-\\frac{b}{a}$",
+      "example": "$2x^2 - 10x + 7 = 0 \\Rightarrow x_1+x_2 = 5$",
+      "translation": "Ingat: 'Min-Be-Per-A'."
+    },
+    {
+      "id": "math-124",
+      "category": "Fungsi, Garis & Kuadrat",
+      "level": "Pemula",
+      "pos": "kuadrat",
+      "term": "Rumus Vieta: $x_1 \\cdot x_2$",
+      "meaning": "Hasil kali akar $ax^2+bx+c=0$ adalah $\\frac{c}{a}$",
+      "example": "$2x^2 - 10x + 7 = 0 \\Rightarrow x_1 x_2 = \\frac{7}{2}$",
+      "translation": "Ingat: 'Ce-Per-A'."
+    },
+    {
+      "id": "math-125",
+      "category": "Fungsi, Garis & Kuadrat",
+      "level": "Menengah",
+      "pos": "kuadrat",
+      "term": "Selisih Akar $|x_1 - x_2|$",
+      "meaning": "$|x_1 - x_2| = \\frac{\\sqrt{D}}{|a|}$ dengan $D = b^2 - 4ac$",
+      "example": "$x^2 - 5x + 6 = 0 \\Rightarrow \\frac{\\sqrt{25-24}}{1} = 1$",
+      "translation": "Cepat tanpa perlu memfaktorkan akar irasional."
+    },
+    {
+      "id": "math-126",
+      "category": "Fungsi, Garis & Kuadrat",
+      "level": "Pemula",
+      "pos": "kuadrat",
+      "term": "Diskriminan $D = b^2 - 4ac$",
+      "meaning": "$D>0$ (2 akar beda), $D=0$ (akar kembar), $D<0$ (tak ada akar real)",
+      "example": "$x^2+6x+9=0 \\Rightarrow D = 36-36 = 0$ (kembar)",
+      "translation": "Garis menyinggung parabola $\\iff D = 0$."
+    },
+    {
+      "id": "math-127",
+      "category": "Fungsi, Garis & Kuadrat",
+      "level": "Pemula",
+      "pos": "parabola",
+      "term": "Sumbu Simetri $x_p$",
+      "meaning": "$x_p = -\\frac{b}{2a}$",
+      "example": "$f(x) = x^2 - 8x + 5 \\Rightarrow x_p = 4$",
+      "translation": "Tepat di tengah dua akar: $x_p = \\frac{x_1+x_2}{2}$."
+    },
+    {
+      "id": "math-128",
+      "category": "Fungsi, Garis & Kuadrat",
+      "level": "Pemula",
+      "pos": "parabola",
+      "term": "Nilai Maks/Min $y_p$",
+      "meaning": "Substitusi langsung $y_p = f(x_p)$ (atau $\\frac{-D}{4a}$)",
+      "example": "$f(x)=x^2-8x+5 \\Rightarrow y_p = f(4) = 16-32+5 = -11$",
+      "translation": "Substitusi $x_p$ jauh lebih minim salah tanda!"
+    },
+    {
+      "id": "math-129",
+      "category": "Fungsi, Garis & Kuadrat",
+      "level": "Pemula",
+      "pos": "parabola",
+      "term": "Arah Bukaan Parabola",
+      "meaning": "$a > 0$: senyum (punya minimum); $a < 0$: cemberut (punya maksimum)",
+      "example": "$h(t)=-5t^2+20t$ punya tinggi MAKSIMUM",
+      "translation": "Tanda $a$ menentukan terbuka ke atas atau bawah."
+    },
+    {
+      "id": "math-130",
+      "category": "Fungsi, Garis & Kuadrat",
+      "level": "Menengah",
+      "pos": "parabola",
+      "term": "Definit Positif ($f(x) > 0$ selalu)",
+      "meaning": "Syarat: $a > 0$ DAN $D < 0$ (melayang di atas sumbu-$x$)",
+      "example": "$x^2 + 2x + 5$: $a=1>0, D=4-20=-16<0$",
+      "translation": "Definit negatif: $a < 0$ DAN $D < 0$."
+    },
+    {
+      "id": "math-131",
+      "category": "Fungsi, Garis & Kuadrat",
+      "level": "Menengah",
+      "pos": "parabola",
+      "term": "Bentuk Puncak Parabola",
+      "meaning": "$f(x) = a(x - x_p)^2 + y_p$",
+      "example": "Puncak $(2, 5)$ lewat $(3, 7) \\Rightarrow a=2 \\Rightarrow f(x)=2(x-2)^2+5$",
+      "translation": "Hemat waktu saat soal memberi koordinat puncak."
+    },
+    {
+      "id": "math-132",
+      "category": "Fungsi, Garis & Kuadrat",
+      "level": "Menengah",
+      "pos": "parabola",
+      "term": "Bentuk Potong Sumbu-$x$",
+      "meaning": "$f(x) = a(x - x_1)(x - x_2)$",
+      "example": "Potong $(-1,0)$ & $(3,0)$, lewat $(0,-6) \\Rightarrow a=2$",
+      "translation": "Pakai rumus ini bila kedua titik potong sumbu-$x$ diketahui."
+    },
+    {
+      "id": "math-133",
+      "category": "Fungsi, Garis & Kuadrat",
+      "level": "Menengah",
+      "pos": "transformasi",
+      "term": "Translasi (Geser) Grafik",
+      "meaning": "$f(x-h)+k$: geser kanan $h$ dan atas $k$",
+      "example": "$y=(x-3)^2+2$ adalah $y=x^2$ digeser kanan 3, atas 2",
+      "translation": "Di dalam kurung berlawanan arah: $(x-3)$ justru ke KANAN!"
+    },
+    {
+      "id": "math-134",
+      "category": "Fungsi, Garis & Kuadrat",
+      "level": "Menengah",
+      "pos": "transformasi",
+      "term": "Refleksi Sumbu-$x$ & Sumbu-$y$",
+      "meaning": "Sumbu-$x$: $(x,y)\\to(x,-y)$; Sumbu-$y$: $(x,y)\\to(-x,y)$",
+      "example": "$(3, 5)$ dicerminkan sumbu-$x$ jadi $(3, -5)$",
+      "translation": "Cermin sumbu-$x$ membalik $y$; cermin sumbu-$y$ membalik $x$."
+    },
+    {
+      "id": "math-135",
+      "category": "Fungsi, Garis & Kuadrat",
+      "level": "Menengah",
+      "pos": "transformasi",
+      "term": "Refleksi Garis $y = x$",
+      "meaning": "$(x, y) \\to (y, x)$ (tukar koordinat)",
+      "example": "$(2, 7)$ dicerminkan $y=x$ menjadi $(7, 2)$",
+      "translation": "Garis $y = -x$ menukar dan membalik tanda: $(-y, -x)$."
+    },
+    {
+      "id": "math-136",
+      "category": "Fungsi, Garis & Kuadrat",
+      "level": "SNBT",
+      "pos": "transformasi",
+      "term": "Rotasi $90^\\circ$ Pusat $(0,0)$",
+      "meaning": "Berlawanan jarum jam ($+90^\\circ$): $(x,y) \\to (-y, x)$",
+      "example": "$(3, 2)$ diputar $+90^\\circ$ menjadi $(-2, 3)$",
+      "translation": "Searah jarum jam ($-90^\\circ$): $(x,y) \\to (y, -x)$."
+    },
+    {
+      "id": "math-137",
+      "category": "Fungsi, Garis & Kuadrat",
+      "level": "Menengah",
+      "pos": "program linear",
+      "term": "Uji Titik Pojok",
+      "meaning": "Nilai maksimum/minimum fungsi objektif $Z = ax + by$ selalu berada di titik pojok daerah himpunan",
+      "example": "Substitusi tiap titik sudut ke $Z$ lalu bandingkan",
+      "translation": "Cek arah arsiran dengan uji titik $(0,0)$!"
+    },
+    {
+      "id": "math-138",
+      "category": "Fungsi, Garis & Kuadrat",
+      "level": "Menengah",
+      "pos": "pertidaksamaan kuadrat",
+      "term": "Garis Bilangan $(x-a)(x-b)$",
+      "meaning": "$<0$: di antara $a$ dan $b$; $>0$: di kiri $a$ atau di kanan $b$",
+      "example": "$(x-2)(x-5) < 0 \\Rightarrow 2 < x < 5$",
+      "translation": "Asalkan koefisien $x^2$ positif!"
+    },
+    {
+      "id": "math-139",
+      "category": "Fungsi, Garis & Kuadrat",
+      "level": "Menengah",
+      "pos": "polinomial",
+      "term": "Teorema Sisa",
+      "meaning": "Sisa pembagian $P(x)$ oleh $(x - a)$ adalah $P(a)$",
+      "example": "Sisa $x^3+2x-1$ dibagi $(x-2)$ adalah $2^3+4-1 = 11$",
+      "translation": "Teorema Faktor: habis dibagi $(x-a) \\iff P(a) = 0$."
+    },
+    {
+      "id": "math-140",
+      "category": "Fungsi, Garis & Kuadrat",
+      "level": "SNBT",
+      "pos": "limit",
+      "term": "Limit $0/0$ Aljabar",
+      "meaning": "Faktorkan & coret pembuat nol (atau gunakan turunan L'Hopital)",
+      "example": "$\\lim_{x\\to 3}\\frac{x^2-9}{x-3} = \\lim_{x\\to 3}(x+3) = 6$",
+      "translation": "Selalu substitusi dulu sebelum memfaktorkan!"
+    },
+    {
+      "id": "math-141",
+      "category": "Fungsi, Garis & Kuadrat",
+      "level": "SNBT",
+      "pos": "turunan",
+      "term": "Turunan Dasar $ax^n$",
+      "meaning": "$f(x)=ax^n \\Rightarrow f'(x) = a\\cdot n\\cdot x^{n-1}$",
+      "example": "Turunan $3x^4 - 5x + 7$ adalah $12x^3 - 5$",
+      "translation": "Syarat stasioner (maks/min): $f'(x) = 0$."
+    },
+    {
+      "id": "math-142",
+      "category": "Fungsi, Garis & Kuadrat",
+      "level": "SNBT",
+      "pos": "turunan",
+      "term": "Gradien Garis Singgung Kurva",
+      "meaning": "Gradien di $x = a$ adalah $m = f'(a)$",
+      "example": "Kurva $y=x^2$ di $x=3$ punya gradien $m = 2(3) = 6$",
+      "translation": "Lalu pakai $y-y_1 = m(x-x_1)$."
+    },
+    {
+      "id": "math-143",
+      "category": "Geometri & Trigonometri",
+      "level": "Pemula",
+      "pos": "sudut",
+      "term": "Jumlah Sudut Segitiga",
+      "meaning": "Total ketiga sudut dalam segitiga selalu $180^\\circ$",
+      "example": "Sudut $50^\\circ$ & $60^\\circ \\Rightarrow$ sudut ketiga $= 70^\\circ$",
+      "translation": "Sudut luar segitiga = jumlah dua sudut dalam jauhnya!"
+    },
+    {
+      "id": "math-144",
+      "category": "Geometri & Trigonometri",
+      "level": "Pemula",
+      "pos": "sudut",
+      "term": "Sudut Berpelurus & Berpenyiku",
+      "meaning": "Berpelurus $= 180^\\circ$; Berpenyiku $= 90^\\circ$",
+      "example": "Pelurus $115^\\circ$ adalah $65^\\circ$; penyiku $35^\\circ$ adalah $55^\\circ$",
+      "translation": "Sudut bertolak belakang selalu SAMA besar."
+    },
+    {
+      "id": "math-145",
+      "category": "Geometri & Trigonometri",
+      "level": "Pemula",
+      "pos": "sudut",
+      "term": "Jumlah Sudut Segi-$n$",
+      "meaning": "$(n - 2) \\times 180^\\circ$",
+      "example": "Segi-5 $= 540^\\circ$; Segi-6 $= 720^\\circ$ (tiap sudut beraturan $120^\\circ$)",
+      "translation": "Bagi $n$ untuk sudut dalam segi-$n$ beraturan."
+    },
+    {
+      "id": "math-146",
+      "category": "Geometri & Trigonometri",
+      "level": "Pemula",
+      "pos": "garis sejajar",
+      "term": "Sudut Sehadap & Berseberangan",
+      "meaning": "Pada 2 garis sejajar dipotong transversal: sudut sehadap & berseberangan SAMA besar",
+      "example": "Sudut dalam sepihak jumlahnya $180^\\circ$",
+      "translation": "Ingat huruf Z untuk dalam berseberangan!"
+    },
+    {
+      "id": "math-147",
+      "category": "Geometri & Trigonometri",
+      "level": "Pemula",
+      "pos": "pythagoras",
+      "term": "Triple $(3, 4, 5)$",
+      "meaning": "Segitiga siku-siku kelipatan $3-4-5$: $(6,8,10)$, $(9,12,15)$, $(12,16,20)$",
+      "example": "Sisi 15 & 20 $\\Rightarrow$ miring 25",
+      "translation": "Triple paling sering muncul di SNBT."
+    },
+    {
+      "id": "math-148",
+      "category": "Geometri & Trigonometri",
+      "level": "Pemula",
+      "pos": "pythagoras",
+      "term": "Triple $(5, 12, 13)$",
+      "meaning": "Kelipatan: $(10, 24, 26)$, $(15, 36, 39)$",
+      "example": "Miring 26, alas 10 $\\Rightarrow$ tinggi 24",
+      "translation": "Hafalkan bersama $(7,24,25)$ dan $(8,15,17)$."
+    },
+    {
+      "id": "math-149",
+      "category": "Geometri & Trigonometri",
+      "level": "Pemula",
+      "pos": "pythagoras",
+      "term": "Triple $(7, 24, 25)$ & $(8, 15, 17)$",
+      "meaning": "Pasangan sisi bulat segitiga siku-siku lanjutan",
+      "example": "Miring 17, sisi 8 $\\Rightarrow$ sisi lain 15",
+      "translation": "Hemat waktu tanpa hitung kuadrat dan akar!"
+    },
+    {
+      "id": "math-150",
+      "category": "Geometri & Trigonometri",
+      "level": "Pemula",
+      "pos": "segitiga istimewa",
+      "term": "Segitiga $45^\\circ-45^\\circ-90^\\circ$",
+      "meaning": "Perbandingan sisi $1 : 1 : \\sqrt{2}$",
+      "example": "Siku sama kaki bersisi 6 $\\Rightarrow$ miring $6\\sqrt{2}$",
+      "translation": "Sama dengan setengah persegi!"
+    },
+    {
+      "id": "math-151",
+      "category": "Geometri & Trigonometri",
+      "level": "Pemula",
+      "pos": "segitiga istimewa",
+      "term": "Segitiga $30^\\circ-60^\\circ-90^\\circ$",
+      "meaning": "Perbandingan sisi $1 : \\sqrt{3} : 2$ (depan $30^\\circ$ = setengah miring)",
+      "example": "Miring 10 $\\Rightarrow$ depan $30^\\circ = 5$, depan $60^\\circ = 5\\sqrt{3}$",
+      "translation": "Sama dengan setengah segitiga sama sisi!"
+    },
+    {
+      "id": "math-152",
+      "category": "Geometri & Trigonometri",
+      "level": "Pemula",
+      "pos": "segitiga",
+      "term": "Ketaksamaan Segitiga",
+      "meaning": "Jumlah dua sisi mana pun HARUS lebih besar dari sisi ketiga ($a+b > c$)",
+      "example": "Sisi 3, 4, 8 TIDAK bisa membentuk segitiga karena $3+4 < 8$",
+      "translation": "Untuk sisi $a, b$: maka $|a-b| < c < a+b$."
+    },
+    {
+      "id": "math-153",
+      "category": "Geometri & Trigonometri",
+      "level": "Pemula",
+      "pos": "luas datar",
+      "term": "Luas Segitiga",
+      "meaning": "$L = \\frac{1}{2} \\times a \\times t$ (atau $\\frac{1}{2}ab\\sin C$)",
+      "example": "Alas 14, tinggi 9 $\\Rightarrow L = 63$",
+      "translation": "Untuk segitiga sama sisi bersisi $s$: $L = \\frac{s^2\\sqrt{3}}{4}$!"
+    },
+    {
+      "id": "math-154",
+      "category": "Geometri & Trigonometri",
+      "level": "Pemula",
+      "pos": "luas datar",
+      "term": "Luas Trapesium",
+      "meaning": "$L = \\frac{a + b}{2} \\times t$ (rata-rata sisi sejajar × tinggi)",
+      "example": "Sisi sejajar 10 & 16, $t=8 \\Rightarrow L = 13 \\times 8 = 104$",
+      "translation": "Tinggi harus tegak lurus sisi sejajar."
+    },
+    {
+      "id": "math-155",
+      "category": "Geometri & Trigonometri",
+      "level": "Pemula",
+      "pos": "luas datar",
+      "term": "Luas Belah Ketupat & Layang-layang",
+      "meaning": "$L = \\frac{1}{2} \\times d_1 \\times d_2$",
+      "example": "Diagonal 12 & 16 $\\Rightarrow L = 96$",
+      "translation": "Sisi belah ketupat dicari dengan Pythagoras dari setengah diagonal."
+    },
+    {
+      "id": "math-156",
+      "category": "Geometri & Trigonometri",
+      "level": "Pemula",
+      "pos": "lingkaran",
+      "term": "Luas & Keliling Lingkaran",
+      "meaning": "$L = \\pi r^2$, $K = 2\\pi r = \\pi d$ ($\\pi \\approx \\frac{22}{7}$ atau $3{,}14$)",
+      "example": "$r = 7 \\Rightarrow L = 154, K = 44$",
+      "translation": "Pakai $\\frac{22}{7}$ jika $r$ kelipatan 7!"
+    },
+    {
+      "id": "math-157",
+      "category": "Geometri & Trigonometri",
+      "level": "Menengah",
+      "pos": "lingkaran",
+      "term": "Juring & Panjang Busur",
+      "meaning": "$\\frac{\\text{Luas Juring}}{\\pi r^2} = \\frac{\\text{Busur}}{2\\pi r} = \\frac{\\theta}{360^\\circ}$",
+      "example": "Sudut $90^\\circ$ berarti tepat $\\frac{1}{4}$ lingkaran",
+      "translation": "Cukup kalikan pecahan $\\frac{\\theta}{360^\\circ}$."
+    },
+    {
+      "id": "math-158",
+      "category": "Geometri & Trigonometri",
+      "level": "Menengah",
+      "pos": "lingkaran",
+      "term": "Sudut Pusat vs Sudut Keliling",
+      "meaning": "Sudut pusat $= 2 \\times$ sudut keliling yang menghadap busur sama",
+      "example": "Sudut keliling menghadap diameter PASTI siku-siku ($90^\\circ$)",
+      "translation": "Aturan sudut $90^\\circ$ di diameter sering banget jadi kunci PK!"
+    },
+    {
+      "id": "math-159",
+      "category": "Geometri & Trigonometri",
+      "level": "Menengah",
+      "pos": "lingkaran",
+      "term": "Segi Empat Tali Busur",
+      "meaning": "Jumlah dua sudut yang saling berhadapan selalu $180^\\circ$",
+      "example": "Jika $\\angle A = 75^\\circ$, maka sudut seberangnya $\\angle C = 105^\\circ$",
+      "translation": "Semua 4 titik sudutnya menyentuh keliling lingkaran."
+    },
+    {
+      "id": "math-160",
+      "category": "Geometri & Trigonometri",
+      "level": "Menengah",
+      "pos": "kesebangunan",
+      "term": "Segitiga Sebangun",
+      "meaning": "Sudut sama besar $\\Rightarrow$ perbandingan sisi bersesuaian SAMA",
+      "example": "Jika skala sisi $= k$, maka rasio luas $= k^2$",
+      "translation": "Paling sering muncul pada segitiga bertumpuk dengan garis sejajar."
+    },
+    {
+      "id": "math-161",
+      "category": "Geometri & Trigonometri",
+      "level": "Pemula",
+      "pos": "skala geometri",
+      "term": "Efek Skala pada Luas & Volume",
+      "meaning": "Sisi dikali $k \\Rightarrow$ Keliling $k\\times$, Luas $k^2\\times$, Volume $k^3\\times$",
+      "example": "Jari-jari $2\\times \\Rightarrow$ Luas $4\\times$, Volume bola $8\\times$",
+      "translation": "Sangat cepat untuk soal persentase perubahan luas/volume!"
+    },
+    {
+      "id": "math-162",
+      "category": "Geometri & Trigonometri",
+      "level": "Pemula",
+      "pos": "bangun ruang",
+      "term": "Diagonal Kubus Bersisi $s$",
+      "meaning": "Diagonal bidang $= s\\sqrt{2}$; Diagonal ruang $= s\\sqrt{3}$",
+      "example": "Kubus sisi 5 $\\Rightarrow$ diag. bidang $5\\sqrt{2}$, diag. ruang $5\\sqrt{3}$",
+      "translation": "Luas permukaan $= 6s^2$; Volume $= s^3$."
+    },
+    {
+      "id": "math-163",
+      "category": "Geometri & Trigonometri",
+      "level": "Pemula",
+      "pos": "bangun ruang",
+      "term": "Balok ($p, l, t$)",
+      "meaning": "$V = p\\cdot l\\cdot t$; $LP = 2(pl + pt + lt)$; Diag. ruang $= \\sqrt{p^2+l^2+t^2}$",
+      "example": "Balok $3\\times 4\\times 12 \\Rightarrow$ diag. ruang $= \\sqrt{9+16+144} = 13$",
+      "translation": "Total panjang rusuk balok $= 4(p+l+t)$."
+    },
+    {
+      "id": "math-164",
+      "category": "Geometri & Trigonometri",
+      "level": "Pemula",
+      "pos": "bangun ruang",
+      "term": "Volume Prisma & Tabung",
+      "meaning": "$V = L_{\\text{alas}} \\times t$; Tabung: $V = \\pi r^2 t$",
+      "example": "Tabung $r=7, t=10 \\Rightarrow V = 154 \\times 10 = 1.540$",
+      "translation": "Luas selimut tabung $= 2\\pi r t$."
+    },
+    {
+      "id": "math-165",
+      "category": "Geometri & Trigonometri",
+      "level": "Pemula",
+      "pos": "bangun ruang",
+      "term": "Volume Limas & Kerucut",
+      "meaning": "$V = \\frac{1}{3} \\times L_{\\text{alas}} \\times t$; Kerucut: $V = \\frac{1}{3}\\pi r^2 t$",
+      "example": "Volume kerucut tepat $\\frac{1}{3}$ tabung beralas & tinggi sama",
+      "translation": "Bangun beratap lancip selalu dikali $\\frac{1}{3}$!"
+    },
+    {
+      "id": "math-166",
+      "category": "Geometri & Trigonometri",
+      "level": "Pemula",
+      "pos": "bangun ruang",
+      "term": "Bola (Volume & Luas)",
+      "meaning": "$V = \\frac{4}{3}\\pi r^3$ dan $LP = 4\\pi r^2$",
+      "example": "Luas kulit bola = $4 \\times$ luas lingkaran terbesarnya",
+      "translation": "Setengah bola pejal punya $LP = 3\\pi r^2$ (jangan lupa alasnya!)."
+    },
+    {
+      "id": "math-167",
+      "category": "Geometri & Trigonometri",
+      "level": "Pemula",
+      "pos": "trigonometri",
+      "term": "Sin, Cos, Tan (Sindemi-Cosami-Tandesa)",
+      "meaning": "$\\sin = \\frac{\\text{Depan}}{\\text{Miring}}$, $\\cos = \\frac{\\text{Samping}}{\\text{Miring}}$, $\\tan = \\frac{\\text{Depan}}{\\text{Samping}}$",
+      "example": "Pada triple $3-4-5$: $\\sin=\\frac{3}{5}, \\cos=\\frac{4}{5}, \\tan=\\frac{3}{4}$",
+      "translation": "Ingat: $\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta}$."
+    },
+    {
+      "id": "math-168",
+      "category": "Geometri & Trigonometri",
+      "level": "Pemula",
+      "pos": "trigonometri",
+      "term": "Sudut Istimewa $\\sin$",
+      "meaning": "$\\sin(0^\\circ,30^\\circ,45^\\circ,60^\\circ,90^\\circ) = \\frac{1}{2}(\\sqrt{0},\\sqrt{1},\\sqrt{2},\\sqrt{3},\\sqrt{4})$",
+      "example": "$\\sin 30^\\circ = \\frac{1}{2}$, $\\sin 45^\\circ = \\frac{\\sqrt{2}}{2}$, $\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$",
+      "translation": "Untuk $\\cos$, cukup balik urutannya dari kanan ke kiri!"
+    },
+    {
+      "id": "math-169",
+      "category": "Geometri & Trigonometri",
+      "level": "Pemula",
+      "pos": "trigonometri",
+      "term": "Sudut Istimewa $\\tan$",
+      "meaning": "$\\tan 0^\\circ=0, \\tan 30^\\circ=\\frac{\\sqrt{3}}{3}, \\tan 45^\\circ=1, \\tan 60^\\circ=\\sqrt{3}$",
+      "example": "$\\tan 45^\\circ = 1$ (tinggi = jarak mendatar!)",
+      "translation": "Sering dipakai pada soal tinggi gedung/pohon di PM."
+    },
+    {
+      "id": "math-170",
+      "category": "Geometri & Trigonometri",
+      "level": "Menengah",
+      "pos": "trigonometri",
+      "term": "Identitas Pythagoras",
+      "meaning": "$\\sin^2\\theta + \\cos^2\\theta = 1$",
+      "example": "Jika $\\sin\\theta = \\frac{3}{5}$ (kuadran I) $\\Rightarrow \\cos\\theta = \\frac{4}{5}$",
+      "translation": "Atau langsung gambar segitiga siku-siku!"
+    },
+    {
+      "id": "math-171",
+      "category": "Geometri & Trigonometri",
+      "level": "Menengah",
+      "pos": "trigonometri",
+      "term": "Tanda Kuadran (All Sin Tan Cos)",
+      "meaning": "KI: Semua (+), KII: Sin (+), KIII: Tan (+), KIV: Cos (+)",
+      "example": "$\\cos 120^\\circ = -\\cos 60^\\circ = -\\frac{1}{2}$ (Kuadran II)",
+      "translation": "Hafalkan: 'Semua Sindikat Tangan Kosong'."
+    },
+    {
+      "id": "math-172",
+      "category": "Geometri & Trigonometri",
+      "level": "SNBT",
+      "pos": "trigonometri",
+      "term": "Aturan Sinus",
+      "meaning": "$\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = 2R$",
+      "example": "Pakai saat diketahui 2 sudut + 1 sisi (atau 2 sisi + sudut hadapannya)",
+      "translation": "Bandingkan sisi dengan sinus sudut di depannya."
+    },
+    {
+      "id": "math-173",
+      "category": "Geometri & Trigonometri",
+      "level": "SNBT",
+      "pos": "trigonometri",
+      "term": "Aturan Cosinus",
+      "meaning": "$c^2 = a^2 + b^2 - 2ab\\cos C$",
+      "example": "Pakai saat diketahui 2 sisi + sudut APITnya (SAS) atau 3 sisi (SSS)",
+      "translation": "Jika $C = 90^\\circ$, $\\cos 90^\\circ = 0 \\Rightarrow$ balik jadi Pythagoras!"
+    },
+    {
+      "id": "math-174",
+      "category": "Geometri & Trigonometri",
+      "level": "Menengah",
+      "pos": "lingkaran",
+      "term": "Persamaan Lingkaran",
+      "meaning": "Pusat $(a,b)$ jari-jari $r$: $(x-a)^2 + (y-b)^2 = r^2$",
+      "example": "Pusat $(2,-1), r=5 \\Rightarrow (x-2)^2+(y+1)^2=25$",
+      "translation": "Pusat $(0,0)$ cukup $x^2 + y^2 = r^2$."
+    },
+    {
+      "id": "math-175",
+      "category": "Geometri & Trigonometri",
+      "level": "Menengah",
+      "pos": "geometri",
+      "term": "Keliling vs Luas Maksimum",
+      "meaning": "Untuk keliling tetap, persegi panjang berluas MAKSIMUM adalah PERSEGI",
+      "example": "Keliling 40 m $\\Rightarrow$ luas maks saat $10\\times 10 = 100\\text{ m}^2$",
+      "translation": "Trik super cepat tanpa turunan!"
+    },
+    {
+      "id": "math-176",
+      "category": "Geometri & Trigonometri",
+      "level": "Pemula",
+      "pos": "geometri",
+      "term": "Luas Daerah Diarsir",
+      "meaning": "$L_{\\text{arsir}} = L_{\\text{luar}} - L_{\\text{lubang/dalam}}$",
+      "example": "Persegi sisi 14 dikurangi lingkaran $r=7$: $196 - 154 = 42$",
+      "translation": "Pecah gambar rumit menjadi bangun sederhana."
+    },
+    {
+      "id": "math-177",
+      "category": "Statistika, Peluang & PM",
+      "level": "Pemula",
+      "pos": "statistika",
+      "term": "Mean (Rata-rata)",
+      "meaning": "$\\bar{x} = \\frac{\\text{Jumlah seluruh data}}{\\text{Banyak data}}$",
+      "example": "Data 6, 8, 10 $\\Rightarrow \\bar{x} = \\frac{24}{3} = 8$",
+      "translation": "Jumlah data selalu sama dengan $n \\times \\bar{x}$!"
+    },
+    {
+      "id": "math-178",
+      "category": "Statistika, Peluang & PM",
+      "level": "Pemula",
+      "pos": "statistika",
+      "term": "Median (Nilai Tengah)",
+      "meaning": "Urutkan data dulu! Ganjil = data tengah; Genap = rata-rata 2 data tengah",
+      "example": "Data 3, 5, 8, 10 $\\Rightarrow \\text{Me} = \\frac{5+8}{2} = 6{,}5$",
+      "translation": "Jebakan #1: lupa mengurutkan data dari terkecil!"
+    },
+    {
+      "id": "math-179",
+      "category": "Statistika, Peluang & PM",
+      "level": "Pemula",
+      "pos": "statistika",
+      "term": "Modus",
+      "meaning": "Nilai yang paling sering muncul (frekuensi tertinggi)",
+      "example": "Data 4, 5, 5, 6, 7 $\\Rightarrow$ Modus $= 5$",
+      "translation": "Satu kumpulan data bisa punya lebih dari 1 modus."
+    },
+    {
+      "id": "math-180",
+      "category": "Statistika, Peluang & PM",
+      "level": "Pemula",
+      "pos": "statistika",
+      "term": "Jangkauan (Range)",
+      "meaning": "$R = x_{\\text{maks}} - x_{\\text{min}}$",
+      "example": "Data 12, 15, 20, 31 $\\Rightarrow R = 31 - 12 = 19$",
+      "translation": "Mengukur lebar sebaran data."
+    },
+    {
+      "id": "math-181",
+      "category": "Statistika, Peluang & PM",
+      "level": "Menengah",
+      "pos": "statistika",
+      "term": "Rata-rata Gabungan",
+      "meaning": "$\\bar{x}_{\\text{gab}} = \\frac{n_1\\bar{x}_1 + n_2\\bar{x}_2}{n_1 + n_2}$",
+      "example": "4 siswa (75) + 1 siswa (90) $\\Rightarrow \\frac{300+90}{5} = 78$",
+      "translation": "Untuk mencari rasio $n_1:n_2$, balik selisihnya dengan $\\bar{x}_{\\text{gab}}$!"
+    },
+    {
+      "id": "math-182",
+      "category": "Statistika, Peluang & PM",
+      "level": "Menengah",
+      "pos": "statistika",
+      "term": "Trik Rasio $n_1 : n_2$ Gabungan",
+      "meaning": "$n_1 : n_2 = |\\bar{x}_2 - \\bar{x}_{\\text{gab}}| : |\\bar{x}_1 - \\bar{x}_{\\text{gab}}|$",
+      "example": "Pria 70, Wanita 80, Gab 76 $\\Rightarrow P:W = 4:6 = 2:3$",
+      "translation": "Trik 5 detik tanpa aljabar!"
+    },
+    {
+      "id": "math-183",
+      "category": "Statistika, Peluang & PM",
+      "level": "Menengah",
+      "pos": "statistika",
+      "term": "Transformasi Data ($y = ax + b$)",
+      "meaning": "Ukuran pusat (Mean, Me, Mo) ikut $a\\cdot x + b$; Ukuran sebaran (Range, SD) HANYA dikali $|a|$",
+      "example": "Mean 20, Range 12 $\\to$ kali 2 tambah 5 $\\Rightarrow$ Mean 45, Range 24",
+      "translation": "Penambahan $+b$ TIDAK mengubah jangkauan atau simpangan baku!"
+    },
+    {
+      "id": "math-184",
+      "category": "Statistika, Peluang & PM",
+      "level": "Menengah",
+      "pos": "statistika",
+      "term": "Kuartil ($Q_1, Q_2, Q_3$)",
+      "meaning": "$Q_2$ = Median; $Q_1$ = median paruh bawah; $Q_3$ = median paruh atas",
+      "example": "Jangkauan interkuartil (IQR) $= Q_3 - Q_1$",
+      "translation": "Simpangan kuartil $= \\frac{1}{2}(Q_3 - Q_1)$."
+    },
+    {
+      "id": "math-185",
+      "category": "Statistika, Peluang & PM",
+      "level": "Pemula",
+      "pos": "himpunan",
+      "term": "Diagram Venn 2 Himpunan",
+      "meaning": "$n(A\\cup B) = n(A) + n(B) - n(A\\cap B)$",
+      "example": "Total $= n(A) + n(B) - \\text{Keduanya} + \\text{Tidak keduanya}$",
+      "translation": "Tulis: Semesta + Irisan = A + B + Luar!"
+    },
+    {
+      "id": "math-186",
+      "category": "Statistika, Peluang & PM",
+      "level": "Pemula",
+      "pos": "kaidah pencacahan",
+      "term": "Aturan Perkalian (Filling Slots)",
+      "meaning": "Jika langkah 1 ada $m$ cara dan langkah 2 ada $n$ cara $\\Rightarrow m \\times n$ cara",
+      "example": "3 baju & 4 celana $= 3 \\times 4 = 12$ pasangan",
+      "translation": "Selalu isi slot yang punya syarat paling ketat DULUAN (mis. angka ganjil di belakang)."
+    },
+    {
+      "id": "math-187",
+      "category": "Statistika, Peluang & PM",
+      "level": "Pemula",
+      "pos": "faktorial",
+      "term": "Faktorial ($n!$)",
+      "meaning": "$n! = n(n-1)\\dots 1$, dengan $0! = 1$ dan $1! = 1$",
+      "example": "$5! = 120$, $6! = 720$, $\\frac{8!}{6!} = 8 \\times 7 = 56$",
+      "translation": "Sederhanakan faktorial dengan mencoret ekornya."
+    },
+    {
+      "id": "math-188",
+      "category": "Statistika, Peluang & PM",
+      "level": "Pemula",
+      "pos": "kombinatorika",
+      "term": "Permutasi $P(n,r)$",
+      "meaning": "$P(n,r) = \\frac{n!}{(n-r)!}$ — dipakai bila URUTAN PENTING",
+      "example": "Pilih Ketua & Wakil dari 6 orang: $6 \\times 5 = 30$",
+      "translation": "Kata kunci: jabatan, juara 1-2-3, susunan angka/huruf."
+    },
+    {
+      "id": "math-189",
+      "category": "Statistika, Peluang & PM",
+      "level": "Pemula",
+      "pos": "kombinatorika",
+      "term": "Kombinasi $C(n,r)$",
+      "meaning": "$C(n,r) = \\frac{n!}{r!(n-r)!}$ — dipakai bila URUTAN TIDAK PENTING",
+      "example": "Pilih 2 panitia dari 7 orang: $\\frac{7\\times 6}{2} = 21$",
+      "translation": "Kata kunci: tim, panitia, jabat tangan, ambil bola sekaligus."
+    },
+    {
+      "id": "math-190",
+      "category": "Statistika, Peluang & PM",
+      "level": "Menengah",
+      "pos": "kombinatorika",
+      "term": "Permutasi Unsur Sama",
+      "meaning": "$P = \\frac{n!}{k_1!\\cdot k_2!\\dots}$",
+      "example": "Susunan huruf 'MAMA': $\\frac{4!}{2!2!} = 6$",
+      "translation": "Bagi dengan faktorial jumlah huruf yang kembar."
+    },
+    {
+      "id": "math-191",
+      "category": "Statistika, Peluang & PM",
+      "level": "Menengah",
+      "pos": "kombinatorika",
+      "term": "Permutasi Siklis (Melingkar)",
+      "meaning": "$P_{\\text{siklis}} = (n - 1)!$",
+      "example": "5 orang duduk melingkar $= 4! = 24$ cara",
+      "translation": "Jika 2 orang harus berdampingan, ikat jadi 1 objek dulu lalu kali $2!$."
+    },
+    {
+      "id": "math-192",
+      "category": "Statistika, Peluang & PM",
+      "level": "Menengah",
+      "pos": "kombinatorika",
+      "term": "Banyak Jabat Tangan / Diagonal",
+      "meaning": "Jabat tangan $= C(n,2) = \\frac{n(n-1)}{2}$; Diagonal segi-$n = C(n,2) - n$",
+      "example": "10 orang saling bersalaman $= \\frac{10\\times 9}{2} = 45$ kali",
+      "translation": "Setiap 2 orang menghasilkan tepat 1 jabat tangan."
+    },
+    {
+      "id": "math-193",
+      "category": "Statistika, Peluang & PM",
+      "level": "Pemula",
+      "pos": "peluang",
+      "term": "Peluang Kejadian $P(A)$",
+      "meaning": "$P(A) = \\frac{n(A)}{n(S)}$ ($0 \\le P(A) \\le 1$)",
+      "example": "Peluang dadu genap $= \\frac{3}{6} = \\frac{1}{2}$",
+      "translation": "Frekuensi harapan $F_h = N \\times P(A)$."
+    },
+    {
+      "id": "math-194",
+      "category": "Statistika, Peluang & PM",
+      "level": "Pemula",
+      "pos": "peluang",
+      "term": "Peluang Komplemen",
+      "meaning": "$P(A^c) = 1 - P(A)$",
+      "example": "Peluang hujan $0{,}35 \\Rightarrow$ tidak hujan $0{,}65$",
+      "translation": "Wajib dipakai saat bertemu kata 'minimal satu'!"
+    },
+    {
+      "id": "math-195",
+      "category": "Statistika, Peluang & PM",
+      "level": "Menengah",
+      "pos": "peluang",
+      "term": "Peluang Majemuk: ATAU vs DAN",
+      "meaning": "Saling lepas (ATAU): $P(A)+P(B)$; Saling bebas (DAN): $P(A)\\times P(B)$",
+      "example": "2 koin muncul angka keduanya: $\\frac{1}{2}\\times\\frac{1}{2} = \\frac{1}{4}$",
+      "translation": "Ingat: ATAU = tambah, DAN = kali!"
+    },
+    {
+      "id": "math-196",
+      "category": "Statistika, Peluang & PM",
+      "level": "Menengah",
+      "pos": "peluang",
+      "term": "Peluang 2 Dadu (Total 36)",
+      "meaning": "Jumlah 7 paling sering (6 cara); pola jumlah 2..12: 1-2-3-4-5-6-5-4-3-2-1",
+      "example": "Peluang jumlah 9 (4 cara) $= \\frac{4}{36} = \\frac{1}{9}$",
+      "translation": "Hafalkan piramida 1-2-3-4-5-6-5-4-3-2-1!"
+    },
+    {
+      "id": "math-197",
+      "category": "Statistika, Peluang & PM",
+      "level": "Menengah",
+      "pos": "peluang",
+      "term": "Pengambilan Tanpa Pengembalian",
+      "meaning": "Total ruang sampel berkurang 1 di pengambilan berikutnya",
+      "example": "3 merah, 2 biru ambil 2 merah berurutan: $\\frac{3}{5}\\times\\frac{2}{4} = \\frac{3}{10}$",
+      "translation": "Atau langsung pakai kombinasi: $\\frac{C(3,2)}{C(5,2)} = \\frac{3}{10}$!"
+    },
+    {
+      "id": "math-198",
+      "category": "Statistika, Peluang & PM",
+      "level": "Pemula",
+      "pos": "matriks",
+      "term": "Determinan Matriks 2×2",
+      "meaning": "$\\det\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix} = ad - bc$",
+      "example": "$\\det\\begin{pmatrix}5&2\\\\3&4\\end{pmatrix} = 20 - 6 = 14$",
+      "translation": "Diagonal utama dikurangi diagonal samping."
+    },
+    {
+      "id": "math-199",
+      "category": "Statistika, Peluang & PM",
+      "level": "Menengah",
+      "pos": "matriks",
+      "term": "Matriks Singular (Tak Punya Invers)",
+      "meaning": "Syarat singular: $\\det(A) = 0$",
+      "example": "$\\begin{pmatrix}k&6\\\\2&3\\end{pmatrix}$ singular $\\Rightarrow 3k-12=0 \\Rightarrow k=4$",
+      "translation": "Hampir pasti keluar di PK!"
+    },
+    {
+      "id": "math-200",
+      "category": "Statistika, Peluang & PM",
+      "level": "Menengah",
+      "pos": "matriks",
+      "term": "Invers Matriks 2×2",
+      "meaning": "$A^{-1} = \\frac{1}{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}$",
+      "example": "Tukar posisi $a\\leftrightarrow d$, beri minus pada $b$ dan $c$",
+      "translation": "Sifat determinan: $\\det(AB) = \\det(A)\\cdot\\det(B)$."
+    },
+    {
+      "id": "math-201",
+      "category": "Statistika, Peluang & PM",
+      "level": "SNBT",
+      "pos": "matriks",
+      "term": "Sifat Determinan Skalar",
+      "meaning": "Untuk matriks $2\\times 2$: $\\det(kA) = k^2 \\det(A)$",
+      "example": "Jika $\\det(A)=5$, maka $\\det(3A) = 9 \\times 5 = 45$",
+      "translation": "Pangkatkan $k$ dengan ordo matriks ($n\\times n \\to k^n$)."
+    },
+    {
+      "id": "math-202",
+      "category": "Statistika, Peluang & PM",
+      "level": "SNBT",
+      "pos": "kecukupan data",
+      "term": "Aturan Uji Pernyataan (1) & (2)",
+      "meaning": "Uji (1) sendirian, LUPAKAN (1) lalu uji (2) sendirian, baru gabung jika perlu",
+      "example": "$x^2=9$ saja TIDAK cukup karena $x=\\pm 3$ (tidak tunggal)",
+      "translation": "Jawaban harus TUNGGAL (atau Ya/Tidak yang pasti)."
+    },
+    {
+      "id": "math-203",
+      "category": "Statistika, Peluang & PM",
+      "level": "SNBT",
+      "pos": "P vs Q",
+      "term": "Uji 4 Zona Angka Sakti",
+      "meaning": "Selalu uji negatif ($-2$), nol ($0$), pecahan ($\\frac{1}{2}$), dan besar ($2$)",
+      "example": "Bandingkan $x^2$ vs $x$: untuk $0{,}5$ malah $x^2 < x$!",
+      "translation": "Jika hasil berubah di 2 angka berbeda $\\Rightarrow$ pilih D!"
+    },
+    {
+      "id": "math-204",
+      "category": "Statistika, Peluang & PM",
+      "level": "Pemula",
+      "pos": "soal cerita PM",
+      "term": "Membaca Tabel & Grafik",
+      "meaning": "Cek judul sumbu, satuan (ribu/juta/persen), lalu baca pertanyaan terakhir dulu",
+      "example": "Jangan terkecoh sumbu $y$ yang tidak mulai dari nol",
+      "translation": "Garis paling curam = laju kenaikan/penurunan terbesar."
+    },
+    {
+      "id": "math-205",
+      "category": "Statistika, Peluang & PM",
+      "level": "Pemula",
+      "pos": "soal cerita PM",
+      "term": "Tarif Bertingkat (Parkir/Ojek/Listrik)",
+      "meaning": "Pisahkan biaya tetap/awal + biaya per unit kelebihan",
+      "example": "2 jam pertama Rp5rb, selanjutnya Rp2rb/jam: 6 jam $= 5\\text{rb} + 4(2\\text{rb}) = 13\\text{rb}$",
+      "translation": "Hati-hati menghitung 'sisa jam berikutnya' ($t - t_{\\text{awal}}$)!"
+    },
+    {
+      "id": "math-206",
+      "category": "Statistika, Peluang & PM",
+      "level": "Menengah",
+      "pos": "soal cerita PM",
+      "term": "Pembulatan ke Atas (Ceiling)",
+      "meaning": "Untuk jumlah bus/kotak/kaleng cat, sisa sekecil apa pun WAJIB dibulatkan ke ATAS",
+      "example": "95 siswa, 1 bus muat 30 $\\Rightarrow 3{,}16 \\to$ butuh 4 bus",
+      "translation": "Untuk jumlah barang yang bisa dibeli dengan uang terbatas, bulatkan ke BAWAH."
+    },
+    {
+      "id": "math-207",
+      "category": "Statistika, Peluang & PM",
+      "level": "Menengah",
+      "pos": "soal cerita PM",
+      "term": "Optimasi Biaya / Paket Hemat",
+      "meaning": "Bandingkan harga per satuan (Rp/gram atau Rp/item) antar paket",
+      "example": "Paket A 500g Rp18rb (Rp36/g) lebih hemat dari 200g Rp8rb (Rp40/g)",
+      "translation": "Cek juga batas maksimal pembelian atau promo gratis."
+    },
+    {
+      "id": "math-208",
+      "category": "Statistika, Peluang & PM",
+      "level": "SNBT",
+      "pos": "peluang",
+      "term": "Peluang Bersyarat $P(A|B)$",
+      "meaning": "$P(A|B) = \\frac{P(A\\cap B)}{P(B)}$ (ruang sampel menyempit ke $B$)",
+      "example": "Diketahui dadu genap ($2,4,6$), peluang $>3$ adalah $\\frac{2}{3}$",
+      "translation": "Cukup hitung jumlah yang cocok di dalam kelompok syarat $B$."
+    },
+    {
+      "id": "math-209",
+      "category": "Statistika, Peluang & PM",
+      "level": "Menengah",
+      "pos": "statistika",
+      "term": "Menambah/Menghapus 1 Data",
+      "meaning": "Perubahan total $= n_{\\text{baru}}\\bar{x}_{\\text{baru}} - n_{\\text{lama}}\\bar{x}_{\\text{lama}}$",
+      "example": "Ubah data 40 jadi 70 pada 10 data $\\Rightarrow$ mean naik $\\frac{30}{10} = +3$",
+      "translation": "Selisih data dibagi $n$ = perubahan rata-rata!"
+    },
+    {
+      "id": "math-210",
+      "category": "Statistika, Peluang & PM",
+      "level": "SNBT",
+      "pos": "strategi SNBT",
+      "term": "Eliminasi Opsi & Substitusi Balik",
+      "meaning": "Jika aljabar buntu, uji angka dari pilihan tengah (C) langsung ke soal",
+      "example": "Cocok untuk soal usia, pecahan, dan persamaan",
+      "translation": "Mengubah soal rumit jadi cek aritmetika 15 detik!"
+    }
+  ]
+}

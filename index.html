@@ -6,8 +6,21 @@
 <meta name="theme-color" content="#00a8b5">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
-<title>RuangSNBT — Belajar &amp; Tryout UTBK-SNBT</title>
-<meta name="description" content="Ruang belajar SNBT bergaya Ruangguru: pilih subtes, latihan soal dengan pembahasan tutor instan, tryout UTBK, dan 1.498 paket PDF/PPTX lengkap dengan LJK.">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<title>RuangSNBT — Belajar &amp; Tryout UTBK-SNBT Gratis</title>
+<meta name="description" content="Ruang belajar UTBK-SNBT interaktif dengan 4.337+ soal pembahasan tutor, 48 Bab Kelas Dasar Pemula (Inggris, B. Indo, PU, Matematika PK/PM), 4.799 kartu hafalan SRS, 1.498 modul PDF Drive + LJK &amp; Firebase Cloud Sync.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ruangsnbt-eta.vercel.app/">
+<meta property="og:title" content="RuangSNBT — Belajar &amp; Tryout UTBK-SNBT Gratis">
+<meta property="og:description" content="4.337+ soal UTBK, 48 Bab Kelas Dasar Pemula (Inggris, B. Indo, PU, Matematika PK/PM), 4.799 kartu hafalan SRS, passing grade 66+ PTN, dan sinkron otomatis HP ↔ Laptop.">
+<meta property="og:image" content="https://ruangsnbt-eta.vercel.app/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RuangSNBT — Belajar &amp; Tryout UTBK-SNBT Gratis">
+<meta name="twitter:description" content="4.337+ soal, 48 Bab Pemula, 4.799 kartu hafalan SRS, Passing Grade 66+ PTN &amp; 1.498 Modul Drive.">
+<meta name="twitter:image" content="https://ruangsnbt-eta.vercel.app/og-preview.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -234,13 +247,14 @@
     <div class="basics-banner">
       <div class="basics-banner-copy">
         <span class="pill teal">BARU MULAI DARI NOL?</span>
-        <h3>Kelas Dasar Ramah Pemula (12 Bab × 3 Jalur) + 4.589 Kartu Hafalan</h3>
-        <p class="muted-sm">Belajar dari nol pelan-pelan: Inggris (12 Bab + 2.997 Vocab Oxford &amp; kalimat), B. Indo (12 Bab + 1.361 kartu termasuk 1.010 Kata Baku KBBI V A–Z, Serapan, Diksi &amp; Majas), PU (12 Bab + 120 soal bertingkat &amp; 231 pola logika Pemula → SNBT).</p>
+        <h3>Kelas Dasar Ramah Pemula (12 Bab × 4 Jalur) + 4.799 Kartu Hafalan</h3>
+        <p class="muted-sm">Belajar dari nol pelan-pelan: Inggris (2.997 Vocab Oxford), B. Indo (1.361 kartu termasuk 1.010 Kata Baku KBBI V A–Z), PU (231 pola logika &amp; 120 soal), dan Matematika PK/PM (12 Bab dari nol + 210 kartu rumus KaTeX).</p>
       </div>
       <div class="basics-banner-btns">
         <button class="btn primary sm" id="home-basics-en" type="button">Inggris Pemula</button>
         <button class="btn outline sm" id="home-basics-id" type="button">B. Indo Pemula</button>
         <button class="btn outline sm" id="home-basics-pu" type="button">PU Pemula</button>
+        <button class="btn orange sm" id="home-basics-math" type="button">Matematika PK/PM</button>
       </div>
     </div>
 
@@ -515,7 +529,7 @@
     <div class="section-head first">
       <div>
         <h2>Kelas Dasar Pemula SNBT</h2>
-        <p class="section-sub">Kurikulum bertahap dari nol untuk Bahasa Inggris, Bahasa Indonesia, dan Penalaran Umum — lengkap dengan vocab, kata sambung, aturan kalimat, flashcard &amp; kuis.</p>
+        <p class="section-sub">Kurikulum bertahap dari nol untuk Bahasa Inggris, Bahasa Indonesia, Penalaran Umum, dan Matematika (PK/PM) — lengkap dengan vocab, rumus KaTeX, flashcard SRS &amp; kuis.</p>
       </div>
     </div>
 
@@ -614,6 +628,10 @@
             <label class="unseen-toggle" style="flex:0 0 auto;padding:7px 12px;">
               <input type="checkbox" id="basics-vocab-unmastered">
               <span>Belum hafal saja</span>
+            </label>
+            <label class="unseen-toggle" style="flex:0 0 auto;padding:7px 12px;" title="Tampilkan khusus kartu yang jatuh tempo hari ini di jadwal SRS">
+              <input type="checkbox" id="basics-vocab-srs-due">
+              <span>🔁 Jatuh tempo SRS</span>
             </label>
           </div>
         </div>
@@ -1186,6 +1204,7 @@
             <span>Pindahkan progres Mode Tamu saat ini ke akun baru</span>
           </label>
           <button class="btn orange full" id="auth-reg-submit" type="submit">Buat Akun &amp; Mulai Belajar</button>
+          <p class="muted-sm" style="margin:2px 0 0;font-size:0.74rem;line-height:1.45;">💡 Tip: Login lewat tombol <strong>Google</strong> di atas lebih disarankan agar aman jika suatu saat lupa password.</p>
         </form>
       </div>
 
@@ -1231,9 +1250,11 @@
 
       <div class="prof-kpis">
         <div class="prof-kpi"><span>Total XP</span><strong id="prof-xp">0</strong></div>
-        <div class="prof-kpi"><span>Bab Dasar</span><strong id="prof-lessons">0/36</strong></div>
+        <div class="prof-kpi"><span>Bab Dasar</span><strong id="prof-lessons">0/48</strong></div>
         <div class="prof-kpi"><span>Kartu Hafal</span><strong id="prof-vocab">0</strong></div>
       </div>
+
+      <button class="btn primary sm full" id="prof-install-pwa-btn" type="button" hidden style="margin-bottom:12px;">📲 Pasang RuangSNBT sebagai Aplikasi (PWA)</button>
 
       <div class="sync-box cloud-sync-card">
         <div class="row-between" style="gap:8px;flex-wrap:wrap;">

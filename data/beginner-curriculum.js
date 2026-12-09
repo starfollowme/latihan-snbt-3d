@@ -1,11 +1,12 @@
-/* data/beginner-curriculum.js — Indeks Kurikulum Kelas Dasar Pemula (Inggris, B. Indo, PU)
-   + Generator Kuis Hafalan Otomatis dari Bank Vocab / Kata Baku / Pola Logika. */
+/* data/beginner-curriculum.js — Indeks Kurikulum Kelas Dasar Pemula (Inggris, B. Indo, PU, Matematika PK/PM)
+   + Generator Kuis Hafalan Otomatis dari Bank Vocab / Kata Baku / Pola Logika / Rumus Matematika. */
 
 import { EN_TRACK } from "./curriculum-en.js";
 import { ID_TRACK } from "./curriculum-id.js";
 import { PU_TRACK } from "./curriculum-pu.js";
+import { MATH_TRACK } from "./curriculum-math.js";
 
-export const BEGINNER_TRACKS = [EN_TRACK, ID_TRACK, PU_TRACK];
+export const BEGINNER_TRACKS = [EN_TRACK, ID_TRACK, PU_TRACK, MATH_TRACK];
 
 export const TRACK_BY_ID = Object.fromEntries(BEGINNER_TRACKS.map(t => [t.id, t]));
 
@@ -15,6 +16,8 @@ export const SUBTEST_TO_TRACK = {
   PBM: "id",
   PPU: "id",
   PU: "pu",
+  PK: "math",
+  PM: "math",
 };
 
 function shuffleLocal(arr) {

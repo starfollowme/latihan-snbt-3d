@@ -486,7 +486,7 @@ export function renderReportCardCanvas({
   const kpis = [
     { label: "Total XP", val: Number(xp || 0).toLocaleString("id-ID") },
     { label: "Streak", val: `${streak} hari` },
-    { label: "Bab Dasar", val: `${lessonsDone}/36` },
+    { label: "Bab Dasar", val: `${lessonsDone}/48` },
     { label: "Kartu Hafal", val: Number(vocabKnown || 0).toLocaleString("id-ID") },
   ];
   const cardW = (W - 224 - 48) / 4;

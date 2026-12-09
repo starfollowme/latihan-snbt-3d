@@ -1,7 +1,7 @@
 {
   "name": "RuangSNBT — Belajar & Tryout UTBK-SNBT",
   "short_name": "RuangSNBT",
-  "description": "Ruang belajar UTBK-SNBT interaktif dengan 4.337 soal, cheat sheet KaTeX, simulasi blok UTBK, papan coret-coretan, dan 1.498 modul PDF/PPTX.",
+  "description": "Ruang belajar UTBK-SNBT interaktif dengan 4.337+ soal, 48 Bab Pemula (Inggris, B. Indo, PU, Matematika PK/PM), 4.799 kartu SRS, passing grade 66+ PTN, dan 1.498 modul PDF/PPTX.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f2f7f9",
@@ -9,10 +9,22 @@
   "lang": "id",
   "icons": [
     {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
       "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }

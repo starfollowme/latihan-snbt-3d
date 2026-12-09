@@ -152,8 +152,8 @@ test("renderRadarChartSvg and renderHeatmapSvg generate valid SVG analytics", ()
   assert.equal((hm.svg.match(/hm-cell/g) || []).length, 84);
 });
 
-test("BEGINNER_TRACKS has complete 12-chapter structured lessons, unique IDs, valid quiz answers, and Drive refs", () => {
-  assert.equal(BEGINNER_TRACKS.length, 3);
+test("BEGINNER_TRACKS has complete 12-chapter structured lessons across 4 tracks, unique IDs, valid quiz answers, and Drive refs", () => {
+  assert.equal(BEGINNER_TRACKS.length, 4);
   const seenLessonIds = new Set();
   const seenQuestionIds = new Set();
   const seenVocabIds = new Set();
@@ -180,13 +180,14 @@ test("BEGINNER_TRACKS has complete 12-chapter structured lessons, unique IDs, va
       assert.ok(v.term && v.meaning && v.example);
     }
   }
-  assert.equal(seenLessonIds.size, 36);
-  assert.equal(seenQuestionIds.size, 240);
+  assert.equal(seenLessonIds.size, 48);
+  assert.equal(seenQuestionIds.size, 300);
   assert.equal(TRACK_BY_ID.id.vocab.length, 90);
   assert.equal(TRACK_BY_ID.pu.vocab.length, 40);
+  assert.ok(TRACK_BY_ID.math.vocab.length >= 12);
 });
 
-test("Oxford 3000 English, 1.000 Bahasa Indonesia, and 200+ PU JSON banks are complete and power buildVocabQuiz", () => {
+test("Oxford 3000 English, 1.000 Bahasa Indonesia, 200+ PU, and 200+ Math JSON banks are complete and power buildVocabQuiz", () => {
   const checkBank = (relPath, minItems, requiredCats) => {
     const p = path.resolve(relPath);
     assert.ok(fs.existsSync(p), `${relPath} must exist`);
@@ -209,9 +210,10 @@ test("Oxford 3000 English, 1.000 Bahasa Indonesia, and 200+ PU JSON banks are co
   const enItems = checkBank("data/vocab-en-3000.json", 2900, ["Kata Sambung", "Level A1 (Dasar)", "Level B2 (Mahir SNBT)"]);
   const idItems = checkBank("data/vocab-id-1000.json", 850, ["Kata Baku", "Kata Serapan & Padanan", "Pasangan Diksi Mirip", "Konjungsi & Koma", "Semantik, Majas & Peribahasa"]);
   const puItems = checkBank("data/vocab-pu-200.json", 180, ["Aturan Logika", "Jebakan Logika", "Silogisme & Kuantor", "Simpulan & Argumen", "Bahasa Panda & Analitis", "Deret & Hitung Cepat"]);
+  const mathItems = checkBank("data/vocab-math-200.json", 200, ["Bilangan & Pecahan", "Persen & Perbandingan", "Aljabar & Eksponen", "Fungsi, Garis & Kuadrat", "Geometri & Trigonometri", "Statistika, Peluang & PM"]);
 
-  // Ensure PU KaTeX delimiters are balanced on every card
-  for (const p of puItems) {
+  // Ensure PU & Math KaTeX delimiters are balanced on every card
+  for (const p of [...puItems, ...mathItems]) {
     for (const field of [p.term, p.meaning, p.example, p.translation]) {
       assert.equal((String(field).match(/\$/g) || []).length % 2, 0, `balanced KaTeX in ${p.id}`);
     }
@@ -238,6 +240,14 @@ test("Oxford 3000 English, 1.000 Bahasa Indonesia, and 200+ PU JSON banks are co
   const puRev = buildVocabQuiz(puLoadedTrack, { category: "ALL", count: 12, reverse: true });
   assert.equal(puRev.length, 12);
   assert.match(puRev[0].prompt, /Istilah \/ pola/);
+
+  const mathLoadedTrack = { ...TRACK_BY_ID.math, vocab: mathItems };
+  const mathQuiz = buildVocabQuiz(mathLoadedTrack, { category: "Aljabar & Eksponen", count: 10, reverse: false });
+  assert.equal(mathQuiz.length, 10);
+  for (const q of mathQuiz) {
+    assert.equal(q.options.length, 4);
+    assert.ok(q.answer >= 0 && q.answer < 4);
+  }
 });
 
 test("computeStudentRank calculates levels, progress percentage, and max tier accurately", () => {
