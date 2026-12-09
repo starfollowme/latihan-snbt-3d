@@ -391,7 +391,7 @@ export function applyUserProgressEntries(username, cloudProgress = {}, { preferC
       const m = { ...b };
       for (const [k, v] of Object.entries(a)) m[k] = Math.max(Number(m[k]) || 0, Number(v) || 0);
       mergedRaw = JSON.stringify(m);
-    } else if (["lessons-done", "vocab-known", "seen", "done-pkgs", "qbookmarks", "qnotes", "flashcards"].includes(suffix)) {
+    } else if (["lessons-done", "vocab-known", "seen", "done-pkgs", "qbookmarks", "qnotes", "flashcards", "srs"].includes(suffix)) {
       const a = parseSafe(rawLocal, {});
       const b = parseSafe(rawCloud, {});
       if (a && b && typeof a === "object" && typeof b === "object" && !Array.isArray(a) && !Array.isArray(b)) {

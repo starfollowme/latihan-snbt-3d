@@ -27,6 +27,7 @@ import {
   mapFirebaseError,
   buildProgressPayload,
   buildFirestoreUserDoc,
+  buildLeaderboardDoc,
 } from "./firebase-sync.js";
 
 function installMockStorage(initial = {}) {
@@ -221,4 +222,21 @@ test("Google Sign-In username derivation and session metadata always satisfy Fir
   assert.equal(res.user.provider, "google");
   assert.equal(res.user.email, "irhammuhamad124@gmail.com");
   assert.equal(res.user.photoURL, "https://lh3.googleusercontent.com/a/photo");
+
+  const lb = buildLeaderboardDoc({
+    uid: "uid_lb_1",
+    username: "Irham_2027",
+    displayName: "Irham Muhamad",
+    avatar: "🚀",
+    xp: 750.8,
+    streak: 12,
+    level: 4,
+    targetPtn: "ITB - STEI-Komputasi",
+    serverTimestampFn: () => "SERVER_TS",
+  });
+  assert.deepEqual(Object.keys(lb).sort(), ["avatar", "displayName", "level", "streak", "targetPtn", "uid", "updatedAt", "username", "xp"]);
+  assert.equal(lb.xp, 750);
+  assert.equal(lb.level, 4);
+  assert.equal(lb.username, "irham_2027");
+  assert.equal(lb.email, undefined);
 });

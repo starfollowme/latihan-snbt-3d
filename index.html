@@ -74,6 +74,10 @@
         <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.8 2.3a.75.75 0 0 0-1.15.22c-1.08 1.98-1.9 3.65-2.06 5.45-.58-.55-.94-1.3-.99-2.2a.75.75 0 0 0-1.3-.47C5.4 7.42 4.5 9.8 4.5 12.25 4.5 16.53 7.86 20 12 20s7.5-3.47 7.5-7.75c0-3.77-2.22-7.14-6.7-9.95Z"/></svg>
         <strong id="streak-count">0</strong>
       </div>
+      <button class="icon-btn pomo-nav-btn" id="pomo-nav-btn" type="button" aria-label="Timer fokus Pomodoro" title="Timer Fokus Pomodoro + Suara Latar">
+        <span class="pomo-ic" aria-hidden="true">🍅</span>
+        <span class="pomo-nav-time" id="pomo-nav-time" hidden>25:00</span>
+      </button>
       <button class="icon-btn" id="qsearch-nav-btn" type="button" aria-label="Pencarian cepat (Ctrl+K)" title="Cari cepat materi, vocab &amp; modul (Ctrl+K)">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </button>
@@ -134,15 +138,20 @@
         </div>
       </div>
 
-      <!-- Daily Target Card di dalam Hero -->
+      <!-- Daily Target & 3 Misi Harian Card di dalam Hero -->
       <div class="rg-hero-card">
         <div class="row-between">
-          <span class="kicker">TARGET HARIAN</span>
-          <span class="pill teal" id="mission-status">0 / 10 poin</span>
+          <span class="kicker">MISI HARIAN</span>
+          <div class="row-gap" style="gap:5px;">
+            <span class="pill info" id="hero-freeze-badge" title="1x Streak Freeze per minggu otomatis melindungi streak saat 1 hari bolong">🧊 1 Freeze</span>
+            <span class="pill teal" id="mission-status">0 / 10 poin</span>
+          </div>
         </div>
         <h3 id="mission-title">Yuk mulai ritme belajarmu!</h3>
         <div class="bar"><div class="bar-fill" id="mission-bar" style="width:0%"></div></div>
-        <p class="muted-sm" id="mission-desc">1 soal kuis = 1 poin (+10 XP), 1 modul PDF selesai = 5 poin (+50 XP).</p>
+        <p class="muted-sm" id="mission-desc" hidden>1 soal kuis = 1 poin (+10 XP), 1 modul PDF selesai = 5 poin (+50 XP).</p>
+        <div class="quest-list" id="daily-quests-list"></div>
+        <button class="btn orange sm full" id="claim-quests-btn" type="button" hidden style="margin-top:8px;">🎁 Klaim Bonus +50 XP Misi Harian!</button>
         <div class="hero-mini-stats">
           <div><strong class="skel-num" id="stat-total">&nbsp;</strong><span>Soal Kuis</span></div>
           <div><strong class="skel-num" id="stat-catalog">&nbsp;</strong><span>Modul Drive</span></div>
@@ -154,14 +163,19 @@
     <!-- Modal / Inline Editor Target PTN & Tanggal UTBK -->
     <div class="target-editor" id="target-editor" hidden>
       <div class="target-editor-inner">
-        <strong>Atur Target PTN, Jurusan Impian &amp; Tanggal UTBK</strong>
+        <div class="row-between" style="flex-wrap:wrap;gap:6px;">
+          <strong>Atur Target PTN, Jurusan Impian &amp; Tanggal UTBK (66+ Passing Grade)</strong>
+          <div class="chips" id="ptn-quick-chips"></div>
+        </div>
         <div class="target-inputs">
-          <input type="text" id="input-ptn" placeholder="Contoh: ITB, UI, UGM, UNAIR">
-          <input type="text" id="input-jurusan" placeholder="Contoh: Teknik Informatika, Kedokteran">
+          <input type="text" id="input-ptn" list="ptn-datalist" placeholder="Contoh: ITB, UI, UGM, UNAIR">
+          <input type="text" id="input-jurusan" list="jurusan-datalist" placeholder="Contoh: Informatika, Kedokteran">
           <input type="date" id="input-utbk-date" aria-label="Tanggal target UTBK" title="Tanggal target UTBK">
           <button class="btn primary sm" id="save-target-ptn" type="button">Simpan</button>
           <button class="btn ghost sm" id="cancel-target-ptn" type="button">Batal</button>
         </div>
+        <datalist id="ptn-datalist"></datalist>
+        <datalist id="jurusan-datalist"></datalist>
       </div>
     </div>
 
@@ -227,6 +241,22 @@
         <button class="btn primary sm" id="home-basics-en" type="button">Inggris Pemula</button>
         <button class="btn outline sm" id="home-basics-id" type="button">B. Indo Pemula</button>
         <button class="btn outline sm" id="home-basics-pu" type="button">PU Pemula</button>
+      </div>
+    </div>
+
+    <!-- Spaced Repetition (SRS) Review Banner -->
+    <div class="srs-banner" id="srs-review-banner">
+      <div class="srs-banner-copy">
+        <div class="row-gap" style="gap:6px;flex-wrap:wrap;">
+          <span class="pill orange">🔁 REVIEW OTOMATIS (SRS)</span>
+          <span class="pill muted" id="srs-stats-pill">0 jatuh tempo</span>
+        </div>
+        <h3 id="srs-banner-title">Waktunya Review Hari Ini Biar Nggak Lupa!</h3>
+        <p class="muted-sm" id="srs-banner-desc">Sistem SRS menjadwalkan ulang kartu vocab &amp; Bank Salah di hari ke-1, 3, 7, 14, dan 30 agar hafalan nempel sampai hari UTBK.</p>
+      </div>
+      <div class="basics-banner-btns">
+        <button class="btn orange sm" id="btn-srs-vocab" type="button">Review Kartu SRS</button>
+        <button class="btn outline sm" id="btn-srs-mistakes" type="button">Latih Bank Salah</button>
       </div>
     </div>
 
@@ -719,14 +749,28 @@
     <div class="section-head first">
       <div>
         <h2>Rapor Belajar Kamu</h2>
-        <p class="section-sub">Pantau XP, streak harian, penguasaan tiap subtes, dan modul favoritmu.</p>
+        <p class="section-sub">Pantau XP, streak harian, prediksi peluang PTN, leaderboard, dan bagikan kartu rapormu.</p>
       </div>
+      <button class="btn orange sm" id="btn-share-rapor" type="button">📸 Bagikan Kartu Rapor (PNG)</button>
     </div>
 
     <div class="kpi-grid" id="progress-kpis"></div>
 
-    <!-- Estimasi Skor UTBK (Skala 200-1000) -->
+    <!-- Estimasi Skor UTBK (Skala 200-1000) + Passing Grade PTN Gauge -->
     <article class="rg-card utbk-card" id="utbk-score-card" style="margin-bottom:16px;"></article>
+
+    <!-- Leaderboard Mingguan Firebase -->
+    <article class="rg-card leaderboard-card" id="leaderboard-card" style="margin-bottom:16px;">
+      <div class="row-between" style="margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+        <div>
+          <span class="pill orange">🏆 PAPAN PERINGKAT FIREBASE LIVE</span>
+          <h3 style="margin:6px 0 2px;">Top Pejuang RuangSNBT</h3>
+          <p class="muted-sm" id="leaderboard-my-rank" style="margin:0;">Memuat peringkat pejuang SNBT…</p>
+        </div>
+        <button class="btn outline sm" id="btn-refresh-leaderboard" type="button">↻ Segarkan</button>
+      </div>
+      <div class="leaderboard-list" id="leaderboard-list"></div>
+    </article>
 
     <!-- Visual Analytics: Radar 7 Subtes + Heatmap Kalender 12 Minggu -->
     <div class="two-col" style="margin-bottom:16px;">
@@ -902,6 +946,7 @@
       <p class="section-sub" id="result-detail"></p>
       <div class="result-actions">
         <button class="btn primary lg" id="retry-quiz" type="button">Latihan Lagi</button>
+        <button class="btn orange lg" id="btn-share-result" type="button">📸 Bagikan Skor (PNG)</button>
         <button class="btn outline lg" id="back-home" type="button">Kembali ke Beranda</button>
       </div>
     </div>
@@ -1260,6 +1305,37 @@
       <span id="qsearch-count">Siap mencari</span>
     </div>
   </div>
+</div>
+
+<!-- ============ POPOVER POMODORO FOKUS + AMBIENT AUDIO ============ -->
+<div class="pomo-popover" id="pomo-popover" hidden role="dialog" aria-label="Timer Fokus Pomodoro">
+  <div class="row-between" style="margin-bottom:10px;">
+    <strong style="font-size:0.95rem;">🍅 Fokus Pomodoro</strong>
+    <button class="icon-btn sm" id="pomo-close-btn" type="button" aria-label="Tutup Pomodoro">&times;</button>
+  </div>
+  <div class="segmented sm full" id="pomo-mode-tabs" role="group" aria-label="Mode Pomodoro">
+    <button class="seg-btn active" data-pomo="25" data-kind="focus" type="button">Fokus 25m</button>
+    <button class="seg-btn" data-pomo="15" data-kind="focus" type="button">Sprint 15m</button>
+    <button class="seg-btn" data-pomo="5" data-kind="break" type="button">Istirahat 5m</button>
+  </div>
+  <div class="pomo-clock-box">
+    <strong class="pomo-clock" id="pomo-clock">25:00</strong>
+    <span class="muted-sm" id="pomo-state-lbl">Siap fokus belajar (+30 XP per sesi)</span>
+  </div>
+  <div class="bar thin" style="margin-bottom:12px;"><div class="bar-fill" id="pomo-bar" style="width:0%"></div></div>
+  <div class="row-gap" style="margin-bottom:12px;">
+    <button class="btn primary sm" id="pomo-toggle-btn" type="button" style="flex:1;">▶ Mulai Fokus</button>
+    <button class="btn outline sm" id="pomo-reset-btn" type="button">Reset</button>
+  </div>
+  <div class="pomo-ambient-row">
+    <span class="muted-sm">Suara Latar:</span>
+    <div class="chips" id="pomo-ambient-chips">
+      <button class="chip selected" data-amb="off" type="button">Mati</button>
+      <button class="chip" data-amb="rain" type="button">🌧️ Hujan</button>
+      <button class="chip" data-amb="brown" type="button">🎧 Brown</button>
+    </div>
+  </div>
+  <p class="muted-sm pomo-foot" id="pomo-today-stats">Hari ini: 0 menit fokus (0 sesi)</p>
 </div>
 
 <!-- ============ TOAST NOTIFICATION STACK ============ -->

@@ -31,6 +31,7 @@ import {
   cloudLogin,
   cloudPushProgress,
   cloudUpdateProfile,
+  cloudFetchLeaderboard,
   cloudLogout,
 } from "./firebase-sync.js";
 import {
@@ -48,6 +49,19 @@ import {
   launchConfetti,
   computeStudentRank,
 } from "./study-tools.js";
+import {
+  PTN_PROGRAMS,
+  PTN_NAMES,
+  findTargetProgram,
+  evaluatePtnChance,
+  scheduleSrsReview,
+  getNextSrsLabel,
+  getDueSrsIds,
+  getSrsStats,
+  evaluateDailyQuests,
+  computeStreakWithFreeze,
+  renderReportCardCanvas,
+} from "./study-addons.js";
 
 /* RuangSNBT — Ruang Belajar UTBK-SNBT bergaya Ruangguru
    - Target PTN Impian + Countdown H-UTBK, XP Combo & Streak Harian, 3 Langkah Jalur Belajar
@@ -205,12 +219,18 @@ function scheduleCloudPush(immediate = false) {
     const cur = getActiveUser();
     if (!cur) return;
     const { streak } = computeStreak();
+    const xp = getXp();
+    const rank = computeStudentRank(xp);
+    const t = getTargetPtn();
+    const targetPtn = [t.ptn, t.jurusan].filter(Boolean).join(" - ").slice(0, 48);
     cloudPushProgress({
       username: cur.username,
       displayName: cur.displayName,
       avatar: cur.avatar,
-      xp: getXp(),
+      xp,
       streak,
+      level: rank.level,
+      targetPtn,
       progress: collectUserProgressEntries(cur.username),
     });
   };
@@ -234,6 +254,7 @@ function markPackageDone(fileId, info) {
   const map = getDonePackages();
   map[fileId] = { at: new Date().toISOString(), ...info };
   writeJson("snbt3d-done-pkgs", map);
+  bumpDailyQuest("focus", 1);
 }
 function getFavorites() { return readJson("snbt3d-favs", []); }
 function toggleFavorite(fileId) {
@@ -314,6 +335,7 @@ function markLessonDone(lessonId) {
   const isNew = !map[lessonId];
   map[lessonId] = new Date().toISOString();
   writeJson("snbt3d-lessons-done", map);
+  if (isNew) bumpDailyQuest("focus", 1);
   return isNew;
 }
 
@@ -439,6 +461,49 @@ function addXp(amount, label = "") {
 }
 
 function getDailyLog() { return readJson("snbt3d-daily", {}); }
+function getSrsMap() { return readJson("snbt3d-srs", {}); }
+function recordSrsCard(itemId, remembered) {
+  const { map, entry } = scheduleSrsReview(getSrsMap(), itemId, remembered);
+  writeJson("snbt3d-srs", map);
+  return entry;
+}
+function getQuestLog() { return readJson("snbt3d-quests", {}); }
+function bumpDailyQuest(field, delta = 1) {
+  if (!field || delta <= 0) return;
+  const log = getQuestLog();
+  const k = todayKey();
+  const cur = log[k] || { questions: 0, vocab: 0, focus: 0, claimed: false };
+  cur[field] = (Number(cur[field]) || 0) + delta;
+  log[k] = cur;
+  writeJson("snbt3d-quests", log);
+}
+function claimDailyQuestBonus() {
+  const k = todayKey();
+  const log = getQuestLog();
+  const evalQ = evaluateDailyQuests(log, k);
+  if (!evalQ.canClaim) return false;
+  log[k] = { ...(log[k] || {}), claimed: true };
+  writeJson("snbt3d-quests", log);
+  addXp(evalQ.bonusXp, "Bonus 3 Misi Harian!");
+  launchConfetti();
+  SoundFX.complete();
+  renderDashboard();
+  return true;
+}
+function getPomodoroLog() { return readJson("snbt3d-pomodoro", {}); }
+function recordPomodoroSession(minutes) {
+  const log = getPomodoroLog();
+  const k = todayKey();
+  const cur = log[k] || { minutes: 0, sessions: 0 };
+  cur.minutes = (Number(cur.minutes) || 0) + Math.max(1, Math.round(minutes));
+  cur.sessions = (Number(cur.sessions) || 0) + 1;
+  log[k] = cur;
+  writeJson("snbt3d-pomodoro", log);
+  bumpDailyQuest("focus", 1);
+  addDailyProgress(3);
+  addXp(30, `Pomodoro ${minutes} menit selesai!`);
+}
+
 function addDailyProgress(units = 1) {
   const log = getDailyLog();
   const k = todayKey();
@@ -446,18 +511,19 @@ function addDailyProgress(units = 1) {
   writeJson("snbt3d-daily", log);
   updateTopStatsUI();
 }
+let freezeToastShown = false;
 function computeStreak() {
   const log = getDailyLog();
-  let streak = 0;
-  const d = new Date();
-  const kToday = todayKey();
-  if (!log[kToday]) d.setDate(d.getDate() - 1);
-  while (true) {
-    const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    if (log[k] && log[k] > 0) { streak++; d.setDate(d.getDate() - 1); }
-    else break;
+  const freezeState = readJson("snbt3d-freeze", {});
+  const res = computeStreakWithFreeze(log, freezeState);
+  if (res.freezeAutoApplied) {
+    writeJson("snbt3d-freeze", res.nextFreezeState);
+    if (!freezeToastShown) {
+      freezeToastShown = true;
+      showToast("🧊 Streak Freeze otomatis melindungi streak-mu kemarin!", "ok", 3500);
+    }
   }
-  return { streak, todayUnits: log[kToday] || 0 };
+  return res;
 }
 function updateTopStatsUI() {
   const { streak } = computeStreak();
@@ -1017,8 +1083,9 @@ function openSubtestHub(code, initialTab = "materi") {
 /* ---------- Target PTN & Countdown H-UTBK ---------- */
 function renderTargetPtn() {
   const { ptn, jurusan } = getTargetPtn();
+  const prog = findTargetProgram(ptn, jurusan);
   const label = ptn || jurusan
-    ? `Target: ${[jurusan, ptn].filter(Boolean).join(" — ")}`
+    ? `Target: ${[jurusan, ptn].filter(Boolean).join(" — ")}${prog ? ` (~${prog.score})` : ""}`
     : "Target: Atur PTN & Jurusan Impianmu";
   $("#target-ptn-text").textContent = label;
   renderUtbkCountdown();
@@ -1058,17 +1125,46 @@ function renderDashboard() {
   updateTopStatsUI();
   renderTargetPtn();
 
-  const { todayUnits } = computeStreak();
+  const { todayUnits, freezeRemaining, freezeProtectedYesterday } = computeStreak();
   const pctMission = Math.min(100, Math.round((todayUnits / DAILY_GOAL) * 100));
   $("#mission-status").textContent = `${todayUnits} / ${DAILY_GOAL} poin`;
   $("#mission-bar").style.width = `${pctMission}%`;
+  const freezeBadge = $("#hero-freeze-badge");
+  if (freezeBadge) {
+    if (freezeProtectedYesterday) {
+      freezeBadge.textContent = "🛡️ Dilindungi";
+      freezeBadge.className = "pill ok";
+    } else if (freezeRemaining > 0) {
+      freezeBadge.textContent = `🧊 ${freezeRemaining} Freeze`;
+      freezeBadge.className = "pill info";
+    } else {
+      freezeBadge.textContent = "🧊 0 Freeze";
+      freezeBadge.className = "pill muted";
+    }
+  }
   if (todayUnits >= DAILY_GOAL) {
     $("#mission-title").textContent = "Target harian tercapai! Keren banget!";
-    $("#mission-desc").textContent = "Streak belajarmu aman hari ini. Lanjut tambah XP atau coba simulasi Tryout.";
   } else {
     $("#mission-title").textContent = todayUnits === 0 ? "Yuk mulai ritme belajarmu!" : `Tinggal ${DAILY_GOAL - todayUnits} poin lagi!`;
-    $("#mission-desc").textContent = "1 soal kuis = 1 poin (+10 XP), 1 modul PDF selesai = 5 poin (+50 XP).";
   }
+
+  // Render 3 Misi Harian Berjenjang
+  const qEval = evaluateDailyQuests(getQuestLog(), todayKey());
+  const qBox = $("#daily-quests-list");
+  if (qBox) {
+    qBox.innerHTML = qEval.quests.map((q) => `
+      <div class="quest-row ${q.done ? "done" : ""}">
+        <span class="quest-row-left">${q.done ? "✅" : q.icon} <span>${escHtml(q.title)}</span></span>
+        <span class="quest-prog">${q.current}/${q.target}</span>
+      </div>`).join("");
+  }
+  const claimBtn = $("#claim-quests-btn");
+  if (claimBtn) {
+    claimBtn.hidden = !qEval.canClaim;
+  }
+
+  // Render Spaced Repetition (SRS) Review Banner
+  renderSrsReviewBanner();
 
   // Highlight progress pada 3 langkah
   const attempts = getAttempts();
@@ -1578,17 +1674,28 @@ function renderBasicsVocabFlashcard(track, list) {
     }
     renderBasicsVocabFlashcard(track, list);
   };
+  const srsMap = getSrsMap();
+  const againBtn = $("#vfc-again");
+  const knownBtn = $("#vfc-known");
+  if (againBtn) againBtn.textContent = "Ulangi (Hari ini)";
+  if (knownBtn) knownBtn.textContent = `Sudah Hafal (${getNextSrsLabel(srsMap, item.id)}) ✓`;
+
   $("#vfc-known").onclick = () => {
     const wasKnown = Boolean(getKnownVocab()[item.id]);
     setVocabKnown(item.id, true);
+    const entry = recordSrsCard(item.id, true);
+    bumpDailyQuest("vocab", 1);
     SoundFX.correct(2);
-    if (!wasKnown) addXp(5, "Kartu Hafal");
+    if (!wasKnown) addXp(5, `Hafal! Ulang +${entry?.intervalDays || 1} hari`);
+    else showToast(`🔁 Dijadwalkan ulang +${entry?.intervalDays || 1} hari`, "ok", 1800);
     basicsState.vfcIdx = (basicsState.vfcIdx + 1) % list.length;
     basicsState.vfcRevealed = false;
     renderBasicsTab();
   };
   $("#vfc-again").onclick = () => {
     setVocabKnown(item.id, false);
+    recordSrsCard(item.id, false);
+    bumpDailyQuest("vocab", 1);
     SoundFX.click();
     basicsState.vfcIdx = (basicsState.vfcIdx + 1) % list.length;
     basicsState.vfcRevealed = false;
@@ -1907,9 +2014,34 @@ function renderProgressTab() {
     <div class="kpi"><span>Rata-rata Skor</span><strong>${attempts.length ? `${avg}%` : "—"}</strong></div>
   `;
 
-  // Estimasi Skor UTBK (Skala 200-1000)
+  // Estimasi Skor UTBK (Skala 200-1000) + Passing Grade PTN Gauge
   const best = bestScores();
   const utbk = calculateUtbkProfile(BANK.subtests, best);
+  const targetPtnObj = getTargetPtn();
+  const ptnEval = evaluatePtnChance(utbk.averageUtbk, targetPtnObj.ptn, targetPtnObj.jurusan, utbk.breakdown);
+  const ptnGaugeHtml = ptnEval
+    ? `<div class="ptn-gauge-box">
+        <div class="ptn-gauge-head">
+          <div class="ptn-gauge-nums">
+            <span class="kicker">PASSING GRADE PTN</span>
+            <strong>${escHtml(ptnEval.program.ptn)} — ${escHtml(ptnEval.program.jurusan)}</strong>
+            <span class="muted-sm">(Estimasi aman ~${ptnEval.target})</span>
+          </div>
+          <span class="pill ${ptnEval.tone}">${escHtml(ptnEval.status)}</span>
+        </div>
+        <div class="ptn-gauge-bar"><div class="ptn-gauge-fill ${ptnEval.tone}" style="width:${ptnEval.pct}%"></div></div>
+        <p class="muted-sm" style="margin:0;">${escHtml(ptnEval.advice)}</p>
+      </div>`
+    : `<div class="ptn-gauge-box">
+        <div class="row-between" style="gap:10px;flex-wrap:wrap;">
+          <div>
+            <strong>🎯 Belum Mengatur Target PTN Impian?</strong>
+            <p class="muted-sm" style="margin:2px 0 0;">Pilih dari 66+ prodi PTN populer (UI, ITB, UGM, ITS, UNAIR, UNPAD, dll.) untuk melihat peluang lolos &amp; selisih skormu.</p>
+          </div>
+          <button class="btn primary sm" id="rapor-set-target-btn" type="button">Atur Target PTN</button>
+        </div>
+      </div>`;
+
   $("#utbk-score-card").innerHTML = `
     <div class="utbk-top">
       <div>
@@ -1929,7 +2061,15 @@ function renderProgressTab() {
           <strong>${b.tested ? b.utbk : "—"}</strong>
         </div>`).join("")}
     </div>
+    ${ptnGaugeHtml}
   `;
+  $("#rapor-set-target-btn")?.addEventListener("click", () => {
+    switchTab("home");
+    setTimeout(() => $("#target-ptn-btn")?.click(), 180);
+  });
+
+  // Muat Papan Peringkat Live dari Firebase Firestore
+  renderLeaderboardCard();
 
   // Radar Chart 7 Subtes & Heatmap Kalender 12 Minggu
   const radarBox = $("#radar-chart-box");
@@ -2578,8 +2718,10 @@ function finishQuiz(timeUp = false) {
     const earnedXp = totalCount * 10 + totalScore * 5 + 100;
     saveBest("TRYOUT", avgPct);
     saveAttempt({ mode: `Simulasi Blok ${utbkSession.label}`, score: totalScore, total: totalCount, pct: avgPct });
+    bumpDailyQuest("questions", Math.max(1, allAns.filter(a => a != null).length));
     addDailyProgress(Math.max(1, allAns.filter(a => a != null).length));
-    addXp(earnedXp);
+    addXp(earnedXp, "Simulasi UTBK Selesai!");
+    document.body.classList.remove("in-workspace");
     SoundFX.complete();
     if (avgPct >= 75 || (prevDaily < DAILY_GOAL && computeStreak().todayUnits >= DAILY_GOAL)) launchConfetti();
 
@@ -2626,8 +2768,10 @@ function finishQuiz(timeUp = false) {
     markLessonDone(quiz.lessonId);
   }
   saveAttempt({ mode: quiz.mode, score, total, pct });
+  bumpDailyQuest("questions", Math.max(1, answeredQuestions.length));
   addDailyProgress(Math.max(1, answeredQuestions.length));
-  addXp(earnedXp);
+  addXp(earnedXp, "Latihan Selesai!");
+  document.body.classList.remove("in-workspace");
   SoundFX.complete();
   if (pct >= 80 || (prevDaily < DAILY_GOAL && computeStreak().todayUnits >= DAILY_GOAL)) launchConfetti();
 
@@ -2967,6 +3111,12 @@ document.addEventListener("DOMContentLoaded", async () => {
   $("#hero-start-sprint")?.addEventListener("click", () => startSprint("MIX"));
   $("#hero-open-search")?.addEventListener("click", () => openQuickSearch());
   $("#hero-rank-pill")?.addEventListener("click", () => { SoundFX.click(); openAuthModal("auto"); });
+  $("#claim-quests-btn")?.addEventListener("click", () => claimDailyQuestBonus());
+  $("#btn-share-rapor")?.addEventListener("click", () => shareReportCardPng());
+  $("#btn-share-result")?.addEventListener("click", () => shareReportCardPng());
+  $("#btn-refresh-leaderboard")?.addEventListener("click", () => renderLeaderboardCard(true));
+  initTargetPtnAutocomplete();
+  initPomodoroWidget();
   bindQuickSearchEvents();
   bindFlashcardGestures();
   $("#home-basics-en")?.addEventListener("click", () => openBasicsTrack("en", "materi"));
@@ -3199,8 +3349,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   renderDashboard();
   initScene();
 
-  // Pastikan Auth Gate tetap terkunci bila belum ada sesi aktif
-  if (!getActiveUser()) {
+  // Pastikan Auth Gate tetap terkunci bila belum ada sesi aktif (tanpa mereset tab bila modal sudah terbuka)
+  if (!getActiveUser() && $("#auth-modal")?.hidden) {
     openAuthModal("login");
   }
 
@@ -3380,7 +3530,7 @@ function initCloudAuthSync() {
   onCloudSyncStatus((st) => updateCloudStatusBadge(st));
   subscribeCloudAuth((session, meta = {}) => {
     if (!session) {
-      if (!getActiveUser() && !meta?.offline) {
+      if (!getActiveUser() && !meta?.offline && $("#auth-modal")?.hidden) {
         openAuthModal("login");
       }
       return;
@@ -3706,12 +3856,17 @@ function bindAuthModalEvents() {
     btn.textContent = "Menyinkronkan…";
     try {
       const { streak } = computeStreak();
+      const xp = getXp();
+      const rank = computeStudentRank(xp);
+      const t = getTargetPtn();
       const res = await cloudPushProgress({
         username: user.username,
         displayName: user.displayName,
         avatar: user.avatar,
-        xp: getXp(),
+        xp,
         streak,
+        level: rank.level,
+        targetPtn: [t.ptn, t.jurusan].filter(Boolean).join(" - ").slice(0, 48),
         progress: collectUserProgressEntries(user.username),
       });
       if (res.ok) {
@@ -4104,4 +4259,352 @@ function bindQuickSearchEvents() {
       }
     }
   });
+}
+
+/* ---------- Target PTN Autocomplete (66+ Passing Grade Prodi) ---------- */
+function initTargetPtnAutocomplete() {
+  const ptnList = $("#ptn-datalist");
+  const jurList = $("#jurusan-datalist");
+  const quickChips = $("#ptn-quick-chips");
+  const ptnInput = $("#input-ptn");
+  if (!ptnList || !jurList) return;
+
+  ptnList.innerHTML = PTN_NAMES.map((name) => `<option value="${escHtml(name)}"></option>`).join("");
+  const populateJurusan = (ptnFilter = "") => {
+    const f = String(ptnFilter || "").trim().toLowerCase();
+    const list = f
+      ? PTN_PROGRAMS.filter((p) => p.ptn.toLowerCase().includes(f))
+      : PTN_PROGRAMS;
+    const uniqueJur = [...new Set((list.length ? list : PTN_PROGRAMS).map((p) => p.jurusan))];
+    jurList.innerHTML = uniqueJur.map((j) => `<option value="${escHtml(j)}"></option>`).join("");
+  };
+  populateJurusan("");
+  ptnInput?.addEventListener("input", () => populateJurusan(ptnInput.value));
+
+  if (quickChips) {
+    const featured = ["UI", "ITB", "UGM", "ITS", "UNAIR", "UNPAD"];
+    quickChips.innerHTML = featured.map((p) => `<button class="chip" data-ptn="${p}" type="button">${p}</button>`).join("");
+    quickChips.querySelectorAll(".chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        SoundFX.click();
+        if (ptnInput) ptnInput.value = btn.dataset.ptn;
+        populateJurusan(btn.dataset.ptn);
+        $("#input-jurusan")?.focus();
+      });
+    });
+  }
+}
+
+/* ---------- Spaced Repetition (SRS) Review Banner ---------- */
+function renderSrsReviewBanner() {
+  const srs = getSrsMap();
+  const stats = getSrsStats(srs);
+  const mistakes = getMistakesForSubtest(null);
+  const totalDue = stats.dueCount + mistakes.length;
+
+  const pill = $("#srs-stats-pill");
+  const title = $("#srs-banner-title");
+  const desc = $("#srs-banner-desc");
+  const vocabBtn = $("#btn-srs-vocab");
+  const misBtn = $("#btn-srs-mistakes");
+
+  if (pill) {
+    pill.textContent = totalDue > 0 ? `${totalDue} item jatuh tempo` : `${stats.tracked} kartu terjadwal`;
+    pill.className = `pill ${totalDue > 0 ? "orange" : "ok"}`;
+  }
+  if (title) {
+    title.textContent = totalDue > 0
+      ? `Ada ${stats.dueCount} Kartu SRS & ${mistakes.length} Bank Salah Siap Diulang!`
+      : "Semua Review Hari Ini Beres — Mulai Hafal Kartu Baru!";
+  }
+  if (desc) {
+    desc.textContent = stats.tracked > 0
+      ? `${stats.masteredCount} kartu sudah masuk memori jangka panjang (≥7 hari). Jadwal SRS otomatis: 1 → 3 → 7 → 14 → 30 hari.`
+      : "Buka Flashcard di Kelas Dasar lalu tandai Hafal/Ulangi — sistem SRS otomatis menjadwalkan waktu ulang optimalnya.";
+  }
+
+  if (vocabBtn) {
+    vocabBtn.textContent = stats.dueCount > 0 ? `Review ${stats.dueCount} Kartu SRS` : "Buka Flashcard SRS";
+    vocabBtn.onclick = async () => {
+      SoundFX.click();
+      // Cari jalur yang punya kartu jatuh tempo, default ke jalur aktif
+      const dueIds = new Set(getDueSrsIds(srs));
+      let pickTrack = basicsState.trackId || "en";
+      if (dueIds.size > 0) {
+        const firstId = [...dueIds][0];
+        if (firstId.startsWith("id-") || firstId.startsWith("kb-")) pickTrack = "id";
+        else if (firstId.startsWith("pu-")) pickTrack = "pu";
+        else pickTrack = "en";
+      }
+      basicsState.trackId = pickTrack;
+      basicsState.subtab = "vocab";
+      basicsState.vocabMode = "flashcard";
+      basicsState.vocabUnmastered = false;
+      basicsState.vfcIdx = 0;
+      basicsState.vfcRevealed = false;
+      switchTab("basics");
+      const tr = TRACK_BY_ID[pickTrack];
+      if (tr) await ensureTrackVocab(tr);
+      renderBasicsTab();
+    };
+  }
+  if (misBtn) {
+    misBtn.textContent = mistakes.length > 0 ? `Latih ${mistakes.length} Bank Salah` : "Buka Bank Salah";
+    misBtn.onclick = () => {
+      SoundFX.click();
+      if (mistakes.length > 0) startMistakesDrill();
+      else switchTab("progress");
+    };
+  }
+}
+
+/* ---------- Share Kartu Rapor Estetik (PNG Canvas 1080x1350) ---------- */
+async function shareReportCardPng() {
+  const user = getActiveUser() || { displayName: "Pejuang PTN", username: "siswa", avatar: "🎓" };
+  const xp = getXp();
+  const rank = computeStudentRank(xp);
+  const { streak } = computeStreak();
+  const best = bestScores();
+  const utbk = BANK ? calculateUtbkProfile(BANK.subtests, best) : { averageUtbk: 0, tier: "Belum Terukur", breakdown: [] };
+  const targetObj = getTargetPtn();
+  const ptnEval = evaluatePtnChance(utbk.averageUtbk, targetObj.ptn, targetObj.jurusan, utbk.breakdown);
+  const targetLabel = targetObj.ptn || targetObj.jurusan
+    ? `Target: ${[targetObj.ptn, targetObj.jurusan].filter(Boolean).join(" — ")}${ptnEval ? ` (~${ptnEval.target})` : ""}`
+    : "Target: Pejuang PTN Impian 2027";
+  const passingNote = ptnEval
+    ? (ptnEval.gap <= 0 ? `Di atas target +${Math.abs(ptnEval.gap)} poin!` : `Butuh +${ptnEval.gap} poin lagi ke target`)
+    : "Latihan rutin bikin skor makin melesat!";
+
+  const canvas = renderReportCardCanvas({
+    displayName: user.displayName,
+    username: user.username,
+    avatar: user.avatar,
+    rankTitle: `Lv.${rank.level} ${rank.title}`,
+    rankIcon: rank.icon,
+    utbkScore: utbk.averageUtbk,
+    utbkTier: utbk.tier,
+    targetLabel,
+    passingNote,
+    xp,
+    streak,
+    lessonsDone: Object.keys(getDoneLessons()).length,
+    vocabKnown: Object.keys(getKnownVocab()).length,
+    breakdown: utbk.breakdown,
+  });
+
+  try {
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+    if (!blob) throw new Error("Canvas export gagal");
+    const fileName = `rapor-ruangsnbt-${user.username}.png`;
+
+    if (navigator.canShare && typeof File === "function") {
+      const file = new File([blob], fileName, { type: "image/png" });
+      if (navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          title: `Rapor UTBK RuangSNBT — ${user.displayName}`,
+          text: `Estimasi skor UTBK-ku ${utbk.averageUtbk || "baru mulai"} di RuangSNBT!`,
+          files: [file],
+        });
+        showToast("📸 Kartu Rapor berhasil dibagikan!", "ok");
+        return;
+      }
+    }
+
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = fileName;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    SoundFX.correct(2);
+    showToast("📸 Kartu Rapor PNG berhasil diunduh! Siap share ke WA/IG.", "ok", 3200);
+  } catch (err) {
+    if (err?.name !== "AbortError") {
+      showToast("Gagal membuat gambar kartu rapor.", "warn");
+    }
+  }
+}
+
+/* ---------- Papan Peringkat Live Firebase (Leaderboard) ---------- */
+let leaderboardCache = null;
+async function renderLeaderboardCard(forceRefresh = false) {
+  const box = $("#leaderboard-list");
+  const myRankEl = $("#leaderboard-my-rank");
+  if (!box) return;
+
+  if (!leaderboardCache || forceRefresh) {
+    box.innerHTML = `<p class="muted-sm" style="margin:6px 0;">Memuat papan peringkat dari Firebase Cloud…</p>`;
+    const res = await cloudFetchLeaderboard(20);
+    if (!res.ok) {
+      box.innerHTML = `<p class="muted-sm" style="margin:6px 0;">${escHtml(res.error || "Belum dapat memuat papan peringkat saat offline.")}</p>`;
+      if (myRankEl) myRankEl.textContent = "Peringkat otomatis tampil saat online & masuk akun Cloud.";
+      return;
+    }
+    leaderboardCache = res;
+  }
+
+  const { items, myUid } = leaderboardCache;
+  if (!items.length) {
+    box.innerHTML = `<p class="muted-sm" style="margin:6px 0;">Belum ada data di papan peringkat. Selesaikan 1 kuis untuk jadi #1 pertama!</p>`;
+    if (myRankEl) myRankEl.textContent = "Jadilah Pejuang #1 di RuangSNBT!";
+    return;
+  }
+
+  const myIdx = items.findIndex((it) => it.uid === myUid);
+  if (myRankEl) {
+    myRankEl.textContent = myIdx >= 0
+      ? `Peringkat kamu saat ini: #${myIdx + 1} dari ${items.length} pejuang aktif!`
+      : `Menampilkan Top ${items.length} pejuang dengan XP tertinggi.`;
+  }
+
+  const medals = ["🥇", "🥈", "🥉"];
+  box.innerHTML = items.map((it, idx) => {
+    const isMe = it.uid === myUid;
+    const rankInfo = computeStudentRank(it.xp);
+    const rankCls = idx < 3 ? `top-${idx + 1}` : "";
+    return `
+      <div class="lb-row ${isMe ? "is-me" : ""}">
+        <span class="lb-rank ${rankCls}">${idx < 3 ? medals[idx] : idx + 1}</span>
+        <span class="lb-av" aria-hidden="true">${escHtml(it.avatar)}</span>
+        <div class="lb-info">
+          <strong>${escHtml(it.displayName)} ${isMe ? '<span class="pill teal" style="font-size:0.65rem;padding:1px 6px;">Kamu</span>' : ""}</strong>
+          <small>@${escHtml(it.username)} • ${rankInfo.icon} Lv.${rankInfo.level}${it.targetPtn ? ` • 🎯 ${escHtml(it.targetPtn)}` : ""}</small>
+        </div>
+        <div class="lb-metrics">
+          <strong>${it.xp.toLocaleString("id-ID")} XP</strong>
+          <small>🔥 ${it.streak} hr</small>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+/* ---------- Widget Timer Fokus Pomodoro Terintegrasi Suara Latar ---------- */
+const pomoState = {
+  minutes: 25,
+  kind: "focus",
+  remainingSec: 25 * 60,
+  running: false,
+  timerId: null,
+};
+
+function updatePomodoroUI() {
+  const clock = $("#pomo-clock");
+  const bar = $("#pomo-bar");
+  const toggleBtn = $("#pomo-toggle-btn");
+  const navBtn = $("#pomo-nav-btn");
+  const navTime = $("#pomo-nav-time");
+  const stateLbl = $("#pomo-state-lbl");
+  const todayEl = $("#pomo-today-stats");
+
+  const formatted = fmtTime(pomoState.remainingSec);
+  const totalSec = Math.max(1, pomoState.minutes * 60);
+  const pct = Math.min(100, Math.round(((totalSec - pomoState.remainingSec) / totalSec) * 100));
+
+  if (clock) clock.textContent = formatted;
+  if (bar) bar.style.width = `${pct}%`;
+  if (toggleBtn) toggleBtn.textContent = pomoState.running ? "⏸ Jeda" : "▶ Mulai Fokus";
+  if (navBtn) navBtn.classList.toggle("running", pomoState.running);
+  if (navTime) {
+    navTime.hidden = !pomoState.running;
+    navTime.textContent = formatted;
+  }
+  if (stateLbl) {
+    stateLbl.textContent = pomoState.running
+      ? (pomoState.kind === "focus" ? "Mode Fokus aktif — tetap konsentrasi!" : "Waktu istirahat singkat ☕")
+      : (pomoState.kind === "focus" ? "Siap fokus belajar (+30 XP per sesi)" : "Istirahat 5 menit untuk segarkan otak");
+  }
+  if (todayEl) {
+    const rec = getPomodoroLog()[todayKey()] || { minutes: 0, sessions: 0 };
+    todayEl.textContent = `Hari ini: ${rec.minutes} menit fokus (${rec.sessions} sesi)`;
+  }
+
+  // Sinkronkan chip ambient audio di dalam popover Pomodoro
+  const ambMode = AmbientAudio.getMode();
+  $$("#pomo-ambient-chips .chip").forEach((c) => c.classList.toggle("selected", c.dataset.amb === ambMode));
+}
+
+function stopPomodoroTimer() {
+  if (pomoState.timerId) clearInterval(pomoState.timerId);
+  pomoState.timerId = null;
+  pomoState.running = false;
+  updatePomodoroUI();
+}
+
+function startPomodoroTimer() {
+  if (pomoState.running) return;
+  if (pomoState.remainingSec <= 0) pomoState.remainingSec = pomoState.minutes * 60;
+  pomoState.running = true;
+  pomoState.timerId = setInterval(() => {
+    if (pomoState.remainingSec > 0) {
+      pomoState.remainingSec--;
+      updatePomodoroUI();
+      return;
+    }
+    stopPomodoroTimer();
+    SoundFX.complete();
+    if (pomoState.kind === "focus") {
+      recordPomodoroSession(pomoState.minutes);
+      renderDashboard();
+    } else {
+      showToast("☕ Istirahat selesai! Siap lanjut fokus lagi.", "ok", 3000);
+    }
+    pomoState.remainingSec = pomoState.minutes * 60;
+    updatePomodoroUI();
+  }, 1000);
+  updatePomodoroUI();
+}
+
+function initPomodoroWidget() {
+  const navBtn = $("#pomo-nav-btn");
+  const pop = $("#pomo-popover");
+  if (!navBtn || !pop) return;
+
+  navBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    SoundFX.click();
+    pop.hidden = !pop.hidden;
+    if (!pop.hidden) updatePomodoroUI();
+  });
+  $("#pomo-close-btn")?.addEventListener("click", () => { pop.hidden = true; });
+  document.addEventListener("click", (e) => {
+    if (!pop.hidden && !pop.contains(e.target) && !navBtn.contains(e.target)) {
+      pop.hidden = true;
+    }
+  });
+
+  $("#pomo-mode-tabs")?.addEventListener("click", (e) => {
+    const btn = e.target.closest(".seg-btn");
+    if (!btn) return;
+    SoundFX.click();
+    stopPomodoroTimer();
+    pomoState.minutes = Number(btn.dataset.pomo) || 25;
+    pomoState.kind = btn.dataset.kind || "focus";
+    pomoState.remainingSec = pomoState.minutes * 60;
+    $$("#pomo-mode-tabs .seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+    updatePomodoroUI();
+  });
+
+  $("#pomo-toggle-btn")?.addEventListener("click", () => {
+    SoundFX.click();
+    if (pomoState.running) stopPomodoroTimer();
+    else startPomodoroTimer();
+  });
+
+  $("#pomo-reset-btn")?.addEventListener("click", () => {
+    SoundFX.click();
+    stopPomodoroTimer();
+    pomoState.remainingSec = pomoState.minutes * 60;
+    updatePomodoroUI();
+  });
+
+  $("#pomo-ambient-chips")?.addEventListener("click", (e) => {
+    const btn = e.target.closest(".chip");
+    if (!btn) return;
+    SoundFX.click();
+    AmbientAudio.setMode(btn.dataset.amb || "off");
+    syncAmbientUI();
+    updatePomodoroUI();
+  });
+
+  updatePomodoroUI();
 }

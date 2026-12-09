@@ -4,10 +4,11 @@ rules_version = '2';
 // Assumed Data Model
 // ===============================================================
 //
-// This security rules file assumes the following data structure
+// This security rules file assumes the following data structures
 // for the RuangSNBT study web app (Firebase project: ruangsnbt-app).
 // Users authenticate via Firebase Auth (Email/Password mapped
-// internally from @username@ruangsnbt.app; anonymous auth disabled).
+// internally from @username@ruangsnbt.app, or Google Sign-In;
+// anonymous auth disabled).
 //
 // Collection: users
 // Document ID: {uid} (must equal request.auth.uid)
@@ -32,9 +33,38 @@ rules_version = '2';
 //   - updatedAt: timestamp (required, mutable, must equal request.time on create and update)
 //       Server timestamp when the user profile document was last written.
 //
+// Collection: leaderboard
+// Document ID: {uid} (must equal request.auth.uid on write)
+// Subcollections: none (explicitly denied)
+// Fields (all 9 required; no extraneous fields allowed; NO PII such as email or progress):
+//   - uid: string (required, immutable, must equal document ID {uid} and request.auth.uid)
+//       Owner's Firebase Auth UID.
+//   - username: string (required, immutable, length 3..20, regex ^[a-z0-9][a-z0-9_.]*$)
+//       Normalized RuangSNBT student username.
+//   - displayName: string (required, mutable, length 1..32)
+//       Student display name shown on the leaderboard.
+//   - avatar: string (required, mutable, length 1..8)
+//       Student avatar emoji string.
+//   - xp: int (required, mutable, range 0..10000000)
+//       Accumulated experience points used for ranking (orderBy xp desc).
+//   - streak: int (required, mutable, range 0..3650)
+//       Daily study streak count in days.
+//   - level: int (required, mutable, range 1..6)
+//       Student mastery level tier (1..6).
+//   - targetPtn: string (required, mutable, length 0..48; empty string allowed)
+//       Optional target university/PTN label shown on the leaderboard.
+//   - updatedAt: timestamp (required, mutable, must equal request.time on create and update)
+//       Server timestamp when the leaderboard entry was last synced.
+//
 // Access Pattern:
-//   - Single-document `get` allowed only for the authenticated owner (`users/{uid}`).
-//   - Collection `list` queries on `users` are explicitly denied to prevent student enumeration.
+//   - `users/{uid}`: Single-document `get`, `create`, `update`, `delete` allowed only for
+//     the authenticated owner. Collection `list` queries on `users` are explicitly denied
+//     to prevent student enumeration and protect private study progress.
+//   - `leaderboard/{uid}`: Single-document `get` allowed for any authenticated user;
+//     collection `list` allowed for authenticated users with bounded query limit (1..50;
+//     client queries orderBy("xp", "desc") with limit(25)). Writes (`create`, `update`,
+//     `delete`) are restricted strictly to the owning authenticated user (`uid == auth.uid`).
+//     Unauthenticated reads and writes are denied.
 //   - All other collections and subcollections are explicitly denied by default.
 //
 // ===============================================================
@@ -118,6 +148,14 @@ service cloud.firestore {
       return ts is timestamp && ts == request.time;
     }
 
+    // Validate bounded query limit on list operations (prevents unbounded collection scraping)
+    function isValidQueryLimit(maxLimit) {
+      return request.query.limit != null &&
+             request.query.limit is int &&
+             request.query.limit > 0 &&
+             request.query.limit <= maxLimit;
+    }
+
     // ===============================================================
     // Domain Validators (Used in BOTH create and update)
     // ===============================================================
@@ -154,6 +192,37 @@ service cloud.firestore {
              isServerTimestamp(data.updatedAt);
     }
 
+    // Exact set of 9 non-sensitive fields required and allowed on a leaderboard/{uid} document
+    function leaderboardAllowedFields() {
+      return [
+        'uid',
+        'username',
+        'displayName',
+        'avatar',
+        'xp',
+        'streak',
+        'level',
+        'targetPtn',
+        'updatedAt'
+      ];
+    }
+
+    // Validate full leaderboard entry schema, strict types, formats, and size/range bounds
+    function isValidLeaderboardEntry(data, uid) {
+      return hasRequiredFields(data, leaderboardAllowedFields()) &&
+             hasOnlyAllowedFields(data, leaderboardAllowedFields()) &&
+             data.uid is string &&
+             data.uid == uid &&
+             isValidUsername(data.username) &&
+             isValidString(data.displayName, 1, 32) &&
+             isValidString(data.avatar, 1, 8) &&
+             isValidIntRange(data.xp, 0, 10000000) &&
+             isValidIntRange(data.streak, 0, 3650) &&
+             isValidIntRange(data.level, 1, 6) &&
+             isValidString(data.targetPtn, 0, 48) &&
+             isServerTimestamp(data.updatedAt);
+    }
+
     // ===============================================================
     // Collection Rules
     // ===============================================================
@@ -184,6 +253,34 @@ service cloud.firestore {
                        request.resource.data.createdAt == resource.data.createdAt;
 
       // Allow profile deletion only by the owning authenticated student
+      allow delete: if isOwner(uid);
+    }
+
+    // Authenticated student XP leaderboard (non-sensitive summary fields only; no email/progress)
+    match /leaderboard/{uid} {
+      // Allow single-document fetch for any authenticated Firebase Auth student
+      allow get: if isAuthenticated();
+
+      // Allow bounded collection queries (limit 1..50) for authenticated students only;
+      // supports client query orderBy("xp", "desc") + limit(25) while blocking unbounded scraping
+      allow list: if isAuthenticated() && isValidQueryLimit(50);
+
+      // Allow leaderboard entry creation only by the owning student with exact 9-field schema
+      allow create: if isOwner(uid) &&
+                       uidUnchanged() &&
+                       isValidLeaderboardEntry(request.resource.data, uid);
+
+      // Allow leaderboard entry update only by the owning student with full schema re-validation,
+      // strict immutability of uid/username, and fresh server updatedAt timestamp
+      allow update: if isOwner(uid) &&
+                       isDocOwner() &&
+                       uidNotModified() &&
+                       isValidLeaderboardEntry(request.resource.data, uid) &&
+                       areImmutableFieldsUnchanged(['uid', 'username']) &&
+                       request.resource.data.uid == resource.data.uid &&
+                       request.resource.data.username == resource.data.username;
+
+      // Allow leaderboard entry deletion only by the owning authenticated student
       allow delete: if isOwner(uid);
     }
 

@@ -71,7 +71,8 @@ export function buildProgressPayload(entriesMap) {
   const coreOrder = [
     "xp", "best", "attempts", "daily", "target", "utbk-date",
     "favs", "done-pkgs", "seen", "mistakes", "qbookmarks",
-    "qnotes", "flashcards", "lessons-done", "vocab-known", "last",
+    "qnotes", "flashcards", "lessons-done", "vocab-known",
+    "srs", "quests", "freeze", "pomodoro", "last",
   ];
   const entries = entriesMap && typeof entriesMap === "object" ? entriesMap : {};
   let count = 0;
@@ -117,6 +118,26 @@ export function buildFirestoreUserDoc({ uid, username, displayName, avatar, xp, 
     xp: safeXp,
     streak: safeStreak,
     progress: safeProgress,
+    updatedAt: serverTimestampFn(),
+  };
+}
+
+export function buildLeaderboardDoc({ uid, username, displayName, avatar, xp, streak, level = 1, targetPtn = "", serverTimestampFn }) {
+  const safeXp = Math.max(0, Math.min(10000000, Math.trunc(Number(xp) || 0)));
+  const safeStreak = Math.max(0, Math.min(3650, Math.trunc(Number(streak) || 0)));
+  const safeLevel = Math.max(1, Math.min(6, Math.trunc(Number(level) || 1)));
+  const safeDisplay = String(displayName || username || "Siswa").trim().slice(0, 32) || "Siswa";
+  const safeAvatar = String(avatar || "🎓").trim().slice(0, 8) || "🎓";
+  const safeTarget = String(targetPtn || "").trim().slice(0, 48);
+  return {
+    uid: String(uid),
+    username: String(username).toLowerCase(),
+    displayName: safeDisplay,
+    avatar: safeAvatar,
+    xp: safeXp,
+    streak: safeStreak,
+    level: safeLevel,
+    targetPtn: safeTarget,
     updatedAt: serverTimestampFn(),
   };
 }
@@ -330,6 +351,20 @@ export async function cloudRegister({ username, displayName, password, avatar, x
       isCreate: true,
     });
     await fb.fsMod.setDoc(ref, payload);
+    try {
+      const lbRef = fb.fsMod.doc(fb.db, "leaderboard", uid);
+      await fb.fsMod.setDoc(lbRef, buildLeaderboardDoc({
+        uid,
+        username,
+        displayName: payload.displayName,
+        avatar: payload.avatar,
+        xp: payload.xp,
+        streak: payload.streak,
+        level: 1,
+        targetPtn: "",
+        serverTimestampFn: fb.fsMod.serverTimestamp,
+      }));
+    } catch {}
     emitStatus({ uid, online: true, status: "synced", lastSyncedAt: new Date().toISOString(), lastError: "" });
     return {
       ok: true,
@@ -372,7 +407,7 @@ export async function cloudLogin({ username, password }) {
   }
 }
 
-export async function cloudPushProgress({ username, displayName, avatar, xp, streak, progress }) {
+export async function cloudPushProgress({ username, displayName, avatar, xp, streak, level = 1, targetPtn = "", progress }) {
   const fb = await initFirebaseSdk();
   const fbUser = fb?.auth?.currentUser;
   if (!fb || !fbUser) return { ok: false, skipped: true };
@@ -407,12 +442,62 @@ export async function cloudPushProgress({ username, displayName, avatar, xp, str
       });
       await fb.fsMod.setDoc(ref, fullDoc);
     }
+    // Sinkronkan juga ringkasan publik ke leaderboard/{uid} (tanpa email/progres pribadi)
+    try {
+      const lbRef = fb.fsMod.doc(fb.db, "leaderboard", fbUser.uid);
+      const lbDoc = buildLeaderboardDoc({
+        uid: fbUser.uid,
+        username,
+        displayName,
+        avatar,
+        xp,
+        streak,
+        level,
+        targetPtn,
+        serverTimestampFn: fb.fsMod.serverTimestamp,
+      });
+      await fb.fsMod.setDoc(lbRef, lbDoc);
+    } catch { /* abaikan bila rules leaderboard belum aktif atau offline */ }
+
     emitStatus({ uid: fbUser.uid, online: true, status: "synced", lastSyncedAt: new Date().toISOString(), lastError: "" });
     return { ok: true };
   } catch (err) {
     const msg = mapFirebaseError(err);
     emitStatus({ status: "error", lastError: msg });
     return { ok: false, error: msg };
+  }
+}
+
+export async function cloudFetchLeaderboard(limitCount = 25) {
+  const fb = await initFirebaseSdk();
+  if (!fb || !fb.auth?.currentUser) return { ok: false, items: [], error: "Masuk dulu untuk melihat papan peringkat." };
+  try {
+    const safeLimit = Math.max(1, Math.min(50, Math.trunc(Number(limitCount) || 25)));
+    const q = fb.fsMod.query(
+      fb.fsMod.collection(fb.db, "leaderboard"),
+      fb.fsMod.orderBy("xp", "desc"),
+      fb.fsMod.limit(safeLimit),
+    );
+    const snap = await fb.fsMod.getDocs(q);
+    const items = [];
+    snap.forEach((docSnap) => {
+      const d = docSnap.data();
+      if (d && d.username) {
+        items.push({
+          uid: d.uid || docSnap.id,
+          username: d.username,
+          displayName: d.displayName || d.username,
+          avatar: d.avatar || "🎓",
+          xp: Number(d.xp) || 0,
+          streak: Number(d.streak) || 0,
+          level: Number(d.level) || 1,
+          targetPtn: d.targetPtn || "",
+        });
+      }
+    });
+    return { ok: true, items, myUid: fb.auth.currentUser.uid };
+  } catch (err) {
+    return { ok: false, items: [], error: mapFirebaseError(err) };
   }
 }
 
