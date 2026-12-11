@@ -6,12 +6,16 @@ import { SceneHud } from "./scene-hud.js";
 import { SceneInteraction } from "./scene-interaction.js";
 import { SceneLifecycle } from "./scene-lifecycle.js";
 import { SceneState } from "./scene-state.js";
+import { createAmbience } from "./scene-ambience.js";
 
 function showFallback(stage, message) {
-  const paragraph = stage.ownerDocument.createElement("p");
-  paragraph.className = "section-sub scene-fallback";
-  paragraph.textContent = message;
-  stage.replaceChildren(paragraph);
+  const box = stage.ownerDocument.createElement("div");
+  box.className = "scene-fallback";
+  // Pesan selalu string statis internal (bukan input pengguna), aman untuk innerHTML.
+  box.innerHTML = `<span class="scene-fallback-ic" aria-hidden="true">🪐</span>`
+    + `<strong role="status">Peta 3D sedang tidak tersedia</strong><p>${message}</p>`;
+  stage.classList?.add("scene-fallback-mode");
+  stage.replaceChildren(box);
 }
 
 export async function createLearningScene({
@@ -33,7 +37,7 @@ export async function createLearningScene({
     THREE = await importThree();
   } catch {
     showFallback(stage, "Peta 3D memerlukan koneksi untuk memuat Three.js. Kartu subtes di bawah tetap dapat digunakan.");
-    return { available: false, reason: "three-unavailable", dispose() {} };
+    return unavailableScene("three-unavailable");
   }
 
   const scene = new THREE.Scene();
@@ -42,12 +46,19 @@ export async function createLearningScene({
     renderer = createRenderer(THREE, canvas, { devicePixelRatio: windowRef.devicePixelRatio });
   } catch {
     showFallback(stage, "WebGL tidak tersedia di perangkat ini. Gunakan kartu subtes di bawah untuk belajar.");
-    return { available: false, reason: "webgl-unavailable", dispose() {} };
+    return unavailableScene("webgl-unavailable");
   }
 
   const camera = createCamera(THREE, canvas.clientWidth, canvas.clientHeight);
   const state = new SceneState({ reducedMotion: windowRef.matchMedia("(prefers-reduced-motion: reduce)").matches });
   const assembly = createSceneAssembly(THREE, renderer, scene, subtests);
+  // Lapisan kosmetik (nebula, glow, gelombang energi). Bila gagal, scene inti tetap jalan.
+  let ambience = null;
+  try {
+    ambience = createAmbience(THREE, scene, assembly, { document: documentRef, pixelRatio: renderer.getPixelRatio?.() || 1 });
+  } catch (error) {
+    console.warn("Efek ambience 3D dinonaktifkan:", error);
+  }
   const labelBox = documentRef.querySelector("#labels");
   const dock = documentRef.querySelector("#scene-dock");
   const tooltip = documentRef.querySelector("#scene-tooltip");
@@ -162,6 +173,7 @@ export async function createLearningScene({
     updateCrystalEffects(assembly.crystals, time, state.hoveredCode, reducedMotion, { scores, selectedCode: state.selectedCode });
     updateConstellationEffects(assembly.constellation, assembly.crystals, time, scores, reducedMotion);
     projectCrystalLabels({ crystals: assembly.crystals, labels: [...hud.labels].map(([code, el]) => ({ code, el })), camera, width: canvas.clientWidth, height: canvas.clientHeight, hoveredCode: state.hoveredCode || state.selectedCode });
+    ambience?.update({ time, rootYaw: pose.yaw, reducedMotion, activeCode: state.hoveredCode || state.selectedCode });
     renderer.render(scene, camera);
   };
   const lifecycle = new SceneLifecycle({
@@ -205,9 +217,27 @@ export async function createLearningScene({
       lifecycle.dispose();
       interaction.dispose();
       hud.destroy();
+      ambience?.dispose();
       assembly.dispose();
       renderer.dispose();
       state.dispose();
     },
+  };
+}
+
+// Objek pengganti saat peta 3D tidak bisa jalan (CDN gagal / tanpa WebGL):
+// API-nya sama dengan scene asli supaya pemanggil (pindah tab, dsb.) tidak crash.
+function unavailableScene(reason) {
+  const noop = () => {};
+  return {
+    available: false,
+    reason,
+    refreshProgress: noop,
+    setVisible: noop,
+    focusSubtest: noop,
+    selectSubtest: noop,
+    clearSelection: noop,
+    renderFrame: noop,
+    dispose: noop,
   };
 }

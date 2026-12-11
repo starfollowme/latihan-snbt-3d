@@ -1807,3 +1807,93 @@ body.in-workspace .bottom-nav { display: none !important; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .sub-rg-card { transform: none !important; }
 }
+
+/* ==========================================================================
+   UI POLISH v2 — kontras dark mode, kartu sejajar, mobile hero, fallback 3D,
+   empty state, fokus keyboard. Blok ini hanya menimpa; hapus untuk revert.
+   ========================================================================== */
+
+/* --- 1. Dark mode: teks gelap di atas teal terang (kontras ≥ 7:1) --- */
+[data-theme="dark"] {
+  --on-teal: #03262b;
+}
+[data-theme="dark"] .btn.primary,
+[data-theme="dark"] .chip.selected,
+[data-theme="dark"] .hud-btn.active,
+[data-theme="dark"] .subhub-tab.active,
+[data-theme="dark"] .nav-badge,
+[data-theme="dark"] .ljk-opt.selected,
+[data-theme="dark"] .option.selected .letter,
+[data-theme="dark"] .skip-link { color: var(--on-teal); }
+[data-theme="dark"] .btn.primary { box-shadow: 0 6px 18px rgba(20, 197, 212, 0.22); }
+[data-theme="dark"] .btn.orange { color: #2a1203; }
+
+/* --- 2. Tombol: transisi lebih halus + fokus keyboard yang jelas --- */
+.btn { transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), box-shadow 150ms var(--ease), transform 150ms var(--ease); }
+.btn.primary:hover:not(:disabled) { box-shadow: 0 8px 20px rgba(0, 168, 181, 0.3); }
+.btn.orange:hover:not(:disabled) { box-shadow: 0 8px 20px rgba(249, 115, 22, 0.34); }
+:where(.btn, .chip, .nav-tab, .icon-btn, .hud-btn, .subhub-tab, .option, .ljk-opt, a):focus-visible {
+  outline: 2.5px solid var(--teal);
+  outline-offset: 2px;
+}
+.rg-hero :where(.btn, .target-chip, .countdown-chip, .hero-rank-chip):focus-visible { outline-color: #fff; }
+
+/* --- 3. Kartu subtes (Tryout & Kuis): judul + badge tetap satu baris --- */
+.subject-card-head { align-items: flex-start; }
+.subject-card-head .row-between { flex-wrap: nowrap; align-items: flex-start; }
+.subject-card-head h3 { min-width: 0; line-height: 1.3; text-wrap: balance; }
+.subject-card-head .pill { flex-shrink: 0; margin-top: 1px; }
+.subject-card { transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease), transform 160ms var(--ease); }
+.subject-card:hover { border-color: color-mix(in srgb, var(--c, var(--teal)) 45%, var(--border)); box-shadow: var(--shadow-md); }
+
+/* --- 4. Teks judul lebih enak dibaca --- */
+.section-title, h2 { text-wrap: balance; }
+.rg-hero-sub, .section-sub { text-wrap: pretty; }
+
+/* --- 5. Fallback peta 3D: kartu di tengah, area tidak kosong besar --- */
+.scene-stage.scene-fallback-mode {
+  height: auto; min-height: 220px;
+  display: grid; place-items: center; padding: 32px 20px;
+}
+.scene-fallback {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  max-width: 420px; text-align: center;
+  padding: 22px 24px; border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(148, 210, 230, 0.18);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.scene-fallback-ic { font-size: 2rem; line-height: 1; }
+.scene-fallback strong { color: #f1f7fa; font-size: 1rem; font-weight: 800; }
+.scene-fallback p { margin: 0; color: #a9c2d2; font-size: 0.86rem; line-height: 1.5; }
+.orbit-head:has(+ .scene-fallback-mode) .orbit-controls,
+section:has(.scene-fallback-mode) .orbit-controls { display: none; }
+
+/* --- 6. Empty state yang lebih ramah (teks "Belum ada ...") --- */
+.empty-state {
+  margin: 4px 0 0; padding: 18px 16px; border-radius: var(--radius-sm);
+  background: var(--surface-2); border: 1.5px dashed var(--border-strong);
+  text-align: center; color: var(--muted);
+}
+.empty-state::before {
+  content: "✨"; display: block; font-size: 1.4rem; margin-bottom: 6px;
+}
+
+/* --- 7. Mobile: hero rapi, tombol selebar penuh, chip satu baris geser --- */
+@media (max-width: 780px) {
+  .rg-hero-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .rg-hero-cta .btn { width: 100%; padding-left: 12px; padding-right: 12px; }
+  .rg-hero-cta .btn:first-child { grid-column: 1 / -1; }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+  .hero-badges > * { max-width: 100%; }
+}
+@media (max-width: 440px) {
+  .auth-nav-btn:not(.logged-in) { max-width: none; padding: 4px 8px; }
+  .rg-hero-cta .btn.lg { font-size: 0.88rem; padding-top: 11px; padding-bottom: 11px; }
+}
+
+/* --- 8. Hormati reduced motion untuk efek hover baru --- */
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover:not(:disabled), .subject-card:hover { transform: none; }
+}

@@ -2122,7 +2122,7 @@ function renderProgressTab() {
 
   const savedBox = $("#saved-questions-list");
   if (!savedList.length && !allMistakes.length) {
-    savedBox.innerHTML = `<p class="section-sub">Belum ada soal tersimpan atau salah. Klik <strong>Simpan</strong> saat kuis untuk menandai soal penting.</p>`;
+    savedBox.innerHTML = `<p class="section-sub empty-state">Belum ada soal tersimpan atau salah. Klik <strong>Simpan</strong> saat kuis untuk menandai soal penting.</p>`;
   } else if (!savedList.length) {
     savedBox.innerHTML = `<p class="section-sub">Ada <strong>${allMistakes.length} soal</strong> di Bank Salah. Klik tombol <em>Latih Salah</em> di atas untuk menaklukkannya kembali!</p>`;
   } else {
@@ -2144,7 +2144,7 @@ function renderProgressTab() {
   const favs = getFavorites().map(id => FILE_BY_ID.get(id)).filter(Boolean);
   const favBox = $("#favorites-list");
   if (favs.length === 0) {
-    favBox.innerHTML = `<p class="section-sub">Belum ada modul favorit. Klik ikon bintang di Bank Modul atau Viewer.</p>`;
+    favBox.innerHTML = `<p class="section-sub empty-state">Belum ada modul favorit. Klik ikon bintang di Bank Modul atau Viewer.</p>`;
   } else {
     favBox.innerHTML = favs.slice(0, 12).map(f => `
       <div class="fav-item">
@@ -2161,7 +2161,7 @@ function renderProgressTab() {
   }
 
   $("#progress-list").innerHTML = attempts.length === 0
-    ? `<p class="section-sub">Belum ada riwayat latihan. Yuk selesaikan 1 sesi pemanasan dulu!</p>`
+    ? `<p class="section-sub empty-state">Belum ada riwayat latihan. Yuk selesaikan 1 sesi pemanasan dulu!</p>`
     : `<table class="history-table"><tr><th>Waktu</th><th>Sesi</th><th>Skor</th></tr>${attempts.slice(0, 15).map(a =>
         `<tr><td>${new Date(a.at).toLocaleString("id-ID")}</td><td>${escHtml(a.mode)}</td><td><strong>${a.score}/${a.total}</strong> (${a.pct}%)</td></tr>`).join("")}</table>`;
 
