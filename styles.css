@@ -506,10 +506,12 @@ a { color: var(--teal); }
   border-bottom: 1px solid var(--border);
   display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
 }
+.orbit-head > div:first-child { flex: 1 1 360px; min-width: 0; }
 .orbit-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 2px; }
 .orbit-head h3 { margin: 0; font-size: 1.1rem; font-weight: 800; letter-spacing: -0.015em; }
 
-.orbit-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.orbit-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex-shrink: 0; }
+.orbit-body { position: relative; }
 .hud-btn {
   display: inline-flex; align-items: center; gap: 6px;
   height: 34px; padding: 0 11px; border-radius: 10px;
@@ -658,7 +660,8 @@ a { color: var(--teal); }
   white-space: nowrap; transition: all 150ms var(--ease);
 }
 .dock-pill:hover,
-.dock-pill.active {
+.dock-pill.active,
+.dock-pill.is-selected {
   background: rgba(255, 255, 255, 0.13);
   border-color: var(--c, #14c5d4);
   color: #fff;
@@ -1778,12 +1781,27 @@ body.in-workspace .bottom-nav { display: none !important; }
   .vocab-grid { grid-template-columns: 1fr; }
   .lesson-nav #bl-next-lesson { margin-left: 0; }
   .utbk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .scene-stage { height: 420px; min-height: 420px; }
+  .scene-stage { height: 390px; min-height: 390px; }
   .scene-stage::before { width: 92vw; }
   .scene-stage::after { width: 70vw; }
   .orbit-head { padding: 14px 16px; }
-  .scene-tooltip { left: 10px; top: 10px; max-width: calc(100% - 20px); }
-  .scene-preview-panel { left: 10px; right: 10px; top: 10px; width: auto; max-width: none; padding: 11px 12px; }
+  .scene-tooltip { display: none !important; }
+  .scene-dock {
+    left: 8px; right: 8px; bottom: 8px; transform: none; width: auto; max-width: none;
+    gap: 2px; padding: 4px 5px;
+    flex-wrap: wrap; justify-content: center; border-radius: 14px; overflow-x: visible;
+  }
+  .dock-pill { padding: 4px 6px; font-size: 0.68rem; gap: 3px; }
+  .dock-pill i { width: 5px; height: 5px; }
+  .crystal-label { padding: 3px 7px; font-size: 10px; gap: 4px; }
+  .crystal-score { font-size: 9px; }
+  .crystal-mistake { font-size: 8.5px; padding: 1px 5px; }
+  .scene-preview-panel {
+    position: static; width: auto; max-width: none; max-height: none;
+    border-radius: 0; border: 0; border-top: 1px solid rgba(20, 197, 212, 0.35);
+    box-shadow: none; padding: 14px 16px;
+    background: #0a1724; backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
   .preview-actions { flex-direction: row; flex-wrap: wrap; }
   .preview-actions .btn { flex: 1 1 100px; }
 }
@@ -1868,6 +1886,7 @@ body.in-workspace .bottom-nav { display: none !important; }
 .scene-fallback strong { color: #f1f7fa; font-size: 1rem; font-weight: 800; }
 .scene-fallback p { margin: 0; color: #a9c2d2; font-size: 0.86rem; line-height: 1.5; }
 .orbit-head:has(+ .scene-fallback-mode) .orbit-controls,
+.orbit-section:has(.scene-fallback-mode) .orbit-controls,
 section:has(.scene-fallback-mode) .orbit-controls { display: none; }
 
 /* --- 6. Empty state yang lebih ramah (teks "Belum ada ...") --- */

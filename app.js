@@ -4091,7 +4091,7 @@ function openQuickSearch() {
     inp.focus();
   }
   qsearchActiveIdx = 0;
-  // Pastikan bank vocab ter-load di latar belakang agar pencarian 4.589 kartu langsung lengkap
+  // Pastikan bank vocab ter-load di latar belakang agar pencarian 4.799 kartu langsung lengkap
   BEGINNER_TRACKS.forEach(t => ensureTrackVocab(t));
   renderQuickSearchResults("");
 }
@@ -4140,7 +4140,7 @@ function renderQuickSearchResults(rawQuery) {
       });
     }
 
-    // 2. Cari di 4.589 Kartu Vocab / Kata Baku / Pola PU
+    // 2. Cari di 4.799 Kartu Vocab / Kata Baku / Pola PU / Rumus Matematika
     let vocabHits = 0;
     for (const track of BEGINNER_TRACKS) {
       for (const v of track.vocab || []) {

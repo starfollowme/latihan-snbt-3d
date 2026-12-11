@@ -148,9 +148,9 @@ export function createAmbience(THREE, scene, assembly, { document: documentRef =
   sky.renderOrder = -10;
   scene.add(sky);
 
-  // 2. Kabut tipis untuk kedalaman
+  // 2. Kabut tipis untuk kedalaman (tetap jernih di jarak kamera mobile)
   const previousFog = scene.fog;
-  scene.fog = new THREE.FogExp2(0x06141f, 0.028);
+  scene.fog = new THREE.FogExp2(0x06141f, 0.018);
 
   const glowTexture = track(makeGlowTexture(THREE, documentRef));
   const softTexture = track(makeGlowTexture(THREE, documentRef, { inner: 0.7, mid: 0.25 }));
@@ -179,14 +179,14 @@ export function createAmbience(THREE, scene, assembly, { document: documentRef =
 
     crystal.outerMaterial.envMapIntensity = 1.6;
 
-    const spotMaterial = track(new THREE.MeshBasicMaterial({ map: softTexture, color: glowColor(color), transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false }));
-    const spot = new THREE.Mesh(track(new THREE.PlaneGeometry(2.4, 2.4)), spotMaterial);
+    const spotMaterial = track(new THREE.MeshBasicMaterial({ map: softTexture, color: glowColor(color), transparent: true, opacity: 0.56, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false }));
+    const spot = new THREE.Mesh(track(new THREE.PlaneGeometry(1.75, 1.75)), spotMaterial);
     spot.rotation.x = -Math.PI / 2;
-    spot.position.set(crystal.root.position.x, -0.69, crystal.root.position.z);
+    spot.position.set(crystal.root.position.x * 0.94, -0.688, crystal.root.position.z * 0.94);
     spot.raycast = () => {};
     assembly.root.add(spot);
 
-    return { crystal, glow, glowMaterial, edges, edgeMaterial, spot, spotMaterial };
+    return { crystal, glow, glowMaterial, edges, edgeMaterial, spot, spotMaterial, glowScale: 3.6 };
   });
 
   // 5. Gelombang energi di atas platform
@@ -225,11 +225,16 @@ export function createAmbience(THREE, scene, assembly, { document: documentRef =
         const active = fx.crystal.code === activeCode;
         const dimmed = activeCode && !active;
         const pulse = reducedMotion ? 0 : Math.sin(time * 2 + i * 0.9) * 0.06;
-        const targetGlow = active ? 1 : dimmed ? 0.25 : 0.82 + pulse;
-        fx.glowMaterial.opacity += (targetGlow - fx.glowMaterial.opacity) * 0.12;
-        fx.glow.scale.setScalar(active ? 4.4 : 3.6);
-        fx.edgeMaterial.opacity = active ? 0.7 : dimmed ? 0.12 : 0.32;
-        fx.spotMaterial.opacity = active ? 0.9 : dimmed ? 0.2 : 0.6;
+        const targetGlow = active ? 0.95 : dimmed ? 0.25 : 0.82 + pulse;
+        const targetScale = active ? 4.2 : 3.5;
+        const targetEdge = active ? 0.68 : dimmed ? 0.12 : 0.32;
+        const targetSpot = active ? 0.86 : dimmed ? 0.2 : 0.56;
+        const ease = reducedMotion ? 1 : 0.14;
+        fx.glowMaterial.opacity += (targetGlow - fx.glowMaterial.opacity) * ease;
+        fx.glowScale += (targetScale - fx.glowScale) * ease;
+        fx.glow.scale.setScalar(fx.glowScale);
+        fx.edgeMaterial.opacity += (targetEdge - fx.edgeMaterial.opacity) * ease;
+        fx.spotMaterial.opacity += (targetSpot - fx.spotMaterial.opacity) * ease;
       }
     },
     dispose() {

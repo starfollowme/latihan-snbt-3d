@@ -25,6 +25,7 @@ export class SceneHud {
     this.mistakeBadges = new Map();
     this.dockButtons = new Map();
     this.layout = [];
+    this.selectedCode = null;
     this.destroyed = false;
   }
 
@@ -87,11 +88,22 @@ export class SceneHud {
     return button;
   }
 
+  setSelected(code) {
+    if (this.destroyed) return;
+    this.selectedCode = typeof code === "string" && code.length ? code : null;
+    for (const [key, element] of this.dockButtons) element.classList.toggle("is-selected", key === this.selectedCode);
+    if (this.selectedCode && this.tooltip) this.tooltip.hidden = true;
+  }
+
   setHovered(code) {
     if (this.destroyed) return;
     this.onHover(code);
     for (const [key, element] of this.labels) element.classList.toggle("is-hovered", key === code);
     for (const [key, element] of this.dockButtons) element.classList.toggle("active", key === code);
+    if (this.selectedCode && code === this.selectedCode) {
+      if (this.tooltip) this.tooltip.hidden = true;
+      return;
+    }
     this.renderTooltip(code);
   }
 

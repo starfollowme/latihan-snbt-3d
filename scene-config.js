@@ -14,7 +14,7 @@ export const SCENE_PALETTE = Object.freeze({
 });
 
 export const SCENE_CONFIG = Object.freeze({
-  camera: Object.freeze({ fov: 44, near: 0.1, far: 120, targetY: 0.72 }),
+  camera: Object.freeze({ fov: 44, near: 0.1, far: 120, targetY: 0.12 }),
   renderer: Object.freeze({ maxPixelRatio: 2, exposure: 1.18 }),
   environment: Object.freeze({ background: 0x0b1f2e, size: 10, height: 6, blur: 0.04 }),
   stars: Object.freeze({ count: 260, minRadius: 10, radiusRange: 14, verticalScale: 0.65, verticalOffset: 1.5 }),

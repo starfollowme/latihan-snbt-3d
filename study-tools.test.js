@@ -71,7 +71,8 @@ test("SceneState focusNode flies smoothly toward crystal angle and clearFocus re
   assert.ok(state.targetYaw !== null);
 
   for (let i = 0; i < 60; i++) state.update(0.016);
-  assert.ok(Math.abs(state.distance - 8.2) < 0.25);
+  assert.ok(Math.abs(state.distance - 9.4) < 0.25);
+  assert.ok(Math.abs(state.pitch - 0.04) < 0.05);
 
   state.clearFocus();
   assert.equal(state.selectedCode, null);

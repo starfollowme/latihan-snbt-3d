@@ -100,6 +100,11 @@ test("hover state synchronizes highlight, tooltip and callbacks", () => {
   assert.deepEqual(harness.hovered, ["PU"]);
   harness.hud.clearHovered("PU");
   assert.equal(harness.tooltip.hidden, true);
+  harness.hud.setSelected("PU");
+  harness.hud.setHovered("PU");
+  assert.equal(harness.tooltip.hidden, true);
+  assert.equal(harness.dock.children[0].classList.values.has("is-selected"), true);
+  harness.hud.setSelected(null);
 });
 
 test("progress refresh, focus and disabled control APIs update current elements", () => {

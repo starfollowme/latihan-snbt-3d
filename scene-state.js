@@ -116,7 +116,7 @@ export class SceneState {
       const delta = ((((desired - this.yaw) % twoPi) + Math.PI * 3) % twoPi) - Math.PI;
       this.targetYaw = this.yaw + delta;
     }
-    this.targetDistance = clamp(8.2, SCENE_LIMITS.minDistance, SCENE_LIMITS.maxDistance);
+    this.targetDistance = clamp(9.4, SCENE_LIMITS.minDistance, SCENE_LIMITS.maxDistance);
     this.publish("focus");
     return true;
   }
@@ -169,11 +169,11 @@ export class SceneState {
     if (!this.dragging && this.targetYaw !== null) {
       if (scale === 0) {
         this.yaw = this.targetYaw;
-        this.pitch = clampPitch(0.16);
+        this.pitch = clampPitch(0.04);
         this.targetYaw = null;
       } else {
         this.yaw = lerp(this.yaw, this.targetYaw, Math.min(1, easing * 1.35));
-        this.pitch = clampPitch(lerp(this.pitch, 0.16, easing));
+        this.pitch = clampPitch(lerp(this.pitch, 0.04, easing));
         if (Math.abs(this.targetYaw - this.yaw) < 0.004) {
           this.yaw = this.targetYaw;
           this.targetYaw = null;
