@@ -1,6 +1,6 @@
 # Laporan Sinkronisasi Soal SNBT (Full Parse)
 
-- Waktu: 2026-12-06T11:17:26.120Z
+- Waktu: 2026-12-13T17:00:51.571Z
 - Mode Parser: **Regex**
 - File diproses batch ini: 848
 - File diunduh: 1316 (cache hit: 180)
