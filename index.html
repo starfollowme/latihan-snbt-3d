@@ -611,7 +611,8 @@
           </div>
           <div class="row-gap" style="flex-wrap:wrap;">
             <div class="segmented sm" id="basics-vocab-mode" role="group" aria-label="Mode tampilan hafalan">
-              <button class="seg-btn active" data-vmode="list" type="button">Daftar</button>
+              <button class="seg-btn active" data-vmode="duo" id="basics-mode-duo-btn" type="button">🦉 Duolingo</button>
+              <button class="seg-btn" data-vmode="list" type="button">Daftar</button>
               <button class="seg-btn" data-vmode="flashcard" type="button">Flashcard</button>
             </div>
             <button class="btn orange sm" id="basics-vocab-quiz-btn" type="button">Kuis Hafalan (10 Soal)</button>
@@ -635,6 +636,54 @@
               <input type="checkbox" id="basics-vocab-srs-due">
               <span>🔁 Jatuh tempo SRS</span>
             </label>
+            <label class="unseen-toggle" id="basics-vocab-flip-wrap" style="flex:0 0 auto;padding:7px 12px;" hidden title="Ketuk kartu untuk animasi balik 3D ala kartu belajar">
+              <input type="checkbox" id="basics-vocab-flip-mode" checked>
+              <span>🃏 Kartu Flip 3D</span>
+            </label>
+            <button class="duo-mini-cta" id="basics-start-duo-page-btn" type="button" hidden>🦉 Latih Kata Ini (Duolingo)</button>
+          </div>
+        </div>
+
+        <!-- Mode Belajar Interaktif Ala Duolingo (Inggris & Bahasa Indonesia) -->
+        <div class="duo-stage" id="basics-duo-stage" hidden>
+          <div class="duo-round-bar">
+            <div class="duo-round-nav">
+              <button class="btn outline sm" id="duo-prev-round" type="button" aria-label="Ronde sebelumnya">&lsaquo;</button>
+              <label class="sr-only" for="duo-round-select">Pilih ronde belajar</label>
+              <select class="duo-round-select" id="duo-round-select"></select>
+              <button class="btn outline sm" id="duo-next-round" type="button" aria-label="Ronde berikutnya">&rsaquo;</button>
+            </div>
+            <div class="duo-round-meta">
+              <span class="pill ok" id="duo-round-mastered">0 / 10 hafal</span>
+              <button class="duo-mini-cta" id="duo-jump-unmastered" type="button">▶ Lanjut Belum Hafal</button>
+            </div>
+          </div>
+
+          <div class="duo-hud">
+            <div class="duo-progress-wrap">
+              <div class="duo-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="duo-progress-bar">
+                <div class="duo-progress-fill" id="duo-progress-fill" style="width:0%"></div>
+              </div>
+              <span class="duo-step-label" id="duo-step-counter">1 / 13</span>
+            </div>
+            <div class="duo-hud-stats">
+              <span class="duo-combo-pill" id="duo-combo-badge" hidden>🔥 0x</span>
+              <span class="duo-xp-pill" id="duo-xp-badge">⚡ 0 XP</span>
+              <span class="duo-hearts" id="duo-hearts" title="Nyawa sesi (bisa diisi ulang gratis)">❤️ 5</span>
+            </div>
+          </div>
+
+          <div class="duo-arena" id="duo-arena">
+            <div class="duo-xp-fx" id="duo-xp-fx" aria-hidden="true"></div>
+            <div id="duo-card-host"></div>
+          </div>
+
+          <div class="duo-feedback" id="duo-feedback" hidden role="status" aria-live="polite">
+            <div class="duo-feedback-body">
+              <strong id="duo-fb-title">Keren!</strong>
+              <p id="duo-fb-detail"></p>
+            </div>
+            <button class="duo-btn green" id="duo-fb-continue" type="button">LANJUTKAN &rarr;</button>
           </div>
         </div>
 

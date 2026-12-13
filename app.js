@@ -62,6 +62,16 @@ import {
   computeStreakWithFreeze,
   renderReportCardCanvas,
 } from "./study-addons.js";
+import {
+  DUO_ROUND_SIZE,
+  DUO_MAX_HEARTS,
+  isDuoTrack,
+  getDuoRoundSlice,
+  findNextUnmasteredRound,
+  primaryTermText,
+  buildDuoSessionQueue,
+  requeueWrongStep,
+} from "./duo-vocab.js";
 
 /* RuangSNBT — Ruang Belajar UTBK-SNBT bergaya Ruangguru
    - Target PTN Impian + Countdown H-UTBK, XP Combo & Streak Harian, 3 Langkah Jalur Belajar
@@ -140,12 +150,15 @@ let basicsState = {
   vocabQuery: "",
   vocabUnmastered: false,
   vocabSrsDue: false,
-  vocabMode: "list",
+  vocabMode: "duo",
+  vocabFlipCards: true,
+  duoRoundIdx: 0,
   vocabPage: 1,
   vfcIdx: 0,
   vfcRevealed: false,
   vfcReverse: false,
 };
+let duoSession = null;
 const VOCAB_PAGE_SIZE = 30;
 const VOCAB_LOADED = new Set();
 const VOCAB_PROMISES = new Map();
@@ -355,13 +368,13 @@ function toggleVocabKnown(vocabId) {
   return next;
 }
 
-function speakText(text, lang = "en-US") {
+function speakText(text, lang = "en-US", rate = 0.92) {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
   try {
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(String(text || "").replace(/\s*\/\s*/g, ", "));
     u.lang = lang;
-    u.rate = 0.92;
+    u.rate = rate;
     window.speechSynthesis.speak(u);
   } catch { /* abaikan bila browser tidak mendukung TTS */ }
 }
@@ -639,9 +652,12 @@ function openBasicsTrack(trackId, subtab = "materi") {
     basicsState.vocabLevel = "ALL";
     basicsState.vocabQuery = "";
     basicsState.vocabSrsDue = false;
+    basicsState.vocabMode = isDuoTrack(trackId) ? "duo" : "list";
+    basicsState.duoRoundIdx = 0;
     basicsState.vocabPage = 1;
     basicsState.vfcIdx = 0;
     basicsState.vfcRevealed = false;
+    duoSession = null;
   }
   basicsState.subtab = subtab;
   switchTab("basics");
@@ -1324,9 +1340,12 @@ function renderBasicsTab() {
       basicsState.vocabAlpha = "ALL";
       basicsState.vocabLevel = "ALL";
       basicsState.vocabQuery = "";
+      basicsState.vocabMode = isDuoTrack(btn.dataset.track) ? "duo" : "list";
+      basicsState.duoRoundIdx = 0;
       basicsState.vocabPage = 1;
       basicsState.vfcIdx = 0;
       basicsState.vfcRevealed = false;
+      duoSession = null;
       $("#basics-vocab-search").value = "";
       renderBasicsTab();
     });
@@ -1489,8 +1508,10 @@ function renderBasicsVocab(track) {
     btn.addEventListener("click", () => {
       basicsState.vocabCat = btn.dataset.vcat;
       basicsState.vocabPage = 1;
+      basicsState.duoRoundIdx = 0;
       basicsState.vfcIdx = 0;
       basicsState.vfcRevealed = false;
+      duoSession = null;
       renderBasicsVocab(track);
     });
   });
@@ -1525,8 +1546,10 @@ function renderBasicsVocab(track) {
         btn.addEventListener("click", () => {
           basicsState.vocabAlpha = btn.dataset.alpha;
           basicsState.vocabPage = 1;
+          basicsState.duoRoundIdx = 0;
           basicsState.vfcIdx = 0;
           basicsState.vfcRevealed = false;
+          duoSession = null;
           renderBasicsVocab(track);
         });
       });
@@ -1535,10 +1558,23 @@ function renderBasicsVocab(track) {
     }
   }
 
+  const duoEnabled = isDuoTrack(track.id);
+  const duoModeBtn = $("#basics-mode-duo-btn");
+  if (duoModeBtn) duoModeBtn.hidden = !duoEnabled;
+  if (!duoEnabled && basicsState.vocabMode === "duo") {
+    basicsState.vocabMode = "list";
+  }
+
   $("#basics-vocab-heading").textContent = `${track.vocabLabel} — ${track.title}`;
   $("#basics-vocab-unmastered").checked = basicsState.vocabUnmastered;
   const srsDueCb = $("#basics-vocab-srs-due");
   if (srsDueCb) srsDueCb.checked = basicsState.vocabSrsDue;
+  const flipWrap = $("#basics-vocab-flip-wrap");
+  const flipCb = $("#basics-vocab-flip-mode");
+  if (flipWrap) flipWrap.hidden = !(duoEnabled && basicsState.vocabMode === "list");
+  if (flipCb) flipCb.checked = Boolean(basicsState.vocabFlipCards);
+  const startDuoPageBtn = $("#basics-start-duo-page-btn");
+  if (startDuoPageBtn) startDuoPageBtn.hidden = !(duoEnabled && basicsState.vocabMode === "list");
   $$("#basics-vocab-mode .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.vmode === basicsState.vocabMode));
 
   const filtered = getFilteredBasicsVocab(track);
@@ -1551,58 +1587,166 @@ function renderBasicsVocab(track) {
   const gridEl = $("#basics-vocab-grid");
   const pagerEl = $("#basics-vocab-pager");
   const vfcStage = $("#basics-vfc-stage");
+  const duoStage = $("#basics-duo-stage");
 
-  if (basicsState.vocabMode === "flashcard") {
+  if (basicsState.vocabMode === "duo" && duoEnabled) {
     gridEl.hidden = true;
     if (pagerEl) pagerEl.hidden = true;
+    vfcStage.hidden = true;
+    if (duoStage) duoStage.hidden = false;
+    renderBasicsDuoStage(track, filtered);
+  } else if (basicsState.vocabMode === "flashcard") {
+    gridEl.hidden = true;
+    if (pagerEl) pagerEl.hidden = true;
+    if (duoStage) duoStage.hidden = true;
     vfcStage.hidden = false;
     renderBasicsVocabFlashcard(track, filtered);
   } else {
     gridEl.hidden = false;
     vfcStage.hidden = true;
+    if (duoStage) duoStage.hidden = true;
     if (!filtered.length) {
-      gridEl.innerHTML = `<p class="muted-sm">Tidak ada item yang cocok dengan pencarian/filter saat ini.</p>`;
+      gridEl.innerHTML = `<p class="empty-state">Tidak ada kata yang cocok dengan pencarian/filter saat ini.</p>`;
       if (pagerEl) pagerEl.hidden = true;
+      if (startDuoPageBtn) startDuoPageBtn.hidden = true;
     } else {
       const totalPages = Math.max(1, Math.ceil(filtered.length / VOCAB_PAGE_SIZE));
       basicsState.vocabPage = Math.max(1, Math.min(basicsState.vocabPage, totalPages));
       const start = (basicsState.vocabPage - 1) * VOCAB_PAGE_SIZE;
       const pageItems = filtered.slice(start, start + VOCAB_PAGE_SIZE);
+      const useFlip3D = duoEnabled && basicsState.vocabFlipCards;
 
-      gridEl.innerHTML = pageItems.map(v => {
-        const isKnown = Boolean(knownMap[v.id]);
-        const tipText = track.id === "en" ? fmtRichText(v.translation) : `💡 ${fmtRichText(v.translation)}`;
-        return `<article class="vocab-card ${isKnown ? "known" : ""}">
-          <div class="vocab-term-row">
-            <div>
-              <span class="vocab-term">${fmtRichText(v.term)}</span>
-              <span class="pill muted" style="margin-left:5px;">${escHtml(v.pos)}</span>
-              ${v.level ? `<span class="pill info" style="margin-left:4px;">${escHtml(v.level)}</span>` : ""}
+      if (useFlip3D) {
+        gridEl.innerHTML = pageItems.map(v => {
+          const isKnown = Boolean(knownMap[v.id]);
+          const tipText = track.id === "en" ? fmtRichText(v.translation) : `💡 ${fmtRichText(v.translation)}`;
+          const speechText = primaryTermText(v.term);
+          return `<article class="vocab-card vocab-flip-card ${isKnown ? "known" : ""}" data-vid="${escHtml(v.id)}" tabindex="0" role="button" aria-label="Kartu ${escHtml(v.term)}. Ketuk untuk membalik">
+            <div class="vocab-flip-inner">
+              <div class="vocab-flip-face front">
+                <div class="vocab-term-row">
+                  <div class="row-gap" style="gap:5px;flex-wrap:wrap;">
+                    <span class="pill teal">${escHtml(v.category)}</span>
+                    ${v.level ? `<span class="pill info">${escHtml(v.level)}</span>` : ""}
+                  </div>
+                  <button class="btn ghost sm vocab-speak-btn" data-text="${escHtml(speechText)}" type="button" title="Dengar pelafalan">🔊</button>
+                </div>
+                <div>
+                  <div class="vocab-flip-hero">${fmtRichText(v.term)}</div>
+                  <span class="pill muted">${escHtml(v.pos)}</span>
+                </div>
+                <div class="vocab-foot">
+                  <span class="vocab-flip-cue">↻ Ketuk untuk lihat arti</span>
+                  <button class="btn ${isKnown ? "outline" : "primary"} sm vocab-known-btn" data-vid="${escHtml(v.id)}" type="button">${isKnown ? "Hafal ✓" : "Hafal"}</button>
+                </div>
+              </div>
+              <div class="vocab-flip-face back">
+                <div class="vocab-term-row">
+                  <strong class="vocab-meaning">${fmtRichText(v.meaning)}</strong>
+                  <button class="btn ghost sm vocab-speak-btn" data-text="${escHtml(v.example)}" type="button" title="Dengar contoh kalimat">🔊</button>
+                </div>
+                <p class="vocab-example"><em>"${highlightTermInExample(v.example, v.term)}"</em></p>
+                <p class="vocab-trans">${tipText}</p>
+                <div class="vocab-foot">
+                  <span class="vocab-flip-cue">↻ Balik</span>
+                  <button class="btn ${isKnown ? "outline" : "primary"} sm vocab-known-btn" data-vid="${escHtml(v.id)}" type="button">${isKnown ? "Hafal ✓" : "Tandai Hafal"}</button>
+                </div>
+              </div>
             </div>
-            ${track.id === "en" ? `<button class="btn ghost sm vocab-speak-btn" data-text="${escHtml(v.term)}" type="button" title="Dengar pelafalan bahasa Inggris">🔊</button>` : ""}
-          </div>
-          <p class="vocab-meaning">${fmtRichText(v.meaning)}</p>
-          <p class="vocab-example"><em>"${fmtRichText(v.example)}"</em></p>
-          <p class="vocab-trans">${tipText}</p>
-          <div class="vocab-foot">
-            <span class="pill teal">${escHtml(v.category)}</span>
-            <button class="btn ${isKnown ? "outline" : "primary"} sm vocab-known-btn" data-vid="${escHtml(v.id)}" type="button">${isKnown ? "Hafal ✓" : "Tandai Hafal"}</button>
-          </div>
-        </article>`;
-      }).join("");
+          </article>`;
+        }).join("");
+      } else {
+        gridEl.innerHTML = pageItems.map(v => {
+          const isKnown = Boolean(knownMap[v.id]);
+          const tipText = track.id === "en" ? fmtRichText(v.translation) : `💡 ${fmtRichText(v.translation)}`;
+          return `<article class="vocab-card ${isKnown ? "known" : ""}">
+            <div class="vocab-term-row">
+              <div>
+                <span class="vocab-term">${fmtRichText(v.term)}</span>
+                <span class="pill muted" style="margin-left:5px;">${escHtml(v.pos)}</span>
+                ${v.level ? `<span class="pill info" style="margin-left:4px;">${escHtml(v.level)}</span>` : ""}
+              </div>
+              ${duoEnabled ? `<button class="btn ghost sm vocab-speak-btn" data-text="${escHtml(primaryTermText(v.term))}" type="button" title="Dengar pelafalan">🔊</button>` : ""}
+            </div>
+            <p class="vocab-meaning">${fmtRichText(v.meaning)}</p>
+            <p class="vocab-example"><em>"${fmtRichText(v.example)}"</em></p>
+            <p class="vocab-trans">${tipText}</p>
+            <div class="vocab-foot">
+              <span class="pill teal">${escHtml(v.category)}</span>
+              <button class="btn ${isKnown ? "outline" : "primary"} sm vocab-known-btn" data-vid="${escHtml(v.id)}" type="button">${isKnown ? "Hafal ✓" : "Tandai Hafal"}</button>
+            </div>
+          </article>`;
+        }).join("");
+      }
       renderMath(gridEl);
 
+      if (useFlip3D) {
+        gridEl.querySelectorAll(".vocab-flip-card").forEach(card => {
+          const toggleFlip = () => {
+            card.classList.toggle("is-flipped");
+            SoundFX.click();
+          };
+          card.addEventListener("click", (e) => {
+            if (e.target.closest("button")) return;
+            toggleFlip();
+          });
+          card.addEventListener("keydown", (e) => {
+            if (e.target.closest("button")) return;
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              toggleFlip();
+            }
+          });
+        });
+      }
+
       gridEl.querySelectorAll(".vocab-speak-btn").forEach(btn => {
-        btn.addEventListener("click", () => speakText(btn.dataset.text, track.speechLang));
-      });
-      gridEl.querySelectorAll(".vocab-known-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const on = toggleVocabKnown(btn.dataset.vid);
-          if (on) SoundFX.correct(1);
-          else SoundFX.click();
-          renderBasicsTab();
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          speakText(btn.dataset.text, track.speechLang);
         });
       });
+      gridEl.querySelectorAll(".vocab-known-btn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const vid = btn.dataset.vid;
+          const on = toggleVocabKnown(vid);
+          recordSrsCard(vid, on);
+          if (on) {
+            bumpDailyQuest("vocab", 1);
+            SoundFX.correct(1);
+          } else {
+            SoundFX.click();
+          }
+          if (useFlip3D) {
+            const card = btn.closest(".vocab-flip-card");
+            if (card) {
+              card.classList.toggle("known", on);
+              card.classList.remove("pop-known");
+              void card.offsetWidth;
+              if (on) card.classList.add("pop-known");
+              card.querySelectorAll(".vocab-known-btn").forEach((b, idx) => {
+                b.className = `btn ${on ? "outline" : "primary"} sm vocab-known-btn`;
+                b.textContent = on ? "Hafal ✓" : (idx === 0 ? "Hafal" : "Tandai Hafal");
+              });
+            }
+            const nextKnownTotal = track.vocab.filter(v => getKnownVocab()[v.id]).length;
+            $("#basics-vocab-meta").textContent = `Menampilkan ${filtered.length.toLocaleString("id-ID")} dari ${track.vocab.length.toLocaleString("id-ID")} kartu • ${nextKnownTotal.toLocaleString("id-ID")} sudah hafal`;
+          } else {
+            renderBasicsTab();
+          }
+        });
+      });
+
+      if (startDuoPageBtn) {
+        startDuoPageBtn.onclick = () => {
+          SoundFX.click();
+          basicsState.duoRoundIdx = Math.floor(start / DUO_ROUND_SIZE);
+          basicsState.vocabMode = "duo";
+          duoSession = null;
+          renderBasicsVocab(track);
+        };
+      }
 
       if (pagerEl) {
         pagerEl.hidden = totalPages <= 1;
@@ -1618,6 +1762,667 @@ function renderBasicsVocab(track) {
   }
 
   $("#basics-vocab-quiz-btn").onclick = () => startBasicsVocabQuiz(track, basicsState.vocabCat, 10, false);
+}
+
+/* ---------- Mode Belajar Interaktif Ala Duolingo (Inggris & B. Indo) ---------- */
+function highlightTermInExample(example, term) {
+  const safeEx = fmtRichText(example || "");
+  const clean = primaryTermText(term);
+  if (!clean || clean.length < 2 || clean.includes("...") || clean.includes(",")) return safeEx;
+  const escaped = clean.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  try {
+    return safeEx.replace(new RegExp(`(?<![A-Za-zÀ-ÿ])(${escaped})(?![A-Za-zÀ-ÿ])`, "i"), "<mark>$1</mark>");
+  } catch {
+    return safeEx;
+  }
+}
+
+function renderDuoMascotSvg(mood = "idle") {
+  const eyes = mood === "happy"
+    ? `<path d="M11 16c1.2-2.2 3.8-2.2 5 0" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M22 16c1.2-2.2 3.8-2.2 5 0" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" fill="none"/>`
+    : mood === "oops"
+    ? `<circle cx="13.5" cy="15.5" r="2.7" fill="#0f172a"/><circle cx="24.5" cy="15.5" r="2.7" fill="#0f172a"/><circle cx="14.3" cy="14.6" r="0.9" fill="#fff"/><circle cx="25.3" cy="14.6" r="0.9" fill="#fff"/>`
+    : `<circle cx="13.5" cy="15.5" r="2.5" fill="#0f172a"/><circle cx="24.5" cy="15.5" r="2.5" fill="#0f172a"/><circle cx="14.4" cy="14.6" r="0.95" fill="#fff"/><circle cx="25.4" cy="14.6" r="0.95" fill="#fff"/>`;
+  const beak = mood === "oops"
+    ? `<path d="M17 22.5c1.2-1 2.8-1 4 0" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round" fill="none"/>`
+    : `<path d="M16.5 20.5 L19 24.5 L21.5 20.5 Z" fill="#ffc800"/>`;
+  return `<svg viewBox="0 0 38 38" aria-hidden="true">
+    <path d="M9 11 L13 6 L16 10 M29 11 L25 6 L22 10" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.88"/>
+    <circle cx="13.5" cy="15.5" r="6" fill="#ffffff"/>
+    <circle cx="24.5" cy="15.5" r="6" fill="#ffffff"/>
+    ${eyes}
+    ${beak}
+    <path d="M12 28.5c2.2 1.8 11.8 1.8 14 0" stroke="#ffffff" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.55"/>
+  </svg>`;
+}
+
+function spawnDuoXpFloat(text) {
+  const host = $("#duo-xp-fx");
+  if (!host) return;
+  const el = document.createElement("span");
+  el.className = "duo-float-xp";
+  el.textContent = text;
+  host.appendChild(el);
+  setTimeout(() => el.remove(), 860);
+}
+
+function createDuoSession(track, filtered, roundIdx) {
+  const slice = getDuoRoundSlice(filtered, roundIdx, DUO_ROUND_SIZE);
+  const queue = buildDuoSessionQueue(slice.items, track.vocab, track.id);
+  const filterSig = [
+    track.id,
+    basicsState.vocabCat,
+    basicsState.vocabAlpha,
+    basicsState.vocabQuery,
+    basicsState.vocabUnmastered ? 1 : 0,
+    basicsState.vocabSrsDue ? 1 : 0,
+    filtered.length,
+  ].join("|");
+  return {
+    trackId: track.id,
+    filterSig,
+    roundIdx: slice.roundIdx,
+    totalRounds: slice.totalRounds,
+    startIdx: slice.startIdx,
+    endIdx: slice.endIdx,
+    roundItems: slice.items,
+    queue,
+    stepIdx: 0,
+    answered: false,
+    isCorrect: false,
+    chosenLabel: "",
+    flipped: false,
+    combo: 0,
+    maxCombo: 0,
+    hearts: DUO_MAX_HEARTS,
+    xpEarned: 0,
+    correctCount: 0,
+    totalGraded: 0,
+    matchLeft: null,
+    matchRight: null,
+    matchedIds: new Set(),
+    wrongIds: new Set(),
+    complete: false,
+    bonusAwarded: false,
+  };
+}
+
+function renderBasicsDuoStage(track, filtered) {
+  const host = $("#duo-card-host");
+  const fbEl = $("#duo-feedback");
+  const selEl = $("#duo-round-select");
+  const prevBtn = $("#duo-prev-round");
+  const nextBtn = $("#duo-next-round");
+  const jumpBtn = $("#duo-jump-unmastered");
+  const masteredPill = $("#duo-round-mastered");
+  if (!host) return;
+
+  if (!filtered.length) {
+    duoSession = null;
+    if (selEl) selEl.innerHTML = `<option value="0">0 kata cocok</option>`;
+    if (prevBtn) prevBtn.disabled = true;
+    if (nextBtn) nextBtn.disabled = true;
+    if (masteredPill) masteredPill.textContent = "0 / 0 hafal";
+    if (fbEl) fbEl.hidden = true;
+    host.innerHTML = `<div class="duo-card-shell"><p class="empty-state">Tidak ada kata di filter ini. Coba ganti kategori, huruf A–Z, atau matikan filter "Belum hafal saja".</p></div>`;
+    return;
+  }
+
+  const filterSig = [
+    track.id,
+    basicsState.vocabCat,
+    basicsState.vocabAlpha,
+    basicsState.vocabQuery,
+    basicsState.vocabUnmastered ? 1 : 0,
+    basicsState.vocabSrsDue ? 1 : 0,
+    filtered.length,
+  ].join("|");
+
+  if (!duoSession || duoSession.filterSig !== filterSig || duoSession.roundIdx !== basicsState.duoRoundIdx) {
+    duoSession = createDuoSession(track, filtered, basicsState.duoRoundIdx);
+    basicsState.duoRoundIdx = duoSession.roundIdx;
+  }
+
+  const s = duoSession;
+  const knownMap = getKnownVocab();
+  const roundMastered = s.roundItems.filter(it => knownMap[it.id]).length;
+  if (masteredPill) masteredPill.textContent = `${roundMastered} / ${s.roundItems.length} hafal`;
+
+  // Render Round Picker Options (seluruh 300 ronde EN / 137 ronde ID)
+  if (selEl) {
+    const opts = [];
+    for (let r = 0; r < s.totalRounds; r++) {
+      const a = r * DUO_ROUND_SIZE + 1;
+      const b = Math.min(filtered.length, (r + 1) * DUO_ROUND_SIZE);
+      let doneInRound = 0;
+      for (let i = a - 1; i < b; i++) {
+        if (knownMap[filtered[i]?.id]) doneInRound++;
+      }
+      const mark = doneInRound === (b - a + 1) ? "✓ " : "";
+      opts.push(`<option value="${r}" ${r === s.roundIdx ? "selected" : ""}>${mark}Ronde ${r + 1} / ${s.totalRounds} • Kata ${a}–${b}</option>`);
+    }
+    selEl.innerHTML = opts.join("");
+    selEl.onchange = () => {
+      SoundFX.click();
+      basicsState.duoRoundIdx = Number(selEl.value) || 0;
+      duoSession = null;
+      renderBasicsDuoStage(track, filtered);
+    };
+  }
+  if (prevBtn) {
+    prevBtn.disabled = s.roundIdx <= 0;
+    prevBtn.onclick = () => {
+      if (s.roundIdx <= 0) return;
+      SoundFX.click();
+      basicsState.duoRoundIdx = s.roundIdx - 1;
+      duoSession = null;
+      renderBasicsDuoStage(track, filtered);
+    };
+  }
+  if (nextBtn) {
+    nextBtn.disabled = s.roundIdx >= s.totalRounds - 1;
+    nextBtn.onclick = () => {
+      if (s.roundIdx >= s.totalRounds - 1) return;
+      SoundFX.click();
+      basicsState.duoRoundIdx = s.roundIdx + 1;
+      duoSession = null;
+      renderBasicsDuoStage(track, filtered);
+    };
+  }
+  if (jumpBtn) {
+    jumpBtn.onclick = () => {
+      SoundFX.click();
+      basicsState.duoRoundIdx = findNextUnmasteredRound(filtered, getKnownVocab(), DUO_ROUND_SIZE);
+      duoSession = null;
+      renderBasicsDuoStage(track, filtered);
+    };
+  }
+
+  renderDuoCurrentStep(track, filtered);
+}
+
+function updateDuoHud(s) {
+  const total = Math.max(1, s.queue.length);
+  const doneSteps = s.complete ? total : Math.min(total, s.stepIdx + (s.answered ? 1 : 0));
+  const pct = Math.round((doneSteps / total) * 100);
+  const fill = $("#duo-progress-fill");
+  const bar = $("#duo-progress-bar");
+  const counter = $("#duo-step-counter");
+  const comboEl = $("#duo-combo-badge");
+  const xpEl = $("#duo-xp-badge");
+  const heartsEl = $("#duo-hearts");
+
+  if (fill) fill.style.width = `${pct}%`;
+  if (bar) bar.setAttribute("aria-valuenow", String(pct));
+  if (counter) counter.textContent = s.complete ? "Selesai!" : `${Math.min(s.stepIdx + 1, total)} / ${total}`;
+  if (xpEl) xpEl.textContent = `⚡ ${s.xpEarned} XP`;
+  if (heartsEl) heartsEl.textContent = `❤️ ${s.hearts}`;
+  if (comboEl) {
+    comboEl.hidden = s.combo < 2;
+    if (s.combo >= 2) {
+      comboEl.textContent = s.combo >= 5 ? `🔥 ${s.combo}x ON FIRE!` : `🔥 ${s.combo}x Combo`;
+    }
+  }
+}
+
+function renderDuoCurrentStep(track, filtered) {
+  const s = duoSession;
+  const host = $("#duo-card-host");
+  const fbEl = $("#duo-feedback");
+  if (!s || !host) return;
+
+  updateDuoHud(s);
+
+  // Layar isi ulang nyawa gratis bila nyawa menyentuh 0
+  if (s.hearts <= 0 && !s.complete) {
+    if (fbEl) fbEl.hidden = true;
+    host.innerHTML = `<div class="duo-card-shell duo-complete">
+      <div class="duo-trophy">❤️‍🩹</div>
+      <h3>Nyawa Sesi Habis — Isi Ulang Gratis!</h3>
+      <p class="muted-sm">Di RuangSNBT belajar selalu gratis. Isi ulang 5 nyawa untuk melanjutkan kata di Ronde ${s.roundIdx + 1}.</p>
+      <div class="duo-complete-actions">
+        <button class="duo-btn green" id="duo-refill-hearts" type="button">❤️ ISI ULANG 5 NYAWA &amp; LANJUT</button>
+      </div>
+    </div>`;
+    $("#duo-refill-hearts").onclick = () => {
+      SoundFX.correct(2);
+      s.hearts = DUO_MAX_HEARTS;
+      s.answered = false;
+      renderDuoCurrentStep(track, filtered);
+    };
+    return;
+  }
+
+  // Layar Perayaan Selesai Ronde
+  if (s.complete || s.stepIdx >= s.queue.length) {
+    s.complete = true;
+    updateDuoHud(s);
+    if (fbEl) fbEl.hidden = true;
+    if (!s.bonusAwarded) {
+      s.bonusAwarded = true;
+      s.xpEarned += 15;
+      addXp(15, `Ronde ${s.roundIdx + 1} ${track.title} selesai!`);
+      SoundFX.complete();
+      launchConfetti();
+      updateDuoHud(s);
+      renderDashboard();
+    }
+    const acc = s.totalGraded > 0 ? Math.round((s.correctCount / s.totalGraded) * 100) : 100;
+    const hasNext = s.roundIdx < s.totalRounds - 1;
+    const knownMap = getKnownVocab();
+    const roundMastered = s.roundItems.filter(it => knownMap[it.id]).length;
+    const masteredPill = $("#duo-round-mastered");
+    if (masteredPill) masteredPill.textContent = `${roundMastered} / ${s.roundItems.length} hafal`;
+
+    host.innerHTML = `<div class="duo-card-shell duo-complete">
+      <div class="duo-trophy">🏆</div>
+      <h3>Ronde ${s.roundIdx + 1} Selesai! Mantap!</h3>
+      <p class="muted-sm">Kamu baru saja melatih ${s.roundItems.length} kata (${s.startIdx + 1}–${s.endIdx} dari ${filtered.length.toLocaleString("id-ID")} kata).</p>
+      <div class="duo-complete-stats">
+        <div class="duo-stat-box"><strong>+${s.xpEarned}</strong><span>Total XP</span></div>
+        <div class="duo-stat-box"><strong>${acc}%</strong><span>Akurasi</span></div>
+        <div class="duo-stat-box"><strong>🔥 ${s.maxCombo}x</strong><span>Max Combo</span></div>
+      </div>
+      <div class="duo-recap-list">
+        ${s.roundItems.map(it => `<button class="duo-recap-chip" type="button" data-speak="${escHtml(primaryTermText(it.term))}" title="Klik untuk dengar pelafalan">🔊 ${escHtml(primaryTermText(it.term))} <span class="muted-sm">(${escHtml(it.meaning.split(";")[0].slice(0, 26))})</span></button>`).join("")}
+      </div>
+      <div class="duo-complete-actions">
+        ${hasNext ? `<button class="duo-btn green" id="duo-complete-next" type="button">▶ LANJUT RONDE ${s.roundIdx + 2} (10 KATA BARU)</button>` : `<button class="duo-btn green" id="duo-complete-next" type="button">🎉 SEMUA RONDE TAMAT • ULANG DARI RONDE 1</button>`}
+        <button class="duo-btn neutral" id="duo-complete-replay" type="button">↺ Ulangi Ronde Ini</button>
+      </div>
+    </div>`;
+
+    host.querySelectorAll(".duo-recap-chip").forEach(chip => {
+      chip.addEventListener("click", () => speakText(chip.dataset.speak, track.speechLang));
+    });
+    $("#duo-complete-next").onclick = () => {
+      SoundFX.click();
+      basicsState.duoRoundIdx = hasNext ? s.roundIdx + 1 : 0;
+      duoSession = null;
+      renderBasicsDuoStage(track, filtered);
+    };
+    $("#duo-complete-replay").onclick = () => {
+      SoundFX.click();
+      duoSession = null;
+      renderBasicsDuoStage(track, filtered);
+    };
+    return;
+  }
+
+  const step = s.queue[s.stepIdx];
+  const lang = track.speechLang || (track.id === "en" ? "en-US" : "id-ID");
+  const mood = s.answered ? (s.isCorrect ? "happy" : "oops") : "idle";
+  const advanceStep = () => {
+    SoundFX.click();
+    s.stepIdx++;
+    s.answered = false;
+    s.isCorrect = false;
+    s.chosenLabel = "";
+    s.flipped = false;
+    s.matchLeft = null;
+    s.matchRight = null;
+    s.matchedIds = new Set();
+    renderDuoCurrentStep(track, filtered);
+  };
+
+  if (fbEl) fbEl.hidden = true;
+
+  // --- TIPE 1: KARTU KENALAN 3D FLIP (INTRO) ---
+  if (step.type === "intro") {
+    const item = step.item;
+    const tipText = track.id === "en" ? fmtRichText(item.translation) : `💡 ${fmtRichText(item.translation)}`;
+    host.innerHTML = `<div class="duo-card-shell">
+      <div class="duo-coach-row">
+        <div class="duo-mascot" id="duo-mascot">${renderDuoMascotSvg("idle")}</div>
+        <div class="duo-speech">
+          <span class="duo-speech-badge">${escHtml(step.badge)}</span>
+          <p class="duo-speech-prompt">${escHtml(step.prompt)}</p>
+        </div>
+      </div>
+
+      <div class="duo-flip-scene">
+        <div class="duo-flip-inner ${s.flipped ? "is-flipped" : ""}" id="duo-intro-flip" tabindex="0" role="button" aria-label="Ketuk untuk membalik kartu ${escHtml(item.term)}">
+          <div class="duo-flip-face front">
+            <div class="duo-pos-line">
+              <span class="pill teal">${escHtml(item.category)}</span>
+              <span class="pill muted">${escHtml(item.pos)}</span>
+              ${item.level ? `<span class="pill info">${escHtml(item.level)}</span>` : ""}
+            </div>
+            <h4 class="duo-word-hero">${fmtRichText(item.term)}</h4>
+            <div class="duo-audio-row">
+              <button class="duo-audio-btn" id="duo-speak-normal" type="button">🔊 Dengarkan</button>
+              <button class="duo-audio-btn slow" id="duo-speak-slow" type="button">🐢 Lambat</button>
+            </div>
+            <p class="duo-tap-hint">↻ Ketuk kartu (atau tekan Spasi) untuk lihat arti &amp; contoh</p>
+          </div>
+          <div class="duo-flip-face back">
+            <span class="pill ok">${escHtml(primaryTermText(item.term))} • ${escHtml(item.pos)}</span>
+            <p class="duo-meaning-big">${fmtRichText(item.meaning)}</p>
+            <div class="duo-example-box">
+              <p class="duo-example-en">"${highlightTermInExample(item.example, item.term)}"</p>
+              <p class="duo-example-id">${tipText}</p>
+            </div>
+            <div class="duo-audio-row">
+              <button class="duo-audio-btn slow" id="duo-speak-example" type="button">🔊 Baca Contoh Kalimat</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="duo-intro-actions">
+        <button class="duo-btn neutral" id="duo-flip-toggle" type="button">${s.flipped ? "↻ Lihat Depan" : "↻ Balik Kartu"}</button>
+        <button class="duo-btn green" id="duo-intro-next" type="button">${s.flipped ? "PAHAM, LANJUT →" : "LEWATI →"}</button>
+      </div>
+    </div>`;
+
+    renderMath(host);
+    const flipEl = $("#duo-intro-flip");
+    const doFlip = () => {
+      s.flipped = !s.flipped;
+      SoundFX.click();
+      flipEl?.classList.toggle("is-flipped", s.flipped);
+      const toggleBtn = $("#duo-flip-toggle");
+      const nextBtn = $("#duo-intro-next");
+      if (toggleBtn) toggleBtn.textContent = s.flipped ? "↻ Lihat Depan" : "↻ Balik Kartu";
+      if (nextBtn) nextBtn.textContent = s.flipped ? "PAHAM, LANJUT →" : "LEWATI →";
+    };
+    flipEl?.addEventListener("click", (e) => {
+      if (e.target.closest("button")) return;
+      doFlip();
+    });
+    $("#duo-flip-toggle")?.addEventListener("click", doFlip);
+    $("#duo-speak-normal")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      speakText(primaryTermText(item.term), lang, 0.94);
+    });
+    $("#duo-speak-slow")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      speakText(primaryTermText(item.term), lang, 0.62);
+    });
+    $("#duo-speak-example")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      speakText(item.example, lang, 0.9);
+    });
+    $("#duo-intro-next")?.addEventListener("click", () => {
+      if (s.flipped) {
+        s.xpEarned += 5;
+        addXp(5);
+        bumpDailyQuest("vocab", 1);
+        spawnDuoXpFloat("+5 XP");
+      }
+      advanceStep();
+    });
+    return;
+  }
+
+  // --- TIPE 2: COCOKKAN 4 PASANGAN (MATCH) ---
+  if (step.type === "match") {
+    host.innerHTML = `<div class="duo-card-shell">
+      <div class="duo-coach-row">
+        <div class="duo-mascot" id="duo-mascot">${renderDuoMascotSvg("idle")}</div>
+        <div class="duo-speech">
+          <span class="duo-speech-badge">${escHtml(step.badge)}</span>
+          <p class="duo-speech-prompt">${escHtml(step.prompt)}</p>
+        </div>
+      </div>
+
+      <div class="duo-match-grid">
+        <div class="duo-match-col" id="duo-match-left">
+          ${step.leftTiles.map(t => `<button class="duo-tile" data-side="left" data-id="${escHtml(t.id)}" type="button">${fmtRichText(t.text)}</button>`).join("")}
+        </div>
+        <div class="duo-match-col" id="duo-match-right">
+          ${step.rightTiles.map(t => `<button class="duo-tile" data-side="right" data-id="${escHtml(t.id)}" type="button">${fmtRichText(t.text)}</button>`).join("")}
+        </div>
+      </div>
+    </div>`;
+
+    renderMath(host);
+    let busyWrong = false;
+    const evaluatePair = () => {
+      if (!s.matchLeft || !s.matchRight) return;
+      const leftBtn = host.querySelector(`#duo-match-left .duo-tile[data-id="${CSS.escape(s.matchLeft)}"]`);
+      const rightBtn = host.querySelector(`#duo-match-right .duo-tile[data-id="${CSS.escape(s.matchRight)}"]`);
+      if (s.matchLeft === s.matchRight) {
+        const matchedId = s.matchLeft;
+        s.matchedIds.add(matchedId);
+        s.combo++;
+        s.maxCombo = Math.max(s.maxCombo, s.combo);
+        s.correctCount++;
+        s.totalGraded++;
+        s.xpEarned += 5;
+        setVocabKnown(matchedId, true);
+        recordSrsCard(matchedId, true);
+        bumpDailyQuest("vocab", 1);
+        addXp(5);
+        SoundFX.correct(s.combo);
+        spawnDuoXpFloat(`+5 XP${s.combo >= 3 ? ` • 🔥${s.combo}x` : ""}`);
+        leftBtn?.classList.remove("is-picked");
+        rightBtn?.classList.remove("is-picked");
+        leftBtn?.classList.add("is-matched");
+        rightBtn?.classList.add("is-matched");
+        if (leftBtn) leftBtn.disabled = true;
+        if (rightBtn) rightBtn.disabled = true;
+        const mascot = $("#duo-mascot");
+        if (mascot) {
+          mascot.innerHTML = renderDuoMascotSvg("happy");
+          mascot.classList.remove("mood-happy", "mood-oops");
+          void mascot.offsetWidth;
+          mascot.classList.add("mood-happy");
+        }
+        const comboEl = $("#duo-combo-badge");
+        if (comboEl) { comboEl.classList.remove("pop"); void comboEl.offsetWidth; comboEl.classList.add("pop"); }
+        s.matchLeft = null;
+        s.matchRight = null;
+        updateDuoHud(s);
+
+        if (s.matchedIds.size >= step.items.length) {
+          s.answered = true;
+          s.isCorrect = true;
+          updateDuoHud(s);
+          if (fbEl) {
+            fbEl.className = "duo-feedback ok";
+            $("#duo-fb-title").textContent = "🎯 Semua pasangan cocok sempurna!";
+            $("#duo-fb-detail").textContent = `${step.items.length} kata otomatis ditandai Hafal & masuk jadwal review SRS.`;
+            const contBtn = $("#duo-fb-continue");
+            contBtn.className = "duo-btn green";
+            contBtn.onclick = advanceStep;
+            fbEl.hidden = false;
+          }
+        }
+      } else {
+        busyWrong = true;
+        s.combo = 0;
+        s.totalGraded++;
+        s.hearts = Math.max(0, s.hearts - 1);
+        SoundFX.wrong();
+        updateDuoHud(s);
+        const heartsEl = $("#duo-hearts");
+        if (heartsEl) { heartsEl.classList.remove("hurt"); void heartsEl.offsetWidth; heartsEl.classList.add("hurt"); }
+        const mascot = $("#duo-mascot");
+        if (mascot) {
+          mascot.innerHTML = renderDuoMascotSvg("oops");
+          mascot.classList.remove("mood-happy", "mood-oops");
+          void mascot.offsetWidth;
+          mascot.classList.add("mood-oops");
+        }
+        leftBtn?.classList.remove("is-picked");
+        rightBtn?.classList.remove("is-picked");
+        leftBtn?.classList.add("is-wrong");
+        rightBtn?.classList.add("is-wrong");
+        setTimeout(() => {
+          leftBtn?.classList.remove("is-wrong");
+          rightBtn?.classList.remove("is-wrong");
+          s.matchLeft = null;
+          s.matchRight = null;
+          busyWrong = false;
+          if (s.hearts <= 0) renderDuoCurrentStep(track, filtered);
+        }, 420);
+      }
+    };
+
+    host.querySelectorAll(".duo-tile").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (busyWrong || btn.disabled || s.answered) return;
+        const side = btn.dataset.side;
+        const id = btn.dataset.id;
+        SoundFX.click();
+        if (side === "left") {
+          const itemObj = step.items.find(it => it.id === id);
+          if (itemObj) speakText(primaryTermText(itemObj.term), lang, 0.94);
+          host.querySelectorAll("#duo-match-left .duo-tile").forEach(b => b.classList.remove("is-picked"));
+          if (s.matchLeft === id) { s.matchLeft = null; return; }
+          s.matchLeft = id;
+          btn.classList.add("is-picked");
+        } else {
+          host.querySelectorAll("#duo-match-right .duo-tile").forEach(b => b.classList.remove("is-picked"));
+          if (s.matchRight === id) { s.matchRight = null; return; }
+          s.matchRight = id;
+          btn.classList.add("is-picked");
+        }
+        evaluatePair();
+      });
+    });
+    return;
+  }
+
+  // --- TIPE 3, 4, 5: CHOICE / BAKU-DUEL / CLOZE ---
+  const item = step.item;
+  const isDuel = step.type === "baku-duel";
+  const isCloze = step.type === "cloze";
+  let stimulusHtml = "";
+  if (isCloze && step.sentence) {
+    const parts = fmtRichText(step.sentence.masked).split("______");
+    const blankHtml = `<span class="duo-blank" id="duo-cloze-blank">______</span>`;
+    stimulusHtml = `<div class="duo-stimulus">
+      <p class="duo-cloze-sentence">${parts.join(blankHtml)}</p>
+      ${step.sentence.translation ? `<p class="muted-sm">💡 ${fmtRichText(step.sentence.translation)}</p>` : ""}
+    </div>`;
+  } else if (isDuel) {
+    stimulusHtml = `<div class="duo-stimulus">
+      <span class="pill info">${escHtml(item.category)} • ${escHtml(item.level || "KBBI V")}</span>
+      <p class="muted-sm" style="font-size:0.9rem;color:var(--ink-2);font-weight:700;">Makna: ${fmtRichText(item.meaning)}</p>
+    </div>`;
+  } else {
+    const showTerm = !step.reverse;
+    stimulusHtml = `<div class="duo-stimulus">
+      <div class="duo-pos-line">
+        <span class="pill teal">${escHtml(item.category)}</span>
+        <span class="pill muted">${escHtml(item.pos)}</span>
+      </div>
+      <h4 class="duo-stimulus-term">${fmtRichText(showTerm ? item.term : item.meaning)}</h4>
+      ${showTerm ? `<div class="duo-audio-row">
+        <button class="duo-audio-btn" id="duo-q-speak" type="button">🔊 Dengarkan</button>
+        <button class="duo-audio-btn slow" id="duo-q-speak-slow" type="button">🐢 Lambat</button>
+      </div>` : ""}
+    </div>`;
+  }
+
+  host.innerHTML = `<div class="duo-card-shell ${step.isRetry ? "is-retry" : ""}">
+    <div class="duo-coach-row">
+      <div class="duo-mascot ${mood === "happy" ? "mood-happy" : mood === "oops" ? "mood-oops" : ""}" id="duo-mascot">${renderDuoMascotSvg(mood)}</div>
+      <div class="duo-speech">
+        <span class="duo-speech-badge">${escHtml(step.badge)}</span>
+        <p class="duo-speech-prompt">${escHtml(step.prompt)}</p>
+      </div>
+    </div>
+
+    ${stimulusHtml}
+
+    <div class="duo-options ${isDuel ? "duel-2" : ""}" id="duo-options">
+      ${step.options.map((opt, idx) => `<button class="duo-opt-btn ${isDuel ? "duel-card" : ""}" data-oidx="${idx}" type="button">
+        <span class="duo-opt-key">${idx + 1}</span>
+        <span>${fmtRichText(opt.label)}</span>
+      </button>`).join("")}
+    </div>
+  </div>`;
+
+  renderMath(host);
+  $("#duo-q-speak")?.addEventListener("click", () => speakText(primaryTermText(item.term), lang, 0.94));
+  $("#duo-q-speak-slow")?.addEventListener("click", () => speakText(primaryTermText(item.term), lang, 0.62));
+
+  host.querySelectorAll(".duo-opt-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (s.answered) return;
+      const oidx = Number(btn.dataset.oidx);
+      const picked = step.options[oidx];
+      if (!picked) return;
+      s.answered = true;
+      s.isCorrect = Boolean(picked.correct);
+      s.chosenLabel = picked.label;
+      s.totalGraded++;
+
+      const allBtns = [...host.querySelectorAll(".duo-opt-btn")];
+      allBtns.forEach((b, idx) => {
+        b.disabled = true;
+        if (step.options[idx].correct) b.classList.add("is-correct");
+        else if (idx === oidx) b.classList.add("is-wrong");
+      });
+
+      const blankEl = $("#duo-cloze-blank");
+      if (blankEl) {
+        const correctOpt = step.options.find(o => o.correct);
+        blankEl.textContent = picked.correct ? picked.label : (correctOpt?.label || picked.label);
+        blankEl.classList.add(picked.correct ? "filled-ok" : "filled-no");
+      }
+
+      const mascot = $("#duo-mascot");
+      const correctOpt = step.options.find(o => o.correct);
+      if (picked.correct) {
+        s.combo++;
+        s.maxCombo = Math.max(s.maxCombo, s.combo);
+        s.correctCount++;
+        const gain = s.combo >= 3 ? 12 : 10;
+        s.xpEarned += gain;
+        setVocabKnown(item.id, true);
+        recordSrsCard(item.id, true);
+        bumpDailyQuest("vocab", 1);
+        addXp(gain);
+        SoundFX.correct(s.combo);
+        spawnDuoXpFloat(`+${gain} XP${s.combo >= 3 ? ` • 🔥${s.combo}x` : ""}`);
+        if (mascot) {
+          mascot.innerHTML = renderDuoMascotSvg("happy");
+          mascot.classList.add("mood-happy");
+        }
+        const comboEl = $("#duo-combo-badge");
+        if (comboEl) { comboEl.classList.remove("pop"); void comboEl.offsetWidth; comboEl.classList.add("pop"); }
+      } else {
+        s.combo = 0;
+        s.hearts = Math.max(0, s.hearts - 1);
+        s.wrongIds.add(item.id);
+        recordSrsCard(item.id, false);
+        const retryStep = requeueWrongStep(step);
+        if (retryStep) s.queue.push(retryStep);
+        SoundFX.wrong();
+        if (mascot) {
+          mascot.innerHTML = renderDuoMascotSvg("oops");
+          mascot.classList.add("mood-oops");
+        }
+        const heartsEl = $("#duo-hearts");
+        if (heartsEl) { heartsEl.classList.remove("hurt"); void heartsEl.offsetWidth; heartsEl.classList.add("hurt"); }
+      }
+
+      updateDuoHud(s);
+
+      if (fbEl) {
+        const tipLine = item.translation ? ` • ${item.translation}` : "";
+        const okTitles = ["🎉 Keren banget!", "✨ Tepat sekali!", "🚀 Makin lancar!", "🔥 Mantap, lanjut!"];
+        fbEl.className = `duo-feedback ${picked.correct ? "ok" : "no"}`;
+        $("#duo-fb-title").textContent = picked.correct
+          ? `${okTitles[s.correctCount % okTitles.length]} (+${s.combo >= 3 ? 12 : 10} XP)`
+          : `💡 Hampir tepat! Jawaban benar: ${correctOpt?.label || item.meaning}`;
+        $("#duo-fb-detail").textContent = picked.correct
+          ? `${item.term} — ${item.meaning}${tipLine}`
+          : `${item.example}${tipLine}${!step.isRetry ? " (Kata ini akan diulang di akhir ronde)" : ""}`;
+        const contBtn = $("#duo-fb-continue");
+        contBtn.className = `duo-btn ${picked.correct ? "green" : "red"}`;
+        contBtn.onclick = () => {
+          if (s.hearts <= 0) renderDuoCurrentStep(track, filtered);
+          else advanceStep();
+        };
+        fbEl.hidden = false;
+      }
+    });
+  });
 }
 
 function renderBasicsVocabFlashcard(track, list) {
@@ -3156,21 +3961,61 @@ document.addEventListener("DOMContentLoaded", async () => {
   $("#basics-vocab-search")?.addEventListener("input", (e) => {
     basicsState.vocabQuery = e.target.value;
     basicsState.vocabPage = 1;
+    basicsState.duoRoundIdx = 0;
     basicsState.vfcIdx = 0;
+    duoSession = null;
     renderBasicsVocab(TRACK_BY_ID[basicsState.trackId] || BEGINNER_TRACKS[0]);
   });
   $("#basics-vocab-unmastered")?.addEventListener("change", (e) => {
     basicsState.vocabUnmastered = Boolean(e.target.checked);
     basicsState.vocabPage = 1;
+    basicsState.duoRoundIdx = 0;
     basicsState.vfcIdx = 0;
+    duoSession = null;
     renderBasicsVocab(TRACK_BY_ID[basicsState.trackId] || BEGINNER_TRACKS[0]);
   });
   $("#basics-vocab-srs-due")?.addEventListener("change", (e) => {
     basicsState.vocabSrsDue = Boolean(e.target.checked);
     basicsState.vocabPage = 1;
+    basicsState.duoRoundIdx = 0;
     basicsState.vfcIdx = 0;
     basicsState.vfcRevealed = false;
+    duoSession = null;
     renderBasicsVocab(TRACK_BY_ID[basicsState.trackId] || BEGINNER_TRACKS[0]);
+  });
+  $("#basics-vocab-flip-mode")?.addEventListener("change", (e) => {
+    basicsState.vocabFlipCards = Boolean(e.target.checked);
+    SoundFX.click();
+    renderBasicsVocab(TRACK_BY_ID[basicsState.trackId] || BEGINNER_TRACKS[0]);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (activeTab !== "basics" || basicsState.subtab !== "vocab" || basicsState.vocabMode !== "duo") return;
+    if ($("#basics-duo-stage")?.hidden) return;
+    const tag = (e.target?.tagName || "").toUpperCase();
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.target?.isContentEditable) return;
+    const fb = $("#duo-feedback");
+    if (e.key === "Enter") {
+      if (fb && !fb.hidden) {
+        e.preventDefault();
+        $("#duo-fb-continue")?.click();
+      } else if ($("#duo-intro-next")) {
+        e.preventDefault();
+        $("#duo-intro-next")?.click();
+      }
+      return;
+    }
+    if (e.key === " " && $("#duo-flip-toggle")) {
+      e.preventDefault();
+      $("#duo-flip-toggle")?.click();
+      return;
+    }
+    if (/^[1-4]$/.test(e.key)) {
+      const btn = $(`#duo-options .duo-opt-btn[data-oidx="${Number(e.key) - 1}"]`);
+      if (btn && !btn.disabled) {
+        e.preventDefault();
+        btn.click();
+      }
+    }
   });
 
   // Backup Export / Import
